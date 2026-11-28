@@ -1,0 +1,1 @@
+xetal debug FILE on ratatui: source tabs (written/rendered/expanded), stack, variables, watches, breakpoints, viewer; F-keys and letters; --screen goldens; component debugtui
