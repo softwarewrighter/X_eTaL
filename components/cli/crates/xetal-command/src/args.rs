@@ -282,6 +282,39 @@ pub enum Command {
         #[arg(long)]
         lines: bool,
     },
+    /// Debug a file in the terminal: the source with the stop and
+    /// breakpoints, the stack, variables, watches and the array viewer
+    /// (F5 continue, F10 over, F11 in, Shift-F11 out, Shift-F5 back, F9
+    /// a breakpoint, q quit; docs/debugging.md).
+    Debug {
+        /// The program to debug.
+        file: String,
+        /// The seed r_oll! draws from (the same seed, the same run).
+        #[arg(long, default_value_t = 0)]
+        seed: u64,
+        /// A line the program reads with []R_EAD (repeat for each).
+        #[arg(long, value_name = "LINE")]
+        input: Vec<String>,
+        /// Print the screen as text after the keys given with --keys.
+        #[arg(long)]
+        screen: bool,
+        /// With --screen, the keys pressed (`<F10>`, `<S-F5>`, `n`, ...).
+        #[arg(
+            long,
+            requires = "screen",
+            value_name = "KEYS",
+            allow_hyphen_values = true
+        )]
+        keys: Option<String>,
+        /// With --screen, the screen's size as COLSxROWS.
+        #[arg(
+            long,
+            requires = "screen",
+            value_name = "COLSxROWS",
+            default_value = "120x32"
+        )]
+        size: String,
+    },
     /// Edit a file: ASCII left, live decorated view right, types below
     /// (Ctrl-S save, Ctrl-R run, Ctrl-Q quit).
     Edit {
@@ -332,6 +365,7 @@ impl Command {
             Command::Repl => "repl",
             Command::Dap { .. } => "dap",
             Command::Edit { .. } => "edit",
+            Command::Debug { .. } => "debug",
         }
     }
 
@@ -375,7 +409,11 @@ impl Command {
                 Some(host.input(i.expr.as_deref(), i.file.as_deref()))
             }
             Command::Run { file, .. } => Some(host.input(None, Some(file))),
-            Command::Lint(_) | Command::Repl | Command::Dap { .. } | Command::Edit { .. } => None,
+            Command::Lint(_)
+            | Command::Repl
+            | Command::Dap { .. }
+            | Command::Edit { .. }
+            | Command::Debug { .. } => None,
         }
     }
 }

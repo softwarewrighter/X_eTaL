@@ -1,0 +1,3 @@
+command = "./target/debug/xetal debug reg/fixtures/debug/double.xtl --screen --size 100x24 --keys '<End><Up><F9><F5>vwm<Enter>'"
+exit_code = 0
+desc = "xetal debug: a breakpoint (F9) hit by F5, a watch on m, the viewer's grid"

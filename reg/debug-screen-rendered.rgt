@@ -1,0 +1,3 @@
+command = "./target/debug/xetal debug reg/fixtures/debug/double.xtl --screen --size 100x14 --keys '<Tab>q'"
+exit_code = 0
+desc = "xetal debug: the rendered tab (decorated), then q quits (no key after it is pressed)"

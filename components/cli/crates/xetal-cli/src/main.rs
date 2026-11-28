@@ -62,6 +62,19 @@ fn run(command: &Command, host: &mut Host) -> Result<String, Diagnostic> {
                 .map_err(|e| Diagnostic::new("io", e.to_string()))?;
             Ok(String::new())
         }
+        Command::Debug {
+            file,
+            seed,
+            input,
+            screen,
+            keys,
+            size,
+        } => debug(
+            file,
+            *seed,
+            input.clone(),
+            (*screen, keys.as_deref().unwrap_or(""), size),
+        ),
         Command::Edit {
             file,
             screen: true,
@@ -97,6 +110,37 @@ fn screen(file: &str, keys: &str, size: &str) -> Result<String, Diagnostic> {
     let editor = xetal_edit::Editor::open(std::path::Path::new(file))
         .map_err(|e| Diagnostic::new("io", format!("cannot read {file}: {e}")))?;
     Ok(xetal_shell::screen(editor, &keys, size).join("\n"))
+}
+
+/// `xetal debug FILE`: on this terminal, or with --screen the screen
+/// as text after the keys.
+fn debug(
+    file: &str,
+    seed: u64,
+    input: Vec<String>,
+    (screen, keys, size): (bool, &str, &str),
+) -> Result<String, Diagnostic> {
+    let session = xetal_debugtui::Session::open(file, seed, input)
+        .map_err(|m| Diagnostic::new("debug", m))?;
+    if screen {
+        let bad = |m: String| Diagnostic::new("bad-screen", m);
+        let size = size
+            .split_once('x')
+            .and_then(|(c, r)| Some((c.parse::<u16>().ok()?, r.parse::<u16>().ok()?)))
+            .filter(|(c, r)| *c > 0 && *r > 0)
+            .ok_or_else(|| bad(format!("--size must be COLSxROWS, as 120x32, got {size:?}")))?;
+        let keys = xetal_keys::keys(keys).map_err(bad)?;
+        return Ok(xetal_debugtui::screen(session, &keys, size).join("\n"));
+    }
+    use std::io::IsTerminal;
+    if !(std::io::stdin().is_terminal() && std::io::stdout().is_terminal()) {
+        return Err(Diagnostic::new(
+            "no-terminal",
+            "xetal debug needs a terminal (or --screen)",
+        ));
+    }
+    xetal_debugtui::run(session).map_err(|e| Diagnostic::new("io", e.to_string()))?;
+    Ok(String::new())
 }
 
 /// `d` with its file, line and column, if it has a span not yet placed

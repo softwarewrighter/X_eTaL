@@ -1,0 +1,24 @@
+[package]
+name = "xetal-debugtui"
+description = "xetal debug FILE: the terminal debugger (source, stack, variables, watches, breakpoints, the array viewer) on ratatui, a host-free state machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[features]
+default = ["terminal"]
+# Running on a terminal (xetal debug): crossterm keys and the terminal.
+terminal = ["dep:xetal-term", "xetal-keys/crossterm"]
+
+[dependencies]
+ratatui.workspace = true
+xetal-debug.workspace = true
+xetal-arrayview.workspace = true
+xetal-keys.workspace = true
+xetal-panes.workspace = true
+xetal-term = { workspace = true, optional = true }
+xetal-program.workspace = true
+xetal-types.workspace = true
+xetal-store.workspace = true

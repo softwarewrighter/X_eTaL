@@ -1,0 +1,3 @@
+command = "./target/debug/xetal debug reg/fixtures/debug/double.xtl --screen --size 100x20"
+exit_code = 0
+desc = "xetal debug --screen: stopped before the first statement, the margin's arrow on line 5"

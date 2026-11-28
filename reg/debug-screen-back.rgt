@@ -1,0 +1,3 @@
+command = "./target/debug/xetal debug reg/fixtures/debug/double.xtl --screen --size 100x20 --keys 'nnn<S-F5>'"
+exit_code = 0
+desc = "xetal debug: three steps over, then Shift-F5 back one"

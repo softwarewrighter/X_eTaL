@@ -385,8 +385,9 @@ Other fonts, checked against the font files:
   keys and events read, colors and placed text, the same at the command
   line and in the live demo, and `xetal-play` for a page of your own
 - [`docs/debugging.md`](docs/debugging.md) -- debugging a program from
-  VS Code, Emacs or Neovim with `xetal dap`: breakpoints, the stack,
-  variables, watches, and stepping back in time
+  VS Code, Emacs or Neovim with `xetal dap`, or in the terminal with
+  `xetal debug FILE`: breakpoints, the stack, variables, watches, the
+  array viewer, and stepping back in time
 - [`docs/debugger-plan.md`](docs/debugger-plan.md) -- the time-traveling
   debugger (DAP, the terminal, the live demo) and
   [`docs/editors-plan.md`](docs/editors-plan.md), X_eTaL in Emacs,

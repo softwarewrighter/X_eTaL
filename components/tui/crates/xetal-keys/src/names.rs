@@ -2,7 +2,8 @@
 //! itself, and a name in angle brackets is a key: `<Enter>`, `<Tab>`,
 //! `<S-Tab>`, `<Esc>`, `<BS>`, `<Del>`, the arrows `<Up>` `<Down>`
 //! `<Left>` `<Right>`, `<Home>`, `<End>`, `<PageUp>`, `<PageDown>`,
-//! `<F1>` to `<F12>`, Control with a character `<C-r>`, and `<lt>` for
+//! `<F1>` to `<F12>` (with Shift `<S-F5>`), Control with a character
+//! `<C-r>`, and `<lt>` for
 //! a `<` typed. `xetal edit --screen --keys` reads it, and the browser's
 //! test types the same keys.
 
@@ -32,6 +33,11 @@ fn named(name: &str) -> Result<Key, String> {
     if let Some(c) = name.strip_prefix("C-").filter(|c| c.chars().count() == 1) {
         let c = c.chars().next().unwrap_or(' ');
         return Ok(Key::ctrl(c));
+    }
+    if let Some(f) = name.strip_prefix("S-").filter(|f| f.starts_with('F')) {
+        let mut key = named(f)?;
+        key.shift = true;
+        return Ok(key);
     }
     let code = match name {
         "Enter" | "CR" => Code::Enter,

@@ -1,0 +1,8 @@
+u:d_ouble := { x ->
+  y := x * 2
+  y
+}
+a := 1 + 2
+m := 3 4 r_eshape r_ange 12
+b := u:d_ouble a
+a + b

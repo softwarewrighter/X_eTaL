@@ -1,0 +1,9 @@
+## A pipeline: stages separated by |>, each a statement of the
+## expansion setting it!; the last stage's value is the pipeline's.
+## binds: it!
+m:p_ipe< := { @ text ->
+  body := '{ (h:s_tage _l) c_at _r } r_/ " " c_at text
+  "{ @ ->\nit! :=" c_at body c_at "\nit!\n} @"
+}
+
+h:s_tage := { c -> c = f_irst "|" ? "\nit! := "; c = f_irst ">" ? ""; c }

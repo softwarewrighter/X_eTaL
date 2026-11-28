@@ -1,0 +1,3 @@
+command = "./target/debug/xetal debug reg/fixtures/debug/double.xtl --screen --size 100x20 --keys 'nn<F11><F11>'"
+exit_code = 0
+desc = "xetal debug: stepped into u:d_ouble, its local x, the stack two deep"

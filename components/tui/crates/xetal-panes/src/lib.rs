@@ -9,6 +9,7 @@ mod scroll;
 mod theme;
 mod widget;
 
+pub use lines::source_lines;
 pub use panes::{Focus, Panes};
 pub use scroll::Scroll;
 pub use theme::{frame, style};

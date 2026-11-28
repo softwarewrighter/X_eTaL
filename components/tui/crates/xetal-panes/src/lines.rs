@@ -45,3 +45,14 @@ pub(crate) fn rendered(line: &[Segment], mark: Mark) -> Line<'static> {
         .collect();
     Line::from(spans)
 }
+
+/// Every line of `text`, highlighted by token class: as typed, or
+/// decorated (the debugger's source tabs).
+pub fn source_lines(text: &str, decorated: bool) -> Vec<Line<'static>> {
+    let lines = split(&xetal_view::view(text));
+    let draw = |l: &Vec<Segment>| match decorated {
+        true => rendered(l, None),
+        false => ascii(text, l, None),
+    };
+    lines.iter().map(draw).collect()
+}

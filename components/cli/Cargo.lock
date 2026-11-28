@@ -2154,6 +2154,7 @@ dependencies = [
  "xetal-base",
  "xetal-command",
  "xetal-dap",
+ "xetal-debugtui",
  "xetal-edit",
  "xetal-grid",
  "xetal-keys",
@@ -2283,6 +2284,21 @@ dependencies = [
  "xetal-travel",
  "xetal-value",
  "xetal-watch",
+]
+
+[[package]]
+name = "xetal-debugtui"
+version = "0.1.0"
+dependencies = [
+ "ratatui",
+ "xetal-arrayview",
+ "xetal-debug",
+ "xetal-keys",
+ "xetal-panes",
+ "xetal-program",
+ "xetal-store",
+ "xetal-term",
+ "xetal-types",
 ]
 
 [[package]]

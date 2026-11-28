@@ -24,6 +24,39 @@ stepping back and forward again does not print it twice. A file the
 program wrote stays written when you step back over the write; the
 console says which.
 
+## In the terminal: xetal debug
+
+`xetal debug FILE` is the same debugger full screen in a terminal,
+with no editor: the source on the left (the stop's line marked `>`,
+breakpoints `*`, the cursor's line reversed), the program's output or
+the array viewer below it, and the stack, variables, watches and
+breakpoints on the right.
+
+| Key | Does |
+| --- | ---- |
+| F5 or `c` | continue to the next breakpoint |
+| F10 or `n` | step over (the next statement here or outside) |
+| F11 or `s` | step in (each application, then into the call) |
+| Shift-F11 or `o` | step out of this call |
+| Shift-F5 or `b` | step back to the statement before |
+| `r` | reverse continue, to the breakpoint hit before |
+| F9 or Space | a breakpoint on the cursor's line, or off again |
+| Up, Down, PageUp, PageDown, Home, End | move the cursor |
+| Tab | the source as written, rendered (decorated), or expanded (a file with macro calls) |
+| `w` | type a watch, Enter adds it, Escape drops it; `x` removes the last |
+| `v` | the viewer on the last watch (or the first array among the variables): a grid, then slices, then closed |
+| `q` | quit |
+
+`--seed N` sets the seed `r_oll!` draws from, and `--input LINE`
+(once per line) gives the lines the program reads with `[]R_EAD`.
+`--screen --keys KEYS --size COLSxROWS` prints the screen after the
+keys, as `xetal edit --screen` does (`<F10>`, `<S-F5>`, `<Tab>`, a
+letter for itself), which the goldens use:
+
+```
+xetal debug reg/fixtures/debug/double.xtl --screen --size 100x20 --keys 'nn<F11><F11>'
+```
+
 ## VS Code
 
 The extension is in `editors/vscode`:

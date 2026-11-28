@@ -84,6 +84,9 @@ fn xetal(shell: &mut Shell, words: Vec<String>) {
             "error: xetal dap serves an editor's debugger; run it on a computer",
         )),
         Command::Edit { file, .. } => shell.edit(file),
+        Command::Debug { .. } => shell.print(&red(
+            "error: xetal debug takes a terminal of its own; run it on a computer",
+        )),
         _ => run(shell, &command),
     }
 }

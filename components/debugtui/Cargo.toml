@@ -1,0 +1,23 @@
+# X_eTaL component `debugtui`: one Cargo workspace (see docs/architecture.md).
+
+[workspace]
+resolver = "3"
+members = ["crates/xetal-debugtui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Michael A Wright"]
+repository = "https://github.com/softwarewrighter/X_eTaL"
+
+[workspace.dependencies]
+xetal-debug = { path = "../debug/crates/xetal-debug" }
+xetal-arrayview = { path = "../view/crates/xetal-arrayview" }
+xetal-keys = { path = "../tui/crates/xetal-keys", default-features = false }
+xetal-panes = { path = "../tui/crates/xetal-panes" }
+xetal-term = { path = "../tui/crates/xetal-term" }
+xetal-program = { path = "../macro/crates/xetal-program" }
+xetal-types = { path = "../types/crates/xetal-types" }
+xetal-store = { path = "../base/crates/xetal-store" }
+ratatui = { version = "0.30", default-features = false, features = ["all-widgets", "macros", "std", "layout-cache", "underline-color"] }

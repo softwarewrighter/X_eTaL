@@ -1,0 +1,3 @@
+command = "./target/debug/xetal debug reg/fixtures/debug/pipe.xtl --screen --size 100x22 --keys 'n<F11><F11><F11><Tab><Tab>'"
+exit_code = 0
+desc = "xetal debug: inside a macro's expansion, the expanded tab, the stop at the second stage"
