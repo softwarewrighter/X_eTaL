@@ -1,0 +1,1 @@
+Code strings parse wherever they stand (pipeline text excepted); spec cases; docs consistent; peers scanned before/after: no change
