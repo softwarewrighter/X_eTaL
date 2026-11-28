@@ -1037,6 +1037,11 @@ as APL2's prototype does.
 
 ## Saga 29 -- algebraic data (tuples, records, enums, matching)
 
+Retired (the user, 2026-11-28, TU13, D213): X_eTaL's types stay
+scalars, arrays and tuples; no records, sums, recursive or
+user-declared types. Tuples landed in Saga 39; the steps below are not
+done and will not be. What follows is the saga as it was planned.
+
 Under review (2026-10-10, lanes/adt step 1): the user does not want
 records, sums and matching in the ML style. `docs/adt.md` proposes
 instead, array first and with as little new language as possible: an

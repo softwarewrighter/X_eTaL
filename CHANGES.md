@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 12:58 `design` The types stop at scalars, arrays and tuples (TU13, D213; the user): no records, structs, sums, recursive or user-declared types; Saga 29 (algebraic data) retired, TU12's record syntax stays an error, Color and Key stay built-in. X_eTaL-data-structures and X_eTaL-algorithms join the asks ledger: recursive types (DS1) declined, `a_mend` (DS2) landed, an array with one owner amended and appended in place (DS3, AL1; step 225) and calls in tail position in constant stack (AL2; step 226) planned.
 - 11:37 `chore` Step 180 (debug-views) closed.
 - 11:37 `feat` The array viewer (step 180, Saga 43): crate xetal-arrayview (host-free) draws an array as a 2D grid through a window that pages and pans, a rank-3 array's slices side by side, or a block of cubes with one slice highlighted, as text and SVG, colored by magnitude on request, higher ranks by fixing leading axes; the debugger's `visualize`, the DAP request `xetal/visualize` (the SVG written to a file on request) and a VS Code panel (X_eTaL: Visualize Array). Text and SVG goldens in xetal-arrayview/tests/golden; docs/debugging.md.
 - 11:14 `chore` Step 178 (debug-expansion) closed.

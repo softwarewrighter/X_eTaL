@@ -20,7 +20,9 @@ build already does what the ask wants.
 | X_eTaL-extensions | 4 | 1 | 2 | 0 | 1 |
 | X_eTaL-gpu | 0 | 0 | 3 | 1 | 4 |
 | X_eTaL-fpga | 0 | 0 | 4 | 1 | 5 |
-| All | 56 | 9 | 22 | 8 | 13 |
+| X_eTaL-data-structures | 1 | 0 | 1 | 1 | 0 |
+| X_eTaL-algorithms | 0 | 0 | 2 | 0 | 0 |
+| All | 57 | 9 | 25 | 9 | 13 |
 
 ## Notice: a_ssert< stops; c_heck< reports and goes on (MC34)
 
@@ -251,7 +253,7 @@ X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 | G20 | type inference is not deterministic: the same library prints one of two types for a function, about half the runs each | landed | step 096: a group of mutually dependent top-level definitions closes its functions first, then its values, in source order, and the module map is ordered, so the same program gets the same type every run; checked on tower defense's Defense.xtl at the games' pin with the fix applied (12 of 12 runs alike, md a Num). The workaround (md := md m_od 2) can go; on current main it would also break the bound-once rule (M1). | - |
 | G21 | `f_ormat<` refuses markup: a text holding an SVG tag (`<rect`) or a hex color (`#000000`) stops with `unused-argument` since the macro contracts (MC31) | landed | 2026-11-15: the copying check also reads a string's plain words (a `<` opening a tag dropped, a `#` not a comment), so any text outside a format's braces is accepted; spec/macros/format-markup.case runs both repros | - |
 | G22 | `xetal migrate` leaves the names inside a format template's braces bare (`"{f_ill j}"`), so the migrated library fails where the template is expanded | landed | 2026-11-15: migrate renames the helpers in the braces of a `f_ormat<`, `p_anic<` or `t_odo<` template too, leaving `{{` and other strings as written; golden names-migrate-format | - |
-| G23 | a terminal pane a page can take: the live demo's pane as a crate with a Yew component (a program, its libraries and data files, a seed, restart), the cell grid so screen control works, lines, keys and events fed where the program waits, `[]S_HOW` pictures in place, the transcript as text for tests | landed | step 194 (terminal-pane-crate, 2026-11-27): crate `xetal-terminal`, its `Terminal` component (src, files, seed, restart) and `terminal.css`; the live demo's output pane is drawn by it; clicks on a picture as `click X Y` in its pixels; `transcript` for tests (docs/terminal.md) | - |
+| G23 | a terminal pane a page can take: the live demo's pane as a crate with a Yew component (a program, its libraries and data files, a seed, restart), the cell grid so screen control works, lines, keys and events fed where the program waits, `[]S_HOW` pictures in place, the transcript as text for tests | planned | step 194 (terminal-pane-crate): the pane moved out of xetal-web into a crate of its own, the live demo on it too; until then a page writes its own pane over `xetal_play::Interactive` (docs/terminal.md) | - |
 
 ## X_eTaL-libraries
 
@@ -316,3 +318,18 @@ X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 | F8 | `e_ncode` of a negative number is unspecified in `docs/reference.md` | planned | the asks audit's small fixes step (documented as it is: the two's complement residue; plan.md, after Saga 38) | - |
 | F9 | a function of three arguments cannot be applied in one line | new | filed after the asks audit; operand binding (`(1 u:f_ 2)_ 3`, F8/F9) works but a new form needs a language decision | - |
 | F10 | a Rust API for evaluating X_eTaL in process: a plain value type and a session (with M5, GPU5) | planned | Saga 23, host bindings and native packages (a session object reusing the REPL's, binding typed host values) | - |
+
+## X_eTaL-data-structures
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| DS1 | recursive types, for a SICP list of nested pairs | declined | TU13 (the user, 2026-11-28): the types stay scalars, arrays and tuples; a list is an index-linked tuple of arrays or a vector, as the repository now builds it (dropped there the same day) | - |
+| DS2 | a functional amend: an array with the items at given positions replaced | landed | bee71d5 (`a_mend`, G3) | - |
+| DS3 | `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically | planned | step 225 (unique-amend), with AL1 (their X1) | - |
+
+## X_eTaL-algorithms
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| AL1 | an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s) | planned | step 225 (unique-amend), with DS3 (their X1) | - |
+| AL2 | a call in tail position in constant stack, so a recursive loop runs past two million calls | planned | step 226 (tail-calls) (their X2) | - |

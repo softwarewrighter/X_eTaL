@@ -1029,3 +1029,38 @@ repo = "X_eTaL-fpga"
 ask = "a Rust API for evaluating X_eTaL in process: a plain value type and a session (with M5, GPU5)"
 state = "planned"
 here = "Saga 23, host bindings and native packages (a session object reusing the REPL's, binding typed host values)"
+
+[[ask]]
+id = "DS1"
+repo = "X_eTaL-data-structures"
+ask = "recursive types, for a SICP list of nested pairs"
+state = "declined"
+here = "TU13 (the user, 2026-11-28): the types stay scalars, arrays and tuples; a list is an index-linked tuple of arrays or a vector, as the repository now builds it (dropped there the same day)"
+
+[[ask]]
+id = "DS2"
+repo = "X_eTaL-data-structures"
+ask = "a functional amend: an array with the items at given positions replaced"
+state = "landed"
+here = "bee71d5 (`a_mend`, G3)"
+
+[[ask]]
+id = "DS3"
+repo = "X_eTaL-data-structures"
+ask = "`a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically"
+state = "planned"
+here = "step 225 (unique-amend), with AL1 (their X1)"
+
+[[ask]]
+id = "AL1"
+repo = "X_eTaL-algorithms"
+ask = "an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s)"
+state = "planned"
+here = "step 225 (unique-amend), with DS3 (their X1)"
+
+[[ask]]
+id = "AL2"
+repo = "X_eTaL-algorithms"
+ask = "a call in tail position in constant stack, so a recursive loop runs past two million calls"
+state = "planned"
+here = "step 226 (tail-calls) (their X2)"
