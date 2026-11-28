@@ -1,0 +1,1 @@
+xetal-arrayview grid/slices/cubes as text and SVG with heat colors and windows; Debugger::visualize; DAP xetal/visualize; VS Code panel; goldens

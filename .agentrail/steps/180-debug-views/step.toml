@@ -1,8 +1,9 @@
 number = 180
 slug = "debug-views"
-status = "pending"
+status = "completed"
 description = "Saga 43, the time-traveling debugger (the user, 2026-11-04; the design is doc..."
 role = "production"
 context_files = []
 created_at = "2026-11-05T10:22:09"
-commits = []
+completed_at = "2026-11-28T11:38:08"
+commits = ["5a16e1d50a3aa253e9133cd96cf4315c1dda5794"]
