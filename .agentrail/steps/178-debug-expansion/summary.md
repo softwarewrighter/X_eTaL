@@ -1,0 +1,1 @@
+Expansion as a source of its own (FILE (expanded)) with stops and breakpoints, mapped both ways; DAP source references and the source request; watches may read it!; tests with a pipeline macro and Equations

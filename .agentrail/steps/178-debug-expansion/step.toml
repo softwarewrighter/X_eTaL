@@ -1,8 +1,9 @@
 number = 178
 slug = "debug-expansion"
-status = "pending"
+status = "completed"
 description = "Saga 43, the time-traveling debugger (the user, 2026-11-04; the design is doc..."
 role = "production"
 context_files = []
 created_at = "2026-11-05T10:22:09"
-commits = []
+completed_at = "2026-11-28T11:15:06"
+commits = ["f4f8b6f44e951e4da5304963389244f248e58954"]
