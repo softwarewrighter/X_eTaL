@@ -1,7 +1,8 @@
 //! Code strings checked with the file (ST5, step 112): the inside of
-//! every code string is lexed, and of one passed where its macro takes
-//! code (`## takes: @ code`) parsed, before any macro runs; an error is
-//! placed inside the string, where it was written.
+//! every code string is lexed and parsed (a code string standing as a
+//! value too, step 227), and one passed to a macro is checked against
+//! the macro's contract (`## takes: @ code`), before any macro runs; an
+//! error is placed inside the string, where it was written.
 
 use xetal_base::{Diagnostic, Span};
 use xetal_lex::{Token, TokenKind, lex};
@@ -29,10 +30,10 @@ pub(crate) fn inside(src: &Mapped, span: Span) -> Mapped {
     }
 }
 
-/// Each code string among `tokens` (of `text`) lexes, but for those
-/// at `sides` (a macro call's arguments, checked with the macro's
-/// contract in hand, [`lexes`]): the first that does not is its
-/// lexer's error, placed in `text`.
+/// Each code string among `tokens` (of `text`) lexes and, unless it is
+/// a pipeline's text, parses, but for those at `sides` (a macro call's arguments, checked with the
+/// macro's contract in hand, [`lexes`] and [`parsed`]): the first that
+/// does not is its lexer's or parser's error, placed in `text`.
 pub(crate) fn lexed(text: &str, tokens: &[Token], sides: &[Span]) -> Result<(), Diagnostic> {
     let whole = Mapped::new(text);
     for t in tokens
@@ -40,7 +41,15 @@ pub(crate) fn lexed(text: &str, tokens: &[Token], sides: &[Span]) -> Result<(), 
         .filter(|t| matches!(t.kind, TokenKind::Code(_)) && !sides.contains(&t.span))
     {
         let code = inside(&whole, t.span);
-        lex(code.text()).map_err(|d| placed(&code, d.into()))?;
+        let inner = lex(code.text()).map_err(|d| placed(&code, d.into()))?;
+        // A pipeline's text (its `|>` joints, its `$` labels) is code
+        // only to its macro, which checks it when it is passed.
+        let pipeline = inner
+            .iter()
+            .any(|t| matches!(t.kind, TokenKind::Pipe | TokenKind::Label));
+        if !pipeline {
+            xetal_syntax::parse_body(code.text()).map_err(|d| placed(&code, d))?;
+        }
     }
     Ok(())
 }

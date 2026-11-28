@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 15:24 `chore` Step 227 (code-strings-parse) closed.
+- 15:24 `fix` A code string's inside parses wherever it stands (step 227, ST5, D214; the user, from X_eTaL-video's finding): `x := c"1 + (2"` is now `error[unclosed]` inside the string, where only the lexing was checked outside a macro's argument; a pipeline's text is left to its macro. Spec cases reject-code-value-unclosed, reject-code-value-arrow, code-value-parses; no file with a code string here or in the peer repositories (291, sw-fun/evolving-game included) changes result; docs/code-strings.md made consistent.
 - 12:58 `design` The types stop at scalars, arrays and tuples (TU13, D213; the user): no records, structs, sums, recursive or user-declared types; Saga 29 (algebraic data) retired, TU12's record syntax stays an error, Color and Key stay built-in. X_eTaL-data-structures and X_eTaL-algorithms join the asks ledger: recursive types (DS1) declined, `a_mend` (DS2) landed, an array with one owner amended and appended in place (DS3, AL1; step 225) and calls in tail position in constant stack (AL2; step 226) planned.
 - 11:37 `chore` Step 180 (debug-views) closed.
 - 11:37 `feat` The array viewer (step 180, Saga 43): crate xetal-arrayview (host-free) draws an array as a 2D grid through a window that pages and pans, a rank-3 array's slices side by side, or a block of cubes with one slice highlighted, as text and SVG, colored by magnitude on request, higher ranks by fixing leading axes; the debugger's `visualize`, the DAP request `xetal/visualize` (the SVG written to a file on request) and a VS Code panel (X_eTaL: Visualize Array). Text and SVG goldens in xetal-arrayview/tests/golden; docs/debugging.md.

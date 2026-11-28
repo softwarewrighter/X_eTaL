@@ -1,0 +1,15 @@
+# A code string standing as a value is the Char vector of its text,
+# once its inside parses (ST5, step 227); a guard and `_r` may stand,
+# as in a lambda's body, and a pipeline's text (its `|>` and `$`
+# labels) is left to the pipeline macro that takes it.
+== SOURCE
+a := c"1 + (2 * 3)"
+b := c"_r > 0 ? 1; 0"
+p := c"x |> n_eg it $y"
+t_ally a
+t_ally b
+t_ally p
+== RESULT
+11
+13
+15

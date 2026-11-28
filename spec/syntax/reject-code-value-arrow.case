@@ -1,0 +1,10 @@
+# A stray `->` inside a code string standing as a value is an error
+# placed inside the string (ST5, step 227).
+== SOURCE
+c"1 -> 2"
+== ERROR
+error[unexpected-token]: `->` separates parameters from the body inside `{ }`
+ --> -e:1:5
+  |
+1 | c"1 -> 2"
+  |     ^^

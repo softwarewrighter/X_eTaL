@@ -56,7 +56,7 @@ because its inside is X_eTaL by declaration.
 | ---- | ----------------- | ---------------- |
 | Renderer | the characters as typed | the inside, escapes resolved, decorated as the code around it (the underlined letter, the superscript alias); the `c` and the quotes kept |
 | Lexer | nothing | the inside lexed when the file is lexed: a bad character, an unterminated inner string, a malformed name is `error[...]` at its place inside the string, whether or not a macro ever runs |
-| Parser | nothing | the inside parsed as an expression or statements: an ambiguity (rule 3), an unbalanced bracket, a stray `->` is found before expansion, and placed inside the string |
+| Parser | nothing | the inside parsed as an expression or statements (as a lambda's body, so a guard and `_r` may stand), wherever the string stands, a value too: an ambiguity (rule 3), an unbalanced bracket, a stray `->` is found before expansion, and placed inside the string. A pipeline's text (its `|>` joints and `$` labels) is lexed here and parsed by the pipeline macro that takes it |
 | Formatter | the string kept as typed | the inside in canonical form (`c"it nn:d_ense W1"` and `c"it  nn:d_ense  W1"` format alike), rule 10 holding for the inside too |
 | Linter | nothing | the lints of ordinary code run on the inside: an unused binding, a shadowed name, a style lint, a plain name where a function is needed; and two lints of its own, below |
 | Type checker | nothing until the expansion is checked | the inside checked on its own as a lambda over the names the macro binds for it (`## binds: it`): an unknown name, a Char where a number is needed, a function where a value is needed, wrong arity, found before expansion and reported inside the string. The lambda's parameters have free types, so this is a partial check: what holds for every `it` |
@@ -87,8 +87,10 @@ the whole.
   `$w`, `Y_<`'s `~s_elf`): such a string is almost X_eTaL but not
   quite, so it stays plain, and the macro says `## uses: parsed`.
 - No new type: Char is Char. A code string in a value position (`x :=
-  c"1 + 2"`) is a string whose inside happens to lex; the lints of
-  its own apply only where it is a macro's argument.
+  c"1 + 2"`) is the Char vector of its text, and its inside must lex
+  and parse there too (`x := c"1 + (2"` is an error inside the
+  string); the checks against a macro's contract (`string-kind`, the
+  binds of `## binds:`) apply only where it is a macro's argument.
 
 ## Notations: drawn by the library (MC32)
 

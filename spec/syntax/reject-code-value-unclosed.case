@@ -1,0 +1,11 @@
+# A code string's inside parses wherever it stands, a value too (ST5,
+# step 227): an unclosed bracket is found inside it, though no macro
+# ever takes it.
+== SOURCE
+x := c"1 + (2"
+== ERROR
+error[unclosed]: this `(` is never closed
+ --> -e:1:12
+  |
+1 | x := c"1 + (2"
+  |            ^
