@@ -14,7 +14,11 @@ pub(crate) const SCOPES: i64 = 1_000_000;
 /// `setBreakpoints`: the file's breakpoints, with conditions and hit
 /// conditions; each is verified at its line.
 pub(crate) fn breakpoints(dbg: &mut Debugger, args: &Value) -> Value {
-    let file = args["source"]["path"].as_str().unwrap_or_default();
+    let file = match args["source"]["sourceReference"].as_u64() {
+        Some(r) => dbg.expansion_numbered(r as usize).map(|e| e.name),
+        None => args["source"]["path"].as_str().map(String::from),
+    };
+    let file = file.unwrap_or_default();
     let points: Vec<Breakpoint> = args["breakpoints"]
         .as_array()
         .into_iter()
@@ -29,30 +33,51 @@ pub(crate) fn breakpoints(dbg: &mut Debugger, args: &Value) -> Value {
         .iter()
         .map(|b| json!({"verified": true, "line": b.line}))
         .collect();
-    dbg.set_conditional(file, points);
+    dbg.set_conditional(&file, points);
     json!({"breakpoints": shown})
 }
 
-/// `stackTrace`: the frames, innermost first, each placed in its file.
+/// `stackTrace`: the frames, innermost first, each placed in its file,
+/// or, inside a macro call, in the file's expansion (a source by
+/// reference, its text from `source`), the frame's name saying where
+/// the call was written.
 pub(crate) fn stack(dbg: &Debugger) -> Value {
     let frames: Vec<Value> = dbg
         .stack()
         .into_iter()
         .enumerate()
         .map(|(i, f)| {
-            let name = std::path::Path::new(&f.place.file)
+            let p = &f.place;
+            let name = std::path::Path::new(&p.file)
                 .file_name()
-                .map_or(f.place.file.clone(), |n| n.to_string_lossy().into_owned());
-            json!({
-                "id": i + 1,
-                "name": f.name,
-                "source": {"name": name, "path": f.place.file},
-                "line": f.place.line,
-                "column": f.place.col,
-            })
+                .map_or(p.file.clone(), |n| n.to_string_lossy().into_owned());
+            let inside = p.expanded.zip(dbg.expansion(&p.file));
+            let (source, (line, col), shown) = match inside {
+                Some((at, e)) => (
+                    json!({"name": format!("{name} (expanded)"), "sourceReference": e.reference,
+                           "origin": "macro expansion"}),
+                    at,
+                    format!("{} (at {name}:{})", f.name, p.line),
+                ),
+                None => (
+                    json!({"name": name, "path": p.file}),
+                    (p.line, p.col),
+                    f.name,
+                ),
+            };
+            json!({"id": i + 1, "name": shown, "source": source, "line": line, "column": col})
         })
         .collect();
     json!({"stackFrames": frames, "totalFrames": frames.len()})
+}
+
+/// `source`: an expansion's text, by its reference.
+pub(crate) fn source(dbg: &Debugger, args: &Value) -> Result<Value, String> {
+    let reference = args["sourceReference"].as_u64().unwrap_or(0) as usize;
+    let e = dbg
+        .expansion_numbered(reference)
+        .ok_or_else(|| format!("no source numbered {reference}"))?;
+    Ok(json!({"content": e.text, "mimeType": "text/x-xetal"}))
 }
 
 /// `scopes`: Locals, Top level and Libraries at the stop; their

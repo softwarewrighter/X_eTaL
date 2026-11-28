@@ -23,7 +23,7 @@ const BUDGET: usize = 1_000_000;
 impl<'a> Debugger<'a, '_> {
     /// `text` evaluated in the frame where the program stopped.
     pub fn evaluate(&mut self, text: &str) -> Result<Var, String> {
-        if text.contains('!') || text.contains("[]") {
+        if xetal_watch::effects(text) {
             return Err("a watch cannot have effects (a ! function or a system name)".into());
         }
         let (env, globals, locals) = self.frame();
@@ -108,8 +108,10 @@ impl<'a> Debugger<'a, '_> {
     /// Whether the breakpoint at `here` breaks now: counted, its hit
     /// condition met, its condition true (or failing, which stops too).
     pub(crate) fn breaks(&mut self, here: &Place) -> bool {
-        let key = (here.file.clone(), here.line);
-        let Some(point) = self.breakpoints.get(&key).cloned() else {
+        let inside = here.expanded.map(|(l, _)| (crate::expanded(&here.file), l));
+        let written = (here.file.clone(), here.line);
+        let found = |k: &(String, usize)| self.breakpoints.get(k).cloned().map(|b| (k.clone(), b));
+        let Some((key, point)) = inside.as_ref().and_then(found).or_else(|| found(&written)) else {
             return false;
         };
         let n = self.hits.entry(key).and_modify(|n| *n += 1).or_insert(1);

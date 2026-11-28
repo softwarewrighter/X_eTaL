@@ -23,6 +23,7 @@ xetal-array = { path = "../eval/crates/xetal-array" }
 xetal-base = { path = "../base/crates/xetal-base" }
 xetal-core = { path = "../core/crates/xetal-core" }
 xetal-step = { path = "../step/crates/xetal-step" }
+xetal-lex = { path = "../syntax/crates/xetal-lex" }
 xetal-arith = { path = "../eval/crates/xetal-arith" }
 xetal-sources = { path = "../macro/crates/xetal-sources" }
 xetal-program = { path = "../macro/crates/xetal-program" }

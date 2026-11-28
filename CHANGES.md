@@ -10,6 +10,11 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-11-28
+
+- 11:14 `chore` Step 178 (debug-expansion) closed.
+- 11:14 `feat` Debugging expanded code (step 178, Saga 43): a file's macro expansion is a source of its own, `FILE (expanded)`, with stops and breakpoints there; a stop inside a call is placed at its expansion line and at the call (xetal-sources `expansion`, `in_expansion`); the DAP adapter shows it as a source by reference and answers `source`; a watch may read a variable such as `it!` (effects judged by tokens). Tests: a pipeline macro stopping at each stage with its value, a breakpoint in the expansion, an Equations call stepped inside its expansion, the adapter's frame and source; docs/debugging.md.
+
 ## 2026-11-27
 
 - 17:18 `chore` Step 194 (terminal-pane-crate) closed.

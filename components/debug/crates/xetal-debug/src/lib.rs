@@ -16,6 +16,6 @@ mod steps;
 mod walk;
 mod watch;
 
-pub use here::{Kind, Place};
+pub use here::{Expansion, Kind, Place, expanded};
 pub use session::{Breakpoint, Debugger, Reason, Stop};
 pub use stack::{Frame, Scope, Var};

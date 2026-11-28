@@ -6,6 +6,7 @@
 //! tokens (a rewritten namespace), which maps to the original token.
 
 mod calls;
+mod expansion;
 mod locate;
 mod report;
 mod sources;

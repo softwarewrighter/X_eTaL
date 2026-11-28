@@ -78,6 +78,7 @@ impl Server {
             "setBreakpoints" => Ok(inspect::breakpoints(dbg, args)),
             "threads" => Ok(json!({"threads": [{"id": 1, "name": "main"}]})),
             "stackTrace" => Ok(inspect::stack(dbg)),
+            "source" => inspect::source(dbg, args),
             "scopes" => Ok(inspect::scopes(dbg, &mut self.kept)),
             "variables" => Ok(inspect::variables(dbg, &self.kept, args)),
             "evaluate" => inspect::evaluate(dbg, args),

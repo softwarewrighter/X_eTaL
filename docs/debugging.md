@@ -111,8 +111,10 @@ travel back.
 `initialize`, `launch`, `setBreakpoints` (with `condition` and
 `hitCondition`: `3` or `>= 3`, `== 3`, `> 3`, `% 3`), `configurationDone`,
 `threads` (one), `stackTrace`, `scopes` (Locals, Top level, Libraries),
+`source` (a macro expansion's text, by its reference),
 `variables` (paged with `start` and `count`), `evaluate` (watches and
-hovers; a watch may not have effects), `next`, `stepIn`, `stepOut`,
+hovers; a watch may not call a `!` function or a system name, and may
+read a variable such as `count!`), `next`, `stepIn`, `stepOut`,
 `continue`, `stepBack`, `reverseContinue`, `pause` and `disconnect`; and
 `xetal/runTo` with a `step` (the transition count), to go to any point
 of the run. Events: `initialized`, `stopped`, `output`, `exited`,
@@ -122,3 +124,17 @@ of the run. Events: `initialized`, `stopped`, `output`, `exited`,
 the protocol's `Content-Length` headers, which makes a session easy to
 write down: the golden `dap-session` is one (its requests are
 `reg/fixtures/dap/session.jsonl`).
+
+## Code a macro wrote
+
+A macro call (an Equations `e:e_q<`, a pipeline) is replaced by its
+expansion before the program runs, and the debugger steps through the
+expansion as it steps through the file. A file with macro calls has a
+second source, `FILE (expanded)`: its text after expansion, the same
+text `xetal expand FILE` prints. A stop inside a call is shown there,
+at its line in the expansion, and the frame's name says where the call
+was written (`main (at t.xtl:3)`); the editor opens the expansion by
+its source reference. Breakpoints may be set on its lines as on the
+file's: a pipeline whose stages are statements of the expansion stops
+at each stage, where a watch or hover shows the value so far. A
+breakpoint on the call's own line in the file still stops at the call.

@@ -89,3 +89,15 @@ pub fn hit(spec: &str, n: usize) -> bool {
         _ => true,
     }
 }
+
+/// Whether `text` names an effect: a function marked `!` or a system
+/// name, by its tokens (reading a variable such as `it!` is not one).
+pub fn effects(text: &str) -> bool {
+    use xetal_lex::{SYSTEM, TokenKind};
+    let effect = |k: &TokenKind| match k {
+        TokenKind::Func(f) => f.mark == Some('!') || f.ns.as_deref() == Some(SYSTEM),
+        TokenKind::Var(v) => v.ns.as_deref() == Some(SYSTEM),
+        _ => false,
+    };
+    xetal_lex::lex(text).is_ok_and(|ts| ts.iter().any(|t| effect(&t.kind)))
+}

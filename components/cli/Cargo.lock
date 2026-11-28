@@ -3083,6 +3083,7 @@ name = "xetal-watch"
 version = "0.1.0"
 dependencies = [
  "xetal-core",
+ "xetal-lex",
  "xetal-program",
  "xetal-types",
  "xetal-value",

@@ -1,7 +1,9 @@
 //! Where the machine is, between two transitions: about to evaluate a
 //! statement, an application, or something smaller; at what call depth;
 //! and at which file, line and column, through the program's source map
-//! (a stop inside a macro's expansion is placed at the call).
+//! (a stop inside a macro's expansion is placed at the call, and at its
+//! line and column in the expansion, a source of its own named
+//! `FILE (expanded)`).
 
 use xetal_base::Span;
 use xetal_core::Kind as Form;
@@ -27,6 +29,14 @@ pub struct Place {
     pub file: String,
     pub line: usize,
     pub col: usize,
+    /// Inside a macro call's expansion: the line and column there (the
+    /// source `expanded(file)`).
+    pub expanded: Option<(usize, usize)>,
+}
+
+/// The name of `file`'s expansion as a source of its own.
+pub fn expanded(file: &str) -> String {
+    format!("{file} (expanded)")
 }
 
 /// What the next transition evaluates, and its span.
@@ -75,5 +85,36 @@ pub(crate) fn place(sources: &Sources, span: Span) -> Place {
         file: at.file.to_string(),
         line: at.line,
         col: at.col,
+        expanded: sources.in_expansion(span.start).map(|(_, l, c)| (l, c)),
+    }
+}
+
+/// A file's macro expansion as a source of its own: its name
+/// (`expanded(file)`, where breakpoints are set on it), its text, and
+/// a number for it (from 1; the DAP's source reference).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Expansion {
+    pub name: String,
+    pub text: String,
+    pub reference: usize,
+}
+
+impl crate::Debugger<'_, '_> {
+    /// `file`'s macro expansion; none when it had no macro calls.
+    pub fn expansion(&self, file: &str) -> Option<Expansion> {
+        let index = self.sources.index(file)?;
+        let text = self.sources.expansion(index)?.to_string();
+        let name = expanded(file);
+        Some(Expansion {
+            name,
+            text,
+            reference: index + 1,
+        })
+    }
+
+    /// The expansion numbered `reference`.
+    pub fn expansion_numbered(&self, reference: usize) -> Option<Expansion> {
+        let file = self.sources.name(reference.checked_sub(1)?).to_string();
+        self.expansion(&file)
     }
 }
