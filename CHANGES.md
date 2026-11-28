@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 11:37 `chore` Step 180 (debug-views) closed.
+- 11:37 `feat` The array viewer (step 180, Saga 43): crate xetal-arrayview (host-free) draws an array as a 2D grid through a window that pages and pans, a rank-3 array's slices side by side, or a block of cubes with one slice highlighted, as text and SVG, colored by magnitude on request, higher ranks by fixing leading axes; the debugger's `visualize`, the DAP request `xetal/visualize` (the SVG written to a file on request) and a VS Code panel (X_eTaL: Visualize Array). Text and SVG goldens in xetal-arrayview/tests/golden; docs/debugging.md.
 - 11:14 `chore` Step 178 (debug-expansion) closed.
 - 11:14 `feat` Debugging expanded code (step 178, Saga 43): a file's macro expansion is a source of its own, `FILE (expanded)`, with stops and breakpoints there; a stop inside a call is placed at its expansion line and at the call (xetal-sources `expansion`, `in_expansion`); the DAP adapter shows it as a source by reference and answers `source`; a watch may read a variable such as `it!` (effects judged by tokens). Tests: a pipeline macro stopping at each stage with its value, a breakpoint in the expansion, an Equations call stepped inside its expansion, the adapter's frame and source; docs/debugging.md.
 

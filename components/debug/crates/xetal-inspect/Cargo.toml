@@ -8,5 +8,6 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+xetal-arrayview.workspace = true
 xetal-value.workspace = true
 xetal-array.workspace = true

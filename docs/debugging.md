@@ -117,7 +117,7 @@ hovers; a watch may not call a `!` function or a system name, and may
 read a variable such as `count!`), `next`, `stepIn`, `stepOut`,
 `continue`, `stepBack`, `reverseContinue`, `pause` and `disconnect`; and
 `xetal/runTo` with a `step` (the transition count), to go to any point
-of the run. Events: `initialized`, `stopped`, `output`, `exited`,
+of the run; and `xetal/visualize` (the array viewer, below). Events: `initialized`, `stopped`, `output`, `exited`,
 `terminated`.
 
 `xetal dap --lines` reads and writes one JSON message a line instead of
@@ -138,3 +138,33 @@ its source reference. Breakpoints may be set on its lines as on the
 file's: a pipeline whose stages are statements of the expansion stops
 at each stage, where a watch or hover shows the value so far. A
 breakpoint on the call's own line in the file still stops at the call.
+
+## The array viewer
+
+`xetal/visualize` draws a value as text and as SVG. It takes a
+variable's `variablesReference` or an `expression`, and:
+
+| Argument | Meaning |
+| -------- | ------- |
+| `view` | `grid` (the default), `slices` or `cubes` |
+| `top`, `left`, `rows`, `cols` | the window onto a matrix: its first row and column, and a page of each (20 by 10 by default) |
+| `axis` | the axis a rank-3 value is sliced along |
+| `highlight` | which slice of the cubes is filled |
+| `heat` | color cells by magnitude: white to red, or blue through white to red when values cross zero |
+| `fixed` | an index for each leading axis beyond the view's rank, so a rank-5 value is seen as slices of three axes |
+| `file` | also write the SVG to a file and give its `path` (for a client that cannot show SVG) |
+
+The grid's text says which rows and columns of how many it shows,
+then the column indices and each row after its index:
+
+```
+rows 0..1 of 3, columns 0..2 of 4
+   0 1 2
+0  1 2 3
+1  5 6 7
+```
+
+The slices are matrices side by side under `axis A = k`; the cubes are
+a block with one slice filled and the others outlined. A tuple, a box
+or a function has no grid: open it in Variables instead. In VS Code,
+right-click an array in Variables and choose X_eTaL: Visualize Array.

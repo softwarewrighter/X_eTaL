@@ -1,7 +1,7 @@
 {
   "name": "xetal",
   "displayName": "X_eTaL",
-  "description": "Debug X_eTaL programs with xetal dap: breakpoints, the stack, variables, watches, and stepping back in time",
+  "description": "Debug X_eTaL programs with xetal dap: breakpoints, the stack, variables, watches, stepping back in time, and arrays drawn as grids, slices and cubes",
   "version": "0.1.0",
   "publisher": "softwarewrighter",
   "license": "MIT",
@@ -12,26 +12,47 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["Debuggers", "Programming Languages"],
+  "categories": [
+    "Debuggers",
+    "Programming Languages"
+  ],
   "main": "./extension.js",
-  "activationEvents": ["onDebugResolve:xetal", "onLanguage:xetal"],
+  "activationEvents": [
+    "onDebugResolve:xetal",
+    "onLanguage:xetal",
+    "onCommand:xetal.visualize"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "xetal",
-        "aliases": ["X_eTaL", "xetal"],
-        "extensions": [".xtl", ".xtlm"]
+        "aliases": [
+          "X_eTaL",
+          "xetal"
+        ],
+        "extensions": [
+          ".xtl",
+          ".xtlm"
+        ]
       }
     ],
-    "breakpoints": [{ "language": "xetal" }],
+    "breakpoints": [
+      {
+        "language": "xetal"
+      }
+    ],
     "debuggers": [
       {
         "type": "xetal",
         "label": "X_eTaL",
-        "languages": ["xetal"],
+        "languages": [
+          "xetal"
+        ],
         "configurationAttributes": {
           "launch": {
-            "required": ["program"],
+            "required": [
+              "program"
+            ],
             "properties": {
               "program": {
                 "type": "string",
@@ -50,7 +71,9 @@
               },
               "input": {
                 "type": "array",
-                "items": { "type": "string" },
+                "items": {
+                  "type": "string"
+                },
                 "description": "The lines the program reads with []R_EAD, in order.",
                 "default": []
               }
@@ -76,6 +99,20 @@
           "description": "The xetal binary that serves the debugger (xetal dap)."
         }
       }
+    },
+    "commands": [
+      {
+        "command": "xetal.visualize",
+        "title": "X_eTaL: Visualize Array"
+      }
+    ],
+    "menus": {
+      "debug/variables/context": [
+        {
+          "command": "xetal.visualize",
+          "when": "debugType == 'xetal'"
+        }
+      ]
     }
   }
 }

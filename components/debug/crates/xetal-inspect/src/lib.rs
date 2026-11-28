@@ -5,10 +5,12 @@
 //! row by row instead of all at once; and whether a value is
 //! [`truthy`], for a breakpoint's condition.
 
+mod cells;
 mod children;
 mod env;
 mod summary;
 
+pub use cells::cells;
 pub use children::{children, count};
 pub use env::{bindings, own};
 pub use summary::{summary, truthy, type_name};

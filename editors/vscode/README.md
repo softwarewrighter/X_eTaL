@@ -16,3 +16,11 @@ code --install-extension xetal-0.1.0.vsix
 
 `xetal` must be on the PATH, or set `xetal.path` in the settings.
 Open an `.xtl` file, then Run > Start Debugging (F5).
+
+## The array viewer
+
+While stopped, right-click an array in Variables and choose **X_eTaL:
+Visualize Array** (or run the command and type an expression), then a
+view: a grid (paged through a window, optionally colored by
+magnitude), a rank-3 value's slices, or its block of cubes. The panel
+shows the drawing and its text.

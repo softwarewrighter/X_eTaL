@@ -1,0 +1,10 @@
+[package]
+name = "xetal-arrayview"
+description = "The debugger's array viewer: a value's items as a paged 2D grid, 3D slices or a block of cubes, as text and SVG (host-free)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]

@@ -787,6 +787,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-arrayview"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-assemble"
 version = "0.1.0"
 dependencies = [

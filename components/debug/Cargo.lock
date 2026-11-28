@@ -560,6 +560,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-arrayview"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-assemble"
 version = "0.1.0"
 dependencies = [
@@ -648,6 +652,7 @@ name = "xetal-dap"
 version = "0.1.0"
 dependencies = [
  "serde_json",
+ "xetal-arrayview",
  "xetal-base",
  "xetal-debug",
  "xetal-program",
@@ -660,6 +665,7 @@ name = "xetal-debug"
 version = "0.1.0"
 dependencies = [
  "xetal-arith",
+ "xetal-arrayview",
  "xetal-base",
  "xetal-core",
  "xetal-inspect",
@@ -787,6 +793,7 @@ name = "xetal-inspect"
 version = "0.1.0"
 dependencies = [
  "xetal-array",
+ "xetal-arrayview",
  "xetal-value",
 ]
 

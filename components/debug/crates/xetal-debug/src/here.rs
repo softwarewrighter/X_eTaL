@@ -117,4 +117,18 @@ impl crate::Debugger<'_, '_> {
         let file = self.sources.name(reference.checked_sub(1)?).to_string();
         self.expansion(&file)
     }
+
+    /// The value shown with `id` (a variable's or a watch's) drawn by
+    /// the array viewer as `view` says: text and SVG.
+    pub fn visualize(
+        &self,
+        id: usize,
+        view: &xetal_arrayview::View,
+    ) -> Result<xetal_arrayview::Visual, String> {
+        let v = id.checked_sub(1).and_then(|i| self.refs.get(i));
+        let v = v.ok_or_else(|| format!("no value shown with id {id}"))?;
+        let cells =
+            xetal_inspect::cells(v).ok_or("a tuple, a box or a function has no grid; open it")?;
+        xetal_arrayview::render(&cells, view)
+    }
 }

@@ -82,6 +82,7 @@ impl Server {
             "scopes" => Ok(inspect::scopes(dbg, &mut self.kept)),
             "variables" => Ok(inspect::variables(dbg, &self.kept, args)),
             "evaluate" => inspect::evaluate(dbg, args),
+            "xetal/visualize" => crate::visual::visualize(dbg, args),
             _ => Err(format!("{command} is not supported")),
         };
         (result, none)
