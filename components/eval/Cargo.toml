@@ -12,6 +12,7 @@ authors = ["Michael A Wright"]
 repository = "https://github.com/softwarewrighter/X_eTaL"
 
 [workspace.dependencies]
+unicode-segmentation = "1.13.3"
 xetal-prim = { path = "../step/crates/xetal-prim" }
 xetal-step = { path = "../step/crates/xetal-step" }
 xetal-catalog = { path = "../base/crates/xetal-catalog" }

@@ -2,6 +2,7 @@
 //! leading axis.
 
 use xetal_array::{Array, ArrayError, size};
+use xetal_base::Diagnostic;
 
 /// Items in one major cell of `a` (rank 1 or more).
 pub(crate) fn cell_len<T>(a: &Array<T>) -> usize {
@@ -80,5 +81,17 @@ pub fn cat<T: Clone>(a: &Array<T>, b: &Array<T>) -> Result<Array<T>, ArrayError>
             left: a.shape().to_vec(),
             right: b.shape().to_vec(),
         }),
+    }
+}
+
+/// A retrieval's error (A11): an empty array has no element to give,
+/// and fill is never substituted, so the message names no fill.
+pub(crate) fn retrieved(e: ArrayError) -> Diagnostic {
+    match e {
+        ArrayError::Empty => Diagnostic::new(
+            "empty",
+            "the array is empty: it has no first item to retrieve",
+        ),
+        other => other.into(),
     }
 }

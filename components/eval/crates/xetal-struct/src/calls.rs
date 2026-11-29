@@ -1,10 +1,11 @@
 //! The structural built-ins on runtime values (B4, B5, B10): each arm
 //! converts its arguments and hands them to a generic kernel.
 
-use xetal_array::{Array, ArrayError, size};
+use xetal_array::{Array, size};
 use xetal_base::{Diagnostic, Span};
 use xetal_value::Value;
 
+use crate::cells::retrieved;
 use crate::values::{as_array, as_vector, boxes, counts, disclose, fill, ints, or_fill, to_value};
 use crate::{cat, check_shape, drop, first, partition, replicate, reshape, select, take};
 
@@ -39,7 +40,6 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
                 .and_then(|k| Ok(to_value(replicate(&k, &a)?)))
         }
         ("c_at", [a, b]) => join(a, b),
-        ("a_mend", [s, pv]) => xetal_assemble::amend(s, pv),
         ("r_equireShape", [s, x]) => ints(s).and_then(|s| {
             check_shape(s.data(), &as_array(x))?;
             Ok(x.clone())
@@ -51,10 +51,8 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
         }
         ("e_nclose", [x]) => Ok(Value::Boxed(std::rc::Rc::new(x.clone()))),
         ("d_isclose", [x]) => disclose(x),
-        ("m_ix", [x]) => xetal_assemble::mix(x),
-        ("e_nlist", [x]) => xetal_assemble::enlist(x),
         ("d_isplay", [x]) => Ok(lines_matrix(&xetal_value::picture(x))),
-        _ => return None,
+        _ => xetal_assemble::call(name, args)?,
     };
     Some(result.map_err(|d| match d.span {
         Some(_) => d,
@@ -120,16 +118,4 @@ fn lines_matrix<'a>(lines: &[String]) -> Value<'a> {
         .map(Value::Char)
         .collect();
     to_value(Array::new(vec![lines.len(), width], chars).expect("the shape fits the items"))
-}
-
-/// A retrieval's error (A11): an empty array has no element to give,
-/// and fill is never substituted, so the message names no fill.
-fn retrieved(e: ArrayError) -> Diagnostic {
-    match e {
-        ArrayError::Empty => Diagnostic::new(
-            "empty",
-            "the array is empty: it has no first item to retrieve",
-        ),
-        other => other.into(),
-    }
 }

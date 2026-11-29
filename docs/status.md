@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 141 | 0 | 0 |
-| Language decisions | 196 | 0 | 3 |
+| Built-in functions | 142 | 0 | 0 |
+| Language decisions | 197 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 548 | 0 | 0 |
+| Spec cases | 551 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -177,13 +177,13 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `s_hape` | `a -> Int` | works | 18 | 2 |
-| `t_ally` | `a -> Int` | works | 30 | 5 |
+| `t_ally` | `a -> Int` | works | 31 | 5 |
 | `r_ange` | `Int -> Int` | works | 53 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 78 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 21 | 7 |
+| `r_eshape` | `Int -> a -> a` | works | 79 | 2 |
+| `t_ake` | `Int -> a -> a` | works | 22 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 4 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
@@ -223,7 +223,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `i_ndexOf` | `Eq a => a -> a -> Int` | works | 7 | 2 |
 | `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 3 | 1 |
-| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 13 | 8 |
+| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 14 | 8 |
 | `u_nique` | `Eq a => a -> a` | works | 3 | 1 |
 | `w_ithout` | `Eq a => a -> a -> a` | works | 2 | 3 |
 | `s_ort` | `Ord a => a -> a` | works | 5 | 3 |
@@ -237,7 +237,8 @@ conventions (naming, layout) work without a spec case citing them.
 | `e_nclose` | `Any a => a -> Box a` | works | 11 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
-| `e_nlist` | `Any a => Box a -> a` | works | 2 | 2 |
+| `e_nlist` | `Any a => Box a -> a` | works | 3 | 2 |
+| `g_lyphs` | `Char -> Box Char` | works | 3 | 3 |
 | `d_isplay` | `a -> Char` | works | 8 | 5 |
 | `p_artition` | `Truthy a => a -> b -> Box b` | works | 4 | 4 |
 
@@ -252,7 +253,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 20 | 4 |
+| `r_ev` | `a -> a` | works | 21 | 4 |
 | `o_-` | `Int -> a -> a` | works | 6 | 6 |
 
 ### B17: transpose
@@ -409,6 +410,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token | works | 5 |
 | ST6 | Text has one model in the language: an array of characters, each a Unicode scalar value (ST2) | works | 0 |
 | ST7 | Text files are UTF-8 by default, read and written | works | 0 |
+| ST8 | Glyphs (the user, 2026-11-29): `g_lyphs t` splits a text into its glyphs, Unicode's extended grapheme (...) | works | 1 |
 | QD1 | `[]` written touching a name is the system namespace, APL's quad: `[]A`, `[]D_L 0.5` | works | 2 |
 | QD2 | System values, read-only: `[]A` the alphabet `"ABCDEFGHIJKLMNOPQRSTUVWXYZ"`, `[]D` the digits (...) | works | 2 |
 | QD3 | System functions live in the quad namespace and are named like any function: `[]D_L s` waits s seconds (...) | works | 3 |
