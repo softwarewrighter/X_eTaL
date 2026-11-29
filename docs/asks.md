@@ -16,13 +16,15 @@ build already does what the ask wants.
 | X_eTaL-demos | 13 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 15 | 3 | 3 | 1 | 1 |
-| X_eTaL-libraries | 11 | 2 | 2 | 3 | 0 |
+| X_eTaL-libraries | 16 | 2 | 1 | 3 | 0 |
 | X_eTaL-extensions | 4 | 1 | 2 | 0 | 1 |
-| X_eTaL-gpu | 0 | 0 | 3 | 1 | 4 |
+| X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
+| X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
+| X_eTaL-gpu | 1 | 0 | 3 | 1 | 4 |
 | X_eTaL-fpga | 0 | 0 | 4 | 1 | 5 |
 | X_eTaL-data-structures | 1 | 0 | 1 | 1 | 0 |
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 0 |
-| All | 57 | 9 | 25 | 9 | 13 |
+| All | 65 | 10 | 24 | 10 | 15 |
 
 ## Notice: a_ssert< stops; c_heck< reports and goes on (MC34)
 
@@ -182,6 +184,39 @@ program cannot use it. A survey on 2026-10-08 counted about 210 such
 bindings in the siblings: X_eTaL-extensions 93, X_eTaL-games 85,
 X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 
+## Notice: the evaluator's Value has a Range variant: Rust code matching on it needs an arm
+
+`r_ange n` and `o_ffsets n` give a `Value::Range` (a progression kept
+as start, step and count, D211), the same value as its Int items to
+every X_eTaL program. Rust code outside this repository that matches
+on `Value` with no catch-all arm no longer compiles against a pin at
+or after step 202: give `Value::Range` an arm that uses its items.
+Programs are unaffected. Found by X_eTaL-extensions moving its pin
+(xetal-ext-values' value names); listed here late, 2026-11-29.
+
+## Notice: a macro's arguments must reach its expansion unless it says it parses them (MC31)
+
+A macro declares a contract in the `##` block above its definition
+(MC31): `## takes:`, `## binds:`, and `## uses: copied` (the default)
+or `## uses: parsed`. A copying macro must write every name and number
+of its arguments into its expansion, else `unused-argument` names the
+text it ignored. A macro written before the contract that reads its
+argument as a notation (computes from it rather than copying it) now
+fails until it says `## uses: parsed`. Found by X_eTaL-demos moving
+its pin (stencil-macros' Stencil.xtlm); listed here late, 2026-11-29.
+
+## Notice: xetal expand lays long lines out as a program
+
+`xetal expand` (and the live demo's Expand) reflows what a macro
+produced wherever a line of it is longer than 80 columns (D159): one
+statement per line in a brace block, nested blocks indented, a long
+expression broken at a space inside its parentheses. Tokens, their
+order and their meaning are unchanged; only layout moves. Goldens of
+expand output and code that read only its first line need updating.
+Found by X_eTaL-demos moving its pin (stencil-macros' expansion golden
+and its page, which showed only the first wrapped line); listed here
+late, 2026-11-29.
+
 ## X_eTaL-demos
 
 | # | Ask | State | Here | Repro |
@@ -279,10 +314,14 @@ X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 | X12 | a macro call with nothing on the left: `@ d_bg< "x"` | landed | the macros lane (MC14-MC17, D76): `@` stands for the empty side | passes |
 | X13 | a macro reporting its own compile error at the call, with its own message | landed | `[]R_EJECT` (MC20, D76) and the system macro `e_rror<` | passes |
 | X14 | a `.xtlm` calling its own library's functions, or naming the importer's alias in its expansion | landed | MC23: a `.xtlm` imports its own `.xtl` by path; MC33 (step 171, 2026-11-19): its expansion names that library as `m:`, rewritten to the importer's alias | golden `macro-alias` |
-| X15 | an error a macro reports with `[]R_EJECT` is located by byte range only | planned | Saga 27, readable type errors (step errors-located: every diagnostic with its file, line and column) | - |
+| X15 | an error a macro reports with `[]R_EJECT` is located by byte range only | landed | landed with Saga 27's located errors: a macro's []R_EJECT is reported at the call's file, line and column (checked 2026-11-29 at ab2933c8: Dates' `@ d:d_ate< "2026-02-30"` is `error[bad-date]` at `bad.xtl:3:12`) | - |
 | X16 | `[]U_CHAR` beyond ASCII: it takes codes 0 to 127 | planned | decided 2026-11-29 (D221, QD7 amended): []U_CHAR takes any Unicode scalar value; step uchar-any-code-point implements it | fails |
 | X17 | a comparison's result has an open numeric type, so an export built on one infers a type the caller must fix | landed | 2026-11-19 (T10, step 197): a top-level function's result variable that is both a number and a condition, and appears in no argument, is settled to Int when the function is generalized, so `a_nd` is `Int -> Int -> Int`; a condition alone stays open (T1) | passes |
 | X18 | a library that does not lex or parse is reported as exporting nothing (`library-exports-nothing`), hiding the real error | landed | step 089 (D130): the renamer reports a lexing error in the library's own file; parse errors already did | golden `names-library-does-not-lex` |
+| X19 | macro hygiene renamed a binder a macro wrote but not its reference (text copied from a call was guessed by runs of bytes) | landed | D151 (vendored by X_eTaL-libraries at 76c4833): hygiene by choice; the renaming that guessed is gone, and []G_ENSYM gives a macro names of its own | - |
+| X20 | the redundant-lambda lint suggested a quote no one can write for power (`'^`) | landed | D146 (vendored at 76c4833): redundant-lambda no longer fires on power | - |
+| X21 | a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math | landed | d5d54ae8 (step 154, MC32, D178) | - |
+| X22 | a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates) | landed | 4aedfb12 (step 169, B20, D187); also answered under M19 | passes |
 
 ## X_eTaL-extensions
 
@@ -297,6 +336,22 @@ X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 | E7 | `xetal type FILE` calls a library whose `l:` names all come from macro calls a program: it decides before expanding | landed | step 087 (D128): `xetal type`, `run` and `doc` decide a file is a library after its macros expand (`is_library_named`) | golden `type-macro-written-library` |
 | E8 | a program `quakes.xtl` importing `Quakes` on a case-insensitive file system reports `import-cycle` on itself | new | a name finds a file only when its directory entry matches exactly (design.md), but when the program's own entry is `Quakes.xtl` it still finds itself: `import cycle: ./Quakes.xtl -> ./Quakes.xtl` (2026-10-07); not yet planned | - |
 
+## X_eTaL-video
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| V1 | the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent | partly landed | step 232 (N2, D217): lint warns underline-not-first and --fix moves the underline; the lexer refusal is step 233 | - |
+| V2 | a code string standing alone was not parsed (`t_ally c"1 + (2"` ran) | landed | step 227 (ST5, D214): every code string is lexed and parsed before any macro runs | passes |
+| V3 | a reduce along the last axis whatever the rank: `'+ r_/_2 x` is error[axis] when x is a vector, so a function written for a matrix of comparisons fails for one frame | new | not yet triaged; the video library uses e_ach over the frames | - |
+
+## X_eTaL-FBP
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| FBP1 | records and sum types: a packet as a typed record, its kind a closed set of variants (its X1) | declined | D213 (TU13): the types stop at scalars, arrays and tuples; no records or sums. Packets as columns of an Int table and kinds as Int codes, as FBP does now, is the way | - |
+| FBP2 | `w_ithout` (APL2's without) and `e_nlist` (APL2's enlist) (its X2) | landed | steps 204 and 205 (B22, B23, D218), merged 2026-11-29 (6055f972) | passes |
+| FBP3 | a guard ending in an error makes a tuple part that only passes through infer as Never (its X3) | new | not yet triaged; programs type-check and run, but `xetal type` shows (and libraries pin) `(a, Never)` where `(a, b)` is meant | - |
+
 ## X_eTaL-gpu
 
 | # | Ask | State | Here | Repro |
@@ -309,6 +364,7 @@ X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 | GPU6 | device selection at the command line (`xetal run --target opencl FILE`), a backend registered downstream | new | not yet planned; needs GPU2 | - |
 | GPU7 | fold orders and Float printing specified in `docs/reference.md` | planned | the Float printing rule (10a) in the asks audit's small fixes step (plan.md, after Saga 38); the fold orders not yet planned | - |
 | GPU8 | the native hook, with arrays passed in binary (the same as E1) | planned | Saga 23, host bindings and native packages | - |
+| GPU14 | `xetal lint --fix` drops an underline-not-first rename when an imported library has a local of the same name (its G14) | landed | 2026-11-29, branch pr/lint-fix-g14: the rename's edits in an imported library's own text are left out and the program's are made (docs/lint.md) | - |
 
 ## X_eTaL-fpga
 

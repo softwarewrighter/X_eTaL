@@ -14,6 +14,9 @@ the asks that have landed, whose workarounds can go.
 - **a function name's underline goes on its first letter** (step 232, 2026-11-28): a function name underlined on a later letter (`u:ab_c`, a parameter `step_`) warns `underline-not-first`; `xetal lint --fix FILE` moves the underline to the first letter everywhere (`step_` becomes `s_tep`). It becomes an error once the repositories using it have moved.
 - **write a library's helpers with h:** (1d75a321, 2026-10-07): a library's bare top-level function warns `deprecated-private` and becomes an error after one release: run `xetal migrate FILE` on each library and keep its output (helpers written `h:`).
 - **a name is bound once: write a! for one that changes, _ := for a value you discard** (1a77fe68, 2026-10-09): binding a name twice in one scope is `error[rebind]`: write `_ := ...` for a value kept only for its effect, `s! := ...` for state that changes, or rename a reused temporary.
+- **the evaluator's Value has a Range variant: Rust code matching on it needs an arm** (step 202 (D211), 2026-11-25): Rust code that embeds the evaluator and matches exhaustively on xetal_value::Value (an extension's value conversion, a host) adds an arm for Value::Range: convert it through its items (an Int vector), never treat it as a new kind of value. X_eTaL-extensions' xetal-ext-values was the case found (its ask E14 asks for such notices).
+- **a macro's arguments must reach its expansion unless it says it parses them (MC31)** (step 110 (MC31), 2026-10-17): a macro that reads a notation and answers for it itself (it does not copy every name and number of an argument into its expansion) adds `## uses: parsed` to the `##` block directly above its definition; a copying macro that drops part of an argument by mistake is now `unused-argument` at the argument, which names the text it ignored.
+- **xetal expand lays long lines out as a program** (step 107 (D159), 2026-10-16): a golden of `xetal expand` output is re-blessed after reading its diff (only line breaks and indentation change); code that reads expand output line by line (counting operators on the first line) reads the whole output, or joins its lines first.
 
 ## Notices
 
@@ -36,12 +39,16 @@ Each notice's text is in `docs/asks.md`.
 - X12 (landed): a macro call with nothing on the left: `@ d_bg< "x"`. Here: the macros lane (MC14-MC17, D76): `@` stands for the empty side
 - X13 (landed): a macro reporting its own compile error at the call, with its own message. Here: `[]R_EJECT` (MC20, D76) and the system macro `e_rror<`
 - X14 (landed): a `.xtlm` calling its own library's functions, or naming the importer's alias in its expansion. Here: MC23: a `.xtlm` imports its own `.xtl` by path; MC33 (step 171, 2026-11-19): its expansion names that library as `m:`, rewritten to the importer's alias
+- X15 (landed): an error a macro reports with `[]R_EJECT` is located by byte range only. Here: landed with Saga 27's located errors: a macro's []R_EJECT is reported at the call's file, line and column (checked 2026-11-29 at ab2933c8: Dates' `@ d:d_ate< "2026-02-30"` is `error[bad-date]` at `bad.xtl:3:12`)
 - X17 (landed): a comparison's result has an open numeric type, so an export built on one infers a type the caller must fix. Here: 2026-11-19 (T10, step 197): a top-level function's result variable that is both a number and a condition, and appears in no argument, is settled to Int when the function is generalized, so `a_nd` is `Int -> Int -> Int`; a condition alone stays open (T1)
 - X18 (landed): a library that does not lex or parse is reported as exporting nothing (`library-exports-nothing`), hiding the real error. Here: step 089 (D130): the renamer reports a lexing error in the library's own file; parse errors already did
+- X19 (landed): macro hygiene renamed a binder a macro wrote but not its reference (text copied from a call was guessed by runs of bytes). Here: D151 (vendored by X_eTaL-libraries at 76c4833): hygiene by choice; the renaming that guessed is gone, and []G_ENSYM gives a macro names of its own
+- X20 (landed): the redundant-lambda lint suggested a quote no one can write for power (`'^`). Here: D146 (vendored at 76c4833): redundant-lambda no longer fires on power
+- X21 (landed): a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math. Here: d5d54ae8 (step 154, MC32, D178)
+- X22 (landed): a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates). Here: 4aedfb12 (step 169, B20, D187); also answered under M19
 
 ## Waiting here
 
-- X15 (planned): an error a macro reports with `[]R_EJECT` is located by byte range only. Here: Saga 27, readable type errors (step errors-located: every diagnostic with its file, line and column)
 - X16 (planned): `[]U_CHAR` beyond ASCII: it takes codes 0 to 127. Here: decided 2026-11-29 (D221, QD7 amended): []U_CHAR takes any Unicode scalar value; step uchar-any-code-point implements it
 
 ## Declined
