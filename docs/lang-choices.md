@@ -545,9 +545,10 @@ browser's local storage.
 Text beyond code points (docs/xetal-strings.md, 2026-11-29). Decided
 (D221): one text model and no bytes (ST6), file encodings (ST7),
 `[]U_CHAR` for any code point (QD7); (D222) glyphs (ST8). Planned:
-normalizing string literals to NFC. `d_isplay` already measures display
-width (frames line up); realigning the columns of a character matrix
-conflicts with matrices that are lines of text (step 242's finding).
+normalizing string literals to NFC. Decided (the user, step 242):
+`d_isplay` measures display width (frames line up) and the columns of a
+character matrix are not realigned, a character matrix being also lines
+of text already laid out.
 Still open, to decide with the user: normalization beyond literals
 (files, comparing and searching); a
 way to read a file's bytes as an Int vector of 0 to 255, so decoders

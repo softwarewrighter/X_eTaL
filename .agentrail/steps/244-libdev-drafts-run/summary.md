@@ -1,0 +1,1 @@
+Library view: one draft per kind (Drafts), Run and Boxed in the Program pane; UI check updated. Lane pr/libdev-kind-switch.

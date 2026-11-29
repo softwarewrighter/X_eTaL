@@ -1,0 +1,1 @@
+The user: the library view's kind switch renamed the macro library .xtl (misdefined-macro); keep one draft per kind; add Run with a Boxed checkbox beside the program.

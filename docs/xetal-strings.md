@@ -265,13 +265,9 @@ user.
 
 1. Normalization (NFC/NFD), to compare or search text written two
    ways; planned first for string literals.
-2. Realigning the columns of a character matrix by display width. Frames
-   already line up; padding each column breaks a matrix that holds lines
-   of text, `d_isplay`'s own result among them (found trying step 242),
-   so it would need a way to tell the two uses apart.
-3. Reading a file's bytes as an Int vector of 0 to 255 (numbers, not a
+2. Reading a file's bytes as an Int vector of 0 to 255 (numbers, not a
    byte type), so decoders could also be written in X_eTaL.
-4. A compact representation for character arrays (one, two or four
+3. A compact representation for character arrays (one, two or four
    bytes per item, chosen by the widest code point, as Python does): an
    implementation change only, invisible to programs, that would cut
    the memory of ASCII text by up to 32 times.

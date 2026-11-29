@@ -1,0 +1,1 @@
+Decided with the user 2026-11-29: d_isplay's frames already measure display width (spec display-width pins it); character-matrix columns are not realigned, since a character matrix is also lines of text already laid out (d_isplay's own result). Findings in PR #161.

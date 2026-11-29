@@ -1,0 +1,9 @@
+number = 244
+slug = "libdev-drafts-run"
+status = "completed"
+description = "The user: the library view's kind switch renamed the macro library .xtl (misd..."
+role = "production"
+context_files = []
+created_at = "2026-11-29T23:56:36"
+completed_at = "2026-11-29T23:56:49"
+commits = ["9dd1ef22e603be34595395cacaf11e27cf7ec1ee"]

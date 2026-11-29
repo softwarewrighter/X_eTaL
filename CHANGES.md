@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 15:56 `chore` Step 244 (libdev-drafts-run) added and closed; step 242 (display-width) closed as decided with the user (frames measure width, character-matrix columns are not realigned); lang-choices section 15 and docs/xetal-strings.md record it.
 - 15:56 `fix` The live demo's library view keeps one draft per kind and runs the program (the user): switching from macros (.xtlm) to functions (.xtl) renamed the macro library `Twice.xtl` with its macro text, so the program failed with misdefined-macro; now each kind has its own library and program (functions start as Means.xtl) and switching back restores the other as edited. Run and a Boxed checkbox in the Program pane's heading show the program's output below in place of its types (back to types on any edit). xetal-libdev's Drafts (test switching_kind_keeps_one_draft_per_kind); the nightly UI check follows.
 - 15:27 `test` Display width pinned, column realignment not done (step 242 tried): `d_isplay` already measures text by its terminal width (xetal-grid uses unicode-width), so frames line up around ideographs, emoji and combining accents; spec display-width pins it. Padding each column of a character matrix by width was tried and reverted: it shifts any matrix that holds lines of text already laid out, `d_isplay`'s own result among them. docs/xetal-strings.md and section 15 say so; step 242 stays open for that decision.
 - 15:24 `chore` Step 239 (uchar-any-code-point) closed.
