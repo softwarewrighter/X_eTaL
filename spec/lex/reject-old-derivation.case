@@ -3,7 +3,7 @@
 == SOURCE
 +^r
 == ERROR
-error[bad-power]: a power goes on a function name (`f_^3`); for a symbol write `n '+ p_ower x`
+error[bad-power]: a power repeats a one-argument function (`f_^3 x` is `f_ f_ f_ x`); a symbol such as `+` takes two arguments, so it has no power: write the step as a lambda and repeat it, `4 '{ 1 + _r } p_ower x`
  --> -e:1:2
   |
 1 | +^r

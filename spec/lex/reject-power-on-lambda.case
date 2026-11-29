@@ -1,0 +1,10 @@
+# A power goes on a function name (D-7), not on a lambda: the message
+# says how to repeat one (p_ower, or a name with a power).
+== SOURCE
+'{ _r + 1 }^4 5
+== ERROR
+error[bad-power]: a power goes on a function name (`f_^3`); to repeat a lambda write `4 '{ 1 + _r } p_ower x`, or name it and write `u:s_tep^4 x`
+ --> -e:1:12
+  |
+1 | '{ _r + 1 }^4 5
+  |            ^

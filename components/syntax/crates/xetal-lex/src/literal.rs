@@ -96,8 +96,11 @@ pub(crate) fn minus(cur: &mut Cursor) -> Result<TokenKind, LexError> {
     lex_number(cur, start)
 }
 
-const ON_SYMBOL: &str =
-    "a power goes on a function name (`f_^3`); for a symbol write `n '+ p_ower x`";
+const ON_SYMBOL: &str = "a power repeats a one-argument function (`f_^3 x` is `f_ f_ f_ x`); \
+     a symbol such as `+` takes two arguments, so it has no power: write the step as a \
+     lambda and repeat it, `4 '{ 1 + _r } p_ower x`";
+const ON_LAMBDA: &str = "a power goes on a function name (`f_^3`); \
+     to repeat a lambda write `4 '{ 1 + _r } p_ower x`, or name it and write `u:s_tep^4 x`";
 const COMPUTED: &str =
     "a power count must be a number literal; for a computed count write `n 'f_ p_ower x`";
 
@@ -107,6 +110,7 @@ pub(crate) fn lex_exponent(cur: &mut Cursor, prev: &TokenKind) -> Result<TokenKi
     match prev {
         TokenKind::Func(_) => return function_power(cur),
         TokenKind::Sym(_) => return Err(LexError::at(ErrorKind::BadPower, caret, ON_SYMBOL)),
+        TokenKind::RBrace => return Err(LexError::at(ErrorKind::BadPower, caret, ON_LAMBDA)),
         TokenKind::Var(_)
         | TokenKind::Num(_)
         | TokenKind::RParen

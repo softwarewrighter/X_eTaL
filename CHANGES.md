@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 16:08 `fix` A power on a symbol or a lambda says what to write (the user): `'+^4` explained that a power repeats a one-argument function and `+` takes two, where it suggested `n '+ p_ower x`, which does not type; `'{ ... }^4` now names `p_ower` or a named function with a power instead of a generic exponent error. Spec cases reject-power-on-symbol, reject-power-on-lambda; reject-old-derivation's message moved on purpose.
 - 15:44 `chore` Step 181 (debug-tui) closed.
 - 15:44 `feat` `xetal debug FILE`, the terminal debugger (step 181, Saga 43): the source as written, rendered or expanded with the stop and breakpoints in its margin, the stack, variables, watches, breakpoints, the output or the array viewer; F5 continue, F10 over, F11 in, Shift-F11 out, Shift-F5 back, `r` reverse, F9 a breakpoint (and letters for terminals that keep F keys), `w` a watch, `v` the viewer; `--seed`, `--input`, and `--screen --keys --size` dumps. New component debugtui (crate xetal-debugtui, a host-free state machine); key names gain `<S-F5>`; xetal-panes' `source_lines`. Goldens debug-screen-entry, -call, -viewer, -back, -expanded, -rendered; crate tests; docs/debugging.md, README.
 - 15:24 `chore` Step 227 (code-strings-parse) closed.

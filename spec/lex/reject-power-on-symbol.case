@@ -1,0 +1,11 @@
+# A power repeats a one-argument function (D-7); a symbol takes two
+# arguments, so `'+^4` has no power, and the message says to repeat a
+# one-argument lambda instead (reported by the user, 2026-11-28).
+== SOURCE
+'+^4 r_/ r_ange 5
+== ERROR
+error[bad-power]: a power repeats a one-argument function (`f_^3 x` is `f_ f_ f_ x`); a symbol such as `+` takes two arguments, so it has no power: write the step as a lambda and repeat it, `4 '{ 1 + _r } p_ower x`
+ --> -e:1:3
+  |
+1 | '+^4 r_/ r_ange 5
+  |   ^
