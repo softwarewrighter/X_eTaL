@@ -19,7 +19,7 @@ conventions (naming, layout) work without a spec case citing them.
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
 | Built-in functions | 141 | 0 | 0 |
-| Language decisions | 193 | 0 | 3 |
+| Language decisions | 194 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
 | Spec cases | 544 | 0 | 0 |
 
@@ -292,6 +292,7 @@ conventions (naming, layout) work without a spec case citing them.
 | A8 | Amend (X_eTaL-games' ask G3): `s a_mend (p, v)` is a new array, s with its major cells at positions p (...) | works | 3 |
 | A9 | Mix (X_eTaL-demos, X_eTaL-games' G15): `m_ix v` turns an array of boxes (what `m_ap` gives) into one array (...) | works | 2 |
 | A10 | Rank (X_eTaL-demos, X_eTaL-ML: grade per row): `k 'f r_ank x` applies the monadic f to each rank-k cell of (...) | works | 2 |
+| A11 | Fill is constructed, never extracted (the user, 2026-11-29) | works | 0 |
 | L1 | Shorthand arguments: `_r` alone makes a monadic lambda; `_l` and `_r` make a dyadic (curried) one | works | 6 |
 | L2 | `_l` and `_r` refer to the innermost enclosing lambda | works | 1 |
 | L3 | An inline lambda is an ordinary function, so `X { ... } Y` is a dyadic application | works | 1 |

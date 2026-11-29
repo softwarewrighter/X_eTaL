@@ -1,10 +1,10 @@
-# f_irst of an empty array has no fill to give (B10).
+# f_irst retrieves an element and never substitutes fill (A11): an
+# empty array has no first item, whatever its kind.
 == SOURCE
 f_irst r_ange 0
 == ERROR
-error[empty]: the array is empty: there is no item to use (and no fill)
+error[empty]: the array is empty: it has no first item to retrieve
  --> -e:1:1
   |
 1 | f_irst r_ange 0
   | ^^^^^^^^^^^^^^^
-  = help: an empty array of numbers has no fill: it does not record whether they are Int, Float or Bool (t_ake and r_eshape pad text with spaces); join one first, as `x c_at n r_eshape 0`
