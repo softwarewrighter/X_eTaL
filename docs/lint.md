@@ -43,7 +43,12 @@ a span and the text to write there (`Diagnostic::with_fix`). The driver
 makes it an edit to the file as written only when that is sure: the
 span lies wholly in the linted file, as written (not a macro's
 expansion, not an import), and holds there what the pass saw (the
-same text the lowered program was made from). `redundant-lambda` gives
+same text the lowered program was made from). A fix with several edits
+(a rename) is made whole or not at all, except that an edit lying wholly
+in an imported library's own text is left out: the library is not
+rewritten, and it cannot refer to the program's names (its globals are
+prefixed and renamed to the importer's alias), so its bare names are its
+own locals. `redundant-lambda` gives
 one: the lambda becomes the name, its quote stays (`'{ x -> n_eg x }` is
 `'n_eg`). `unused-binding` gives one for a local `:=`: its name
 becomes `_` (`shown := p_rint! v` is `_ := p_rint! v`, the value kept

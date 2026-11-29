@@ -119,8 +119,8 @@ fn placed(loaded: &Loaded) -> Vec<Raw> {
                 .fix()
                 .iter()
                 .map(|f| edit(f, &loaded.sources))
-                .collect::<Option<_>>();
-            let fix = fix.unwrap_or_default();
+                .collect::<Option<Vec<_>>>();
+            let fix: Vec<Edit> = fix.unwrap_or_default().into_iter().flatten().collect();
             let lint = xetal_lint::lint(&d.code);
             let place = (at.line, at.col, end.0, end.1);
             out.extend(lint.map(|l| (l.name, place, d.message, fix)));
