@@ -1,8 +1,9 @@
 number = 204
 slug = "apl2-without"
-status = "pending"
+status = "completed"
 description = "Implement B22 test-first: x w_ithout y, the major cells of x not in y (Eq a =..."
 role = "production"
 context_files = []
 created_at = "2026-11-24T09:09:17"
-commits = []
+completed_at = "2026-11-29T17:17:56"
+commits = ["8ded54e0e22bfacbd4a03cf60c955547bf911f96"]
