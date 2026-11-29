@@ -1,0 +1,8 @@
+number = 233
+slug = "underline-first-error"
+status = "pending"
+description = "Step 232 made a later-letter underline a warning (underline-not-first); once ..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T19:54:09"
+commits = []

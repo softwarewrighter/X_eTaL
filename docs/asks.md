@@ -129,6 +129,18 @@ To act on it:
   (a notation). A survey on 2026-10-18 found no call of the system
   macros that take code in either repository's libs/ or demos/.
 
+## Notice: a function name's underline goes on its first letter
+
+A function name underlines its first letter (N2, decided with the
+user): `s_tep`, `o_utcome`, `u:n_ear`. A name underlined on a later
+letter still runs, but `xetal lint` warns `underline-not-first`, and
+its fix renames the name everywhere it is written. Underlining the
+last letter (`step_`, the snake-style function parameter) is the
+common case; at the time of writing that is X_eTaL-libraries (18
+names, among them `u:near_`, `u:hits_`, `legal_`, `view_`) and
+sw-fun/evolving-game (13, among them `step_`, `outcome_`, `status_`).
+After the move the old spelling becomes an error (step 233).
+
 ## Notice: write a library's helpers with h:
 
 A library's top-level function written without a prefix is

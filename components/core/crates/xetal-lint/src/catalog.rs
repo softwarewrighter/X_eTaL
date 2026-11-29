@@ -101,6 +101,20 @@ reported: it is a truth that becomes an Int only in arithmetic. On by default; a
 guard meant to test an Int that is always 1 or 0 is silenced with `# lint: allow int-condition`.",
     },
     Lint {
+        name: "underline-not-first",
+        group: Group::Style,
+        level: Level::Warn,
+        summary: "a function name underlined on a later letter (the first letter is)",
+        explain: "What it does: warns on a function name whose underline follows a letter \
+other than the first (`u:ab_c`, a parameter `step_`), and its fix moves the underline \
+to the first letter everywhere the name is written.\n\nWhy: N2, decided with the user: \
+a function name underlines its first letter. A later letter, the last above all, makes \
+names that differ only by where the underline is, and reads like an axis subscript or a \
+derived form.\n\nExample:\n    u:a_pply := { step_ x -> step_ x }\nInstead:\n    \
+u:a_pply := { s_tep x -> s_tep x }\n\nA warning for now; it becomes an error once the \
+programs that use the old spelling have moved.",
+    },
+    Lint {
         name: "function-name-case",
         group: Group::Pedantic,
         level: Level::Allow,

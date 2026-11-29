@@ -150,6 +150,23 @@ To act on it:
 """
 
 [[notice]]
+title = "a function name's underline goes on its first letter"
+breaking = true
+since = "step 232, 2026-11-28"
+fix = "a function name underlined on a later letter (`u:ab_c`, a parameter `step_`) warns `underline-not-first`; `xetal lint --fix FILE` moves the underline to the first letter everywhere (`step_` becomes `s_tep`). It becomes an error once the repositories using it have moved."
+text = """
+A function name underlines its first letter (N2, decided with the
+user): `s_tep`, `o_utcome`, `u:n_ear`. A name underlined on a later
+letter still runs, but `xetal lint` warns `underline-not-first`, and
+its fix renames the name everywhere it is written. Underlining the
+last letter (`step_`, the snake-style function parameter) is the
+common case; at the time of writing that is X_eTaL-libraries (18
+names, among them `u:near_`, `u:hits_`, `legal_`, `view_`) and
+sw-fun/evolving-game (13, among them `step_`, `outcome_`, `status_`).
+After the move the old spelling becomes an error (step 233).
+"""
+
+[[notice]]
 title = "write a library's helpers with h:"
 breaking = true
 since = "1d75a321, 2026-10-07"

@@ -1,0 +1,1 @@
+Step 232 made a later-letter underline a warning (underline-not-first); once X_eTaL-libraries and sw-fun/evolving-game have moved (their asks ledgers say so), make it a lexer error (bad-name, its message naming the first-letter spelling), with rejection spec cases, a breaking-change notice in docs/asks.toml, and the lint retired or kept for the fix. CHANGES.md.

@@ -306,7 +306,7 @@ h:q_uote := { t ->
 h:c_opy := { t w ->
   h := h:h_oles t
   g := 0 c_at -1 d_rop h
-  p_ := { i -> (i s_elect h) ? w; (i s_elect g) ? ""; i s_elect t }
+  p_ := { i -> (0 != i s_elect h) ? w; (0 != i s_elect g) ? ""; i s_elect t }
   h:j_oin 'p_ m_ap r_ange t_ally t
 }
 

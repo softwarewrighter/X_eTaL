@@ -54,7 +54,7 @@ This document supersedes `docs/syntax-proposal.md`.
 | #  | Decision |
 | -- | -------- |
 | N1 | A name starts with a letter. A variable name is letters and digits only (`x`, `n`, `board2`). |
-| N2 | A function name contains exactly one `_`, directly after a letter, which underlines that letter (`r_ev`, `s_quare`, `o_-`). |
+| N2 | A function name contains exactly one `_`, directly after its first letter, which underlines that letter (`r_ev`, `s_quare`, `o_-`). A later letter (`ab_c`, the snake-style `step_`) is the lint `underline-not-first`, a warning whose fix moves the underline to the first letter, until it becomes an error (the user, 2026-11-28, from X_eTaL-video's finding: names that differ only in where the underline is, at the last letter above all, read alike; steps 232, 233). |
 | N3 | A function name may end in one punctuation character from `\| - / \ + * < > ~ ! ? % $ &` (`r_/`, `o_-`, `e_mpty?`). A trailing `<` marks a macro (MC2). |
 | N4 | A mutable variable name ends in `!` (see M2). A `!` touching a variable name and followed by `=` (`x!=3`) is an error asking for a space: `x != 3` (not equal) or `x! = 3` (compare the mutable variable), like the ambiguous-minus rule (review R2). |
 | N5 | Namespaces are a leading prefix: `u:` for the user's definitions, `c:` for the combinator library; no prefix means the system (built-ins). The display shows the prefix as a leading superscript. Plain variables (`x`, `n`) are in the user namespace implicitly. |
