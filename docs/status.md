@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 141 | 0 | 0 |
 | Language decisions | 194 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 544 | 0 | 0 |
+| Spec cases | 548 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -107,8 +107,8 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]IO` | `Int` | works | 1 | 1 |
 | `[]TS` | `Int` | works | 1 | 2 |
 | `[]D_L` | `Num a => a -> Float` | works | 2 | 2 |
-| `[]U_CS` | `Char -> Int` | works | 2 | 2 |
-| `[]U_CHAR` | `Int -> Char` | works | 2 | 3 |
+| `[]U_CS` | `Char -> Int` | works | 3 | 2 |
+| `[]U_CHAR` | `Int -> Char` | works | 3 | 3 |
 
 ### QD4: system functions (files, the keyboard) and numbers as text
 
@@ -176,14 +176,14 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `s_hape` | `a -> Int` | works | 17 | 2 |
-| `t_ally` | `a -> Int` | works | 29 | 4 |
+| `s_hape` | `a -> Int` | works | 18 | 2 |
+| `t_ally` | `a -> Int` | works | 30 | 5 |
 | `r_ange` | `Int -> Int` | works | 53 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
-| `f_irst` | `a -> a` | works | 7 | 4 |
+| `f_irst` | `a -> a` | works | 9 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
 | `r_eshape` | `Int -> a -> a` | works | 78 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 20 | 7 |
+| `t_ake` | `Int -> a -> a` | works | 21 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 4 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
@@ -223,7 +223,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `i_ndexOf` | `Eq a => a -> a -> Int` | works | 7 | 2 |
 | `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 3 | 1 |
-| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 12 | 8 |
+| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 13 | 8 |
 | `u_nique` | `Eq a => a -> a` | works | 3 | 1 |
 | `w_ithout` | `Eq a => a -> a -> a` | works | 2 | 3 |
 | `s_ort` | `Ord a => a -> a` | works | 5 | 3 |
@@ -252,7 +252,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 19 | 4 |
+| `r_ev` | `a -> a` | works | 20 | 4 |
 | `o_-` | `Int -> a -> a` | works | 6 | 6 |
 
 ### B17: transpose
@@ -292,7 +292,7 @@ conventions (naming, layout) work without a spec case citing them.
 | A8 | Amend (X_eTaL-games' ask G3): `s a_mend (p, v)` is a new array, s with its major cells at positions p (...) | works | 3 |
 | A9 | Mix (X_eTaL-demos, X_eTaL-games' G15): `m_ix v` turns an array of boxes (what `m_ap` gives) into one array (...) | works | 2 |
 | A10 | Rank (X_eTaL-demos, X_eTaL-ML: grade per row): `k 'f r_ank x` applies the monadic f to each rank-k cell of (...) | works | 2 |
-| A11 | Fill is constructed, never extracted (the user, 2026-11-29) | works | 0 |
+| A11 | Fill is constructed, never extracted (the user, 2026-11-29) | works | 3 |
 | L1 | Shorthand arguments: `_r` alone makes a monadic lambda; `_l` and `_r` make a dyadic (curried) one | works | 6 |
 | L2 | `_l` and `_r` refer to the innermost enclosing lambda | works | 1 |
 | L3 | An inline lambda is an ordinary function, so `X { ... } Y` is a dyadic application | works | 1 |
@@ -365,7 +365,7 @@ conventions (naming, layout) work without a spec case citing them.
 | TU11 | Every name a pattern binds is a binder for macro hygiene (MC30) and for the shadowing warning (L7) | works | 1 |
 | TU12 | A name followed by `:` and a space inside parentheses (`(w: w0, k: 0)`) means nothing in a tuple and is an (...) | works | 1 |
 | TU13 | X_eTaL's types are what inference gives today and no more: scalars (Int, Float, Bool, Char, and the (...) | works | 0 |
-| I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
+| I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 3 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |
 | I3 | The display may render a multi-character token as one glyph: `:=` as the left arrow, `->` as an arrow, `;` (...) | works | 3 |
 | I4 | The display draws a comment's marker by its kind (S9), one glyph for each `#` so columns are kept: a `##` (...) | works | 1 |
@@ -378,7 +378,7 @@ conventions (naming, layout) work without a spec case citing them.
 | B7 | Arithmetic, search and effect built-ins: `n_eg`, `a_bs`, `f_loor`, `c_eiling`, `m_ax` / `m_in` (dyadic; (...) | works | 5 |
 | B8 | `f_loat` converts a number to Float (T5): `f_loat 3` is `3.0` | works | 0 |
 | B9 | Identity and the tacks (APL's sideways T symbols) are three built-ins, because dyadic use is currying and (...) | works | 6 |
-| B10 | Structural details, decided with the user in the arrays saga: the count, shape or indices go on the left (...) | works | 8 |
+| B10 | Structural details, decided with the user in the arrays saga: the count, shape or indices go on the left (...) | works | 7 |
 | B11 | `r_eplicate` is APL's replicate (`/` with counts): counts on the left (B10), one per major cell of the (...) | works | 2 |
 | B12 | `e_ncode` and `d_ecode` are APL's encode and decode (the up and down tacks), radix on the left: `2 2 2 (...) | works | 1 |
 | B13 | Trigonometry, decided with the user for turtle graphics: `s_in`, `c_os` and `a_tan` in radians, each `Num (...) | works | 3 |
@@ -403,7 +403,7 @@ conventions (naming, layout) work without a spec case citing them.
 | B32 | Fixed format (APL's dyadic format): `wd f_ixed v`, with wd two Ints (width, then decimals), is each number (...) | works | 0 |
 | SC1 | A symbol function applied to one argument is an error (`- 3`, `/ 2`, `2 +`): under currying it would fill (...) | works | 4 |
 | ST1 | A string is written `"..."` | works | 2 |
-| ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 1 |
+| ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 3 |
 | ST3 | A string is a 1-D array of characters: `"abc"` is a 3-element Char vector and every array function applies (...) | works | 2 |
 | ST4 | Raw strings, Rust's rules: `r"..."` holds its text verbatim (no escapes; a backslash is a backslash) and (...) | works | 3 |
 | ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token | works | 5 |
@@ -413,7 +413,7 @@ conventions (naming, layout) work without a spec case citing them.
 | QD4 | Files, the keyboard and numbers as text (decided with the user for TTTML's saved model and its moves): `t (...) | works | 3 |
 | QD6 | A terminal for interactive programs (asked for by X_eTaL-games): screen control is named, typed system (...) | works | 2 |
 | QD5 | Graphics, decided with the user for the classics lane: programs compute what to draw as ordinary arrays, (...) | works | 5 |
-| QD7 | One static type per quad name: `[]U_CS` is `Char -> Int` (the code of each character) and `[]U_CHAR` is (...) | works | 6 |
+| QD7 | One static type per quad name: `[]U_CS` is `Char -> Int` (the code of each character) and `[]U_CHAR` is (...) | works | 7 |
 | QD8 | Numbers drawn on a grid (X_eTaL-games' ask G2): `s []N_GRID m` draws a number vector or matrix as (...) | works | 3 |
 | QD9 | Paths read by `[]T_ABLE` and `[]L_IST` resolve against the folder of the file that names them, as `@ (...) | works | 0 |
 | MC1 | A macro phase runs between the lexer and the parser | works | 0 |

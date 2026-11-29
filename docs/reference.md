@@ -509,13 +509,18 @@ The length of each axis.
 
 How many items along the first axis: the rows of a matrix. With a
 subscript it counts along that axis only when the result keeps a rank
-the rule allows: `t_ally_2` would drop two ranks, an error.
+the rule allows: `t_ally_2` would drop two ranks, an error. Of a string it
+counts characters, which are Unicode code points, not bytes and not
+always glyphs: an accent written as a separate combining mark counts
+as one more (docs/text.md).
 
 ```
       t_ally v
 3
       t_ally M
 2
+      t_ally "a\\b"
+3
       t_ally_1 M
 2
       t_ally_2 M

@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 13:59 `docs` What a character is (docs/text.md): a Unicode scalar value (code point), never a byte and not always a glyph; what that guarantees (constant-time `t_ally` and indexing, no operation can break an encoding), where an operation splits a glyph (combining marks, joined emoji, flags), no normalization, code-point order, `[]U_CHAR` 0 to 127, UTF-8 file I/O, display width; a comparison with APL, BQN, Python, Rust, Go, Julia, Java, Swift and C. Spec cases pin it (text-code-points, text-split-glyphs, reject-uchar-beyond-ascii). ST2 points to the page, the open questions join section 15, `t_ally`'s reference says it counts code points.
 - 12:06 `fix` `f_irst` of an empty array says it has no first item to retrieve (A11): it gave the construction message, "no item to use (and no fill)", and the fill help line, though retrieval never uses fill. Spec: reject-empty-first reworded, reject-first-empty-text new (`f_irst ""`).
 - 12:03 `design` Fill is constructed, never extracted (A11, D220; the user): fill is a property of an array's element type, so `t_ake`, `r_eshape` and `m_ix` may manufacture it while `f_irst` and `s_elect` only retrieve (`f_irst ""` stays `error[empty]`, `1 s_elect ""` `error[index]`); A11 gives the examples and the comparison with APL2, J, Scheme, Rust and Python; B10's amendment points to it.
 - 09:40 `chore` Step 238 (empty-text-fill) added and closed.

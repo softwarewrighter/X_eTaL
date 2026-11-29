@@ -1,0 +1,14 @@
+# Array functions work per code point, so they can split a glyph made of
+# several: reversing e plus a combining acute moves the accent onto the
+# letter before it, 2 t_ake keeps the e and drops its accent, and taking
+# two characters of two flags gives the first flag (A11 is unaffected: a
+# Char item is always a whole code point, never part of an encoding).
+== SOURCE
+r_ev "héllo"
+2 t_ake "héllo"
+2 t_ake "🇯🇵🇫🇷"
+s_hape f_irst "héllo"
+== RESULT
+olĺeh
+he
+🇯🇵
