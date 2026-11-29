@@ -62,12 +62,14 @@ pub(crate) fn toggles(
 }
 
 /// The page shown in place of the editor: the terminal page (and how
-/// it is left and what it opened), or the debugger page.
+/// it is left and what it opened), the debugger page, or the library
+/// development view.
 pub(crate) struct Pages {
     pub(crate) tui: UseStateHandle<bool>,
     pub(crate) leave: UseStateHandle<u32>,
     pub(crate) opened: UseStateHandle<(u32, String)>,
     pub(crate) debugging: UseStateHandle<bool>,
+    pub(crate) library: UseStateHandle<bool>,
 }
 
 #[hook]
@@ -77,5 +79,6 @@ pub(crate) fn use_pages() -> Pages {
         leave: use_state(|| 0u32),
         opened: use_state(|| (0u32, String::new())),
         debugging: use_state(|| false),
+        library: use_state(|| false),
     }
 }

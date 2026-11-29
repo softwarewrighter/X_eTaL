@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-11-29
+
+- 08:20 `feat` The live demo's library development view (step 229, Saga 47; the user): Library on the toolbar opens five panes in two splits the dividers move (xetal-layout): the library's text typed and rendered, the program using it typed and rendered under it, and the program's types below; the bar names the library (marked unless a capital, then letters and digits) and its kind (macros, `Name.xtlm`, or functions, `Name.xtl`); it starts from a small library of each kind (Twice, Means) and a program importing it, and the library is kept in the browser's store under its file's name as typed so `u_se<` finds it. New component libdev (crate xetal-libdev, tests of the names, kinds and starts). Help gains a section on the other views (Terminal, Debug, Library), which also brings xetal-chrome's `editing` back under 50 lines. A nightly UI check (libdev).
+
 ## 2026-11-28
 
 - 20:30 `design` Functions use locals; globals are the exception (M6; the user): a plain name bound in a function will be its own local, `!` ones too, and a function changes a global only through a prefixed name (`h:`, `l:`); lints `global-mutable` and `shadowed-global` discourage globals; the move in three steps (235 global-assigned-in-function with a fix to `h:`, 236 the lints, 237 the flip).

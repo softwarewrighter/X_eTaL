@@ -1,0 +1,18 @@
+# X_eTaL component `libdev`: one Cargo workspace (see docs/architecture.md).
+
+[workspace]
+resolver = "3"
+members = ["crates/xetal-libdev"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Michael A Wright"]
+repository = "https://github.com/softwarewrighter/X_eTaL"
+
+[workspace.dependencies]
+xetal-play = { path = "../web/crates/xetal-play" }
+xetal-layout = { path = "../web/crates/xetal-layout" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["Element", "HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement", "EventTarget"] }

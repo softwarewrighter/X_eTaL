@@ -278,6 +278,48 @@ class Run:
         else:
             self.ok(what)
 
+    def check_libdev(self):
+        """The Library button opens the library development view: five
+        panes (the library and the program, each typed and rendered, and
+        the types) and two dividers; the program's types read with no
+        error (the library is in the store); a bad name is marked, the
+        kind renames the file, a drag moves the column split, and Leave
+        returns to the editor."""
+        self.page.click("button:text-is('Library')")
+        self.page.wait_for_selector(".xetal-libdev")
+        panes = self.page.locator(".libdev-panes > .pane").count()
+        dividers = self.page.locator(".libdev-panes > .divider").count()
+        self.expect("libdev: five panes, two dividers", f"{panes} {dividers}", ["5 2"])
+        self.expect("libdev: the library's pane", self.page.inner_text(".libdev-panes .library h2"), ["Twice.xtlm"])
+        self.expect("libdev: the library rendered", self.page.inner_text(".libdev-panes .library-drawn pre"), ["wice<"])
+        types = self.page.inner_text(".libdev-panes .output pre")
+        if "error" in types:
+            self.fail(f"libdev: the program's types: {types!r}")
+        else:
+            self.ok("libdev: the program checks against the library")
+        self.page.fill(".libdev-name", "twice")
+        self.page.wait_for_selector(".libdev-name.bad")
+        self.ok("libdev: a lowercase name is marked")
+        self.page.fill(".libdev-name", "Twice")
+        self.page.select_option(".libdev-kind", "xtl")
+        self.expect("libdev: the kind names the file", self.page.inner_text(".libdev-panes .library h2"), ["Twice.xtl"])
+        self.page.select_option(".libdev-kind", "xtlm")
+        bar = self.page.locator(".libdev-panes > .divider.columns").bounding_box()
+        y = bar["y"] + bar["height"] / 2
+        self.page.mouse.move(bar["x"] + 4, y)
+        self.page.mouse.down()
+        self.page.mouse.move(bar["x"] - 120, y, steps=5)
+        self.page.mouse.up()
+        style = self.page.get_attribute(".libdev-panes", "style") or ""
+        if "--source: 50%" in style:
+            self.fail(f"libdev: the drag left the split at {style!r}")
+        else:
+            self.ok("libdev: a drag moves the column split")
+        self.page.dblclick(".libdev-panes > .divider.columns")
+        self.page.click("button:text-is('Leave')")
+        self.page.wait_for_selector(SOURCE)
+        self.ok("libdev: Leave returns to the editor")
+
     def check_collection(self):
         """X_eTaL-libraries in the live demo: Open lists the collection's
         demos; the Equations integrals demo loads, its e:e_q< call is

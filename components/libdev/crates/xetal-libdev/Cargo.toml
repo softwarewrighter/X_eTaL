@@ -1,0 +1,14 @@
+[package]
+name = "xetal-libdev"
+description = "The live demo's library development view: a library (macros or functions) and a program using it, each as typed and rendered, with the types or output below"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-play.workspace = true
+xetal-layout.workspace = true
+yew.workspace = true
+web-sys.workspace = true

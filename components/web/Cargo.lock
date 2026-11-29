@@ -3310,6 +3310,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-libdev"
+version = "0.1.0"
+dependencies = [
+ "web-sys",
+ "xetal-layout",
+ "xetal-play",
+ "yew",
+]
+
+[[package]]
 name = "xetal-libs"
 version = "0.1.0"
 
@@ -3940,6 +3950,7 @@ dependencies = [
  "xetal-collection",
  "xetal-katex",
  "xetal-layout",
+ "xetal-libdev",
  "xetal-libs",
  "xetal-macro",
  "xetal-play",
