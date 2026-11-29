@@ -55,11 +55,13 @@ pub(crate) fn var_name(v: &xetal_lex::Var, top: bool, span: Span) -> Result<Stri
             v.name
         ));
     }
-    Err(err(
-        "bad-binding",
-        span,
-        "a plain variable takes no namespace prefix; libraries export with l:",
-    ))
+    let message = match v.ns.as_deref() {
+        Some(_) if !top && (hidden(&v.ns) || v.ns.as_deref() == Some("h")) => {
+            "a prefixed name is bound once, at its file's top level: write it with ! there to change it in a function"
+        }
+        _ => "a plain variable takes no namespace prefix; libraries export with l:",
+    };
+    Err(err("bad-binding", span, message))
 }
 
 /// A namespace the macro phase gives a library (uppercase: `LA`, `PA`);

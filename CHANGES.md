@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 20:23 `chore` Step 234 (prefixed-locals) closed.
+- 20:23 `fix` A prefixed name never becomes a local (step 234, PN4; the user): inside a function, `h:y! := x` or a library's `l:zz! := x` with no top-level definition was a new local (step 228 let it through); now `error[bad-binding]` naming the top level; a prefixed constant in a function says it is bound once at the top level; a macro's fresh names stay locals. Spec cases reject-prefixed-local, prefixed-global-assigned.
 - 20:15 `chore` Step 232 (underline-first) closed.
 - 20:15 `feat` A function name's underline goes on its first letter (step 232, N2, D217; the user, from X_eTaL-video's finding): the lint `underline-not-first` (style, warn) with a fix moving the underline to the first letter everywhere (`step_` to `s_tep`); `ok_` renamed `o_k` in lib/Combinators.xtlm and docs/spatial-poc; a notice to X_eTaL-libraries (18 names) and sw-fun/evolving-game (13); the lexer error is step 233. lint-list rebased on purpose.
 - 20:15 `fix` lib/System.xtlm's `h:c_opy` guards compare their Int mask (`0 != i s_elect h`): `int-condition` had failed xetal-linter's repository test since step 198.

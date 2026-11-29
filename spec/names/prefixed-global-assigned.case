@@ -1,0 +1,10 @@
+# A file's own prefixed ! variable, defined at its top level, is
+# assigned in a function as a program's n! is (PN4).
+== SOURCE
+h:n! := 0
+u:b_ump! := { x -> h:n! := h:n! + x; h:n! }
+u:b_ump! 2
+u:b_ump! 3
+== RESULT
+2
+5

@@ -1,0 +1,12 @@
+# A prefixed name never becomes a local (PN4): inside a function, a
+# prefixed ! variable is assigned only when its file's top level
+# defines it; h:y! defined nowhere is an error, not a local.
+== SOURCE
+u:f_ := { x -> h:y! := x; h:y! }
+u:f_ 2
+== ERROR
+error[bad-binding]: h:y! is not defined at this file's top level: a prefixed variable is defined there, and a function only changes it
+ --> -e:1:16
+  |
+1 | u:f_ := { x -> h:y! := x; h:y! }
+  |                ^^^^^^^^^

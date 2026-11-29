@@ -1,0 +1,8 @@
+number = 234
+slug = "prefixed-locals"
+status = "pending"
+description = "The user (2026-11-28): a prefixed name never becomes a local. Inside a functi..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T20:16:55"
+commits = []

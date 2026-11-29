@@ -95,7 +95,18 @@ impl Lower {
     pub(crate) fn binding_name(&self, target: &Target, span: Span) -> Result<String, Diagnostic> {
         let top = self.lambdas == 0;
         match target {
-            Target::Var(v) => crate::strand::var_name(v, top, span),
+            Target::Var(v) => {
+                let name = crate::strand::var_name(v, top, span)?;
+                // A prefixed name never becomes a local (PN4): a function
+                // assigns only a ! variable its file's top level defines.
+                if !top && name.contains(':') && name.ends_with('!') && !self.is_bound(&name) {
+                    let message = format!(
+                        "{name} is not defined at this file's top level: a prefixed variable is defined there, and a function only changes it"
+                    );
+                    return Err(err("bad-binding", span, message));
+                }
+                Ok(name)
+            }
             Target::Func(f) if crate::strand::hidden(&f.ns) && top => {
                 Ok(format!("{}:{}", f.ns.as_deref().unwrap_or(""), f.spelled()))
             }
