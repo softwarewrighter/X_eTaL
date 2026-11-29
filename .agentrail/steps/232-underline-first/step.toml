@@ -1,8 +1,9 @@
 number = 232
 slug = "underline-first"
-status = "pending"
+status = "completed"
 description = "The user (2026-11-28, from X_eTaL-video's finding): a function name's underli..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T19:54:09"
-commits = []
+completed_at = "2026-11-28T20:16:16"
+commits = ["2dd88be0e3d95e46e67e2e0b3fb6b9a48f30be1d"]
