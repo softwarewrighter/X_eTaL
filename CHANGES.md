@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 09:40 `feat` An empty text pads (B10 amended, D219; the user; X_eTaL-libraries' Strings): `3 t_ake ""` and `2 3 r_eshape ""` give spaces, since an empty array keeps its kind at run time (T9); an empty array of numbers stays `error[empty]` (its kind does not record Int, Float or Bool), now with a help line saying so and how to join a fill first; `f_irst` unchanged. Spec: eval/empty-fill-text, reject-empty-take-number; two rejections gain the help line. Reference (`t_ake`), status regenerated.
 - 09:25 `docs` Live demo screenshot retaken (after the X2 merge).
 - 09:22 `chore` Merge pr/apl2-without-enlist (the cloud lane's ask X2: without and enlist, steps 204 and 205).
 - 09:22 `docs` Live demo screenshots retaken (step 229).

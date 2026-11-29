@@ -5,7 +5,7 @@ use xetal_array::{Array, size};
 use xetal_base::{Diagnostic, Span};
 use xetal_value::Value;
 
-use crate::values::{as_array, as_vector, boxes, counts, disclose, fill, ints, to_value};
+use crate::values::{as_array, as_vector, boxes, counts, disclose, fill, ints, or_fill, to_value};
 use crate::{cat, check_shape, drop, first, partition, replicate, reshape, select, take};
 
 type Out<'a> = Result<Value<'a>, Diagnostic>;
@@ -24,7 +24,9 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
         ("f_irst", [x]) => first(&as_vector(x)).map(to_value).map_err(Into::into),
         ("r_ange", [n]) => range(n, 1),
         ("o_ffsets", [n]) => range(n, 0),
-        ("r_eshape", [s, x]) => dims(s).and_then(|d| Ok(to_value(reshape(d, &as_array(x))?))),
+        ("r_eshape", [s, x]) => {
+            dims(s).and_then(|d| Ok(to_value(reshape(d, &or_fill(as_array(x)))?)))
+        }
         ("t_ake", [n, x]) => count(n).and_then(|k| {
             let a = as_vector(x);
             Ok(to_value(take(k, &a, fill(&a))?))

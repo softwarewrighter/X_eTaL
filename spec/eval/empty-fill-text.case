@@ -1,0 +1,31 @@
+# Overtaking an empty text pads with spaces, and r_eshape of an empty
+# text into a non-empty shape is spaces (B10 as amended 2026-11-29): an
+# empty array keeps its kind at run time (T9), and a character's fill is
+# a space whether or not there are items. Numbers keep error[empty]
+# (reject-empty-take-number): the run time knows an empty array holds
+# numbers but not whether Int, Float or Bool, so it has no fill to give.
+== SOURCE
+d_isplay 3 t_ake ""
+d_isplay -2 t_ake ""
+d_isplay 2 3 r_eshape ""
+t_ally 4 t_ake 0 t_ake "abc"
+"[" c_at (5 t_ake "") c_at "]"
+== TYPE
+Char
+Char
+Char
+Int
+Char
+== RESULT
+┌→──┐
+│   │
+└───┘
+┌→─┐
+│  │
+└──┘
+┌→──┐
+↓   │
+│   │
+└───┘
+4
+[     ]

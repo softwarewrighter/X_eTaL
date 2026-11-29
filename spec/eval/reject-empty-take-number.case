@@ -1,0 +1,12 @@
+# Overtaking an empty number array is still error[empty] (B10): the run
+# time knows the items are numbers but not their type, Int, Float or
+# Bool, so it has no fill; text pads with spaces (empty-fill-text).
+== SOURCE
+3 t_ake 0 t_ake 1 2
+== ERROR
+error[empty]: the array is empty: there is no item to use (and no fill)
+ --> -e:1:1
+  |
+1 | 3 t_ake 0 t_ake 1 2
+  | ^^^^^^^^^^^^^^^^^^^
+  = help: an empty array of numbers has no fill: it does not record whether they are Int, Float or Bool (t_ake and r_eshape pad text with spaces); join one first, as `x c_at n r_eshape 0`

@@ -597,9 +597,13 @@ along that axis: `f_irst_2` is the first column.
 `Int -> a -> a`, two arguments.
 
 The first n items (the last n for a negative n) along the first axis,
-or along the subscript's axis.
+or along the subscript's axis. Taking more than there are pads with 0 or
+a space; an empty text pads with spaces, while an empty array of
+numbers is `error[empty]` (it does not record Int, Float or Bool).
 
 ```
+      5 t_ake "ab"
+ab   
       2 t_ake v
 3 1
       -2 t_ake v
@@ -611,6 +615,8 @@ or along the subscript's axis.
       1 t_ake_2 M
 1
 4
+      "[" c_at (3 t_ake "") c_at "]"
+[   ]
 ```
 
 ### `d_rop`

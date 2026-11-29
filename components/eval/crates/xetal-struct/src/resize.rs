@@ -6,7 +6,8 @@ use xetal_array::{Array, ArrayError, size};
 use crate::cells::cell_len;
 
 /// `shape` filled with `items`, reused cyclically (B4); no items for a
-/// non-empty shape is an error (B10).
+/// non-empty shape is an error (B10; the caller gives an empty text its
+/// fill first).
 pub fn reshape<T: Clone>(shape: Vec<usize>, a: &Array<T>) -> Result<Array<T>, ArrayError> {
     let (n, items) = (size(&shape)?, a.data());
     if n > 0 && items.is_empty() {
