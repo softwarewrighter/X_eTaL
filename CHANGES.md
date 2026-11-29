@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 15:27 `test` Display width pinned, column realignment not done (step 242 tried): `d_isplay` already measures text by its terminal width (xetal-grid uses unicode-width), so frames line up around ideographs, emoji and combining accents; spec display-width pins it. Padding each column of a character matrix by width was tried and reverted: it shifts any matrix that holds lines of text already laid out, `d_isplay`'s own result among them. docs/xetal-strings.md and section 15 say so; step 242 stays open for that decision.
 - 15:24 `chore` Step 239 (uchar-any-code-point) closed.
 - 15:24 `feat` `[]U_CHAR` takes any Unicode scalar value (step 239, QD7 as amended, D221; ask X16 landed): 0 to 1114111 without the surrogates, so it reads `[]U_CS` backward for every character and Latin-1 bytes decode by it alone; a negative code, a surrogate or a code past U+10FFFF is `error[domain]`. Spec: uchar-any-code-point, reject-uchar-surrogate, reject-uchar-beyond-unicode (reject-uchar-beyond-ascii removed, reject-u-char-range now a negative code); the crate test checks the new boundaries. Reference entry, the strings page and the ledger updated.
 - 15:21 `docs` docs/chronology.md is ASCII again (arrows, dashes and curly quotes written as ->, --, - and "), so it passes sw-markdown-checker; it had failed since step 203.
