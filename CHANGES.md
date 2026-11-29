@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 09:35 `fix` The asks ledger's repros for X1, M1 and E2 use `x:t_est<`: they still called `x:c_heck<`, renamed in step 198 (MC34), so `scripts/asks.py --check` failed on three landed asks; it passes again.
 - 09:25 `docs` Live demo screenshot retaken (after the X2 merge).
 - 09:22 `chore` Merge pr/apl2-without-enlist (the cloud lane's ask X2: without and enlist, steps 204 and 205).
 - 09:22 `docs` Live demo screenshots retaken (step 229).
