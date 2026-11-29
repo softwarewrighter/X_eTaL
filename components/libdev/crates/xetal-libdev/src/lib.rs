@@ -5,12 +5,14 @@
 //! splits the dividers move (xetal-layout). Its stylesheet is
 //! `libdev.css`; the page's `.pane` styles frame the panes.
 
+mod drafts;
 mod kind;
 mod library;
 mod page;
 mod panes;
 mod start;
 
+pub use drafts::Drafts;
 pub use kind::Kind;
 pub use library::Library;
 pub use page::{LibDevPage, Props, page_on};

@@ -15,3 +15,5 @@
 .libdev-panes .output { grid-area: output; }
 .libdev-bar .libdev-name { font-family: inherit; width: 12em; }
 .libdev-bar .libdev-name.bad { outline: 2px solid #ff6b6b; }
+.libdev-panes h2 .run { margin-left: 1em; padding: 0 0.6em; font: inherit; }
+.libdev-panes h2 .libdev-boxes { margin-left: 0.6em; font-weight: normal; }
