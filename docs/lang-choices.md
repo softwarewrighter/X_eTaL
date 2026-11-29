@@ -386,7 +386,7 @@ number, `n_eg 3` to negate, `{ x -> x - 3 }` to subtract 3.
 | #  | Decision |
 | -- | -------- |
 | ST1 | A string is written `"..."`. Escapes: `\"`, `\\`, `\n`, `\t`; any other escape is an error. `#` inside a string is an ordinary character. |
-| ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of characters, one per Unicode scalar value, so a combining mark counts as a character of its own (`t_ally` counts code points, as APL does). A character is therefore a code point, never a byte and not always a glyph: docs/text.md explains what that guarantees and where an operation can split a glyph. A name touching `"` is an error, reserving `r"..."` for later. |
+| ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of characters, one per Unicode scalar value, so a combining mark counts as a character of its own (`t_ally` counts code points, as APL does). A character is therefore a code point, never a byte and not always a glyph: docs/xetal-strings.md explains what that guarantees and where an operation can split a glyph. A name touching `"` is an error, reserving `r"..."` for later. |
 | ST3 | A string is a 1-D array of characters: `"abc"` is a 3-element Char vector and every array function applies (`r_ev "abc"` is `"cba"`). `"a"` is a 1-element vector (no APL length-1 scalar wart). There is no scalar character literal for now. |
 | ST4 | Raw strings, Rust's rules: `r"..."` holds its text verbatim (no escapes; a backslash is a backslash) and may span lines, newlines and indentation kept, ending at the first `"`; `r#"..."#`, with one or more `#`, ends only at a `"` followed by as many `#`, so it may hold `"` (`r#"X \|> "label: " c_at it"#`). A raw string is another spelling of the same Char vector as `"..."` (ST2, ST3), not a new string type: types, built-ins and the evaluator are unchanged, and it may stand anywhere a string literal may (an expression, a macro argument). Its text may hold any Unicode (I1); the code a macro parses from it stays ASCII by convention, drawn decorated by the renderers. The formatter keeps the form written, so `parse(fmt(parse(src))) == parse(src)` holds. Motivated by multi-line macro arguments (candidate L4): a pipeline written one stage per line (docs/spatial.md). A macro receives a raw argument's text as written, newlines included, so a macro that counts a newline as `;` (`i_f<`, MC14) sees a leading newline as an empty first part: start such an argument on the `r"` line. Decided with the user, 2026-10-15; implemented (Saga 41 step 1c, D156). |
 | ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token. It may span lines (newlines inside it are literal) and keeps the escapes of ST1, so a string literal inside the code is written `\"...\"`; `c#"..."#`, with one or more `#`, is the same verbatim (ST4's rule: it ends at `"` followed by as many `#`), so inner strings need no escapes: `c#"it c_at "label: ""#`. `r"..."` stays the verbatim text form for what is not code. The value is the same Char vector as the plain string of that text (no new type; a macro receives it unchanged). The rendered view keeps the prefix and the quotes and draws the inside, escapes resolved, with the rules of the code around it, one level deep: a code string inside the inside is drawn as a string (no nested code strings); a plain string stays as typed, so an equation (a notation, not X_eTaL) is written plain and a pipeline stage (X_eTaL) as code. The tools may lex, parse, format, lint and partially type-check the inside of a code string before any macro runs (docs/code-strings.md). Decided with the user 2026-10-17 (the blog agent's ask M17 in X_eTaL-ML; `cr"..."` proposed and dropped); steps 111 and 112. Its inside lexes and parses (as a lambda's body) wherever it stands, a value too, so `x := c"1 + (2"` is an error inside the string; a pipeline's text (`|>`, `$` labels) is lexed and left to its macro (the user, 2026-11-28, from X_eTaL-video's finding; step 227). |
@@ -539,7 +539,7 @@ facilities (graphics, a Rust dynamic library), the escape hatch a
 networking library would build on; in the web demo, files map to the
 browser's local storage.
 
-Text beyond code points (docs/text.md, 2026-11-29; open, to decide with
+Text beyond code points (docs/xetal-strings.md, 2026-11-29; open, to decide with
 the user): glyph-aware operations (grapheme clusters: split, count, take
 and drop by glyph), which need Unicode segmentation tables (a library
 over a native extension, or the deferred Unicode text type); Unicode
@@ -547,7 +547,8 @@ normalization (NFC/NFD) for comparing and searching; `[]U_CHAR` beyond
 127 (ask X16; QD7 gives "source is ASCII" as the reason, which I1 has
 since relaxed for strings); display width of wide and zero-width
 characters in `d_isplay` and character matrices; reading and writing
-bytes that are not UTF-8.
+bytes that are not UTF-8; a compact in-memory form for character arrays
+(one, two or four bytes per item, as Python does), invisible to programs.
 
 ## 16. Style guide (conventions; `xetal lint` checks the names)
 
