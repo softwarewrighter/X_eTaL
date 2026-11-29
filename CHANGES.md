@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 09:22 `chore` Merge pr/apl2-without-enlist (the cloud lane's ask X2: without and enlist, steps 204 and 205).
+- 09:22 `docs` Live demo screenshots retaken (step 229).
 - 09:18 `chore` Steps 204 (apl2-without) and 205 (apl2-enlist) closed.
 - 09:17 `feat` Without and enlist (steps 204, 205, B22, B23, D218; asks X_eTaL-FBP X2, G15's raze): `x w_ithout y` keeps the major cells of x not among y's cells, in x's order, duplicates kept, y read as `i_ndexOf` reads it (the hashed membership of `m_ember?` for items; a cell of another length is `error[shape-mismatch]`); `e_nlist v` joins every box's raveled items into one vector, keeping the boxes' kind when they are all empty (no boxes: an empty number vector, as `m_ix`). The two open points decided with the user. Spec: eval/without, eval/enlist, reject-without-shape, reject-enlist-plain; xetal-search tests (compared path, cells of no items, a long vector). Reference entries; ledger, status regenerated.
 - 08:22 `chore` Step 229 (libdev-layout) closed.
