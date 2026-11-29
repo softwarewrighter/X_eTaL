@@ -1,0 +1,1 @@
+Live demo debugger page: xetal-webdebug (buttons/keys, margin breakpoints, watches, SVG viewer, expanded tab, help); Debug button; app() under 50 lines; nightly UI check debug passes on the published site
