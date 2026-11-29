@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 17:11 `plan` Saga 47, library development in the live demo (the user): a library's name and text (macros or functions) and a program using it, each as typed and rendered, the types or notebook output below, in five resizable panes; the library in the store as typed, its errors in its own pane, the expansion as a tab; steps 229 to 231 at the end of the queue.
 - 17:00 `chore` Step 228 (library-globals) closed.
 - 17:00 `fix` A library's globals work, and only the library writes them (step 228, PN4, D215; the user): `l:acc! := 0` kept its `!` (it was never defined as `a:acc!`), its own functions assign it (`l:acc! := l:acc! + n`), a program reads it as `a:acc!`, and binding or assigning an imported name in a program is `error[imported-name]`. Goldens library-globals and reject-imported-name.
 - 16:08 `fix` The several-axes error names transpose too (X_eTaL-video): "several axes mean something only for rotate, transpose, reduce and scan", since `o_\_23 B` takes two axes; reject-axis-several's message moved on purpose.

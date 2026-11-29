@@ -1,0 +1,8 @@
+number = 230
+slug = "libdev-live"
+status = "pending"
+description = "Saga 47 step 2: the library written to the browser's store under its name as ..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T17:11:20"
+commits = []

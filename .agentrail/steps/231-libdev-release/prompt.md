@@ -1,0 +1,1 @@
+Saga 47 step 3: Open and Save of a library and its trial program as a pair; the standard and collection libraries open as starting points (copied); Help; a nightly UI check (scripts/ui-scenarios.toml: a macro typed, used, its expansion and output read); docs (the live demo's help, README). Publish. CHANGES.md.

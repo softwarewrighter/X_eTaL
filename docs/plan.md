@@ -854,6 +854,41 @@ Steps (at the end of the queue, the user kept the order):
 3. desktop-release: a macOS app bundle and a Linux binary (signing
    noted, not done), `just desktop`, docs/desktop.md, the README.
 
+## Saga 47 -- library development in the live demo (the user, 2026-11-28)
+
+A view of the live demo for writing a library and trying it at once,
+five panes in two resizable rows:
+
+- the library: its name (`Name`) and its definition, a macro library
+  (`Name.xtlm`) or a library of functions (`Name.xtl`), as typed on
+  the left and rendered on the right;
+- the program using it: `"n:" u_se< "Name"` and calls of its macros
+  and functions, as typed on the left and rendered on the right;
+- below both, the types while editing, and after Run the output as a
+  notebook (Boxed as the toolbar sets it).
+
+The library is written to the browser's store under its name as it is
+typed, so the program's `u_se<` finds it with no save; an edit in
+either pane checks the program again, an error in the library is
+shown in the library's pane at its line (not at the program's
+`u_se<`), and `xetal expand`'s text of the program is one tab of the
+bottom pane, which is where a macro's output is read. Both texts are
+saved and opened together (a pair: the library and its trial
+program), and the standard and collection libraries open in it as
+starting points (copied, never edited in place).
+
+Steps (at the end of the queue):
+
+1. libdev-layout: the view (a toolbar mode beside Terminal), its five
+   panes and two resizable splits (xetal-layout), the library's name
+   and kind; a crate of its own, not xetal-web (expand up and out).
+2. libdev-live: the library in the store as typed, the program checked
+   again on either edit, the library's errors placed in its pane, the
+   expansion tab, the notebook and Boxed output.
+3. libdev-release: Open and Save of pairs, the libraries as starting
+   points, Help, a nightly UI check (a macro typed, used, its expansion
+   and output read), docs and the README.
+
 ## Saga 30 -- the higher-order speed regression (soon)
 
 X_eTaL-demos found it re-vendoring from 06d39fa to abb8274 (their
