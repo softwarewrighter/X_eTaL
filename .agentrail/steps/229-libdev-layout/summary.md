@@ -1,0 +1,1 @@
+Library development view: Library toolbar button, new component libdev (xetal-libdev) with five panes in two xetal-layout splits, name and kind bar, starting libraries of each kind kept in the store as typed; Help section on other views; ui-check libdev

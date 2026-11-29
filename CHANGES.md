@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 08:22 `chore` Step 229 (libdev-layout) closed.
 - 08:20 `feat` The live demo's library development view (step 229, Saga 47; the user): Library on the toolbar opens five panes in two splits the dividers move (xetal-layout): the library's text typed and rendered, the program using it typed and rendered under it, and the program's types below; the bar names the library (marked unless a capital, then letters and digits) and its kind (macros, `Name.xtlm`, or functions, `Name.xtl`); it starts from a small library of each kind (Twice, Means) and a program importing it, and the library is kept in the browser's store under its file's name as typed so `u_se<` finds it. New component libdev (crate xetal-libdev, tests of the names, kinds and starts). Help gains a section on the other views (Terminal, Debug, Library), which also brings xetal-chrome's `editing` back under 50 lines. A nightly UI check (libdev).
 
 ## 2026-11-28
