@@ -1,0 +1,1 @@
+x w_ithout y implemented test-first (xetal-search/src/without.rs): major cells of x not among y's cells, y read as i_ndexOf reads it (decided with the user 2026-11-29), hashed for items; spec without, reject-without-shape; D218. Done on lane branch feat/apl2-without-enlist from a cloud session.

@@ -835,6 +835,22 @@ ab
 cde
 ```
 
+### `e_nlist`
+
+`Any a => Box a -> a`, one argument.
+
+Enlist: the items of every box, raveled and joined into one vector (a
+raze); one level of boxing goes, so a box of boxes enlists in two calls.
+The boxes' kind is kept even when they are all empty; no boxes at all
+gives an empty number vector, as `m_ix` does.
+
+```
+      e_nlist '{ r_ange _r } m_ap 1 2 3
+1 1 2 1 2 3
+      e_nlist "ab" "" "cde"
+abcde
+```
+
 ### `d_isplay`
 
 `a -> Char`, one argument.
@@ -1208,6 +1224,23 @@ The items without repeats, in first-seen order.
 
 ```
       u_nique 3 1 3 2 1
+3 1 2
+```
+
+### `w_ithout`
+
+`Eq a => a -> a -> a`, two arguments.
+
+The items of x that are not among the items of y, in x's order,
+duplicates kept (the rows of a matrix x not among y's rows, y read as
+`i_ndexOf` reads it).
+
+```
+      1 2 3 2 4 w_ithout 2 4
+1 3
+      "mississippi" w_ithout "s"
+miiippi
+      N w_ithout 6 4 5
 3 1 2
 ```
 

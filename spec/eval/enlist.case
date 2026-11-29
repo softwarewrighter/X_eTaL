@@ -1,0 +1,31 @@
+# e_nlist v is the items of every box of v, raveled and joined into one
+# vector (B23, APL2's monadic epsilon, the raze of X_eTaL-games' G15).
+# One level of boxing goes: a box of boxes enlists in two calls (A7).
+# The boxes' kind is kept, also when they are all empty (T9); with no
+# boxes at all the result is an empty number vector, as m_ix gives.
+== SOURCE
+e_nlist '{ r_ange _r } m_ap 1 2 3
+e_nlist "ab" "" "cde"
+e_nlist e_nclose 2 2 r_eshape 1 2 3 4
+e_nlist (e_nclose 7) c_at e_nclose 8 9
+e_nlist e_nlist e_nclose (e_nclose 1 2) c_at e_nclose 3
+d_isplay e_nlist "" ""
+t_ally e_nlist 0 t_ake "ab" "cd"
+== TYPE
+Int
+Char
+Int
+Int
+Int
+Char
+Int
+== RESULT
+1 1 2 1 2 3
+abcde
+1 2 3 4
+7 8 9
+1 2 3
+┌⊖┐
+│ │
+└─┘
+0

@@ -207,6 +207,7 @@ entries = [
   ["m_ember?", 2, "(Eq a, Truthy b) => a -> a -> b"],
   ["m_atch", 2, "(Match a, Truthy b) => a -> a -> b"],
   ["u_nique", 1, "Eq a => a -> a"],
+  ["w_ithout", 2, "Eq a => a -> a -> a"],
   ["s_ort", 1, "Ord a => a -> a"],
   ["g_rade", 1, "Ord a => a -> Int"],
   ["w_here", 1, "Truthy a => a -> Int"],
@@ -218,6 +219,7 @@ entries = [
   ["e_nclose", 1, "Any a => a -> Box a"],
   ["d_isclose", 1, "Any a => Box a -> a"],
   ["m_ix", 1, "Any a => Box a -> a"],
+  ["e_nlist", 1, "Any a => Box a -> a"],
   ["d_isplay", 1, "a -> Char"],
   ["p_artition", 2, "Truthy a => a -> b -> Box b"],
 ]

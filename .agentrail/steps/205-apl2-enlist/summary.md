@@ -1,0 +1,1 @@
+e_nlist v implemented test-first (xetal-assemble/src/enlist.rs): boxes' items raveled and joined, one level; boxes' kind kept; no boxes gives an empty number vector like m_ix (decided with the user 2026-11-29); spec enlist, reject-enlist-plain; G15 raze landed in the ledger; D218. Lane branch feat/apl2-without-enlist.

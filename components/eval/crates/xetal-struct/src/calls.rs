@@ -50,6 +50,7 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
         ("e_nclose", [x]) => Ok(Value::Boxed(std::rc::Rc::new(x.clone()))),
         ("d_isclose", [x]) => disclose(x),
         ("m_ix", [x]) => xetal_assemble::mix(x),
+        ("e_nlist", [x]) => xetal_assemble::enlist(x),
         ("d_isplay", [x]) => Ok(lines_matrix(&xetal_value::picture(x))),
         _ => return None,
     };

@@ -348,6 +348,14 @@ matrix.
 > m_ix '{ r_ange _r } m_ap v
 > m_ix "ab" "cde"
 
+== e_nlist
+Enlist: the items of every box, raveled and joined into one vector (a
+raze); one level of boxing goes, so a box of boxes enlists in two calls.
+The boxes' kind is kept even when they are all empty; no boxes at all
+gives an empty number vector, as `m_ix` does.
+> e_nlist '{ r_ange _r } m_ap 1 2 3
+> e_nlist "ab" "" "cde"
+
 == d_isplay
 Display: any value as APL2's DISPLAY draws it, as a character matrix,
 flat arrays framed too: an arrow along the top, a down arrow for each
@@ -515,6 +523,14 @@ reach into a tuple).
 == u_nique
 The items without repeats, in first-seen order.
 > u_nique 3 1 3 2 1
+
+== w_ithout
+The items of x that are not among the items of y, in x's order,
+duplicates kept (the rows of a matrix x not among y's rows, y read as
+`i_ndexOf` reads it).
+> 1 2 3 2 4 w_ithout 2 4
+> "mississippi" w_ithout "s"
+> N w_ithout 6 4 5
 
 == s_ort
 The items in ascending order (the rows of a matrix, compared in

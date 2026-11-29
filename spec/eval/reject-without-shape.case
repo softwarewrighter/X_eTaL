@@ -1,0 +1,10 @@
+# w_ithout reads y as cells shaped like x's major cells (as i_ndexOf
+# does): a row of the wrong length is a shape error, not "no match".
+== SOURCE
+(2 3 r_eshape r_ange 6) w_ithout 1 2
+== ERROR
+error[shape-mismatch]: shapes differ: 3 and 2
+ --> -e:1:2
+  |
+1 | (2 3 r_eshape r_ange 6) w_ithout 1 2
+  |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
