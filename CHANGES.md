@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 12:06 `fix` `f_irst` of an empty array says it has no first item to retrieve (A11): it gave the construction message, "no item to use (and no fill)", and the fill help line, though retrieval never uses fill. Spec: reject-empty-first reworded, reject-first-empty-text new (`f_irst ""`).
 - 12:03 `design` Fill is constructed, never extracted (A11, D220; the user): fill is a property of an array's element type, so `t_ake`, `r_eshape` and `m_ix` may manufacture it while `f_irst` and `s_elect` only retrieve (`f_irst ""` stays `error[empty]`, `1 s_elect ""` `error[index]`); A11 gives the examples and the comparison with APL2, J, Scheme, Rust and Python; B10's amendment points to it.
 - 09:40 `chore` Step 238 (empty-text-fill) added and closed.
 - 09:40 `feat` An empty text pads (B10 amended, D219; the user; X_eTaL-libraries' Strings): `3 t_ake ""` and `2 3 r_eshape ""` give spaces, since an empty array keeps its kind at run time (T9); an empty array of numbers stays `error[empty]` (its kind does not record Int, Float or Bool), now with a help line saying so and how to join a fill first; `f_irst` unchanged. Spec: eval/empty-fill-text, reject-empty-take-number; two rejections gain the help line. Reference (`t_ake`), status regenerated.

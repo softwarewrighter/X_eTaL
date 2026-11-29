@@ -1,0 +1,10 @@
+# f_irst of an empty text is an error too, though t_ake pads it (A11):
+# fill is constructed, never extracted.
+== SOURCE
+f_irst ""
+== ERROR
+error[empty]: the array is empty: it has no first item to retrieve
+ --> -e:1:1
+  |
+1 | f_irst ""
+  | ^^^^^^^^^

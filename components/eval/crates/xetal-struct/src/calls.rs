@@ -1,7 +1,7 @@
 //! The structural built-ins on runtime values (B4, B5, B10): each arm
 //! converts its arguments and hands them to a generic kernel.
 
-use xetal_array::{Array, size};
+use xetal_array::{Array, ArrayError, size};
 use xetal_base::{Diagnostic, Span};
 use xetal_value::Value;
 
@@ -21,7 +21,7 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
                 Array::vector(a.data().to_vec()).with_kind(a.kind()),
             ))
         }
-        ("f_irst", [x]) => first(&as_vector(x)).map(to_value).map_err(Into::into),
+        ("f_irst", [x]) => first(&as_vector(x)).map(to_value).map_err(retrieved),
         ("r_ange", [n]) => range(n, 1),
         ("o_ffsets", [n]) => range(n, 0),
         ("r_eshape", [s, x]) => {
@@ -120,4 +120,16 @@ fn lines_matrix<'a>(lines: &[String]) -> Value<'a> {
         .map(Value::Char)
         .collect();
     to_value(Array::new(vec![lines.len(), width], chars).expect("the shape fits the items"))
+}
+
+/// A retrieval's error (A11): an empty array has no element to give,
+/// and fill is never substituted, so the message names no fill.
+fn retrieved(e: ArrayError) -> Diagnostic {
+    match e {
+        ArrayError::Empty => Diagnostic::new(
+            "empty",
+            "the array is empty: it has no first item to retrieve",
+        ),
+        other => other.into(),
+    }
 }
