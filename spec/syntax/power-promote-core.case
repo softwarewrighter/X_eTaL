@@ -1,0 +1,7 @@
+# Normalization equivalence (rule 8): a decimal superscript exponent
+# lowers to the base made a Float, the same Core as writing
+# `(f_loat x) ^ 0.5` by hand (D-4).
+== SOURCE
+{ x -> x^0.5 }
+== CORE
+(eval (lam x (app2 #^ (app #f_loat x) 0.5)))

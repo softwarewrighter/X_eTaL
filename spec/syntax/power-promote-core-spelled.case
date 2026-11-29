@@ -1,0 +1,5 @@
+# The spelled form of power-promote-core.case: the same Core (rule 8).
+== SOURCE
+{ x -> (f_loat x) ^ 0.5 }
+== CORE
+(eval (lam x (app2 #^ (app #f_loat x) 0.5)))

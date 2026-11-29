@@ -35,12 +35,17 @@ impl Lower {
             ExprKind::Unit => Kind::Unit,
             ExprKind::Pow { base, exp } => {
                 let f = self.node(e.span, Kind::Prim("^".into()));
-                let left = self.expr(base)?;
-                // D-4: a negative literal exponent gives a Float result.
+                let mut left = self.expr(base)?;
+                // D-4: a decimal or negative literal exponent gives a Float,
+                // the base made one first (`x^0.5` is `(f_loat x) ^ 0.5`).
                 let exp = match exp {
                     xetal_lex::Number::Int(i) if *i < 0 => xetal_lex::Number::Float(*i as f64),
                     other => *other,
                 };
+                if matches!(exp, xetal_lex::Number::Float(_)) {
+                    let float = self.node(e.span, Kind::Prim("f_loat".into()));
+                    left = self.node(e.span, Kind::App(Box::new(float), Box::new(left)));
+                }
                 let right = self.node(e.span, Kind::Lit(exp));
                 Kind::App2 {
                     f: Box::new(f),

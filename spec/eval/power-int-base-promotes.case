@@ -1,0 +1,17 @@
+# An Int base with a decimal or negative literal exponent gives a Float
+# (D-4): the exponent is written in the source, so its kind is known
+# before the program runs, and `x^0.5` is `(f_loat x) ^ 0.5`. A whole
+# non-negative exponent keeps the Int. The spaced `x ^ y` is unchanged
+# (T5). Reported by the blog's agent; decided with the user 2026-11-28.
+== SOURCE
+x := 4
+v := 1 4 9
+x^0.5
+x^-1
+v^0.5
+x^2
+== RESULT
+2.0
+0.25
+1.0 2.0 3.0
+16
