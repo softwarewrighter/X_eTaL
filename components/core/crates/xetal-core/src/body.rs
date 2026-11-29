@@ -33,7 +33,9 @@ impl Lower {
         let mut items = Vec::new();
         for piece in self.pieces(&program.stmts)? {
             items.push(match piece {
-                Piece::Let { name, value, .. } if name.contains(':') => Item::Def { name, value },
+                Piece::Let { name, value, .. } if !crate::strand::scoped(&name) => {
+                    Item::Def { name, value }
+                }
                 Piece::Let {
                     name,
                     set: true,
@@ -164,11 +166,11 @@ impl Lower {
                 self.once(target, &name, *span)?;
                 let rec = is_function_literal(value);
                 let set = name.ends_with('!') && self.is_bound(&name);
-                if rec && !name.contains(':') {
+                if rec && crate::strand::scoped(&name) {
                     self.bind(&name);
                 }
                 let value = self.expr(value)?;
-                if !name.contains(':') {
+                if crate::strand::scoped(&name) {
                     self.bind(&name);
                 }
                 let (node, at) = (value.id, written_at(&self.src, *span, &name));

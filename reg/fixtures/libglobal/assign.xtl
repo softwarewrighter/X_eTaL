@@ -1,0 +1,3 @@
+"a:" u_se< "Acc"
+u:r_eset! := { @ -> a:acc! := 0 }
+u:r_eset! @

@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/libglobal/assign.xtl"
+exit_code = 1
+desc = "a program assigns a library's global (a:acc! := 0, in a function): error[imported-name], the library owns it (the user)"

@@ -78,3 +78,27 @@ fn aliased(alias: &str, key: &str, t: &Token, cx: &Context) -> Result<String, Di
         }
     }
 }
+
+/// A name imported through an alias (`a:pi`, `a:acc!`) is read here,
+/// never bound or assigned: the library owns it, and a `!` one changes
+/// only through that library's functions (the user, 2026-11-28).
+pub(crate) fn not_bound_here(
+    t: &Token,
+    next: Option<&Token>,
+    cx: &Context,
+) -> Result<(), Diagnostic> {
+    let assigned = next.is_some_and(|n| matches!(n.kind, TokenKind::Assign));
+    let TokenKind::Var(v) = &t.kind else {
+        return Ok(());
+    };
+    match v.ns.as_deref().filter(|_| assigned) {
+        Some(a) if cx.aliases.contains_key(a) => {
+            let name = format!("{a}:{}{}", v.name, if v.mutable { "!" } else { "" });
+            let message = format!(
+                "{name} belongs to the library imported as {a}:; read it here, and change it through that library's functions"
+            );
+            Err(fail("imported-name", t.span, message))
+        }
+        _ => Ok(()),
+    }
+}

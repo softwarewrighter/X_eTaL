@@ -20,6 +20,7 @@ impl Lower {
                 match v.ns.as_deref() {
                     Some(xetal_lex::SYSTEM) => Kind::Prim(format!("{}{name}", xetal_lex::SYSTEM)),
                     Some(ns) if xetal_lex::is_fresh(ns) => Kind::Var(format!("{ns}:{name}")),
+                    Some(ns) if v.mutable => Kind::Var(format!("{ns}:{name}")), // a global (PN4)
                     Some(ns) => Kind::Global(format!("{ns}:{name}")),
                     None if self.erased.contains(&name) => {
                         let message =

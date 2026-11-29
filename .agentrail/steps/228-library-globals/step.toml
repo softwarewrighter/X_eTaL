@@ -1,0 +1,8 @@
+number = 228
+slug = "library-globals"
+status = "pending"
+description = "The user (2026-11-28): a library's constants and globals are exported with l:..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T16:17:33"
+commits = []

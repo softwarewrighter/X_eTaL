@@ -36,7 +36,8 @@ pub fn rewrite(text: &str, cx: &Context) -> Result<(Vec<Edit>, Vec<String>), Dia
     let tokens = lex(text)?;
     let defs = top_level(&tokens, cx)?;
     let mut edits = Vec::new();
-    for (t, bound) in tokens.iter().zip(locals(&tokens)) {
+    for (i, (t, bound)) in tokens.iter().zip(locals(&tokens)).enumerate() {
+        crate::rename::not_bound_here(t, tokens.get(i + 1), cx)?;
         edits.extend(rename(text, t, cx, &defs.privates, bound)?);
     }
     Ok((edits, defs.exports))

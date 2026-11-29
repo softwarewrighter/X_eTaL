@@ -74,7 +74,7 @@ impl Lower {
                 name => {
                     let name = self.binding_name(name, span)?;
                     let set = name.ends_with('!') && self.is_bound(&name);
-                    if !name.contains(':') {
+                    if crate::strand::scoped(&name) {
                         self.bind(&name);
                     }
                     pieces.push(Piece::Let {
@@ -95,25 +95,8 @@ impl Lower {
     pub(crate) fn binding_name(&self, target: &Target, span: Span) -> Result<String, Diagnostic> {
         let top = self.lambdas == 0;
         match target {
-            Target::Var(v)
-                if v.ns.is_none() || (!crate::train::fresh(&v.ns).is_empty() && !top) =>
-            {
-                Ok(format!(
-                    "{}{}{}",
-                    crate::train::fresh(&v.ns),
-                    v.name,
-                    if v.mutable { "!" } else { "" }
-                ))
-            }
-            Target::Var(v) if (hidden(&v.ns) || v.ns.as_deref() == Some("h")) && top => {
-                Ok(format!("{}:{}", v.ns.as_deref().unwrap_or(""), v.name))
-            }
-            Target::Var(_) => Err(err(
-                "bad-binding",
-                span,
-                "a plain variable takes no namespace prefix; libraries export with l:",
-            )),
-            Target::Func(f) if hidden(&f.ns) && top => {
+            Target::Var(v) => crate::strand::var_name(v, top, span),
+            Target::Func(f) if crate::strand::hidden(&f.ns) && top => {
                 Ok(format!("{}:{}", f.ns.as_deref().unwrap_or(""), f.spelled()))
             }
             // A program's own functions (u:) and its helpers (h:, PN1).
@@ -142,13 +125,6 @@ impl Lower {
             )),
         }
     }
-}
-
-/// A namespace the macro phase gives a library (uppercase: `LA`, `PA`);
-/// aliases are lowercase, so no program can write one.
-fn hidden(ns: &Option<String>) -> bool {
-    ns.as_deref()
-        .is_some_and(|n| n.starts_with(|c: char| c.is_ascii_uppercase()))
 }
 
 thread_local! {

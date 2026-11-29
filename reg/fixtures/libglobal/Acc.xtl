@@ -1,0 +1,9 @@
+## A constant and an accumulator a program reads and adds to.
+l:pi := 3.14159
+l:acc! := 0
+
+## Adds n to the accumulator and gives its new value.
+l:a_dd! := { n ->
+  l:acc! := l:acc! + n
+  l:acc!
+}

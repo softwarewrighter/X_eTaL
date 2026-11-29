@@ -1,0 +1,5 @@
+error[imported-name]: a:acc! belongs to the library imported as a:; read it here, and change it through that library's functions
+ --> reg/fixtures/libglobal/assign.xtl:2:21
+  |
+2 | u:r_eset! := { @ -> a:acc! := 0 }
+  |                     ^^^^^^

@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/libglobal/use.xtl"
+exit_code = 0
+desc = "a library exports a constant (l:pi) and a global (l:acc!), read through the importer's alias (a:pi, a:acc!); only the library assigns its global, here in its own function (the user)"
