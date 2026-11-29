@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 20:30 `design` Functions use locals; globals are the exception (M6; the user): a plain name bound in a function will be its own local, `!` ones too, and a function changes a global only through a prefixed name (`h:`, `l:`); lints `global-mutable` and `shadowed-global` discourage globals; the move in three steps (235 global-assigned-in-function with a fix to `h:`, 236 the lints, 237 the flip).
 - 20:23 `chore` Step 234 (prefixed-locals) closed.
 - 20:23 `fix` A prefixed name never becomes a local (step 234, PN4; the user): inside a function, `h:y! := x` or a library's `l:zz! := x` with no top-level definition was a new local (step 228 let it through); now `error[bad-binding]` naming the top level; a prefixed constant in a function says it is bound once at the top level; a macro's fresh names stay locals. Spec cases reject-prefixed-local, prefixed-global-assigned.
 - 20:15 `chore` Step 232 (underline-first) closed.

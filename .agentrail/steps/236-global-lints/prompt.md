@@ -1,0 +1,1 @@
+M6 step 2: the lints global-mutable (style, warn: a top-level ! variable, h:, l: or plain; silenced by # lint: allow global-mutable where a global is the point) and shadowed-global (style, warn: a local hiding a global of the same name; first check what L7's shadowing warning already covers). Tests, docs/lint.md, lint-list rebased. CHANGES.md.

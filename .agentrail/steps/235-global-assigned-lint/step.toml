@@ -1,0 +1,8 @@
+number = 235
+slug = "global-assigned-lint"
+status = "pending"
+description = "M6 step 1 (the user, 2026-11-28; docs/lang-choices.md M6): the lint global-as..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T20:30:12"
+commits = []
