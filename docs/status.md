@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 139 | 0 | 0 |
-| Language decisions | 177 | 0 | 3 |
+| Built-in functions | 141 | 0 | 0 |
+| Language decisions | 193 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 525 | 0 | 0 |
+| Spec cases | 542 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,22 +35,22 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 113 | 3 |
-| `-` | `Num a => a -> a -> a` | works | 29 | 2 |
-| `*` | `Num a => a -> a -> a` | works | 54 | 2 |
-| `^` | `Num a => a -> a -> a` | works | 11 | 2 |
+| `+` | `Num a => a -> a -> a` | works | 118 | 3 |
+| `-` | `Num a => a -> a -> a` | works | 30 | 2 |
+| `*` | `Num a => a -> a -> a` | works | 56 | 2 |
+| `^` | `Num a => a -> a -> a` | works | 12 | 2 |
 | `m_ax` | `Num a => a -> a -> a` | works | 5 | 2 |
 | `m_in` | `Num a => a -> a -> a` | works | 1 | 2 |
 | `/` | `Num a => a -> a -> Float` | works | 20 | 2 |
 | `d_iv` | `Int -> Int -> Int` | works | 4 | 1 |
 | `m_od` | `Int -> Int -> Int` | works | 2 | 2 |
-| `n_eg` | `Num a => a -> a` | works | 22 | 1 |
+| `n_eg` | `Num a => a -> a` | works | 23 | 1 |
 | `a_bs` | `Num a => a -> a` | works | 6 | 1 |
 | `f_loor` | `Num a => a -> Int` | works | 4 | 1 |
 | `c_eiling` | `Num a => a -> Int` | works | 0 | 1 |
 | `e_xp` | `Num a => a -> Float` | works | 1 | 1 |
 | `l_og` | `Num a => a -> Float` | works | 0 | 1 |
-| `f_loat` | `Num a => a -> Float` | works | 7 | 3 |
+| `f_loat` | `Num a => a -> Float` | works | 8 | 3 |
 
 ### B13: trigonometry (radians)
 
@@ -79,7 +79,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 39 | 2 |
 | `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 6 | 1 |
 | `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 21 | 1 |
-| `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 21 | 1 |
+| `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
 | `<=` | `(Ord a, Truthy b) => a -> a -> b` | works | 12 | 1 |
 | `>=` | `(Ord a, Truthy b) => a -> a -> b` | works | 5 | 1 |
 | `e_q~` | `(Num a, Truthy b) => a -> a -> b` | works | 2 | 1 |
@@ -176,26 +176,26 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `s_hape` | `a -> Int` | works | 16 | 2 |
-| `t_ally` | `a -> Int` | works | 25 | 4 |
-| `r_ange` | `Int -> Int` | works | 47 | 1 |
-| `o_ffsets` | `Int -> Int` | works | 2 | 1 |
-| `f_irst` | `a -> a` | works | 6 | 4 |
+| `s_hape` | `a -> Int` | works | 17 | 2 |
+| `t_ally` | `a -> Int` | works | 28 | 4 |
+| `r_ange` | `Int -> Int` | works | 53 | 1 |
+| `o_ffsets` | `Int -> Int` | works | 3 | 1 |
+| `f_irst` | `a -> a` | works | 7 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 74 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 16 | 5 |
-| `d_rop` | `Int -> a -> a` | works | 3 | 4 |
-| `s_elect` | `Int -> a -> a` | works | 15 | 4 |
+| `r_eshape` | `Int -> a -> a` | works | 77 | 2 |
+| `t_ake` | `Int -> a -> a` | works | 18 | 5 |
+| `d_rop` | `Int -> a -> a` | works | 4 | 4 |
+| `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
-| `c_at` | `a -> a -> a` | works | 21 | 5 |
+| `c_at` | `a -> a -> a` | works | 22 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_/` | `(a -> a -> a) -> a -> a` | works | 20 | 7 |
+| `r_/` | `(a -> a -> a) -> a -> a` | works | 22 | 7 |
 | `s_\` | `(a -> a -> a) -> a -> a` | works | 5 | 4 |
 
 ### B6: each and table (item by item; dyadic each by currying)
@@ -203,7 +203,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `e_ach` | `(a -> b) -> a -> b` | works | 21 | 3 |
-| `m_ap` | `Any b => (a -> b) -> a -> Box b` | works | 8 | 5 |
+| `m_ap` | `Any b => (a -> b) -> a -> Box b` | works | 9 | 5 |
 | `t_able` | `(a -> b -> c) -> a -> b -> c` | works | 6 | 1 |
 
 ### B6: inner product and combinators (operands nearest-first, F9)
@@ -221,10 +221,11 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `i_ndexOf` | `Eq a => a -> a -> Int` | works | 6 | 2 |
-| `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 2 | 1 |
+| `i_ndexOf` | `Eq a => a -> a -> Int` | works | 7 | 2 |
+| `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 3 | 1 |
 | `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 12 | 8 |
 | `u_nique` | `Eq a => a -> a` | works | 3 | 1 |
+| `w_ithout` | `Eq a => a -> a -> a` | works | 2 | 3 |
 | `s_ort` | `Ord a => a -> a` | works | 5 | 3 |
 | `g_rade` | `Ord a => a -> Int` | works | 2 | 2 |
 | `w_here` | `Truthy a => a -> Int` | works | 5 | 2 |
@@ -233,10 +234,11 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 10 | 5 |
+| `e_nclose` | `Any a => a -> Box a` | works | 11 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
-| `d_isplay` | `a -> Char` | works | 5 | 5 |
+| `e_nlist` | `Any a => Box a -> a` | works | 2 | 2 |
+| `d_isplay` | `a -> Char` | works | 7 | 5 |
 | `p_artition` | `Truthy a => a -> b -> Box b` | works | 4 | 4 |
 
 ### B12, B18: encode and decode (radix on the left; decode on any numbers)
@@ -250,8 +252,8 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 18 | 4 |
-| `o_-` | `Int -> a -> a` | works | 5 | 6 |
+| `r_ev` | `a -> a` | works | 19 | 4 |
+| `o_-` | `Int -> a -> a` | works | 6 | 6 |
 
 ### B17: transpose
 
@@ -274,7 +276,7 @@ conventions (naming, layout) work without a spec case citing them.
 | F8 | A quoted function directly left of a function name binds to it as its operand, and the pair acts as one (...) | works | 4 |
 | F9 | Quoted operands chain: in `'+ '* i_nner` the operand nearest the function binds first, so a two-operand (...) | works | 4 |
 | N1 | A name starts with a letter | works | 1 |
-| N2 | A function name contains exactly one `_`, directly after a letter, which underlines that letter (`r_ev`, (...) | works | 4 |
+| N2 | A function name contains exactly one `_`, directly after its first letter, which underlines that letter (...) | works | 4 |
 | N3 | A function name may end in one punctuation character from `\/ - / \ + * < > ~ ! ? % $ &` (`r_/`, `o_-`, (...) | works | 2 |
 | N4 | A mutable variable name ends in `!` (see M2) | works | 1 |
 | N5 | Namespaces are a leading prefix: `u:` for the user's definitions, `c:` for the combinator library; no (...) | works | 5 |
@@ -286,7 +288,7 @@ conventions (naming, layout) work without a spec case citing them.
 | A4 | A list of amounts with a multi-axis subscript means every combination, with one leading result axis per (...) | works | 4 |
 | A5 | Index origin is 1: `r_ange 5` is `1 2 3 4 5` and index 1 is the first item, consistent with 1-based axes | works | 2 |
 | A6 | An axis subscript works on any function by one rule: `f_k X` moves axis k to the front, applies f (which (...) | works | 8 |
-| A7 | Nested arrays follow APL2 / BQN: any element may itself be an array (`"ab" "cde"` is a 2-element vector of (...) | works | 4 |
+| A7 | Nested arrays follow APL2 / BQN: any element may itself be an array (`"ab" "cde"` is a 2-element vector of (...) | works | 5 |
 | A8 | Amend (X_eTaL-games' ask G3): `s a_mend (p, v)` is a new array, s with its major cells at positions p (...) | works | 3 |
 | A9 | Mix (X_eTaL-demos, X_eTaL-games' G15): `m_ix v` turns an array of boxes (what `m_ap` gives) into one array (...) | works | 2 |
 | A10 | Rank (X_eTaL-demos, X_eTaL-ML: grade per row): `k 'f r_ank x` applies the monadic f to each rank-k cell of (...) | works | 2 |
@@ -302,6 +304,8 @@ conventions (naming, layout) work without a spec case citing them.
 | TR2 | A two-element train is atop: `[F G] x` is `F (G x)` (BQN / Dyalog, not J's hook) | works | 1 |
 | TR4 | A train's arity comes from where it is written: `[F G H] x` is monadic, `x [F G H] y` dyadic | works | 0 |
 | TR3 | Longer trains group from the right into forks: `[A B C D E]` is `[A B [C D E]]` | works | 2 |
+| TR5 | A value may stand in a fork's left slot (Dyalog, J): `[A g h] x` is `A g (h x)`, and `x [A g h] y` is `A g (...) | works | 0 |
+| TR6 | A one-element train is APL's commute operator: `[F] x` is `x F x` (selfie, the Warbler) and `x [F] y` is (...) | works | 0 |
 | G1 | Branching uses APL dfn-style guards inside lambdas: a statement `condition ? result` returns `result` from (...) | works | 5 |
 | G2 | A guard's condition must be a scalar Bool (or Int 1 / 0, per T1); an array condition is an error | works | 3 |
 | S1 | Binding is `:=` (`x := 3`); `=` is always equality | works | 2 |
@@ -320,11 +324,11 @@ conventions (naming, layout) work without a spec case citing them.
 | T1 | A real `Bool` type; `=` and the comparisons return Bool | works | 9 |
 | T2 | `/` is true division and always returns a Float (`7 / 2` is `3.5`, `6 / 2` is `3.0`); integer quotient and (...) | works | 3 |
 | T3 | `=` is exact (IEEE) equality and transitive; `(0.1 + 0.2) = 0.3` is 0 | works | 2 |
-| T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 8 |
+| T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 9 |
 | T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 6 |
 | T7 | Array types are rank-erased, as in APL: every value is an array and a type names only the element type | works | 10 |
 | T8 | Comparisons: `=` and `!=` work on two values of any one scalar type (numbers compare exactly across Int (...) | works | 4 |
-| T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 4 |
+| T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 6 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
 | T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 2 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
@@ -333,6 +337,7 @@ conventions (naming, layout) work without a spec case citing them.
 | M3 | Discard: `_ := expr` evaluates `expr` for its effect and binds nothing, so it prints nothing at the top (...) | works | 2 |
 | M4 | In an interactive session (the REPL, the browser REPL, notebook and org-babel sessions), `[]E_X "a"` (...) | works | 2 |
 | M5 | A `!` variable keeps the type its first binding gives it: `a! := 42` then `a! := 3.2` is a type error (...) | works | 2 |
+| M6 | Functions use locals; globals are the exception (the user, 2026-11-28) | works | 0 |
 | E1 | Evaluation is strict by default | works | 3 |
 | E2 | A function is evaluated before its argument, so the evaluator knows whether the parameter is lazy | works | 0 |
 | E4 | Evaluation order is the function first, then its arguments right to left (APL order): in `x f y`, `f`, (...) | works | 2 |
@@ -357,7 +362,8 @@ conventions (naming, layout) work without a spec case citing them.
 | TU9 | The higher-order built-ins are unchanged: their types are polymorphic, so `p_ower` repeats a step on a (...) | works | 6 |
 | TU10 | A tuple is a Core form of its own, and a pattern desugars to bindings of projections in Core, so the (...) | works | 2 |
 | TU11 | Every name a pattern binds is a binder for macro hygiene (MC30) and for the shadowing warning (L7) | works | 1 |
-| TU12 | The record field syntax of Saga 29 is kept free: a name followed by `:` and a space inside parentheses (...) | works | 1 |
+| TU12 | A name followed by `:` and a space inside parentheses (`(w: w0, k: 0)`) means nothing in a tuple and is an (...) | works | 1 |
+| TU13 | X_eTaL's types are what inference gives today and no more: scalars (Int, Float, Bool, Char, and the (...) | works | 0 |
 | I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |
 | I3 | The display may render a multi-character token as one glyph: `:=` as the left arrow, `->` as an arrow, `;` (...) | works | 3 |
@@ -383,12 +389,23 @@ conventions (naming, layout) work without a spec case citing them.
 | B19 | `r_equireShape` is a shape check: `2 3 r_equireShape X` gives X unchanged when its shape is 2 3, and is (...) | works | 0 |
 | B20 | What is a built-in, for mathematics (decided with the user, 2026-10-25, from X_eTaL-ML's ask M19 and (...) | works | 3 |
 | B21 | N-wise reduction (X_eTaL-ML's ask M20, APL2's `N f/ V`): `n 'f n_wise v` reduces f over every window of n (...) | works | 2 |
+| B22 | Without (APL2's dyadic tilde): `x w_ithout y` is the major cells of x that are not members of y, in x's (...) | works | 1 |
+| B23 | Enlist (APL2's monadic epsilon; X_eTaL-games' raze, G15): `e_nlist v` is the items of every box of v, (...) | works | 1 |
+| B24 | Find (APL2's find): `p f_ind x` is an Int array shaped like x, 1 where an occurrence of p begins (p of x's (...) | works | 0 |
+| B25 | Grade down: `g_radeDown x` is the indices that order x's major cells from largest to smallest, stable (...) | works | 0 |
+| B26 | Deal (APL2's dyadic `?`): `n d_eal! m` is n distinct Ints drawn from `r_ange m` in random order, an effect (...) | works | 0 |
+| B27 | Pick (APL2's dyadic disclose): `i p_ick v` is the item of v at index i (one Int per axis of v), disclosed, (...) | works | 0 |
+| B28 | Depth (APL2's monadic match): `d_epth v` is v's depth, 0 for a simple scalar, 1 for a simple array, one (...) | works | 0 |
+| B29 | APL2 left out (decided with the user, 2026-11-24, step 201): factorial and binomial are library functions (...) | works | 0 |
+| B30 | Rank: `r_ankOf v` is the number of v's axes, 0 for a scalar (`t_ally s_hape v`, APL's rho-rho, BQN's (...) | works | 0 |
+| B31 | Domino (APL's domino), as two names, one job each: `i_nverse m` is the inverse of a square matrix, and `b (...) | works | 0 |
+| B32 | Fixed format (APL's dyadic format): `wd f_ixed v`, with wd two Ints (width, then decimals), is each number (...) | works | 0 |
 | SC1 | A symbol function applied to one argument is an error (`- 3`, `/ 2`, `2 +`): under currying it would fill (...) | works | 4 |
 | ST1 | A string is written `"..."` | works | 2 |
 | ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 1 |
 | ST3 | A string is a 1-D array of characters: `"abc"` is a 3-element Char vector and every array function applies (...) | works | 2 |
 | ST4 | Raw strings, Rust's rules: `r"..."` holds its text verbatim (no escapes; a backslash is a backslash) and (...) | works | 3 |
-| ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token | works | 2 |
+| ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token | works | 5 |
 | QD1 | `[]` written touching a name is the system namespace, APL's quad: `[]A`, `[]D_L 0.5` | works | 2 |
 | QD2 | System values, read-only: `[]A` the alphabet `"ABCDEFGHIJKLMNOPQRSTUVWXYZ"`, `[]D` the digits (...) | works | 2 |
 | QD3 | System functions live in the quad namespace and are named like any function: `[]D_L s` waits s seconds (...) | works | 3 |
@@ -435,7 +452,8 @@ conventions (naming, layout) work without a spec case citing them.
 | PN1 | `h:` is a namespace for file-private definitions, functions and variables: `h:j_oin := { b -> ... }`, (...) | works | 2 |
 | PN2 | A bare top-level function in a library is deprecated: it still works and is private, with a warning (...) | works | 0 |
 | PN3 | A bare top-level function in an app stays an error; its message names both choices: "write `u:h_alf` (the (...) | works | 1 |
-| PN4 | Importing an `.xtl` file that defines no `l:` name, function or variable, is an error (a new MC8 row): (...) | works | 0 |
+| PN4 | A library's globals: a library may export a `!` variable (`l:acc! := 0`) beside its constants (`l:pi := (...) | works | 2 |
+| PN4 | Importing an `.xtl` file that defines no `l:` name, function or variable, is an error (a new MC8 row): (...) | works | 2 |
 | PN5 | A bare top-level variable in a library stays private, with no warning: built-ins are functions or quad (...) | works | 1 |
 | PN6 | Unchanged: local functions inside a lambda are bare and scoped to it (`c_ap := { ... }`), and one named (...) | works | 0 |
 | PN7 | What a file offers, its interface, is its exports for a library (`l:` names) and its `u:` names and bare (...) | works | 0 |

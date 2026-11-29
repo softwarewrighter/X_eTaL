@@ -650,7 +650,7 @@ id = "G15"
 repo = "X_eTaL-games"
 ask = "fast paths for array idioms: raze, hashed membership, mix, linear number parsing, a matrix-product kernel"
 state = "partly landed"
-here = "linear number parsing landed (`n_umbers`, ask G9); mix landed (A9, `m_ix`, step 147); hashed membership landed (G10); the matrix-product kernel in Saga 22 (G8); raze and hashed membership (G10) not yet planned"
+here = "linear number parsing landed (`n_umbers`, ask G9); mix landed (A9, `m_ix`, step 147); hashed membership landed (G10); the matrix-product kernel in Saga 22 (G8); raze landed as `e_nlist` (B23, step 205, D218)"
 
 [[ask]]
 id = "G16"

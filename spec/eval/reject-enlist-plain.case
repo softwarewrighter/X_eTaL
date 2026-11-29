@@ -1,0 +1,11 @@
+# e_nlist takes boxes, not a plain array.
+== SOURCE
+e_nlist 1 2 3
+== ERROR
+error[type-mismatch]: expected Box a, found a number
+ --> -e:1:1
+  |
+1 | e_nlist 1 2 3
+  | ^^^^^^^^^^^^^
+  = note: `e_nlist` has type Any a => Box a -> a
+  = help: `e_nclose x` puts a value in a box

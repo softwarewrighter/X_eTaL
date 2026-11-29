@@ -1,0 +1,34 @@
+# x w_ithout y is the major cells of x that are not members of y, in x's
+# order, duplicates kept (B22, APL2's dyadic tilde). y is read as i_ndexOf
+# reads its right argument: cells shaped like x's major cells, so a
+# matrix loses the rows found among y's rows (or the one row y is).
+# Empty results keep x's kind (T9).
+== SOURCE
+1 2 3 2 4 w_ithout 2 4
+"mississippi" w_ithout "s"
+5 6 w_ithout 7
+3 w_ithout 3
+(3 2 r_eshape 1 2 3 4 1 2) w_ithout 1 2
+(3 2 r_eshape 1 2 3 4 5 6) w_ithout 2 2 r_eshape 5 6 1 2
+1.5 2 3 w_ithout 2
+d_isplay "ab" w_ithout "ba"
+== TYPE
+Int
+Char
+Int
+Int
+Int
+Int
+Float
+Char
+== RESULT
+1 3
+miiippi
+5 6
+
+3 4
+3 4
+1.5 3.0
+┌⊖┐
+│ │
+└─┘

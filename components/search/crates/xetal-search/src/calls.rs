@@ -5,6 +5,7 @@ use xetal_value::Value;
 
 use crate::find::{index_of, matches, member, unique};
 use crate::order::{grade, sort, where_ones};
+use crate::without::without;
 
 /// Call the search or order built-in `name`, if it is one.
 pub fn call<'a>(
@@ -17,6 +18,7 @@ pub fn call<'a>(
         ("m_ember?", [a, b]) => member(a, b),
         ("m_atch", [a, b]) => matches(a, b),
         ("u_nique", [a]) => unique(a),
+        ("w_ithout", [a, b]) => without(a, b),
         ("s_ort", [a]) => sort(a),
         ("g_rade", [a]) => grade(a),
         ("w_here", [a]) => where_ones(a, span),
