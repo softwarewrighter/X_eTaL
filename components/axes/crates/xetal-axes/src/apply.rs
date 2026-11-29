@@ -35,7 +35,7 @@ pub fn on_axes<'a>(axes: &[u8], f: &Value<'a>, args: &[Value<'a>]) -> Out<'a> {
         (_, [.., x]) => match checked(axes, as_array(x).rank())?[..] {
             [k] => one_axis(k, f, args),
             _ => Err(axis_error(
-                "several axes mean something only for rotate, reduce and scan",
+                "several axes mean something only for rotate, transpose, reduce and scan",
             )),
         },
         _ => Err(axis_error(
