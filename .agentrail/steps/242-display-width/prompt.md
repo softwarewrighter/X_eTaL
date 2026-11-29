@@ -1,0 +1,1 @@
+Display width (planned, D222): d_isplay and character matrices measure each character by its terminal width (unicode-width, already in the cli and web builds): wide CJK and emoji take two columns, combining marks and joiners none, so columns line up. Test-first goldens with ideographs, an emoji, a combining accent.

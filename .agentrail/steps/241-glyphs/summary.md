@@ -1,0 +1,1 @@
+g_lyphs implemented test-first (xetal-assemble/src/glyphs.rs, unicode-segmentation 1.13.3); spec glyphs, reject-glyphs-number, reject-glyphs-matrix; ST8, D222. Lane branch pr/glyphs (stacked on pr/text-code-points).
