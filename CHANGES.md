@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 15:16 `fix` `xetal lint --fix` keeps a rename when an imported library has a local of the same name (ask G14, X_eTaL-gpu): the rename's edits in the library's own text made the whole fix unsure, so it was dropped with "fixed 0"; they are now left out (the library is not rewritten and cannot refer to the program's names) and the program's edits are made. Seen in X_eTaL-gpu and X_eTaL-libraries (files importing RayTrace). Test: a_rename_keeps_the_programs_edits_when_a_library_has_the_name_too; docs/lint.md.
 - 14:17 `chore` Step 241 (glyphs) added and closed; steps 242 (display-width) and 243 (nfc-literals) added, pending.
 - 14:17 `feat` Glyphs (ST8, D222; the user): `g_lyphs t` splits a text into Unicode extended grapheme clusters (UAX 29), one box per glyph, so `t_ally g_lyphs t` counts what a person sees (cafe 4 however the accent is typed; a skin-toned thumbs up, a family, a flag 1 each) while characters stay code points; `e_nlist` joins glyphs back. unicode-segmentation 1.13.3, already in the cli and web builds, joins the eval component; every component lock updated. The assembling built-ins' dispatch moves into xetal-assemble (calls.rs) and `f_irst`'s retrieval message into cells.rs, so xetal-struct passes sw-checklist again. Spec: glyphs, reject-glyphs-number, reject-glyphs-matrix. Reference entry; docs/xetal-strings.md gains the glyph table.
 - 14:06 `chore` Steps 239 (uchar-any-code-point) and 240 (file-encodings) added, pending: D221's implementation.

@@ -31,20 +31,27 @@ impl Edit {
     }
 }
 
-/// `fix` as an edit to the program's own file (number 0), or `None`
-/// when it cannot be made surely: a span that is not wholly and exactly
-/// in that file as written (a macro's expansion, an import), or whose
-/// text there is not what the pass saw.
-pub(crate) fn edit(fix: &Fix, sources: &Sources) -> Option<Edit> {
+/// `fix` as an edit to the program's own file (number 0): `Some(Some(_))`
+/// when it can be made surely; `Some(None)` when it lies wholly and
+/// exactly in an imported library's own text, which `--fix` never
+/// writes and need not (a library cannot refer to the program's names:
+/// its globals are prefixed and renamed to the importer's alias, so its
+/// bare names are its own locals; ask G14); `None` when it cannot be
+/// made surely (a macro's expansion, a span across files, or text that
+/// is not what the pass saw), which drops the whole fix.
+pub(crate) fn edit(fix: &Fix, sources: &Sources) -> Option<Option<Edit>> {
     let (from, last) = (fix.span.start, fix.span.end.checked_sub(1)?);
     let (a, b) = (sources.locate(from), sources.locate(last));
     let exact = a.to == a.offset + 1 && b.to == b.offset + 1;
-    if a.index != 0 || b.index != 0 || !exact {
+    if a.index != b.index || !exact {
         return None;
     }
-    let written = sources.written_text(0).get(a.offset..=b.offset)?;
+    let written = sources.written_text(a.index).get(a.offset..=b.offset)?;
     let seen = sources.combined().get(fix.span.start..fix.span.end)?;
-    (written == seen).then(|| Edit::new(a.offset, b.offset + 1, fix.replacement.clone()))
+    if written != seen {
+        return None;
+    }
+    Some((a.index == 0).then(|| Edit::new(a.offset, b.offset + 1, fix.replacement.clone())))
 }
 
 /// Line and column just past the end of `span`, which starts in the

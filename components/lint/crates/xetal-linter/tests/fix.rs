@@ -255,3 +255,24 @@ fn fix_drops_the_c_of_a_code_string_on_a_text_side() {
     assert!(err.contains("fixed 1 finding(s) in "), "{err}");
     assert!(!err.contains("string-kind"), "{err}");
 }
+
+/// Ask G14 (X_eTaL-gpu): a rename's edits that fall in an imported
+/// library's own text are left out, and the program's are kept. A
+/// library cannot refer to the program's names (its globals are
+/// prefixed and renamed to the importer's alias), so its occurrences of
+/// a bare name are its own locals. The fix was dropped whole before.
+#[test]
+fn a_rename_keeps_the_programs_edits_when_a_library_has_the_name_too() {
+    let dir = std::env::temp_dir().join(format!("xetal-fix-g14-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let lib = "## Adds n three times.\nl:t_hrice := { n ->\n  step_ := { k -> k + n }\n  3 'step_ p_ower 0\n}\n";
+    std::fs::write(dir.join("Foo.xtl"), lib).unwrap();
+    let text = "\"f:\" u_se< \"Foo\"\nu:g_o := { z ->\n  step_ := { k -> k + z }\n  3 'step_ p_ower 0\n}\n(u:g_o 2) + f:t_hrice 1\n";
+    let path = dir.join("k.xtl");
+    std::fs::write(&path, text).unwrap();
+    let found = lint(path.to_str().unwrap(), text, &[]).expect("loads");
+    let (out, n) = fixed(text, &found);
+    std::fs::remove_dir_all(&dir).unwrap();
+    let want = text.replace("step_", "s_tep");
+    assert_eq!((out.as_str(), n), (want.as_str(), 1));
+}
