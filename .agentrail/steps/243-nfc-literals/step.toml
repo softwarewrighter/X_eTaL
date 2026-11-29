@@ -1,0 +1,8 @@
+number = 243
+slug = "nfc-literals"
+status = "pending"
+description = "Normalize string literals to NFC (planned, D222): a literal means what it loo..."
+role = "production"
+context_files = []
+created_at = "2026-11-29T22:17:24"
+commits = []

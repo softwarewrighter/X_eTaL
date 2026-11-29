@@ -826,6 +826,31 @@ error[rank]: d_isclose opens one box, got shape 2
 (1, 2.5)
 ```
 
+### `g_lyphs`
+
+`Char -> Box Char`, one argument.
+
+Glyphs: a text split into what a reader sees as one character each,
+Unicode's extended grapheme clusters (UAX 29), one box per glyph. A
+letter with a separate accent, an emoji with a skin tone, a joined emoji
+or a flag is one glyph of several code points, so `t_ally g_lyphs t`
+counts what a person sees while `t_ally t` counts code points; every
+array function then works by glyph, and `e_nlist` joins the glyphs back
+(docs/xetal-strings.md).
+
+```
+      g_lyphs "ab"
+.>--------.
+| .>. .>. |
+| |a| |b| |
+| '-' '-' |
+'e--------'
+      t_ally g_lyphs "hello"
+5
+      e_nlist r_ev g_lyphs "abc"
+cba
+```
+
 ### `m_ix`
 
 `Any a => Box a -> a`, one argument.

@@ -1,0 +1,8 @@
+number = 242
+slug = "display-width"
+status = "pending"
+description = "Display width (planned, D222): d_isplay and character matrices measure each c..."
+role = "production"
+context_files = []
+created_at = "2026-11-29T22:17:24"
+commits = []

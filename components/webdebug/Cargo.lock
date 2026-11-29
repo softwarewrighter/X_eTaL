@@ -2733,6 +2733,7 @@ version = "0.1.0"
 name = "xetal-assemble"
 version = "0.1.0"
 dependencies = [
+ "unicode-segmentation",
  "xetal-array",
  "xetal-base",
  "xetal-value",

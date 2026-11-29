@@ -220,6 +220,7 @@ entries = [
   ["d_isclose", 1, "Any a => Box a -> a"],
   ["m_ix", 1, "Any a => Box a -> a"],
   ["e_nlist", 1, "Any a => Box a -> a"],
+  ["g_lyphs", 1, "Char -> Box Char"],
   ["d_isplay", 1, "a -> Char"],
   ["p_artition", 2, "Truthy a => a -> b -> Box b"],
 ]

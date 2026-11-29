@@ -1,0 +1,63 @@
+# g_lyphs t gives the glyphs of a text, one box each: Unicode extended
+# grapheme clusters (UAX 29), what a reader sees as one character (ST8,
+# docs/xetal-strings.md). So t_ally g_lyphs t counts what a person sees
+# while t_ally t counts code points, and every array function works by
+# glyph; e_nlist joins the glyphs back. The texts: hello; cafe with a
+# precomposed e-acute (U+00E9) and with e plus a combining acute (U+0301);
+# three ideographs; a thumbs up with a skin tone; a family joined by
+# zero-width joiners; a flag; Hindi namaste; Korean han as three jamo.
+== SOURCE
+t_ally g_lyphs "hello"
+t_ally g_lyphs "café"
+t_ally g_lyphs "café"
+t_ally "café"
+t_ally g_lyphs "日本語"
+t_ally g_lyphs "👍🏽"
+t_ally g_lyphs "👨‍👩‍👧"
+t_ally g_lyphs "🇺🇸"
+t_ally g_lyphs "नमस्ते"
+t_ally g_lyphs "한"
+e_nlist r_ev g_lyphs "café"
+e_nlist 4 t_ake g_lyphs "café"
+t_ally e_nlist 1 t_ake g_lyphs "👍🏽"
+(e_nlist g_lyphs "café") m_atch "café"
+t_ally g_lyphs ""
+g_lyphs "ab"
+== TYPE
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Char
+Char
+Int
+Bool
+Int
+Box Char
+== RESULT
+5
+4
+4
+5
+3
+1
+1
+1
+3
+1
+éfac
+café
+2
+1
+0
+┌→────────┐
+│ ┌→┐ ┌→┐ │
+│ │a│ │b│ │
+│ └─┘ └─┘ │
+└∊────────┘

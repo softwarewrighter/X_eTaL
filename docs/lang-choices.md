@@ -392,6 +392,7 @@ number, `n_eg 3` to negate, `{ x -> x - 3 }` to subtract 3.
 | ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token. It may span lines (newlines inside it are literal) and keeps the escapes of ST1, so a string literal inside the code is written `\"...\"`; `c#"..."#`, with one or more `#`, is the same verbatim (ST4's rule: it ends at `"` followed by as many `#`), so inner strings need no escapes: `c#"it c_at "label: ""#`. `r"..."` stays the verbatim text form for what is not code. The value is the same Char vector as the plain string of that text (no new type; a macro receives it unchanged). The rendered view keeps the prefix and the quotes and draws the inside, escapes resolved, with the rules of the code around it, one level deep: a code string inside the inside is drawn as a string (no nested code strings); a plain string stays as typed, so an equation (a notation, not X_eTaL) is written plain and a pipeline stage (X_eTaL) as code. The tools may lex, parse, format, lint and partially type-check the inside of a code string before any macro runs (docs/code-strings.md). Decided with the user 2026-10-17 (the blog agent's ask M17 in X_eTaL-ML; `cr"..."` proposed and dropped); steps 111 and 112. Its inside lexes and parses (as a lambda's body) wherever it stands, a value too, so `x := c"1 + (2"` is an error inside the string; a pipeline's text (`|>`, `$` labels) is lexed and left to its macro (the user, 2026-11-28, from X_eTaL-video's finding; step 227). |
 | ST6 | Text has one model in the language: an array of characters, each a Unicode scalar value (ST2). There is no byte type and no encoded string type; encodings exist only where text enters or leaves a program (files, the network, extensions), which decode to characters and encode from them. Binary data follows the precedent of X_eTaL-extensions' audio, image and digest: a Rust decoder opens the file as binary and hands X_eTaL meaningful arrays (samples, pixels, characters, a digest), never bytes. Decided with the user, 2026-11-29 (D221; docs/xetal-strings.md). |
 | ST7 | Text files are UTF-8 by default, read and written. Reading and writing may name an encoding: UTF-8 and Latin-1 first (Latin-1 decodes each byte to the code point of the same number), UTF-16 when needed; writing a character the encoding cannot hold is an error, never a substitution. Reading strips a UTF-8 byte-order mark; line endings are kept as they are (`\r\n` stays two characters), with a newline option to add only if a need appears. Encodings beyond these, and heavy ones, belong to a text extension, as audio and image formats do. The spelling of the encoding argument (a quad name has one static type, QD7) is decided with the user when it is implemented. Decided with the user, 2026-11-29 (D221). |
+| ST8 | Glyphs (the user, 2026-11-29): `g_lyphs t` splits a text into its glyphs, Unicode's extended grapheme clusters (UAX 29), what a reader sees as one character, one box per glyph (`Char -> Box Char`). Characters stay code points (ST2) and a string stays an array of them; a glyph array is an ordinary nested array (A7), so `t_ally g_lyphs t` counts what a person sees, `t_ake`, `r_ev` and `s_elect` work by glyph, and `e_nlist` (B23) joins the glyphs back: `e_nlist g_lyphs t` is `t`. A character matrix is a rank error. Segmentation follows the Unicode version of the pinned `unicode-segmentation` crate (1.13.3), so glyph counts can change when it is upgraded; code point counts never do (D222). |
 
 Planned enhancements (after the MVP milestones):
 
@@ -543,12 +544,10 @@ browser's local storage.
 
 Text beyond code points (docs/xetal-strings.md, 2026-11-29). Decided
 (D221): one text model and no bytes (ST6), file encodings (ST7),
-`[]U_CHAR` for any code point (QD7). Still open, to decide with the
-user: glyph-aware operations (grapheme clusters: split, count, take and
-drop by glyph), which need Unicode segmentation tables (a library over
-a native extension, or the deferred Unicode text type); Unicode
-normalization (NFC/NFD) for comparing and searching; display width of
-wide and zero-width characters in `d_isplay` and character matrices; a
+`[]U_CHAR` for any code point (QD7); (D222) glyphs (ST8). Planned:
+normalizing string literals to NFC, and display width in `d_isplay`.
+Still open, to decide with the user: normalization beyond literals
+(files, comparing and searching); a
 way to read a file's bytes as an Int vector of 0 to 255, so decoders
 could be written in X_eTaL (numbers, not a byte type); a compact
 in-memory form for character arrays (one, two or four bytes per item,

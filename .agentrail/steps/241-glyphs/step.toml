@@ -1,0 +1,9 @@
+number = 241
+slug = "glyphs"
+status = "completed"
+description = "g_lyphs (ST8, D222): a text's glyphs as boxes, UAX 29 extended grapheme clust..."
+role = "production"
+context_files = []
+created_at = "2026-11-29T22:17:13"
+completed_at = "2026-11-29T22:17:24"
+commits = ["b624b06de8018299c45eb3cbe5ba1586d4eafe39"]

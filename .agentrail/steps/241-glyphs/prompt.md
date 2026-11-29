@@ -1,0 +1,1 @@
+g_lyphs (ST8, D222): a text's glyphs as boxes, UAX 29 extended grapheme clusters via unicode-segmentation; test-first spec cases; the user's decision 2026-11-29.

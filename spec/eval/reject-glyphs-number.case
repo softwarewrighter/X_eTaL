@@ -1,0 +1,10 @@
+# g_lyphs takes a text: a number is a type error.
+== SOURCE
+g_lyphs 1 2 3
+== ERROR
+error[type-mismatch]: expected Char, found a number
+ --> -e:1:1
+  |
+1 | g_lyphs 1 2 3
+  | ^^^^^^^^^^^^^
+  = note: `g_lyphs` has type Char -> Box Char

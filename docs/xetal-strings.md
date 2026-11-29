@@ -138,6 +138,34 @@ when each glyph is one code point:
   modifiers or variation selectors; zero-width-joiner sequences;
   flags; Hangul written as separate jamo.
 
+## Counting what a person sees: `g_lyphs` (ST8)
+
+`g_lyphs t` splits a text into its glyphs, Unicode's extended grapheme
+clusters (UAX 29), one box per glyph. Characters stay code points; a
+glyph array is an ordinary nested array, so every array function works
+by glyph and `e_nlist` joins the glyphs back (`e_nlist g_lyphs t` is
+`t`). From `eval/glyphs`:
+
+| Text | Code points (`t_ally t`) | Glyphs (`t_ally g_lyphs t`) |
+| ---- | ------------------------ | --------------------------- |
+| hello | 5 | 5 |
+| cafe with precomposed `U+00E9` | 4 | 4 |
+| cafe with `e U+0301` | 5 | 4 |
+| three ideographs | 3 | 3 |
+| thumbs up with a skin tone | 2 | 1 |
+| family (two zero-width joiners) | 5 | 1 |
+| flag | 2 | 1 |
+| Hindi namaste | 6 | 3 |
+| Korean han as three jamo | 3 | 1 |
+
+`e_nlist r_ev g_lyphs t` reverses by glyph, keeping each accent on its
+letter; `e_nlist 4 t_ake g_lyphs t` takes four glyphs. Segmentation
+follows the Unicode version of the pinned `unicode-segmentation` crate,
+so glyph counts can change when it is upgraded; code point counts
+never do. Unicode's rules approximate perception: a font without a
+joined emoji shows several pictures where the rules count one, and a
+ligature such as fi is two glyphs.
+
 ## Everything in one table
 
 | Question | Answer |
@@ -235,15 +263,12 @@ above marked "today" describe the pinned behavior.
 `docs/lang-choices.md` section 15 queues these for a decision with the
 user.
 
-1. Glyph-aware operations (split into grapheme clusters; count, take
-   and drop by glyph) need Unicode segmentation tables: a library over
-   a native extension, or the deferred "Unicode text as a library type"
-   (section 13).
-2. Normalization (NFC/NFD), to compare or search text written two ways.
-3. Display width in `d_isplay` and character matrices.
-4. Reading a file's bytes as an Int vector of 0 to 255 (numbers, not a
+1. Normalization (NFC/NFD), to compare or search text written two
+   ways; planned first for string literals.
+2. Display width in `d_isplay` and character matrices; planned.
+3. Reading a file's bytes as an Int vector of 0 to 255 (numbers, not a
    byte type), so decoders could also be written in X_eTaL.
-5. A compact representation for character arrays (one, two or four
+4. A compact representation for character arrays (one, two or four
    bytes per item, chosen by the widest code point, as Python does): an
    implementation change only, invisible to programs, that would cut
    the memory of ASCII text by up to 32 times.
