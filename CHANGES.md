@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 15:24 `chore` Step 239 (uchar-any-code-point) closed.
+- 15:24 `feat` `[]U_CHAR` takes any Unicode scalar value (step 239, QD7 as amended, D221; ask X16 landed): 0 to 1114111 without the surrogates, so it reads `[]U_CS` backward for every character and Latin-1 bytes decode by it alone; a negative code, a surrogate or a code past U+10FFFF is `error[domain]`. Spec: uchar-any-code-point, reject-uchar-surrogate, reject-uchar-beyond-unicode (reject-uchar-beyond-ascii removed, reject-u-char-range now a negative code); the crate test checks the new boundaries. Reference entry, the strings page and the ledger updated.
 - 15:21 `docs` docs/chronology.md is ASCII again (arrows, dashes and curly quotes written as ->, --, - and "), so it passes sw-markdown-checker; it had failed since step 203.
 - 15:21 `docs` The asks ledger catches up: three breaking-change notices that were never listed (`Value::Range` for Rust code matching on Value, step 202; MC31's `## uses: parsed` for a macro reading a notation, step 110; `xetal expand` reflowing long lines, step 107), each found by a sibling moving its pin; X_eTaL-video (V1-V3) and X_eTaL-FBP (FBP1-FBP3) join the ledger and `asks.py`'s repositories; X_eTaL-libraries' X19-X22 added (all landed); X15 marked landed (a macro's rejection is located at file:line:col); GPU14 (gpu's G14) landed. FBP1 (records and sums) is declined by D213.
 - 15:18 `fix` `xetal render --raw` reads back the quad (U+2395) that `xetal render` draws for the system namespace: `[]N_GET` drawn and read back gave `error[not-decorated]`; it is `[]N_GET` again (a value quad too, `[]A`). Test: the_quad_reads_back_as_the_system_namespace.

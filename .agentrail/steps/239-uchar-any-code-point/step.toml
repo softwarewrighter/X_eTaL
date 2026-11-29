@@ -1,8 +1,9 @@
 number = 239
 slug = "uchar-any-code-point"
-status = "pending"
+status = "completed"
 description = "Implement QD7 as amended (D221, ask X16) test-first: []U_CHAR takes any Unico..."
 role = "production"
 context_files = []
 created_at = "2026-11-29T22:05:54"
-commits = []
+completed_at = "2026-11-29T23:24:18"
+commits = ["0d15cbe7705d0de7897d0fb08b60cd8707ad2506"]

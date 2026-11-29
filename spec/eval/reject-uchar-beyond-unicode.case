@@ -1,0 +1,9 @@
+# Codes stop at 1114111 (U+10FFFF), the last Unicode scalar value.
+== SOURCE
+[]U_CHAR 1114112
+== ERROR
+error[domain]: []U_CHAR takes Unicode scalar values (0 to 1114111, no surrogates), got 1114112
+ --> -e:1:1
+  |
+1 | []U_CHAR 1114112
+  | ^^^^^^^^^^^^^^^^

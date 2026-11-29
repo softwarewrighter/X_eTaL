@@ -885,10 +885,10 @@ here = "landed with Saga 27's located errors: a macro's []R_EJECT is reported at
 id = "X16"
 repo = "X_eTaL-libraries"
 ask = "`[]U_CHAR` beyond ASCII: it takes codes 0 to 127"
-state = "planned"
-here = "decided 2026-11-29 (D221, QD7 amended): []U_CHAR takes any Unicode scalar value; step uchar-any-code-point implements it"
-repro = "[]U_CHAR 200"
-works = ""
+state = "landed"
+here = "step 239 (uchar-any-code-point, D221, QD7 amended), 2026-11-29: []U_CHAR takes any Unicode scalar value; Strings' case functions can grow past ASCII (its own step)"
+repro = "[]U_CS []U_CHAR 200"
+works = "200"
 
 [[ask]]
 id = "X17"

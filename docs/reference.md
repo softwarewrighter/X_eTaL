@@ -1488,15 +1488,20 @@ characters with `[]U_CHAR`.
 
 `Int -> Char`, one argument.
 
-The character of each code, 0 to 127; another code is an error.
+The character of each code: any Unicode scalar value, 0 to 1114111
+without the surrogates (55296 to 57343); another code is an error. It
+reads `[]U_CS` backward, so codes round-trip, and Latin-1 bytes decode
+by it alone (each byte is the code point of the same number).
 
 ```
       []U_CHAR 72 105
 Hi
       []U_CHAR 1 + []U_CS "HAL"
 IBM
-      []U_CHAR 200
-error[domain]: []U_CHAR takes codes 0 to 127, got 200
+      []U_CS []U_CHAR 233 128512
+233 128512
+      []U_CHAR 55296
+error[domain]: []U_CHAR takes Unicode scalar values (0 to 1114111, no surrogates), got 55296
 ```
 
 ### `[]TS`

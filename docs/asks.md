@@ -16,7 +16,7 @@ build already does what the ask wants.
 | X_eTaL-demos | 13 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 15 | 3 | 3 | 1 | 1 |
-| X_eTaL-libraries | 16 | 2 | 1 | 3 | 0 |
+| X_eTaL-libraries | 17 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 4 | 1 | 2 | 0 | 1 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
@@ -24,7 +24,7 @@ build already does what the ask wants.
 | X_eTaL-fpga | 0 | 0 | 4 | 1 | 5 |
 | X_eTaL-data-structures | 1 | 0 | 1 | 1 | 0 |
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 0 |
-| All | 65 | 10 | 24 | 10 | 15 |
+| All | 66 | 10 | 23 | 10 | 15 |
 
 ## Notice: a_ssert< stops; c_heck< reports and goes on (MC34)
 
@@ -315,7 +315,7 @@ late, 2026-11-29.
 | X13 | a macro reporting its own compile error at the call, with its own message | landed | `[]R_EJECT` (MC20, D76) and the system macro `e_rror<` | passes |
 | X14 | a `.xtlm` calling its own library's functions, or naming the importer's alias in its expansion | landed | MC23: a `.xtlm` imports its own `.xtl` by path; MC33 (step 171, 2026-11-19): its expansion names that library as `m:`, rewritten to the importer's alias | golden `macro-alias` |
 | X15 | an error a macro reports with `[]R_EJECT` is located by byte range only | landed | landed with Saga 27's located errors: a macro's []R_EJECT is reported at the call's file, line and column (checked 2026-11-29 at ab2933c8: Dates' `@ d:d_ate< "2026-02-30"` is `error[bad-date]` at `bad.xtl:3:12`) | - |
-| X16 | `[]U_CHAR` beyond ASCII: it takes codes 0 to 127 | planned | decided 2026-11-29 (D221, QD7 amended): []U_CHAR takes any Unicode scalar value; step uchar-any-code-point implements it | fails |
+| X16 | `[]U_CHAR` beyond ASCII: it takes codes 0 to 127 | landed | step 239 (uchar-any-code-point, D221, QD7 amended), 2026-11-29: []U_CHAR takes any Unicode scalar value; Strings' case functions can grow past ASCII (its own step) | passes |
 | X17 | a comparison's result has an open numeric type, so an export built on one infers a type the caller must fix | landed | 2026-11-19 (T10, step 197): a top-level function's result variable that is both a number and a condition, and appears in no argument, is settled to Int when the function is generalized, so `a_nd` is `Int -> Int -> Int`; a condition alone stays open (T1) | passes |
 | X18 | a library that does not lex or parse is reported as exporting nothing (`library-exports-nothing`), hiding the real error | landed | step 089 (D130): the renamer reports a lexing error in the library's own file; parse errors already did | golden `names-library-does-not-lex` |
 | X19 | macro hygiene renamed a binder a macro wrote but not its reference (text copied from a call was guessed by runs of bytes) | landed | D151 (vendored by X_eTaL-libraries at 76c4833): hygiene by choice; the renaming that guessed is gone, and []G_ENSYM gives a macro names of its own | - |

@@ -44,10 +44,18 @@ fn codes_and_characters_go_both_ways() {
     assert_eq!(run("[]U_CHAR", &[codes]).unwrap(), "Hi");
 }
 
+/// QD7 as amended (D221): any Unicode scalar value is a character; a
+/// negative code, a surrogate and a code past U+10FFFF are not.
 #[test]
-fn a_code_outside_ascii_is_a_domain_error() {
-    assert_eq!(run("[]U_CHAR", &[Value::Int(200)]).unwrap_err(), "domain");
-    assert_eq!(run("[]U_CHAR", &[Value::Int(-1)]).unwrap_err(), "domain");
+fn a_code_that_is_no_scalar_value_is_a_domain_error() {
+    assert!(run("[]U_CHAR", &[Value::Int(200)]).is_ok());
+    for code in [-1, 0xD800, 0xDFFF, 0x11_0000] {
+        assert_eq!(
+            run("[]U_CHAR", &[Value::Int(code)]).unwrap_err(),
+            "domain",
+            "{code}"
+        );
+    }
 }
 
 #[test]

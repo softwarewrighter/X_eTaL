@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 142 | 0 | 0 |
 | Language decisions | 197 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 551 | 0 | 0 |
+| Spec cases | 553 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -107,8 +107,8 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]IO` | `Int` | works | 1 | 1 |
 | `[]TS` | `Int` | works | 1 | 2 |
 | `[]D_L` | `Num a => a -> Float` | works | 2 | 2 |
-| `[]U_CS` | `Char -> Int` | works | 3 | 2 |
-| `[]U_CHAR` | `Int -> Char` | works | 3 | 3 |
+| `[]U_CS` | `Char -> Int` | works | 4 | 2 |
+| `[]U_CHAR` | `Int -> Char` | works | 5 | 4 |
 
 ### QD4: system functions (files, the keyboard) and numbers as text
 
@@ -417,7 +417,7 @@ conventions (naming, layout) work without a spec case citing them.
 | QD4 | Files, the keyboard and numbers as text (decided with the user for TTTML's saved model and its moves): `t (...) | works | 3 |
 | QD6 | A terminal for interactive programs (asked for by X_eTaL-games): screen control is named, typed system (...) | works | 2 |
 | QD5 | Graphics, decided with the user for the classics lane: programs compute what to draw as ordinary arrays, (...) | works | 5 |
-| QD7 | One static type per quad name: `[]U_CS` is `Char -> Int` (the code of each character) and `[]U_CHAR` is (...) | works | 7 |
+| QD7 | One static type per quad name: `[]U_CS` is `Char -> Int` (the code of each character) and `[]U_CHAR` is (...) | works | 8 |
 | QD8 | Numbers drawn on a grid (X_eTaL-games' ask G2): `s []N_GRID m` draws a number vector or matrix as (...) | works | 3 |
 | QD9 | Paths read by `[]T_ABLE` and `[]L_IST` resolve against the folder of the file that names them, as `@ (...) | works | 0 |
 | MC1 | A macro phase runs between the lexer and the parser | works | 0 |
