@@ -16,4 +16,4 @@ mod source;
 #[cfg(feature = "terminal")]
 pub use screen::run;
 pub use screen::screen;
-pub use session::{Flow, Session, Tab};
+pub use session::{Flow, Session, Shown, Tab};

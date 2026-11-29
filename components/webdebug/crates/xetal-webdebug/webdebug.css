@@ -1,0 +1,27 @@
+/* The live demo's debugger page (xetal-webdebug), scoped to
+   .xetal-debugger; the page's --bright, --bg, --line and --dim are
+   used when it sets them. */
+.xetal-debugger { display: flex; flex-direction: column; height: 100vh; outline: none; font-family: "JuliaMono", monospace; }
+.xetal-debugger h2 { font-size: 13px; margin: 4px 0; color: var(--dim, #9aa0aa); font-weight: normal; }
+.xetal-debugger pre { margin: 0; white-space: pre; overflow: auto; }
+.dbg-controls { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line, #333); }
+.dbg-controls .help { margin-left: auto; }
+.dbg-panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 3fr 2fr; gap: 6px; padding: 6px; }
+.dbg-source { overflow: auto; border: 1px solid var(--bright, #ffd21f); padding: 4px; }
+.dbg-side { grid-row: 1 / span 2; grid-column: 2; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.dbg-below { overflow: auto; border: 1px solid var(--line, #333); padding: 4px; }
+.dbg-list { border: 1px solid var(--line, #333); padding: 4px; }
+.dbg-list input { width: 100%; box-sizing: border-box; margin-top: 4px; font-family: inherit; }
+.dbg-line { white-space: pre; }
+.dbg-line.stop { background: #3c3c00; }
+.dbg-margin { color: var(--dim, #6b7280); cursor: pointer; user-select: none; }
+.dbg-line.break .dbg-margin { color: #ff6b6b; }
+.dbg-line.break .dbg-margin::before { content: "\25CF"; }
+.dbg-line.stop .dbg-margin::after { content: "\25B6"; color: var(--bright, #ffd21f); }
+.dbg-tabs { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; }
+.dbg-tab.current { border-color: var(--bright, #ffd21f); color: var(--bright, #ffd21f); }
+.dbg-x { padding: 0 4px; font-size: 11px; }
+.dbg-view { background: #fff; border-radius: 4px; max-width: 100%; }
+.dbg-error { color: #ff6b6b; padding: 8px; }
+.dbg-help { position: fixed; top: 10%; left: 50%; transform: translateX(-50%); background: var(--bg, #16181d); border: 1px solid var(--bright, #ffd21f); padding: 12px 16px; max-width: 640px; z-index: 10; }
+.dbg-help td { padding: 2px 8px; vertical-align: top; }

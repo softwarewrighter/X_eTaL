@@ -20,6 +20,7 @@ xetal-layout.workspace = true
 xetal-runner.workspace = true
 xetal-typing.workspace = true
 xetal-terminal.workspace = true
+xetal-webdebug.workspace = true
 xetal-libs.workspace = true
 xetal-macro.workspace = true
 xetal-store.workspace = true

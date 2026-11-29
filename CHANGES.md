@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 19:18 `chore` Step 182 (debug-web) closed.
+- 19:18 `feat` The live demo's debugger page (step 182, Saga 43): Debug opens `xetal debug`'s session on the page (new component webdebug, crate xetal-webdebug): Continue, Over, In, Out, Back and Reverse as buttons and keys, breakpoints by a click in the margin, the stack, variables, watches (a box), breakpoints, the output, and the array viewer drawn as SVG (grid, slices, cubes, colors by magnitude); an Expanded tab for macro calls; Help. xetal-debugtui's session starts from text with the store as it is (the browser's). The live demo's `app` is back under 50 lines (a Pages hook). A nightly UI check (debug): breakpoint, continue, a variable, a watch, the viewer, step back, leave. docs/debugging.md.
 - 18:20 `fix` Fix forward of the superscript promotion: xetal-core's two Core tests moved on purpose (`(a + b)^0.5` is now the Core of `(f_loat (a + b)) ^ 0.5`, `x^-1` of `(f_loat x) ^ -1.0`), and the power's lowering is a method of its own (sw-checklist's 50 lines).
 - 18:05 `fix` An Int raised to a decimal or negative superscript gives a Float, as D-4 says (D216; the user, from the blog's finding): `x := 4` then `x^0.5` is `2.0` and `x^-1` is `0.25`, where they were `type-mismatch` (only a literal base worked); the base is made a Float in Core (`(f_loat x) ^ 0.5`); `x^2` stays Int, the spaced `x ^ y` and `x + 0.5` are unchanged (T5). Spec cases power-int-base-promotes, power-promote-core, power-promote-core-spelled.
 - 17:12 `plan` Saga 47 (library development in the live demo, steps 229 to 231) moved up to follow step 182 (the user).

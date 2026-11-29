@@ -59,6 +59,9 @@ fn editing() -> Html {
                 <li><b>{ "Terminal" }</b>{ " opens a shell, as at a terminal, on the file in xetal edit (also at #tui): \
                        the editor's keys (Ctrl-S save, Ctrl-R or F5 run, Ctrl-L lint, Ctrl-Q quit to the prompt); at the \
                        $ prompt xetal's commands run (xetal run life.xtl, xetal repl, help, ls); exit returns." }</li>
+                <li><b>{ "Debug" }</b>{ " steps through the file: Continue (F5), Over (F10), In (F11), Out (Shift-F11), \
+                       Back (Shift-F5); a click in the margin sets a breakpoint; the variables, watches (type one) \
+                       and the viewer (a grid, slices or cubes of an array) at each stop; Leave returns." }</li>
                 <li>{ "On a phone the panes stack; Add to Home Screen installs the editor as an app that \
                        works offline. Drag the bars between the panes to resize them (remembered); \
                        double-click a bar to put it back." }</li>

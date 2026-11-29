@@ -16,6 +16,8 @@ pub struct Bar {
     pub zoom: Callback<()>,
     /// Switch to the terminal page (xetal edit as in the terminal), and back.
     pub terminal: Callback<()>,
+    /// Switch to the debugger page on the file, and back.
+    pub debug: Callback<()>,
     pub help: Callback<bool>,
     /// What Open offers, as (group, value, label), and how a value opens.
     pub options: Vec<(&'static str, String, String)>,
@@ -26,7 +28,7 @@ pub struct Bar {
 }
 
 /// The logo, Open (demos, libraries, your files), the file's name,
-/// Save, Save as, Clear, Run, Zoom and Help.
+/// Save, Save as, Clear, Run, Zoom, Terminal, Debug and Help.
 pub fn toolbar(bar: Bar) -> Html {
     let (load, open) = (bar.load.clone(), bar.open);
     let pick = Callback::from(move |value: String| {
@@ -48,6 +50,7 @@ pub fn toolbar(bar: Bar) -> Html {
                 { if bar.zoomed { "Unzoom" } else { "Zoom" } }
             </button>
             <button onclick={bar.terminal.reform(|_| ())} title="The same file in xetal edit, the terminal editor, drawn in the page">{ "Terminal" }</button>
+            <button onclick={bar.debug.reform(|_| ())} title="Step through the program: breakpoints, variables, watches, stepping back">{ "Debug" }</button>
             <button class="help" onclick={bar.help.reform(|_| true)} title="How it works">{ "Help" }</button>
         </nav>
     }

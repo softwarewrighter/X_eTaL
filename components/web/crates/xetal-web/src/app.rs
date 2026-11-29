@@ -6,7 +6,7 @@ use xetal_runner::{Mode, Runs, use_runs};
 use yew::prelude::*;
 
 use crate::demos::{saving, use_follow};
-use crate::keys::{keys, wants_terminal};
+use crate::keys::keys;
 use crate::{DEMOS, choices, demos, open, panes, storage};
 use xetal_chrome as chrome;
 
@@ -34,39 +34,30 @@ pub fn app() -> Html {
     let name = use_state(|| DEMOS[0].name.to_string());
     let (files, current) = (use_state(storage::saved), use_state(|| Pane::Source));
     let (zoom, help) = (use_state(|| false), use_state(|| false));
-    let (tui, leave, opened) = (
-        use_state(wants_terminal),
-        use_state(|| 0u32),
-        use_state(|| (0u32, String::new())),
-    );
+    let pages = crate::keys::use_pages();
     let (runs, lint) = (use_runs(), use_state(|| None::<Report>));
     let running = runs.output.running;
     let split = use_split();
     let (drawn, printed, area) = (use_node_ref(), use_node_ref(), use_node_ref());
     use_follow(&runs.output.run, printed.clone());
     let buttons = run_buttons(&text, &files, &runs, &lint);
-    let (z, h) = (zoom.clone(), help.clone());
-    let toggle = Callback::from(move |_: ()| z.set(!*z));
-    let show_help = Callback::from(move |open: bool| h.set(open));
+    let (toggle, show_help, focus) = crate::keys::toggles(&zoom, &help, &current);
     let page_keys = keys(buttons.run.clone(), toggle.clone(), show_help.clone());
-    let c = current.clone();
-    let focus = Callback::from(move |p: Pane| c.set(p));
     let in_source = *current == Pane::Source;
     let terminal = (&runs, in_source, focus.reform(|_| Pane::Output));
     let (typing, on_key) = xetal_typing::use_terminal(terminal, page_keys, printed.clone());
     let (edit, load) = editing(&text, &name, (&runs.clear, &lint), running);
     let save = saving(text.clone(), name.clone(), files.clone());
     let suggest = xetal_suggest::use_suggest((*files).clone(), area.clone(), edit.clone());
-    if *tui {
-        return terminal_view(
-            (&text, &name, &files),
-            (&tui, &leave, &opened),
-            (show_help, *help),
-        );
+    if *pages.debugging {
+        return xetal_webdebug::page_on(&name, &text, &pages.debugging);
+    }
+    if *pages.tui {
+        return terminal_view((&text, &name, &files), &pages, (show_help, *help));
     }
     let bar = bar(
         (load, save, buttons),
-        (toggle, show_help.clone(), &tui),
+        (toggle, show_help.clone(), &pages),
         (&files, &name, *zoom),
     );
     html! {
@@ -190,13 +181,10 @@ fn terminal_view(
         &UseStateHandle<String>,
         &UseStateHandle<Vec<String>>,
     ),
-    (tui, leave, opened): (
-        &UseStateHandle<bool>,
-        &UseStateHandle<u32>,
-        &UseStateHandle<(u32, String)>,
-    ),
+    pages: &crate::keys::Pages,
     (help, shown): (Callback<bool>, bool),
 ) -> Html {
+    let (tui, leave, opened) = (&pages.tui, &pages.leave, &pages.opened);
     let (t, n, f, tu) = (text.clone(), name.clone(), files.clone(), tui.clone());
     let on_exit = Callback::from(move |(file, edited): (String, String)| {
         n.set(file);
@@ -235,16 +223,17 @@ fn bar(
         Callback<bool>,
         chrome::RunButtons,
     ),
-    (zoom, help, tui): (Callback<()>, Callback<bool>, &UseStateHandle<bool>),
+    (zoom, help, pages): (Callback<()>, Callback<bool>, &crate::keys::Pages),
     (files, name, zoomed): (&UseStateHandle<Vec<String>>, &UseStateHandle<String>, bool),
 ) -> chrome::Bar {
-    let t = tui.clone();
+    let (t, d) = (pages.tui.clone(), pages.debugging.clone());
     chrome::Bar {
         load,
         save,
         runs,
         zoom,
         terminal: Callback::from(move |_: ()| t.set(true)),
+        debug: Callback::from(move |_: ()| d.set(true)),
         help,
         options: choices(files),
         open,

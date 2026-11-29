@@ -57,6 +57,19 @@ letter for itself), which the goldens use:
 xetal debug reg/fixtures/debug/double.xtl --screen --size 100x20 --keys 'nn<F11><F11>'
 ```
 
+## In the live demo
+
+The live demo's **Debug** button opens the same debugger on the file
+being edited, in the page: the buttons Continue (F5), Over (F10), In
+(F11), Out (Shift-F11), Back (Shift-F5) and Reverse; a click in the
+source's margin sets or clears a breakpoint; the stack, the variables,
+the watches (type an expression in the box, Enter) and the breakpoints
+beside the source; the program's output below, and the viewer, which
+draws the last watch (or the first array among the variables) as a
+grid, slices or a block of cubes, colored by magnitude if asked. A
+file with macro calls has an Expanded tab. Leave returns to the
+editor.
+
 ## VS Code
 
 The extension is in `editors/vscode`:

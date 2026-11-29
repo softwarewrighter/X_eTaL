@@ -1,0 +1,18 @@
+[package]
+name = "xetal-webdebug"
+description = "The live demo's debugger page: xetal debug's session on the page, with buttons and keys, breakpoints in the margin, watches, and the array viewer drawn as SVG"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-debugtui.workspace = true
+xetal-debug.workspace = true
+xetal-keys.workspace = true
+xetal-arrayview.workspace = true
+yew.workspace = true
+js-sys.workspace = true
+wasm-bindgen.workspace = true
+web-sys.workspace = true

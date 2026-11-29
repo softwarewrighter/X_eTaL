@@ -10,7 +10,7 @@ use crate::{Session, Tab};
 impl Session {
     /// The tab's text: as written (also the decorated tab's source), or
     /// the expansion.
-    pub(crate) fn text(&self) -> String {
+    pub fn text(&self) -> String {
         match self.tab {
             Tab::Expanded => self
                 .dbg

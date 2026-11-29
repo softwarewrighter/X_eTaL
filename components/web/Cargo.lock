@@ -2834,6 +2834,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-arrayview"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-assemble"
 version = "0.1.0"
 dependencies = [
@@ -2992,6 +2996,37 @@ dependencies = [
  "xetal-ir",
  "xetal-lex",
  "xetal-syntax",
+]
+
+[[package]]
+name = "xetal-debug"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-arrayview",
+ "xetal-base",
+ "xetal-core",
+ "xetal-inspect",
+ "xetal-sources",
+ "xetal-step",
+ "xetal-store",
+ "xetal-travel",
+ "xetal-value",
+ "xetal-watch",
+]
+
+[[package]]
+name = "xetal-debugtui"
+version = "0.1.0"
+dependencies = [
+ "ratatui",
+ "xetal-arrayview",
+ "xetal-debug",
+ "xetal-keys",
+ "xetal-panes",
+ "xetal-program",
+ "xetal-store",
+ "xetal-types",
 ]
 
 [[package]]
@@ -3216,6 +3251,15 @@ dependencies = [
  "xetal-map",
  "xetal-value",
  "xetal-window",
+]
+
+[[package]]
+name = "xetal-inspect"
+version = "0.1.0"
+dependencies = [
+ "xetal-array",
+ "xetal-arrayview",
+ "xetal-value",
 ]
 
 [[package]]
@@ -3799,6 +3843,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-travel"
+version = "0.1.0"
+dependencies = [
+ "xetal-step",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-tty"
 version = "0.1.0"
 
@@ -3865,6 +3917,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-watch"
+version = "0.1.0"
+dependencies = [
+ "xetal-core",
+ "xetal-lex",
+ "xetal-program",
+ "xetal-types",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-web"
 version = "0.1.0"
 dependencies = [
@@ -3886,6 +3949,7 @@ dependencies = [
  "xetal-terminal",
  "xetal-typing",
  "xetal-webclock",
+ "xetal-webdebug",
  "xetal-webtui",
  "yew",
 ]
@@ -3896,6 +3960,20 @@ version = "0.1.0"
 dependencies = [
  "js-sys",
  "xetal-clock",
+]
+
+[[package]]
+name = "xetal-webdebug"
+version = "0.1.0"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
+ "web-sys",
+ "xetal-arrayview",
+ "xetal-debug",
+ "xetal-debugtui",
+ "xetal-keys",
+ "yew",
 ]
 
 [[package]]

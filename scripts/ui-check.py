@@ -236,6 +236,35 @@ class Run:
         self.page.wait_for_selector(SOURCE)
         self.expect("terminal: exit brings the file back", self.page.input_value(SOURCE), ["1 + 2"])
 
+    def check_debug(self):
+        """The Debug button opens the debugger page on the file: a click
+        in the margin sets a breakpoint, F5 runs to it, a variable reads
+        its value, a watch is typed, the viewer draws an array, Shift-F5
+        steps back, and Leave returns to the editor with the file."""
+        self.type_source("a := 1 + 2\nm := 2 3 r_eshape r_ange 6\nb := a * 2\na + b")
+        self.page.click("button:text-is('Debug')")
+        self.page.wait_for_selector(".xetal-debugger")
+        self.page.click(".dbg-line:nth-child(3) .dbg-margin")
+        self.page.focus(".xetal-debugger")
+        self.page.keyboard.press("F5")
+        time.sleep(0.3)
+        self.expect("debug: F5 stops at the breakpoint", self.page.inner_text(".dbg-source h2"), ["breakpoint at line 3"])
+        self.expect("debug: the variables", self.page.inner_text(".dbg-side"), ["a = 3", "m = Int 2 3"])
+        self.page.fill(".dbg-list input", "a * 10")
+        self.page.press(".dbg-list input", "Enter")
+        time.sleep(0.2)
+        self.expect("debug: a watch", self.page.inner_text(".dbg-side"), ["a * 10 = 30"])
+        self.page.click(".dbg-viewer button:text-is('Grid')")
+        self.page.wait_for_selector("img.dbg-view")
+        self.ok("debug: the viewer draws the array")
+        self.page.focus(".xetal-debugger")
+        self.page.keyboard.press("Shift+F5")
+        time.sleep(0.3)
+        self.expect("debug: Shift-F5 steps back", self.page.inner_text(".dbg-source h2"), ["line 2"])
+        self.page.click("button:text-is('Leave')")
+        self.page.wait_for_selector(SOURCE)
+        self.expect("debug: Leave brings the file back", self.page.input_value(SOURCE), ["b := a * 2"])
+
     def same_screen(self, what, golden):
         """The page's terminal rows against a golden's screen, line by
         line, trailing blanks ignored."""

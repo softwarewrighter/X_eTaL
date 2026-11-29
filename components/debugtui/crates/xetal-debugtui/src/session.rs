@@ -29,43 +29,54 @@ pub enum Flow {
 
 /// What the panes show at the stop.
 #[derive(Debug, Clone, Default)]
-pub(crate) struct Shown {
-    pub(crate) frames: Vec<String>,
-    pub(crate) vars: Vec<String>,
-    pub(crate) watches: Vec<String>,
-    pub(crate) viewer: Option<String>,
+pub struct Shown {
+    pub frames: Vec<String>,
+    pub vars: Vec<String>,
+    pub watches: Vec<String>,
+    pub viewer: Option<String>,
+    /// The value the viewer draws (the last watch's, or the first array
+    /// among the variables), by its id at this stop.
+    pub target: Option<usize>,
 }
 
 /// A program being debugged in the terminal.
 pub struct Session {
-    pub(crate) dbg: Debugger<'static, 'static>,
-    pub(crate) out: Rc<RefCell<Vec<u8>>>,
-    pub(crate) file: String,
-    pub(crate) written: String,
-    pub(crate) stop: Stop,
-    pub(crate) tab: Tab,
+    pub dbg: Debugger<'static, 'static>,
+    pub out: Rc<RefCell<Vec<u8>>>,
+    pub file: String,
+    pub written: String,
+    pub stop: Stop,
+    pub tab: Tab,
     /// The line the cursor is on (from 1), in the tab's text.
-    pub(crate) cursor: usize,
-    pub(crate) breakpoints: BTreeMap<String, BTreeSet<usize>>,
-    pub(crate) watches: Vec<String>,
+    pub cursor: usize,
+    pub breakpoints: BTreeMap<String, BTreeSet<usize>>,
+    pub watches: Vec<String>,
     /// A watch being typed.
-    pub(crate) prompt: Option<String>,
+    pub prompt: Option<String>,
     /// The viewer's kind, when it is open (in place of the output).
-    pub(crate) viewer: Option<xetal_arrayview::Kind>,
-    pub(crate) shown: Shown,
+    pub viewer: Option<xetal_arrayview::Kind>,
+    pub shown: Shown,
 }
 
 impl Session {
     /// The program in `file` loaded, checked and stopped before its first
-    /// statement; `r_oll!` draws from `seed`, `[]R_EAD` reads `input`.
-    /// One session a process: the program lives as long as it (leaked).
+    /// statement; `r_oll!` draws from `seed`, `[]R_EAD` reads `input`
+    /// (the disk is the store). One session a process: the program lives
+    /// as long as it (leaked).
     pub fn open(file: &str, seed: u64, input: Vec<String>) -> Result<Session, String> {
         let written =
             std::fs::read_to_string(file).map_err(|e| format!("cannot read {file}: {e}"))?;
-        let mut loaded = xetal_program::load(file, &written).map_err(|d| d.to_string())?;
+        xetal_store::install(Arc::new(Typed(Mutex::new(input.into()))));
+        Session::start(file, &written, seed)
+    }
+
+    /// The program `written`, named `file`, loaded with the store as it
+    /// is (the browser's, in the live demo), checked and stopped before
+    /// its first statement.
+    pub fn start(file: &str, written: &str, seed: u64) -> Result<Session, String> {
+        let mut loaded = xetal_program::load(file, written).map_err(|d| d.to_string())?;
         xetal_types::check_program(&mut loaded.program).map_err(|d| d.to_string())?;
         let loaded = Box::leak(Box::new(loaded));
-        xetal_store::install(Arc::new(Typed(Mutex::new(input.into()))));
         let out = Rc::new(RefCell::new(Vec::new()));
         let sink: &'static mut dyn Write = Box::leak(Box::new(Kept(out.clone())));
         let mut dbg = Debugger::new(&loaded.program, &loaded.sources, sink, seed);
@@ -74,7 +85,7 @@ impl Session {
             dbg,
             out,
             file: file.to_string(),
-            written,
+            written: written.to_string(),
             stop,
             tab: Tab::Written,
             cursor: 1,
@@ -89,7 +100,7 @@ impl Session {
     }
 
     /// The panes read again at a new stop; the cursor follows the stop.
-    pub(crate) fn stopped(&mut self) {
+    pub fn stopped(&mut self) {
         if let Some(line) = self.stop_line() {
             self.cursor = line;
         }
@@ -129,6 +140,7 @@ impl Session {
             }
         }
         self.shown.watches = shown;
+        self.shown.target = target;
         self.shown.viewer = self.viewer.map(|kind| {
             let view = xetal_arrayview::View {
                 kind,
@@ -141,7 +153,7 @@ impl Session {
 
     /// The stop's line in the tab shown: in the expansion when it shows
     /// it and the stop is inside a macro call.
-    pub(crate) fn stop_line(&self) -> Option<usize> {
+    pub fn stop_line(&self) -> Option<usize> {
         let p = self.stop.place.as_ref()?;
         match (self.tab, p.expanded) {
             (Tab::Expanded, Some((line, _))) => Some(line),
@@ -150,7 +162,7 @@ impl Session {
     }
 
     /// Why and where it stopped, in words.
-    pub(crate) fn why(&self) -> String {
+    pub fn why(&self) -> String {
         let at = self
             .stop
             .place

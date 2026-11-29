@@ -1,0 +1,22 @@
+# X_eTaL component `webdebug`: one Cargo workspace (see docs/architecture.md).
+
+[workspace]
+resolver = "3"
+members = ["crates/xetal-webdebug"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Michael A Wright"]
+repository = "https://github.com/softwarewrighter/X_eTaL"
+
+[workspace.dependencies]
+xetal-debugtui = { path = "../debugtui/crates/xetal-debugtui", default-features = false }
+xetal-debug = { path = "../debug/crates/xetal-debug" }
+xetal-keys = { path = "../tui/crates/xetal-keys", default-features = false }
+xetal-arrayview = { path = "../view/crates/xetal-arrayview" }
+yew = { version = "0.21", features = ["csr"] }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["Element", "HtmlInputElement", "KeyboardEvent", "EventTarget"] }

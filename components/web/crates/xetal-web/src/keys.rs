@@ -46,3 +46,36 @@ pub(crate) fn wants_terminal() -> bool {
         .and_then(|w| w.location().hash().ok())
         .is_some_and(|h| h == "#tui")
 }
+
+/// Zoom's toggle, Help's opener, and the pane taking the focus.
+pub(crate) fn toggles(
+    zoom: &UseStateHandle<bool>,
+    help: &UseStateHandle<bool>,
+    current: &UseStateHandle<crate::app::Pane>,
+) -> (Callback<()>, Callback<bool>, Callback<crate::app::Pane>) {
+    let (z, h, c) = (zoom.clone(), help.clone(), current.clone());
+    (
+        Callback::from(move |_: ()| z.set(!*z)),
+        Callback::from(move |open: bool| h.set(open)),
+        Callback::from(move |p| c.set(p)),
+    )
+}
+
+/// The page shown in place of the editor: the terminal page (and how
+/// it is left and what it opened), or the debugger page.
+pub(crate) struct Pages {
+    pub(crate) tui: UseStateHandle<bool>,
+    pub(crate) leave: UseStateHandle<u32>,
+    pub(crate) opened: UseStateHandle<(u32, String)>,
+    pub(crate) debugging: UseStateHandle<bool>,
+}
+
+#[hook]
+pub(crate) fn use_pages() -> Pages {
+    Pages {
+        tui: use_state(wants_terminal),
+        leave: use_state(|| 0u32),
+        opened: use_state(|| (0u32, String::new())),
+        debugging: use_state(|| false),
+    }
+}
