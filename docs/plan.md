@@ -877,7 +877,7 @@ saved and opened together (a pair: the library and its trial
 program), and the standard and collection libraries open in it as
 starting points (copied, never edited in place).
 
-Steps (at the end of the queue):
+Steps (next after step 182, the debugger page; moved up by the user, 2026-11-28):
 
 1. libdev-layout: the view (a toolbar mode beside Terminal), its five
    panes and two resizable splits (xetal-layout), the library's name
