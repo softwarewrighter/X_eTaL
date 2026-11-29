@@ -838,7 +838,7 @@ id = "X16"
 repo = "X_eTaL-libraries"
 ask = "`[]U_CHAR` beyond ASCII: it takes codes 0 to 127"
 state = "planned"
-here = "deferred: Unicode text (lang-choices section 15, plan.md Deferred), each deferred item a saga when scheduled"
+here = "decided 2026-11-29 (D221, QD7 amended): []U_CHAR takes any Unicode scalar value; step uchar-any-code-point implements it"
 repro = "[]U_CHAR 200"
 works = ""
 

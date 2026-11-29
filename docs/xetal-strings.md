@@ -154,8 +154,8 @@ when each glyph is one code point:
 | Are two spellings of the same glyph equal? | no: no normalization, so precomposed `U+00E9` and `e U+0301` differ (`m_atch` gives 0) |
 | How are characters ordered? | by code point (`s_ort`, `<`), not by a locale's collation |
 | `[]U_CS` | the code point of each character, any value (a grinning face is 128512) |
-| `[]U_CHAR` | codes 0 to 127 only (QD7); larger is `error[domain]` (ask X16) |
-| Files | `[]N_GET` decodes UTF-8 (invalid UTF-8 is `error[io]`), `[]N_PUT` encodes it |
+| `[]U_CHAR` | today codes 0 to 127 (larger is `error[domain]`); decided: any code point (QD7 amended, ask X16) |
+| Files | today UTF-8 only (`[]N_GET` refuses invalid UTF-8 with `error[io]`); decided: UTF-8 by default, an encoding may be named (ST7) |
 | Upper and lower case | X_eTaL-libraries' Strings, ASCII letters only (built on `[]U_CHAR`) |
 | Width on screen | one column per character to `d_isplay`: wide (CJK, emoji) and zero-width (combining marks, joiners) characters misalign a character matrix |
 
@@ -190,26 +190,60 @@ Plain, raw and code strings (`"..."`, `r"..."`, `c"..."`) give the
 same Char vector (ST4, ST5): `t_ally "a\\b"` and `t_ally r"a\b"` are
 both 3, and `c"1 + 2" m_atch "1 + 2"` is 1.
 
-## Open questions
+## Decided: one text model, encodings at the edges (D221)
 
-None of these is decided; `docs/lang-choices.md` section 15 queues
-them for a decision with the user.
+Decided with the user on 2026-11-29 (`docs/lang-choices.md` ST6, ST7,
+and QD7 as amended). The implementation is two X_eTaL steps,
+uchar-any-code-point and file-encodings; until they land, the rows
+above marked "today" describe the pinned behavior.
+
+- **One model, no bytes** (ST6). Text in the language is only ever an
+  array of characters. There is no byte type and no encoded string
+  type, so no X_eTaL value is a byte offset into encoded text, and
+  Rust's indexing problems cannot arise. Encodings exist only where
+  text enters or leaves a program.
+- **Binary files are decoded at the edge**, as X_eTaL-extensions
+  already does: its audio extension decodes Ogg Vorbis, MP3 and WAV in
+  Rust and hands X_eTaL samples as Floats, its image extension hands
+  pixels as Floats, its digest extension hands a hash. None hands
+  X_eTaL bytes. A text decoder is the same: bytes in Rust, characters
+  in X_eTaL.
+- **Text files** (ST7): UTF-8 by default for reading and writing.
+  Reading and writing may name an encoding: UTF-8 and Latin-1 first
+  (Latin-1 is each byte as the code point of the same number), UTF-16
+  when needed. Writing a character the encoding cannot hold is an
+  error, never a substitution. Reading strips a UTF-8 byte-order mark.
+  Line endings are kept (`\r\n` stays two characters); a newline option
+  is added only if a need appears. The spelling of the encoding
+  argument is decided when it is implemented (a quad name has one
+  static type, QD7).
+- **Other encodings** (Windows-1252, Shift JIS, legacy code pages)
+  and heavy ones belong to a text extension, as audio and image formats
+  do.
+- **`[]U_CHAR`** takes any Unicode scalar value (QD7 amended, ask
+  X16). Its 0 to 127 limit rested on "source is ASCII", which I1 lifted
+  for strings; it also blocked a Latin-1 decoder written in X_eTaL
+  (`[]U_CHAR` of the byte values).
+- **Faster text** for an application that only needs ASCII or Latin-1
+  is better served by a compact in-memory form (below) than by a new
+  type or an 8-bit string library: a library or extension can keep
+  bytes internally, but whatever it returns to X_eTaL is a character
+  array again.
+
+## Still open
+
+`docs/lang-choices.md` section 15 queues these for a decision with the
+user.
 
 1. Glyph-aware operations (split into grapheme clusters; count, take
    and drop by glyph) need Unicode segmentation tables: a library over
    a native extension, or the deferred "Unicode text as a library type"
    (section 13).
 2. Normalization (NFC/NFD), to compare or search text written two ways.
-3. `[]U_CHAR` beyond 127 (ask X16): QD7 limits it "since source is
-   ASCII", but I1 has since let strings hold any Unicode, and `[]U_CS`
-   already returns any code point.
-4. Display width in `d_isplay` and character matrices.
-5. Bytes: reading or writing data that is not UTF-8. Short of bytes in the
-   language: an encoding argument on `[]N_GET` and `[]N_PUT` (Dyalog's
-   quad NGET takes one), with Latin-1 the cheapest to add (each byte is
-   the code point of the same number), and what to do with a byte-order
-   mark and `\r\n`.
-6. A compact representation for character arrays (for example one,
-   two or four bytes per item, chosen by the widest code point, as
-   Python does): an implementation change only, invisible to programs,
-   that would cut the memory of ASCII text by up to 32 times.
+3. Display width in `d_isplay` and character matrices.
+4. Reading a file's bytes as an Int vector of 0 to 255 (numbers, not a
+   byte type), so decoders could also be written in X_eTaL.
+5. A compact representation for character arrays (one, two or four
+   bytes per item, chosen by the widest code point, as Python does): an
+   implementation change only, invisible to programs, that would cut
+   the memory of ASCII text by up to 32 times.

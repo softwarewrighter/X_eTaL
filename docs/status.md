@@ -19,7 +19,7 @@ conventions (naming, layout) work without a spec case citing them.
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
 | Built-in functions | 141 | 0 | 0 |
-| Language decisions | 194 | 0 | 3 |
+| Language decisions | 196 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
 | Spec cases | 548 | 0 | 0 |
 
@@ -365,7 +365,7 @@ conventions (naming, layout) work without a spec case citing them.
 | TU11 | Every name a pattern binds is a binder for macro hygiene (MC30) and for the shadowing warning (L7) | works | 1 |
 | TU12 | A name followed by `:` and a space inside parentheses (`(w: w0, k: 0)`) means nothing in a tuple and is an (...) | works | 1 |
 | TU13 | X_eTaL's types are what inference gives today and no more: scalars (Int, Float, Bool, Char, and the (...) | works | 0 |
-| I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 3 |
+| I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |
 | I3 | The display may render a multi-character token as one glyph: `:=` as the left arrow, `->` as an arrow, `;` (...) | works | 3 |
 | I4 | The display draws a comment's marker by its kind (S9), one glyph for each `#` so columns are kept: a `##` (...) | works | 1 |
@@ -403,10 +403,12 @@ conventions (naming, layout) work without a spec case citing them.
 | B32 | Fixed format (APL's dyadic format): `wd f_ixed v`, with wd two Ints (width, then decimals), is each number (...) | works | 0 |
 | SC1 | A symbol function applied to one argument is an error (`- 3`, `/ 2`, `2 +`): under currying it would fill (...) | works | 4 |
 | ST1 | A string is written `"..."` | works | 2 |
-| ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 3 |
+| ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 2 |
 | ST3 | A string is a 1-D array of characters: `"abc"` is a 3-element Char vector and every array function applies (...) | works | 2 |
 | ST4 | Raw strings, Rust's rules: `r"..."` holds its text verbatim (no escapes; a backslash is a backslash) and (...) | works | 3 |
 | ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token | works | 5 |
+| ST6 | Text has one model in the language: an array of characters, each a Unicode scalar value (ST2) | works | 0 |
+| ST7 | Text files are UTF-8 by default, read and written | works | 0 |
 | QD1 | `[]` written touching a name is the system namespace, APL's quad: `[]A`, `[]D_L 0.5` | works | 2 |
 | QD2 | System values, read-only: `[]A` the alphabet `"ABCDEFGHIJKLMNOPQRSTUVWXYZ"`, `[]D` the digits (...) | works | 2 |
 | QD3 | System functions live in the quad namespace and are named like any function: `[]D_L s` waits s seconds (...) | works | 3 |

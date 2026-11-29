@@ -42,7 +42,7 @@ Each notice's text is in `docs/asks.md`.
 ## Waiting here
 
 - X15 (planned): an error a macro reports with `[]R_EJECT` is located by byte range only. Here: Saga 27, readable type errors (step errors-located: every diagnostic with its file, line and column)
-- X16 (planned): `[]U_CHAR` beyond ASCII: it takes codes 0 to 127. Here: deferred: Unicode text (lang-choices section 15, plan.md Deferred), each deferred item a saga when scheduled
+- X16 (planned): `[]U_CHAR` beyond ASCII: it takes codes 0 to 127. Here: decided 2026-11-29 (D221, QD7 amended): []U_CHAR takes any Unicode scalar value; step uchar-any-code-point implements it
 
 ## Declined
 
