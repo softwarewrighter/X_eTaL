@@ -7,3 +7,4 @@ error[empty]: the array is empty: there is no item to use (and no fill)
   |
 1 | f_irst r_ange 0
   | ^^^^^^^^^^^^^^^
+  = help: an empty array of numbers has no fill: it does not record whether they are Int, Float or Bool (t_ake and r_eshape pad text with spaces); join one first, as `x c_at n r_eshape 0`

@@ -1,0 +1,1 @@
+Empty text pads with spaces under t_ake and r_eshape (B10 amended, D219); numbers keep error[empty] with a help line; spec empty-fill-text, reject-empty-take-number. Lane pr/empty-fill.

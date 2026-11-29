@@ -47,6 +47,9 @@ impl From<ArrayError> for Diagnostic {
             ArrayError::Empty => Diagnostic::new(
                 "empty",
                 "the array is empty: there is no item to use (and no fill)",
+            )
+            .with_help(
+                "an empty array of numbers has no fill: it does not record whether they are Int, Float or Bool (t_ake and r_eshape pad text with spaces); join one first, as `x c_at n r_eshape 0`",
             ),
             ArrayError::Index { index, len } => {
                 Diagnostic::new("index", format!("index {index} is outside 1..{len}"))

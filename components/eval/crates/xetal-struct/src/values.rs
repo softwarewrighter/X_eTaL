@@ -1,6 +1,6 @@
 //! Value helpers for the structural built-ins: integers and fills.
 
-use xetal_array::Array;
+use xetal_array::{Array, Kind};
 use xetal_base::Diagnostic;
 use xetal_value::Value;
 
@@ -19,8 +19,14 @@ pub(crate) fn ints(v: &Value<'_>) -> Result<Array<i64>, Diagnostic> {
 }
 
 /// The fill for padding (B10), taken from the items: 0, 0.0 or a space.
+/// An empty array of characters still has one, a space (its kind, T9);
+/// an empty array of numbers has none, since its kind does not say
+/// whether they are Int, Float or Bool.
 pub(crate) fn fill<'a>(a: &Array<Value<'a>>) -> Option<Value<'a>> {
-    Some(match a.data().first()? {
+    let Some(item) = a.data().first() else {
+        return (a.kind() == Kind::Char).then_some(Value::Char(' '));
+    };
+    Some(match item {
         Value::Int(_) => Value::Int(0),
         Value::Bool(_) => Value::Bool(false),
         Value::Float(_) => Value::Float(0.0),
@@ -91,4 +97,13 @@ pub(crate) fn boxes<'a>(pieces: Vec<Array<Value<'a>>>) -> Value<'a> {
     Value::Array(std::rc::Rc::new(
         Array::vector(items).with_kind(xetal_array::Kind::Box),
     ))
+}
+
+/// `a`, or its fill as the one item to reuse when `a` is empty and has
+/// one (B10: `r_eshape` of an empty text gives spaces).
+pub(crate) fn or_fill<'a>(a: Array<Value<'a>>) -> Array<Value<'a>> {
+    match fill(&a) {
+        Some(f) if a.data().is_empty() => Array::vector(vec![f]).with_kind(a.kind()),
+        _ => a,
+    }
 }

@@ -1,0 +1,1 @@
+B10 amended (the user, 2026-11-29, D219): an empty text pads with spaces under t_ake and r_eshape; numbers stay error[empty] with a help line. Asked by X_eTaL-libraries' Strings (p_adRight of empty text). Done on lane branch pr/empty-fill.

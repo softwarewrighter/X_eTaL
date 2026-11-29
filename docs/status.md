@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 141 | 0 | 0 |
 | Language decisions | 193 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 542 | 0 | 0 |
+| Spec cases | 544 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -177,18 +177,18 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `s_hape` | `a -> Int` | works | 17 | 2 |
-| `t_ally` | `a -> Int` | works | 28 | 4 |
+| `t_ally` | `a -> Int` | works | 29 | 4 |
 | `r_ange` | `Int -> Int` | works | 53 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 7 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 77 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 18 | 5 |
+| `r_eshape` | `Int -> a -> a` | works | 78 | 2 |
+| `t_ake` | `Int -> a -> a` | works | 20 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 4 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
-| `c_at` | `a -> a -> a` | works | 22 | 5 |
+| `c_at` | `a -> a -> a` | works | 23 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
@@ -238,7 +238,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 2 | 2 |
-| `d_isplay` | `a -> Char` | works | 7 | 5 |
+| `d_isplay` | `a -> Char` | works | 8 | 5 |
 | `p_artition` | `Truthy a => a -> b -> Box b` | works | 4 | 4 |
 
 ### B12, B18: encode and decode (radix on the left; decode on any numbers)
@@ -328,7 +328,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 6 |
 | T7 | Array types are rank-erased, as in APL: every value is an array and a type names only the element type | works | 10 |
 | T8 | Comparisons: `=` and `!=` work on two values of any one scalar type (numbers compare exactly across Int (...) | works | 4 |
-| T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 6 |
+| T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 7 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
 | T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 2 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
@@ -377,7 +377,7 @@ conventions (naming, layout) work without a spec case citing them.
 | B7 | Arithmetic, search and effect built-ins: `n_eg`, `a_bs`, `f_loor`, `c_eiling`, `m_ax` / `m_in` (dyadic; (...) | works | 5 |
 | B8 | `f_loat` converts a number to Float (T5): `f_loat 3` is `3.0` | works | 0 |
 | B9 | Identity and the tacks (APL's sideways T symbols) are three built-ins, because dyadic use is currying and (...) | works | 6 |
-| B10 | Structural details, decided with the user in the arrays saga: the count, shape or indices go on the left (...) | works | 6 |
+| B10 | Structural details, decided with the user in the arrays saga: the count, shape or indices go on the left (...) | works | 8 |
 | B11 | `r_eplicate` is APL's replicate (`/` with counts): counts on the left (B10), one per major cell of the (...) | works | 2 |
 | B12 | `e_ncode` and `d_ecode` are APL's encode and decode (the up and down tacks), radix on the left: `2 2 2 (...) | works | 1 |
 | B13 | Trigonometry, decided with the user for turtle graphics: `s_in`, `c_os` and `a_tan` in radians, each `Num (...) | works | 3 |
