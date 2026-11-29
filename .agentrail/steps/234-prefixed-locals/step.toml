@@ -1,8 +1,9 @@
 number = 234
 slug = "prefixed-locals"
-status = "pending"
+status = "completed"
 description = "The user (2026-11-28): a prefixed name never becomes a local. Inside a functi..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T20:16:55"
-commits = []
+completed_at = "2026-11-28T20:23:19"
+commits = ["b36bfdc6459065f90b998de5ec5dd9a094afc72e"]

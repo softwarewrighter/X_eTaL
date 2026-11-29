@@ -1,0 +1,1 @@
+Prefixed ! variables assignable in functions only when defined at top level; clearer message for prefixed constants; gensym locals unaffected
