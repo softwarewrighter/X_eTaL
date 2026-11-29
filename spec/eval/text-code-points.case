@@ -1,0 +1,23 @@
+# A character is one Unicode scalar value (a code point), not a glyph
+# (ST2, docs/xetal-strings.md). The source writes each string with real Unicode;
+# the comments name the code points. Precomposed e-acute (U+00E9) is one
+# character, e followed by a combining acute (U+0301) is two; a grinning
+# face (U+1F600) is one; a family emoji is three people joined by two
+# zero-width joiners (U+200D), five characters; a flag is two regional
+# indicators. No normalization: the two spellings of h-e-acute-llo differ.
+== SOURCE
+t_ally "héllo"
+t_ally "héllo"
+t_ally "😀"
+t_ally "👨‍👩‍👧"
+t_ally "🇯🇵"
+"héllo" m_atch "héllo"
+[]U_CS "hé😀"
+== RESULT
+5
+6
+1
+5
+2
+0
+104 233 128512
