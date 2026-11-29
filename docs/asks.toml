@@ -217,6 +217,54 @@ bindings in the siblings: X_eTaL-extensions 93, X_eTaL-games 85,
 X_eTaL-gpu 17, X_eTaL-ML 10, X_eTaL-libraries 10, X_eTaL-demos 3.
 """
 
+[[notice]]
+title = "the evaluator's Value has a Range variant: Rust code matching on it needs an arm"
+breaking = true
+since = "step 202 (D211), 2026-11-25"
+fix = "Rust code that embeds the evaluator and matches exhaustively on xetal_value::Value (an extension's value conversion, a host) adds an arm for Value::Range: convert it through its items (an Int vector), never treat it as a new kind of value. X_eTaL-extensions' xetal-ext-values was the case found (its ask E14 asks for such notices)."
+text = """
+`r_ange n` and `o_ffsets n` give a `Value::Range` (a progression kept
+as start, step and count, D211), the same value as its Int items to
+every X_eTaL program. Rust code outside this repository that matches
+on `Value` with no catch-all arm no longer compiles against a pin at
+or after step 202: give `Value::Range` an arm that uses its items.
+Programs are unaffected. Found by X_eTaL-extensions moving its pin
+(xetal-ext-values' value names); listed here late, 2026-11-29.
+"""
+
+[[notice]]
+title = "a macro's arguments must reach its expansion unless it says it parses them (MC31)"
+breaking = true
+since = "step 110 (MC31), 2026-10-17"
+fix = "a macro that reads a notation and answers for it itself (it does not copy every name and number of an argument into its expansion) adds `## uses: parsed` to the `##` block directly above its definition; a copying macro that drops part of an argument by mistake is now `unused-argument` at the argument, which names the text it ignored."
+text = """
+A macro declares a contract in the `##` block above its definition
+(MC31): `## takes:`, `## binds:`, and `## uses: copied` (the default)
+or `## uses: parsed`. A copying macro must write every name and number
+of its arguments into its expansion, else `unused-argument` names the
+text it ignored. A macro written before the contract that reads its
+argument as a notation (computes from it rather than copying it) now
+fails until it says `## uses: parsed`. Found by X_eTaL-demos moving
+its pin (stencil-macros' Stencil.xtlm); listed here late, 2026-11-29.
+"""
+
+[[notice]]
+title = "xetal expand lays long lines out as a program"
+breaking = true
+since = "step 107 (D159), 2026-10-16"
+fix = "a golden of `xetal expand` output is re-blessed after reading its diff (only line breaks and indentation change); code that reads expand output line by line (counting operators on the first line) reads the whole output, or joins its lines first."
+text = """
+`xetal expand` (and the live demo's Expand) reflows what a macro
+produced wherever a line of it is longer than 80 columns (D159): one
+statement per line in a brace block, nested blocks indented, a long
+expression broken at a space inside its parentheses. Tokens, their
+order and their meaning are unchanged; only layout moves. Goldens of
+expand output and code that read only its first line need updating.
+Found by X_eTaL-demos moving its pin (stencil-macros' expansion golden
+and its page, which showed only the first wrapped line); listed here
+late, 2026-11-29.
+"""
+
 [[ask]]
 id = "D1"
 repo = "X_eTaL-demos"
@@ -830,8 +878,8 @@ here = "MC23: a `.xtlm` imports its own `.xtl` by path; MC33 (step 171, 2026-11-
 id = "X15"
 repo = "X_eTaL-libraries"
 ask = "an error a macro reports with `[]R_EJECT` is located by byte range only"
-state = "planned"
-here = "Saga 27, readable type errors (step errors-located: every diagnostic with its file, line and column)"
+state = "landed"
+here = "landed with Saga 27's located errors: a macro's []R_EJECT is reported at the call's file, line and column (checked 2026-11-29 at ab2933c8: Dates' `@ d:d_ate< \"2026-02-30\"` is `error[bad-date]` at `bad.xtl:3:12`)"
 
 [[ask]]
 id = "X16"
@@ -1081,3 +1129,86 @@ repo = "X_eTaL-algorithms"
 ask = "a call in tail position in constant stack, so a recursive loop runs past two million calls"
 state = "planned"
 here = "step 226 (tail-calls) (their X2)"
+
+[[ask]]
+id = "X19"
+repo = "X_eTaL-libraries"
+ask = "macro hygiene renamed a binder a macro wrote but not its reference (text copied from a call was guessed by runs of bytes)"
+state = "landed"
+here = "D151 (vendored by X_eTaL-libraries at 76c4833): hygiene by choice; the renaming that guessed is gone, and []G_ENSYM gives a macro names of its own"
+
+[[ask]]
+id = "X20"
+repo = "X_eTaL-libraries"
+ask = "the redundant-lambda lint suggested a quote no one can write for power (`'^`)"
+state = "landed"
+here = "D146 (vendored at 76c4833): redundant-lambda no longer fires on power"
+
+[[ask]]
+id = "X21"
+repo = "X_eTaL-libraries"
+ask = "a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math"
+state = "landed"
+here = "d5d54ae8 (step 154, MC32, D178)"
+
+[[ask]]
+id = "X22"
+repo = "X_eTaL-libraries"
+ask = "a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates)"
+state = "landed"
+here = "4aedfb12 (step 169, B20, D187); also answered under M19"
+repro = "t_anh 0.0"
+works = "0.0"
+
+[[ask]]
+id = "GPU14"
+repo = "X_eTaL-gpu"
+ask = "`xetal lint --fix` drops an underline-not-first rename when an imported library has a local of the same name (its G14)"
+state = "landed"
+here = "2026-11-29, branch pr/lint-fix-g14: the rename's edits in an imported library's own text are left out and the program's are made (docs/lint.md)"
+
+[[ask]]
+id = "V1"
+repo = "X_eTaL-video"
+ask = "the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent"
+state = "partly landed"
+here = "step 232 (N2, D217): lint warns underline-not-first and --fix moves the underline; the lexer refusal is step 233"
+
+[[ask]]
+id = "V2"
+repo = "X_eTaL-video"
+ask = "a code string standing alone was not parsed (`t_ally c\"1 + (2\"` ran)"
+state = "landed"
+here = "step 227 (ST5, D214): every code string is lexed and parsed before any macro runs"
+repro = "t_ally c\"1 + (2\""
+works = "error[unclosed]"
+
+[[ask]]
+id = "V3"
+repo = "X_eTaL-video"
+ask = "a reduce along the last axis whatever the rank: `'+ r_/_2 x` is error[axis] when x is a vector, so a function written for a matrix of comparisons fails for one frame"
+state = "new"
+here = "not yet triaged; the video library uses e_ach over the frames"
+
+[[ask]]
+id = "FBP1"
+repo = "X_eTaL-FBP"
+ask = "records and sum types: a packet as a typed record, its kind a closed set of variants (its X1)"
+state = "declined"
+here = "D213 (TU13): the types stop at scalars, arrays and tuples; no records or sums. Packets as columns of an Int table and kinds as Int codes, as FBP does now, is the way"
+
+[[ask]]
+id = "FBP2"
+repo = "X_eTaL-FBP"
+ask = "`w_ithout` (APL2's without) and `e_nlist` (APL2's enlist) (its X2)"
+state = "landed"
+here = "steps 204 and 205 (B22, B23, D218), merged 2026-11-29 (6055f972)"
+repro = "1 2 3 2 4 w_ithout 2 4"
+works = "1 3"
+
+[[ask]]
+id = "FBP3"
+repo = "X_eTaL-FBP"
+ask = "a guard ending in an error makes a tuple part that only passes through infer as Never (its X3)"
+state = "new"
+here = "not yet triaged; programs type-check and run, but `xetal type` shows (and libraries pin) `(a, Never)` where `(a, b)` is meant"

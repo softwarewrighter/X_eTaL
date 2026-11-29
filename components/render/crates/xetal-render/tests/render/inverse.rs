@@ -124,3 +124,14 @@ fn comments_may_hold_unicode() {
         "a new line is code again"
     );
 }
+
+/// A system name draws its namespace as the quad, `⎕N̲GET`; reading the
+/// drawing back gives `[]N_GET` (a value quad as well, `⎕A` is `[]A`).
+#[test]
+fn the_quad_reads_back_as_the_system_namespace() {
+    for src in ["[]N_GET \"f.txt\"", "t_ally []A", "[]U_CHAR 65"] {
+        let drawn = xetal_render::decorate(src).unwrap();
+        assert!(drawn.contains('\u{2395}'), "{drawn:?}");
+        assert_eq!(xetal_render::undecorate(&drawn).unwrap(), src, "{drawn:?}");
+    }
+}

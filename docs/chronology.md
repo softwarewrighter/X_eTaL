@@ -1,8 +1,8 @@
 # X_eTaL: a chronology of discovery
 
-> **Scope.** This is a chronological history of the `softwarewrighter/X_eTaL*` ecosystem through 2026-10-05. It interleaves the core language, demos, games, libraries, native extensions, and ML repository. It is intentionally not a commit log: related commits, merge bookkeeping, `CHANGES.md` entries, saga records, and downstream “asks” are combined into the design event they represent.
+> **Scope.** This is a chronological history of the `softwarewrighter/X_eTaL*` ecosystem through 2026-10-05. It interleaves the core language, demos, games, libraries, native extensions, and ML repository. It is intentionally not a commit log: related commits, merge bookkeeping, `CHANGES.md` entries, saga records, and downstream "asks" are combined into the design event they represent.
 >
-> The unit of this history is **problem → decision → implementation → dogfooding consequence**.
+> The unit of this history is **problem -> decision -> implementation -> dogfooding consequence**.
 
 ## Recurring design principles
 
@@ -26,15 +26,15 @@ It became a design test instead of an embarrassment. A new feature was not justi
 
 The rest of this chronology is the answer, in the order it was found:
 
-**Life → axes → classics → higher-order arrays → visual microscopes → games → libraries → ML → macros → Rosetta.**
+**Life -> axes -> classics -> higher-order arrays -> visual microscopes -> games -> libraries -> ML -> macros -> Rosetta.**
 
 Each stage was a set of programs that had to be written, and each showed something about how the language makes one think. The answer did not have to exist first. Enough of X_eTaL was built to discover it.
 
 ---
 
-# 2026-09-27 — The experiment becomes a language
+# 2026-09-27 -- The experiment becomes a language
 
-## 12:25–15:08 — Start with Conway's Life
+## 12:25-15:08 -- Start with Conway's Life
 
 The first `X_eTaL` commit landed September 27. Planning documents, a Cargo workspace, specification-case harness, `reg-rs` golden tests and a gate followed almost immediately. The project was expected to change quickly, so executable evidence came before a large implementation.
 
@@ -42,7 +42,7 @@ The first forcing function was **Conway's Game of Life**. The desired one-line r
 
 This established an important method: a compact, recognizable array program would be an acceptance test for the language design. Life forced questions about arrays, axes, rotation, reduction, equality and presentation much earlier than a scalar hello-world would have.
 
-## 15:29–21:07 — Separate what is typed from what is seen
+## 15:29-21:07 -- Separate what is typed from what is seen
 
 The lexer acquired the initial token set, spans and a rejection corpus. The renderer then established a central X_eTaL idea: **input form and display form are different representations of the same program**. ASCII/US-keyboard-friendly source could be rendered as decorated Unicode or LaTeX, losslessly.
 
@@ -65,21 +65,21 @@ Before proceeding, the project recorded a large set of language choices. Consequ
 
 Already this was not simply an APL clone: array-language ideas were being combined with preferences from statically typed functional languages and Rust.
 
-## 21:27–22:11 — Build a compiler pipeline
+## 21:27-22:11 -- Build a compiler pipeline
 
 The implementation followed a conventional, inspectable pipeline:
 
-**lexer → renderer → parser → canonical formatter → Core IR → desugaring → strict scalar evaluator**
+**lexer -> renderer -> parser -> canonical formatter -> Core IR -> desugaring -> strict scalar evaluator**
 
 Commands such as `xetal lex`, `parse`, `fmt`, `core`, `eval` and `run` exposed the stages. That inspectability later became valuable for teaching and tooling.
 
-## 22:17–22:40 — Static typing becomes foundational
+## 22:17-22:40 -- Static typing becomes foundational
 
 X_eTaL added a type representation, unification with occurs check, schemes, numeric constraints and **Algorithm W over Core**. `xetal type` and type-checked execution followed, with `--untyped` retained as an escape hatch.
 
 The preference was clear: retain array-language concision while gaining Haskell-like inference and early feedback.
 
-## 22:51–23:45 — Arrays arrive
+## 22:51-23:45 -- Arrays arrive
 
 The code was split into component workspaces; numeric dictionary passing closed a polymorphic-literal gap; and the first substantial array model arrived:
 
@@ -94,25 +94,25 @@ The built-in catalog was generated rather than allowed to become hand-maintained
 
 ---
 
-# 2026-09-28 — Higher-order arrays, axes, and the Life milestone
+# 2026-09-28 -- Higher-order arrays, axes, and the Life milestone
 
-## 07:38–12:17 — Higher-order programming
+## 07:38-12:17 -- Higher-order programming
 
 The language gained reduce, scan, `e_ach`, `t_able`, `i_nner`, composition and swap, plus index-of, membership, unique, sort, grade and where. Random `r_oll!` gained deterministic testing support. Property tests checked the higher-order and search operations.
 
-## 12:27–12:46 — Axes unlock the original target
+## 12:27-12:46 -- Axes unlock the original target
 
 Rotate and reverse arrived, then axis subscripts on arbitrary functions and multi-axis rotate/reduce.
 
 At **12:46**, the Life one-liner ran through the general language rules and was committed as a demo and golden test. Nothing special was added just for Life.
 
-This is the first natural “we have a language” milestone: the program that constrained the design now worked because the general semantics were sufficient.
+This is the first natural "we have a language" milestone: the program that constrained the design now worked because the general semantics were sufficient.
 
-## 16:19–19:24 — Make experimentation convenient
+## 16:19-19:24 -- Make experimentation convenient
 
 A `justfile` became the project front door. Axis/rotate properties were tested and an animated two-dimensional rotation demo made transformations visible.
 
-## 21:42–23:56 — The language acquires an interface
+## 21:42-23:56 -- The language acquires an interface
 
 A front-end-independent view model preceded the TUI. `xetal edit` gained live rendering, type/output panes, scrolling and Emacs-style keys. Lambda arguments evolved from literal subscript `r`/`l` toward rendered alpha/omega. Comments, quoted operands, macros and separators received deliberate visual treatment.
 
@@ -122,29 +122,29 @@ The architectural choice was significant: **rendered X_eTaL was a view over ordi
 
 ---
 
-# 2026-09-29 — Libraries, literate programming, combinators and serious dogfooding
+# 2026-09-29 -- Libraries, literate programming, combinators and serious dogfooding
 
-## 00:08–09:35 — Multi-file programs and libraries
+## 00:08-09:35 -- Multi-file programs and libraries
 
 A multi-file source map led to import resolution, cycle detection, namespaces, exports and private names. `Stats` became the first standard library.
 
 The REPL, notebooks, editor and Org sessions were made library-aware. **Emacs `xetal-mode` and `ob-xetal`** made Org Babel a natural literate-programming environment.
 
-## 11:00–15:24 — Functional-programming influence becomes explicit
+## 11:00-15:24 -- Functional-programming influence becomes explicit
 
-The “aviary” explored typed combinators. Function power `f_^n`/`p_ower` followed. The `Combinators` library grew to 38 typed birds plus Y, with demos; a Church-encoded `Maybe` library and monad demo tested how functional abstractions coexist with array programming.
+The "aviary" explored typed combinators. Function power `f_^n`/`p_ower` followed. The `Combinators` library grew to 38 typed birds plus Y, with demos; a Church-encoded `Maybe` library and monad demo tested how functional abstractions coexist with array programming.
 
 JuliaMono became the recommended display font because reliable mathematical/array glyph rendering now mattered.
 
-## 16:03 onward — TTTML becomes a substantial dogfood application
+## 16:03 onward -- TTTML becomes a substantial dogfood application
 
 **TTTML**, a tic-tac-toe machine learner ported from `sw-apl`, showed that the language could do more than compact puzzles. It became a library and literate document; models could be saved and loaded; and a user could play against it.
 
-System names for I/O plus text/number support appeared as the application demanded them. This pattern—application pressure revealing missing general mechanisms—would soon dominate development.
+System names for I/O plus text/number support appeared as the application demanded them. This pattern--application pressure revealing missing general mechanisms--would soon dominate development.
 
 ---
 
-# 2026-09-30 — Teaching, comparison and the browser become part of the language
+# 2026-09-30 -- Teaching, comparison and the browser become part of the language
 
 The Life expression gained a generated, checked annotated diagram. Combinators received diagrams aimed at APL, J and BQN readers.
 
@@ -160,11 +160,11 @@ Browser Open/Save/Save As, user libraries and `[]R_EAD` followed. Org documents 
 
 Documentation, playground, notebook and implementation were deliberately made to agree on the same programs and rendering rules.
 
-The project also addressed “why another language?” via a Programming Language Checklist and APL-skeptic discussion. A “Hello, library of your own” example made extensibility introductory rather than advanced. Unicode was permitted in strings and comments while source syntax retained the typeable-input philosophy.
+The project also addressed "why another language?" via a Programming Language Checklist and APL-skeptic discussion. A "Hello, library of your own" example made extensibility introductory rather than advanced. Unicode was permitted in strings and comments while source syntax retained the typeable-input philosophy.
 
 ---
 
-# 2026-09-30 to 2026-10-01 — Classic programs become a language laboratory
+# 2026-09-30 to 2026-10-01 -- Classic programs become a language laboratory
 
 A classics effort began with Pascal's triangle and expanded quickly.
 
@@ -172,7 +172,7 @@ Graphics arrived as `xetal-draw`: arrays could become SVG grids and animated fra
 
 The classics added sieve/primes, GCD, Fibonacci, factorial, Collatz, Tower of Hanoi, quicksort, graph algorithms, Horner evaluation, differences, moving averages, cellular automata, histogram, sorting, run-length encoding, magic squares, Mastermind, truth tables, base conversion, Roman numerals, word frequency, N-Queens, ragged Pascal rows and eventually a tiny APL interpreter.
 
-Hanoi was intentionally shown three ways—recursion, combinators, and an array formulation computing the moves together—because the goal was to discover what *idiomatic X_eTaL* looked like.
+Hanoi was intentionally shown three ways--recursion, combinators, and an array formulation computing the moves together--because the goal was to discover what *idiomatic X_eTaL* looked like.
 
 ## Dogfooding creates core features
 
@@ -193,7 +193,7 @@ The browser also moved execution into a worker, streamed output, gained Stop/spi
 
 ---
 
-# 2026-10-01 — `X_eTaL-demos` begins
+# 2026-10-01 -- `X_eTaL-demos` begins
 
 At 18:12 UTC, `softwarewrighter/X_eTaL-demos` was scaffolded. This was the first major ecosystem split. The core already had examples, but a dedicated repository could optimize for visual, topical and explanatory demonstrations.
 
@@ -201,19 +201,19 @@ It established its own gate, pinned/vendored X_eTaL build, demo template, regres
 
 ## Visual demos, in order
 
-1. **Life Microscope** — the first live demo, making the original acceptance program inspectable.
-2. **Mandelbrot** — the set appears step by step, with orbit and zoom views.
-3. **Reaction-Diffusion** — Gray-Scott patterns growing live.
-4. **Julia** — related fractal sets from one function.
-5. **Wave Tank** — waves through slits, a lens and ripples.
-6. **CA Lab** — cellular-automaton rules as lookup tables; it also exposed an X_eTaL slowdown.
-7. **Langton's Ant** — the ant represented as a one-hot mask.
+1. **Life Microscope** -- the first live demo, making the original acceptance program inspectable.
+2. **Mandelbrot** -- the set appears step by step, with orbit and zoom views.
+3. **Reaction-Diffusion** -- Gray-Scott patterns growing live.
+4. **Julia** -- related fractal sets from one function.
+5. **Wave Tank** -- waves through slits, a lens and ripples.
+6. **CA Lab** -- cellular-automaton rules as lookup tables; it also exposed an X_eTaL slowdown.
+7. **Langton's Ant** -- the ant represented as a one-hot mask.
 
 After several pages repeated the same browser machinery, a shared **microscope shell** was extracted. Repetition in applications was again used to discover the abstraction rather than predicting it first.
 
 ---
 
-# 2026-10-02 — The ecosystem splits into specialized repositories
+# 2026-10-02 -- The ecosystem splits into specialized repositories
 
 ## Core: trains become trustworthy terse syntax
 
@@ -221,42 +221,42 @@ Trains received property tests proving equivalence to desugared forms. Errors in
 
 The tour, reference and syntax poster showed trains beside their desugarings. Existing lambdas that merely spelled out trains were retrofitted. The principle was: **concision must remain explainable and testable.**
 
-## `X_eTaL-games` starts — 13:57 UTC
+## `X_eTaL-games` starts -- 13:57 UTC
 
 Games stress interaction, state and terminal behavior differently from scientific demos. The new repo established scripted-input tests and a live catalog.
 
 Games arrived in this order:
 
-1. **Horse Race** — field as one vector.
-2. **Guess** — a small COR24-style terminal game.
-3. **Robot Chase** — robots move together as an array operation.
-4. **Trek Adventure** — a text adventure organized around tables.
-5. **Trek** — a larger Star Trek-style game with an array galaxy.
-6. **Tic-Tac-Toe** — line evaluation through indexing.
-7. **Shut the Box** — candidate tile subsets considered together.
-8. **Minesweeper** — neighbor counts by rotation and opening by flood fill.
-9. **2048** — rows slid and merged as array transformations.
+1. **Horse Race** -- field as one vector.
+2. **Guess** -- a small COR24-style terminal game.
+3. **Robot Chase** -- robots move together as an array operation.
+4. **Trek Adventure** -- a text adventure organized around tables.
+5. **Trek** -- a larger Star Trek-style game with an array galaxy.
+6. **Tic-Tac-Toe** -- line evaluation through indexing.
+7. **Shut the Box** -- candidate tile subsets considered together.
+8. **Minesweeper** -- neighbor counts by rotation and opening by flood fill.
+9. **2048** -- rows slid and merged as array transformations.
 
 The games immediately generated upstream requirements for terminal and browser interaction. An initial WASI-oriented direction was later **dropped** in favor of a steppable evaluator and host-managed terminal model inspired by `web-sw-tos`. The reversal is important: a plausible architecture was tried conceptually and rejected when a better fit emerged.
 
-## `X_eTaL-libraries` starts — 16:08 UTC
+## `X_eTaL-libraries` starts -- 16:08 UTC
 
 The library repo established per-library directories, pinned export types, regression tests, pages and tooling.
 
 The initial libraries were:
 
-- **Check** — textual assertions;
-- **Strings** — text functions influenced by J, BQN and dfns;
-- **Sets** — vectors as sets;
-- **Numbers** — number theory;
-- **Combinatorics** — counting/enumeration;
+- **Check** -- textual assertions;
+- **Strings** -- text functions influenced by J, BQN and dfns;
+- **Sets** -- vectors as sets;
+- **Numbers** -- number theory;
+- **Combinatorics** -- counting/enumeration;
 - **Lists**;
-- **Matrix** — linear algebra by elimination;
+- **Matrix** -- linear algebra by elimination;
 - **Random**.
 
 The repository quickly became a requirements generator: if several libraries had to implement the same structural operation, that was evidence the operation might belong in the language.
 
-## `X_eTaL-extensions` starts — 18:15 UTC
+## `X_eTaL-extensions` starts -- 18:15 UTC
 
 The third new sibling explored **native extension**, not source-library, extensibility.
 
@@ -270,7 +270,7 @@ The sequence was intentionally layered:
 6. place an X_eTaL facade over the raw extension;
 7. add a **Clock** extension and measure bridge cost.
 
-This gave “Extensible” a concrete second meaning beyond importing X_eTaL source.
+This gave "Extensible" a concrete second meaning beyond importing X_eTaL source.
 
 ## Core responds to sibling pressure
 
@@ -286,18 +286,18 @@ The ecosystem was now operating as a feedback system rather than a hub with pass
 
 ---
 
-# 2026-10-02 to 2026-10-03 — Applications drive the core
+# 2026-10-02 to 2026-10-03 -- Applications drive the core
 
 ## Demos move from grids toward physics and ML
 
 After the first visual gallery, `X_eTaL-demos` added, in order:
 
-8. **N-body** — every pair represented together as a displacement cube.
-9. **Image Pipeline** — windows generated by rotation, with one mechanism serving blur and edge filters.
-10. **Ternary Net** — one classifier compared in FP32, FP16, INT8 and ternary forms.
-11. **MoE Router** — tokens routed by meaning to the top two of sixteen experts.
-12. **MoE Epsilon** — perturb a token and watch expert-selection boundaries move.
-13. **CNN Digits** — a tiny MNIST CNN trained offline, with learned weights consumed by X_eTaL.
+8. **N-body** -- every pair represented together as a displacement cube.
+9. **Image Pipeline** -- windows generated by rotation, with one mechanism serving blur and edge filters.
+10. **Ternary Net** -- one classifier compared in FP32, FP16, INT8 and ternary forms.
+11. **MoE Router** -- tokens routed by meaning to the top two of sixteen experts.
+12. **MoE Epsilon** -- perturb a token and watch expert-selection boundaries move.
+13. **CNN Digits** -- a tiny MNIST CNN trained offline, with learned weights consumed by X_eTaL.
 
 Every demo gained CLI and browser regression baselines. The browser page was no longer allowed to drift away from command-line behavior.
 
@@ -309,7 +309,7 @@ After getting games running, the next pass asked whether they were actually *X_e
 
 Shared `Play`, `Text`, `Board` and `State` libraries were extracted. Horse Race used trains; Guess expressed its answer through a fork; Robot Chase used a sign fork and inner product; Trek Adventure represented refusals as data; Trek used shared state/board/text abstractions; Tic-Tac-Toe used inner-product ratings and negamax; Shut the Box mapped move lists and scored with inner product; Minesweeper shared neighbor logic; and 2048 expressed a move as a train with rotation by function power.
 
-The retrospective summarized each game by **one array idea**. The goal had shifted from “X_eTaL can run games” to “games can teach array programming.”
+The retrospective summarized each game by **one array idea**. The goal had shifted from "X_eTaL can run games" to "games can teach array programming."
 
 ## Libraries expand, then deliberately freeze
 
@@ -347,7 +347,7 @@ The decision not to force SQLite into the browser is representative: browser/nat
 
 ---
 
-# 2026-10-03 — `X_eTaL-ML` splits out and specialization becomes explicit
+# 2026-10-03 -- `X_eTaL-ML` splits out and specialization becomes explicit
 
 At 15:43 UTC, `softwarewrighter/X_eTaL-ML` was scaffolded. Machine-learning content had begun to dominate the general demo repository, so the split was by **purpose**, not merely file count.
 
@@ -363,7 +363,7 @@ This was an ecosystem-design milestone: X_eTaL was now a set of domains sharing 
 
 ---
 
-# 2026-10-03 — Terminal, stepping and performance become core requirements
+# 2026-10-03 -- Terminal, stepping and performance become core requirements
 
 The games' terminal request led away from the earlier WASI idea and toward a **steppable evaluator**. Higher-order built-ins became steps of the same machine; execution could pause for typed input and resume; and a terminal grid/line editor was layered over it. The browser terminal used the same stepping model in a worker.
 
@@ -375,13 +375,13 @@ The core added generated `docs/status.md` and `docs/asks.md`, recording what wor
 
 ---
 
-# 2026-10-03 to 2026-10-04 — Macros become the third extensibility layer
+# 2026-10-03 to 2026-10-04 -- Macros become the third extensibility layer
 
 Some abstractions could not be ordinary eager functions. Control forms need selective evaluation; domain notation benefits from compile-time checking; extension bindings should not require repetitive facades.
 
 The first system macros were `i_f<`, `u_nless<` and `e_ach<`; `xetal expand` made their transformations visible. Soon `.xtlm` files allowed **macro libraries of your own**, and long namespace prefixes supported larger ecosystems.
 
-This gave “Extensible” three concrete meanings:
+This gave "Extensible" three concrete meanings:
 
 1. reusable runtime X_eTaL source libraries;
 2. compile-time X_eTaL macro libraries;
@@ -393,12 +393,12 @@ The library repo made an explicit decision: **no gratuitous macros**. Use a macr
 
 Domain macros followed:
 
-- `d:d_ate<` — checked date literals;
-- `py:p_oly<` — polynomial notation;
-- `g:g_raph<` — graphs written using names;
-- `b:f_ields<` — named bit fields;
-- `cs:c_olumns<` — named, typed CSV columns;
-- `k:c_ases<` — source-named table-driven checks.
+- `d:d_ate<` -- checked date literals;
+- `py:p_oly<` -- polynomial notation;
+- `g:g_raph<` -- graphs written using names;
+- `b:f_ields<` -- named bit fields;
+- `cs:c_olumns<` -- named, typed CSV columns;
+- `k:c_ases<` -- source-named table-driven checks.
 
 The earlier Control library was redesigned and ultimately retired as core/system macros clarified what belonged where.
 
@@ -410,11 +410,11 @@ Compiler-oriented macros followed: `l_ine<`, `f_ile<`, `i_nclude<`, `c_fg<`, `e_
 
 Then Rust-inspired convenience/debugging macros: `d_bg<`, `a_ssert<`, `f_ormat<`, `p_anic<`, and `t_odo<`.
 
-Macro hygiene was added, with explicit declared anaphora for intentional visible bindings. `Combinators.xtlm` explored compile-time Y/Bluebird forms; timing showed that macro form was not automatically faster, preventing “macro” from becoming synonymous with “optimization.”
+Macro hygiene was added, with explicit declared anaphora for intentional visible bindings. `Combinators.xtlm` explored compile-time Y/Bluebird forms; timing showed that macro form was not automatically faster, preventing "macro" from becoming synonymous with "optimization."
 
 ---
 
-# 2026-10-04 — Extensions become multimedia programs
+# 2026-10-04 -- Extensions become multimedia programs
 
 A retained 3D scene API produced lines, points and a cube. Then:
 
@@ -430,7 +430,7 @@ The extension repo then used `.xtlm` for an **FFI binding macro**: one signature
 
 ---
 
-# 2026-10-04 — Documentation becomes executable infrastructure
+# 2026-10-04 -- Documentation becomes executable infrastructure
 
 `xetal doc --json` produced a cross-reference model with items, inferred types, documentation, examples, source and resolved uses.
 
@@ -444,15 +444,15 @@ Because parsing, typing, rendering and expansion were explicit compiler stages, 
 
 ---
 
-# 2026-10-04 to 2026-10-05 — The specialized galleries mature
+# 2026-10-04 to 2026-10-05 -- The specialized galleries mature
 
 ## General demos after the ML split
 
 `X_eTaL-demos` refocused on broadly visual array ideas:
 
-14. **Fourier Epicycles** — a curve as circles-on-circles, computed through matrix products.
-15. **Abelian Sandpile** — every unstable cell topples together.
-16. **Stencil Macros** — kernels written as pictures and turned into code by a macro library.
+14. **Fourier Epicycles** -- a curve as circles-on-circles, computed through matrix products.
+15. **Abelian Sandpile** -- every unstable cell topples together.
+16. **Stencil Macros** -- kernels written as pictures and turned into code by a macro library.
 
 The repo tightened a truthfulness rule: **the listing shown on a page is exactly the program X_eTaL ran**. Demo titles gained links or story dialogs. Performance baselines became part of the gate.
 
@@ -462,11 +462,11 @@ The repo tightened a truthfulness rule: **the listing shown on a page is exactly
 
 The **Attention microscope** joined the gallery as the fourth major ML demonstration. ML workloads gained per-host benchmark baselines, and the NN library provided reusable operations.
 
-The split paid off: ML could optimize for “why is this computation understandable as arrays?” while general demos stayed broad.
+The split paid off: ML could optimize for "why is this computation understandable as arrays?" while general demos stayed broad.
 
 ---
 
-# 2026-10-05 — Typed errors and resumable conditions
+# 2026-10-05 -- Typed errors and resumable conditions
 
 The libraries had asked for raise/catch support. Rather than add an untyped exception escape hatch, the core designed it around the type system and steppable machine.
 
@@ -486,7 +486,7 @@ Again the preference is visible: when adding a dynamic mechanism, use static typ
 
 ---
 
-# 2026-10-05 — Release engineering catches up
+# 2026-10-05 -- Release engineering catches up
 
 ## Stop copying the core into every sibling
 
@@ -514,7 +514,7 @@ A full gate had grown to around twenty minutes in some workflows. The default ga
 
 ---
 
-# 2026-10-05 — Native extensions reach HTTP
+# 2026-10-05 -- Native extensions reach HTTP
 
 `X_eTaL-extensions` added **HTTP serving** where the X_eTaL program is the request loop and Rust supplies the host capability.
 
@@ -522,9 +522,9 @@ This follows the same boundary as audio and graphics: native code provides the d
 
 ---
 
-# 2026-10-05 — The Rosetta Stone turns the language on itself
+# 2026-10-05 -- The Rosetta Stone turns the language on itself
 
-The next major demo was planned as an “impossible” rotating Rosetta stone comparing the same idiom across languages.
+The next major demo was planned as an "impossible" rotating Rosetta stone comparing the same idiom across languages.
 
 The important decision was that it should be **substantially an X_eTaL program**:
 
@@ -562,23 +562,23 @@ Life; animated rotate; language tour; Combinators/aviary; Maybe/monads; TTTML le
 
 ## `X_eTaL-demos`
 
-Life Microscope → Mandelbrot → Reaction-Diffusion → Julia → Wave Tank → CA Lab → Langton's Ant → N-body → Image Pipeline → Ternary Net → MoE Router/Epsilon → CNN Digits → **ML demos moved to `X_eTaL-ML`** → Fourier Epicycles → Abelian Sandpile → Stencil Macros.
+Life Microscope -> Mandelbrot -> Reaction-Diffusion -> Julia -> Wave Tank -> CA Lab -> Langton's Ant -> N-body -> Image Pipeline -> Ternary Net -> MoE Router/Epsilon -> CNN Digits -> **ML demos moved to `X_eTaL-ML`** -> Fourier Epicycles -> Abelian Sandpile -> Stencil Macros.
 
 ## `X_eTaL-games`
 
-Horse Race → Guess → Robot Chase → Trek Adventure → Trek → Tic-Tac-Toe → Shut the Box → Minesweeper → 2048; followed by an idiomatic-X_eTaL rewrite pass over the collection.
+Horse Race -> Guess -> Robot Chase -> Trek Adventure -> Trek -> Tic-Tac-Toe -> Shut the Box -> Minesweeper -> 2048; followed by an idiomatic-X_eTaL rewrite pass over the collection.
 
 ## `X_eTaL-libraries`
 
-Check → Strings → Sets → Numbers → Combinatorics → Lists → Matrix → Random → Format → Plot → Dates → Statistics → Graphs → Bits → Polynomials → Grouping → Csv → Search → Geometry; then domain macro libraries/features for dates, polynomials, graphs, bit fields, CSV columns and table-driven checks.
+Check -> Strings -> Sets -> Numbers -> Combinatorics -> Lists -> Matrix -> Random -> Format -> Plot -> Dates -> Statistics -> Graphs -> Bits -> Polynomials -> Grouping -> Csv -> Search -> Geometry; then domain macro libraries/features for dates, polynomials, graphs, bit fields, CSV columns and table-driven checks.
 
 ## `X_eTaL-extensions`
 
-Hello → Clock → SQLite → CSV import → Mauna Loa data notebook → Canvas/Life window → retained 3D scene/cube → Audio → Spectrum Visualizer → Synth → Oscilloscope → triggered Oscilloscope → macro-generated FFI facades → HTTP server.
+Hello -> Clock -> SQLite -> CSV import -> Mauna Loa data notebook -> Canvas/Life window -> retained 3D scene/cube -> Audio -> Spectrum Visualizer -> Synth -> Oscilloscope -> triggered Oscilloscope -> macro-generated FFI facades -> HTTP server.
 
 ## `X_eTaL-ML`
 
-Ternary Net → MoE Router/Epsilon → CNN Digits → NN library → Attention microscope.
+Ternary Net -> MoE Router/Epsilon -> CNN Digits -> NN library -> Attention microscope.
 
 ---
 
@@ -596,7 +596,7 @@ In about a week, the project passed through several qualitatively different stag
 
 The answer was not produced by a single up-front design. It emerged from a repeated loop:
 
-**choose a concrete program → discover friction → decide whether the friction is local or general → implement the smallest general mechanism → test it at the language level → retrofit the programs → document what was learned.**
+**choose a concrete program -> discover friction -> decide whether the friction is local or general -> implement the smallest general mechanism -> test it at the language level -> retrofit the programs -> document what was learned.**
 
 That loop is arguably the defining historical feature of X_eTaL.
 

@@ -12,6 +12,9 @@ use xetal_glyphs::{
     LIGATURES, RAISED_POINT, UNDERLINE, from_subscript, from_superscript, from_superscript_letter,
 };
 
+/// APL's quad, how the system namespace `[]` is drawn.
+const QUAD: char = '\u{2395}';
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum After {
     Other,
@@ -94,6 +97,12 @@ impl Inverse {
     }
 
     fn push(&mut self, c: char, underlined: bool, span: Span) -> Result<(), Diagnostic> {
+        if c == QUAD && !underlined {
+            // The system namespace drawn as APL's quad (`ns_glyphs`).
+            self.out.push_str(xetal_lex::SYSTEM);
+            self.after = After::Other;
+            return Ok(());
+        }
         if let Some(side) = from_lambda_glyph(c) {
             self.out.push('_');
             self.out.push(side);
