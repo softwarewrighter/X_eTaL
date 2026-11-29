@@ -33,26 +33,7 @@ impl Lower {
             ExprKind::Arg(side) => return self.arg(*side, e.span),
             ExprKind::Str(s) => Kind::Str(s.clone()),
             ExprKind::Unit => Kind::Unit,
-            ExprKind::Pow { base, exp } => {
-                let f = self.node(e.span, Kind::Prim("^".into()));
-                let mut left = self.expr(base)?;
-                // D-4: a decimal or negative literal exponent gives a Float,
-                // the base made one first (`x^0.5` is `(f_loat x) ^ 0.5`).
-                let exp = match exp {
-                    xetal_lex::Number::Int(i) if *i < 0 => xetal_lex::Number::Float(*i as f64),
-                    other => *other,
-                };
-                if matches!(exp, xetal_lex::Number::Float(_)) {
-                    let float = self.node(e.span, Kind::Prim("f_loat".into()));
-                    left = self.node(e.span, Kind::App(Box::new(float), Box::new(left)));
-                }
-                let right = self.node(e.span, Kind::Lit(exp));
-                Kind::App2 {
-                    f: Box::new(f),
-                    left: Box::new(left),
-                    right: Box::new(right),
-                }
-            }
+            ExprKind::Pow { base, exp } => return self.power(base, *exp, e.span),
             ExprKind::Quote(f) | ExprKind::Fn(f) => return self.fun(f),
             ExprKind::Monadic { f, arg } => {
                 let arg = self.expr(arg)?;
@@ -152,5 +133,33 @@ impl Lower {
         }
         let name = if side == Side::Left { "_l" } else { "_r" };
         Ok(self.node(span, Kind::Var(name.into())))
+    }
+
+    /// `base^exp`, a literal exponent (D-4): a decimal or negative one
+    /// gives a Float, the base made one first (`x^0.5` is
+    /// `(f_loat x) ^ 0.5`); a negative Int exponent is a Float literal.
+    fn power(
+        &mut self,
+        base: &Surface,
+        exp: xetal_lex::Number,
+        span: Span,
+    ) -> Result<Expr, Diagnostic> {
+        let f = self.node(span, Kind::Prim("^".into()));
+        let mut left = self.expr(base)?;
+        let exp = match exp {
+            xetal_lex::Number::Int(i) if i < 0 => xetal_lex::Number::Float(i as f64),
+            other => other,
+        };
+        if matches!(exp, xetal_lex::Number::Float(_)) {
+            let float = self.node(span, Kind::Prim("f_loat".into()));
+            left = self.node(span, Kind::App(Box::new(float), Box::new(left)));
+        }
+        let right = self.node(span, Kind::Lit(exp));
+        let kind = Kind::App2 {
+            f: Box::new(f),
+            left: Box::new(left),
+            right: Box::new(right),
+        };
+        Ok(self.node(span, kind))
     }
 }

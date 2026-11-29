@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-28
 
+- 18:20 `fix` Fix forward of the superscript promotion: xetal-core's two Core tests moved on purpose (`(a + b)^0.5` is now the Core of `(f_loat (a + b)) ^ 0.5`, `x^-1` of `(f_loat x) ^ -1.0`), and the power's lowering is a method of its own (sw-checklist's 50 lines).
 - 18:05 `fix` An Int raised to a decimal or negative superscript gives a Float, as D-4 says (D216; the user, from the blog's finding): `x := 4` then `x^0.5` is `2.0` and `x^-1` is `0.25`, where they were `type-mismatch` (only a literal base worked); the base is made a Float in Core (`(f_loat x) ^ 0.5`); `x^2` stays Int, the spaced `x ^ y` and `x + 0.5` are unchanged (T5). Spec cases power-int-base-promotes, power-promote-core, power-promote-core-spelled.
 - 17:12 `plan` Saga 47 (library development in the live demo, steps 229 to 231) moved up to follow step 182 (the user).
 - 17:11 `plan` Saga 47, library development in the live demo (the user): a library's name and text (macros or functions) and a program using it, each as typed and rendered, the types or notebook output below, in five resizable panes; the library in the store as typed, its errors in its own pane, the expansion as a tab; steps 229 to 231 at the end of the queue.

@@ -13,7 +13,8 @@ fn same(a: &str, b: &str) {
 #[test]
 fn literal_exponent_is_the_power_function() {
     same("x^2", "x ^ 2");
-    same("(a + b)^0.5", "(a + b) ^ 0.5");
+    same("(a + b)^0.5", "(f_loat (a + b)) ^ 0.5"); // D-4: the base made a Float
+    same("(a + b)^2", "(a + b) ^ 2");
 }
 
 #[test]
