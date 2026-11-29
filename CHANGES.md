@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-11-29
 
+- 09:25 `docs` Live demo screenshot retaken (after the X2 merge).
 - 09:22 `chore` Merge pr/apl2-without-enlist (the cloud lane's ask X2: without and enlist, steps 204 and 205).
 - 09:22 `docs` Live demo screenshots retaken (step 229).
 - 09:18 `chore` Steps 204 (apl2-without) and 205 (apl2-enlist) closed.
