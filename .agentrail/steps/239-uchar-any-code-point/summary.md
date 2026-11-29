@@ -1,0 +1,1 @@
+[]U_CHAR takes any Unicode scalar value; spec uchar-any-code-point, reject-uchar-surrogate, reject-uchar-beyond-unicode; X16 landed. Lane branch pr/uchar-any-code-point.
