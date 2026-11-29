@@ -383,7 +383,7 @@ repo = "X_eTaL-ML"
 ask = "`.xtlm` macro libraries (the same as X1)"
 state = "landed"
 here = "the macros lane: `.xtlm` libraries found with `u_se<`, `m:n_ame<` macros run when the program is expanded (MC10-MC12, MC23); the example `lib/Macros.xtlm`"
-repro = "\"x:\" u_se< \"Macros\"\n\"4 = 2 + 2\" x:c_heck< \"addition\""
+repro = "\"x:\" u_se< \"Macros\"\n\"4 = 2 + 2\" x:t_est< \"addition\""
 works = "ok: addition"
 
 [[ask]]
@@ -714,7 +714,7 @@ repo = "X_eTaL-libraries"
 ask = "`.xtlm` macro libraries: user-defined macros imported with `u_se<`"
 state = "landed"
 here = "the macros lane: `.xtlm` libraries found with `u_se<`, `m:n_ame<` macros run when the program is expanded (MC10-MC12, MC23); the example `lib/Macros.xtlm`"
-repro = "\"x:\" u_se< \"Macros\"\n\"4 = 2 + 2\" x:c_heck< \"addition\""
+repro = "\"x:\" u_se< \"Macros\"\n\"4 = 2 + 2\" x:t_est< \"addition\""
 works = "ok: addition"
 
 [[ask]]
@@ -872,7 +872,7 @@ repo = "X_eTaL-extensions"
 ask = "`.xtlm` macro libraries (the same as X1)"
 state = "landed"
 here = "the macros lane: `.xtlm` libraries found with `u_se<`, `m:n_ame<` macros run when the program is expanded (MC10-MC12, MC23); the example `lib/Macros.xtlm`"
-repro = "\"x:\" u_se< \"Macros\"\n\"4 = 2 + 2\" x:c_heck< \"addition\""
+repro = "\"x:\" u_se< \"Macros\"\n\"4 = 2 + 2\" x:t_est< \"addition\""
 works = "ok: addition"
 
 [[ask]]
