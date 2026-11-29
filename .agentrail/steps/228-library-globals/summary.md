@@ -1,0 +1,1 @@
+Library ! globals bound with their mark and in scope; library functions assign them; programs read via alias; imported-name error on binding/assigning imported names; goldens

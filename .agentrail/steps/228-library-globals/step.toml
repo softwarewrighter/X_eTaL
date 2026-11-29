@@ -1,8 +1,9 @@
 number = 228
 slug = "library-globals"
-status = "pending"
+status = "completed"
 description = "The user (2026-11-28): a library's constants and globals are exported with l:..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T16:17:33"
-commits = []
+completed_at = "2026-11-28T17:03:30"
+commits = ["03d16ee42cf0be96f8cbafc04655e389436c7c73"]
