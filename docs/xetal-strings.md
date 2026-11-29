@@ -185,7 +185,7 @@ ligature such as fi is two glyphs.
 | `[]U_CHAR` | any Unicode scalar value (QD7 amended, ask X16); a surrogate or a code past 1114111 is `error[domain]` |
 | Files | today UTF-8 only (`[]N_GET` refuses invalid UTF-8 with `error[io]`); decided: UTF-8 by default, an encoding may be named (ST7) |
 | Upper and lower case | X_eTaL-libraries' Strings, ASCII letters only (built on `[]U_CHAR`) |
-| Width on screen | one column per character to `d_isplay`: wide (CJK, emoji) and zero-width (combining marks, joiners) characters misalign a character matrix |
+| Width on screen | `d_isplay` measures text by its terminal width, so frames line up around ideographs, emoji and combining accents (spec `display-width`); inside a character matrix the columns are not realigned, since a character matrix is also lines of text already laid out (`d_isplay`'s own result is one) |
 
 ## How other languages compare
 
@@ -265,7 +265,10 @@ user.
 
 1. Normalization (NFC/NFD), to compare or search text written two
    ways; planned first for string literals.
-2. Display width in `d_isplay` and character matrices; planned.
+2. Realigning the columns of a character matrix by display width. Frames
+   already line up; padding each column breaks a matrix that holds lines
+   of text, `d_isplay`'s own result among them (found trying step 242),
+   so it would need a way to tell the two uses apart.
 3. Reading a file's bytes as an Int vector of 0 to 255 (numbers, not a
    byte type), so decoders could also be written in X_eTaL.
 4. A compact representation for character arrays (one, two or four

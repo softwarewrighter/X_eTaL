@@ -1,0 +1,23 @@
+# d_isplay measures text by its width on a terminal (D222): a frame around
+# an ideograph (two columns wide, U+65E5) or a letter with a combining
+# accent (U+0301, no width) lines up. Inside a character matrix the
+# columns are not realigned: a character matrix is also lines of text
+# already laid out (d_isplay's own result is one), which padding each
+# column would break (docs/xetal-strings.md).
+== SOURCE
+d_isplay "日本" "ab"
+d_isplay "café"
+d_isplay 2 2 r_eshape "日abc"
+== RESULT
+┌→────────────┐
+│ ┌→───┐ ┌→─┐ │
+│ │日本│ │ab│ │  
+│ └────┘ └──┘ │
+└∊────────────┘
+┌→───┐ 
+│café│
+└────┘ 
+┌→──┐
+↓日a│ 
+│bc │
+└───┘
