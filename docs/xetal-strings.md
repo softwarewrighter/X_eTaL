@@ -75,6 +75,13 @@ At the edges, text is UTF-8:
 - Source files are UTF-8 too; outside string literals and comments
   they are ASCII (I1).
 
+What `[]N_GET` does not do today (probed at bcdd3530): it takes no
+encoding argument, so a file in Latin-1 or Windows-1252 (`caf` then the
+byte 0xE9) is refused, not misread; a UTF-8 byte-order mark is kept as
+the character `U+FEFF` at the start of the text; Windows line endings
+are kept, `\r\n` as two characters. `[]N_PUT` writes UTF-8 with no
+mark and the newlines it is given. The reference does not yet say so.
+
 ## Why X_eTaL has no indexing problem
 
 Rust stores a `String` as its UTF-8 bytes. That is compact and keeps
@@ -197,7 +204,11 @@ them for a decision with the user.
    ASCII", but I1 has since let strings hold any Unicode, and `[]U_CS`
    already returns any code point.
 4. Display width in `d_isplay` and character matrices.
-5. Bytes: reading or writing data that is not UTF-8.
+5. Bytes: reading or writing data that is not UTF-8. Short of bytes in the
+   language: an encoding argument on `[]N_GET` and `[]N_PUT` (Dyalog's
+   quad NGET takes one), with Latin-1 the cheapest to add (each byte is
+   the code point of the same number), and what to do with a byte-order
+   mark and `\r\n`.
 6. A compact representation for character arrays (for example one,
    two or four bytes per item, chosen by the widest code point, as
    Python does): an implementation change only, invisible to programs,
