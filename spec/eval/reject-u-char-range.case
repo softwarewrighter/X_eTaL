@@ -1,10 +1,11 @@
-# []U_CHAR takes codes of ASCII characters, 0 to 127 (QD7): a code
-# outside is an error, not a replacement character.
+# []U_CHAR takes Unicode scalar values (QD7 as amended, D221): a code
+# outside them, here a negative one, is an error, not a replacement
+# character.
 == SOURCE
-[]U_CHAR 65 200
+[]U_CHAR 65 -1
 == ERROR
-error[domain]: []U_CHAR takes codes 0 to 127, got 200
+error[domain]: []U_CHAR takes Unicode scalar values (0 to 1114111, no surrogates), got -1
  --> -e:1:1
   |
-1 | []U_CHAR 65 200
-  | ^^^^^^^^^^^^^^^
+1 | []U_CHAR 65 -1
+  | ^^^^^^^^^^^^^^

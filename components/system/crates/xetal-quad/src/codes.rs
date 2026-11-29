@@ -16,13 +16,18 @@ pub(crate) fn codes<'a>(t: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
     Ok(to_value(codes))
 }
 
-/// `[]U_CHAR n`: the character of each code of `n`, 0 to 127.
+/// `[]U_CHAR n`: the character of each code of `n`, any Unicode scalar
+/// value (QD7 as amended, D221): 0 to 1114111 without the surrogates.
 pub(crate) fn chars<'a>(n: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
-    let chars = as_array(n).map(|v| match v {
-        Value::Int(i) if (0..128).contains(i) => Ok(Value::Char(char::from(*i as u8))),
-        other => Err(Diagnostic::new(
+    let scalar = |v: &Value<'a>| match v {
+        Value::Int(i) => u32::try_from(*i).ok().and_then(char::from_u32),
+        _ => None,
+    };
+    let chars = as_array(n).map(|v| match scalar(v) {
+        Some(c) => Ok(Value::Char(c)),
+        None => Err(Diagnostic::new(
             "domain",
-            format!("[]U_CHAR takes codes 0 to 127, got {other}"),
+            format!("[]U_CHAR takes Unicode scalar values (0 to 1114111, no surrogates), got {v}"),
         )),
     })?;
     Ok(to_value(chars))

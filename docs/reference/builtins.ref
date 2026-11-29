@@ -639,10 +639,14 @@ characters with `[]U_CHAR`.
 > ([]U_CS "a") - []U_CS "A"
 
 == []U_CHAR
-The character of each code, 0 to 127; another code is an error.
+The character of each code: any Unicode scalar value, 0 to 1114111
+without the surrogates (55296 to 57343); another code is an error. It
+reads `[]U_CS` backward, so codes round-trip, and Latin-1 bytes decode
+by it alone (each byte is the code point of the same number).
 > []U_CHAR 72 105
 > []U_CHAR 1 + []U_CS "HAL"
-!> []U_CHAR 200
+> []U_CS []U_CHAR 233 128512
+!> []U_CHAR 55296
 
 == []TS
 The local time stamp: year, month, day, hour, minute, second and

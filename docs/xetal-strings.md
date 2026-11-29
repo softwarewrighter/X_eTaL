@@ -182,7 +182,7 @@ ligature such as fi is two glyphs.
 | Are two spellings of the same glyph equal? | no: no normalization, so precomposed `U+00E9` and `e U+0301` differ (`m_atch` gives 0) |
 | How are characters ordered? | by code point (`s_ort`, `<`), not by a locale's collation |
 | `[]U_CS` | the code point of each character, any value (a grinning face is 128512) |
-| `[]U_CHAR` | today codes 0 to 127 (larger is `error[domain]`); decided: any code point (QD7 amended, ask X16) |
+| `[]U_CHAR` | any Unicode scalar value (QD7 amended, ask X16); a surrogate or a code past 1114111 is `error[domain]` |
 | Files | today UTF-8 only (`[]N_GET` refuses invalid UTF-8 with `error[io]`); decided: UTF-8 by default, an encoding may be named (ST7) |
 | Upper and lower case | X_eTaL-libraries' Strings, ASCII letters only (built on `[]U_CHAR`) |
 | Width on screen | one column per character to `d_isplay`: wide (CJK, emoji) and zero-width (combining marks, joiners) characters misalign a character matrix |
@@ -221,9 +221,9 @@ both 3, and `c"1 + 2" m_atch "1 + 2"` is 1.
 ## Decided: one text model, encodings at the edges (D221)
 
 Decided with the user on 2026-11-29 (`docs/lang-choices.md` ST6, ST7,
-and QD7 as amended). The implementation is two X_eTaL steps,
-uchar-any-code-point and file-encodings; until they land, the rows
-above marked "today" describe the pinned behavior.
+and QD7 as amended). `[]U_CHAR` for any code point has landed (step 239); file encodings
+(step 240) has not, and until it does the Files row marked "today"
+describes the behavior.
 
 - **One model, no bytes** (ST6). Text in the language is only ever an
   array of characters. There is no byte type and no encoded string
