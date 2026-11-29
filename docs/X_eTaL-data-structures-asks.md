@@ -33,6 +33,7 @@ Each notice's text is in `docs/asks.md`.
 ## Waiting here
 
 - DS3 (planned): `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically. Here: step 225 (unique-amend), with AL1 (their X1)
+- DS4 (new): reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length. Here: not yet planned; still so at f5146333 (see E11); related to DS3 (storage reuse)
 
 ## Declined
 

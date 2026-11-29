@@ -183,15 +183,20 @@ def asks_file(top, repo):
 
 
 def first_table(text):
-    """The number of data rows in the first markdown table."""
-    lines, started = [], False
-    for line in text.splitlines():
+    """The number of data rows in the asks table: the first markdown table
+    whose header names a Status column (a sibling may put another table
+    first, as X_eTaL-data-structures' and X_eTaL-algorithms' list of what
+    they do not ask for), else the first table."""
+    tables, current = [], []
+    for line in text.splitlines() + [""]:
         if line.startswith("|"):
-            started = True
-            lines.append(line)
-        elif started:
-            break
-    return sum(1 for l in lines[2:] if re.sub(r"[|\s]", "", l))
+            current.append(line)
+        elif current:
+            tables.append(current)
+            current = []
+    asks = [t for t in tables if "status" in t[0].lower()] or tables[:1]
+    rows = asks[0][2:] if asks else []
+    return sum(1 for l in rows if re.sub(r"[|\s]", "", l))
 
 
 def main():

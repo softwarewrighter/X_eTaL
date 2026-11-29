@@ -13,18 +13,18 @@ build already does what the ask wants.
 
 | Repository | Landed | Partly landed | Planned | Declined | New |
 | ---------- | ------ | ------------- | ------- | -------- | --- |
-| X_eTaL-demos | 13 | 2 | 3 | 1 | 2 |
+| X_eTaL-demos | 13 | 2 | 3 | 1 | 3 |
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 15 | 3 | 3 | 1 | 1 |
 | X_eTaL-libraries | 17 | 2 | 0 | 3 | 0 |
-| X_eTaL-extensions | 4 | 1 | 2 | 0 | 1 |
+| X_eTaL-extensions | 7 | 1 | 2 | 0 | 4 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
-| X_eTaL-gpu | 1 | 0 | 3 | 1 | 4 |
-| X_eTaL-fpga | 0 | 0 | 4 | 1 | 5 |
-| X_eTaL-data-structures | 1 | 0 | 1 | 1 | 0 |
-| X_eTaL-algorithms | 0 | 0 | 2 | 0 | 0 |
-| All | 66 | 10 | 23 | 10 | 15 |
+| X_eTaL-gpu | 1 | 0 | 3 | 1 | 9 |
+| X_eTaL-fpga | 1 | 1 | 4 | 1 | 8 |
+| X_eTaL-data-structures | 1 | 0 | 1 | 1 | 1 |
+| X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
+| All | 70 | 11 | 23 | 10 | 29 |
 
 ## Notice: a_ssert< stops; c_heck< reports and goes on (MC34)
 
@@ -242,6 +242,7 @@ late, 2026-11-29.
 | D19 | program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments | new | not yet decided or planned: needs a name for the arguments (a quad) and the CLI's rule for what follows FILE | - |
 | D20 | `s_ort` (and `g_rade`) of a list of boxed strings | declined | for now (B16): boxes compare by what they hold but are not ordered (not `Ord`), so `s_ort` of boxes is a type error; pad into a Char matrix and grade its rows | fails |
 | D21 | the `deprecated-private` lint (PN2) warns on a bare function in an `.xtl` library, not in a macro library (`.xtlm`) | new | filed after the asks audit; confirmed 2026-10-07 (a bare helper in an imported `.xtlm` warns nothing) | - |
+| D22 | possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine) | new | not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353) | - |
 
 ## X_eTaL-ML
 
@@ -335,6 +336,12 @@ late, 2026-11-29.
 | E6 | `xetal --draw DIR run FILE` failed: options before the subcommand | landed | 5f00608 (options before the subcommand) | golden `cli-draw-before` |
 | E7 | `xetal type FILE` calls a library whose `l:` names all come from macro calls a program: it decides before expanding | landed | step 087 (D128): `xetal type`, `run` and `doc` decide a file is a library after its macros expand (`is_library_named`) | golden `type-macro-written-library` |
 | E8 | a program `quakes.xtl` importing `Quakes` on a case-insensitive file system reports `import-cycle` on itself | new | a name finds a file only when its directory entry matches exactly (design.md), but when the program's own entry is `Quakes.xtl` it still finds itself: `import cycle: ./Quakes.xtl -> ./Quakes.xtl` (2026-10-07); not yet planned | - |
+| E9 | `xetal type` (and `xetal doc`) inferred different types for the same file from run to run (integer literals settled in a varying order) | landed | re-checked by X_eTaL-extensions at 8c49bd8 (10 identical runs); not traced to a commit | - |
+| E10 | `xetal doc` listed the hidden value a top-level tuple pattern binds (`%1`) | landed | re-checked by X_eTaL-extensions at 8c49bd8: `xetal doc --json` of `(a, b) := pair` lists no `%1` | - |
+| E11 | selecting one item copies the whole array, so a clock-by-clock replay is quadratic in its length (the same as X_eTaL-data-structures' DS4) | new | not yet planned; still so at f5146333 (3000 selections from a 100001-item vector take 3.6 s in a debug build); see DS4 and AL1/DS3 (storage reuse) | - |
+| E12 | array kernels on the browser's GPU: an element-wise program lowered through XIR to WGSL, kept on the device between frames | new | not yet planned; depends on the accelerator IR (GPU1, GPU2) | - |
+| E13 | a fix for `rebind` (bound once, M1): lint --fix or migrate rewriting the sure cases (an unread effect result to `_ :=`, a value grown line by line to one expression) | new | not yet planned | - |
+| E14 | a notice when the evaluator's public Rust types change (Value::Range broke an exhaustive match) | landed | the [[notice]] for Value::Range (step 202) added 2026-11-29; changes to xetal_value::Value are announced as notices from now on | - |
 
 ## X_eTaL-video
 
@@ -365,6 +372,11 @@ late, 2026-11-29.
 | GPU7 | fold orders and Float printing specified in `docs/reference.md` | planned | the Float printing rule (10a) in the asks audit's small fixes step (plan.md, after Saga 38); the fold orders not yet planned | - |
 | GPU8 | the native hook, with arrays passed in binary (the same as E1) | planned | Saga 23, host bindings and native packages | - |
 | GPU14 | `xetal lint --fix` drops an underline-not-first rename when an imported library has a local of the same name (its G14) | landed | 2026-11-29, branch pr/lint-fix-g14: the rename's edits in an imported library's own text are left out and the program's are made (docs/lint.md) | - |
+| GPU9 | tuples in the lowering: a tuple parameter as several IR inputs, a tuple result as several outputs (its G9) | new | not yet planned; part of the accelerator IR (GPU1, GPU2) | - |
+| GPU10 | declare the minimum Rust version (`rust-version`): pinned 1998414 failed to build with rustc 1.88 (its G10) | new | not yet planned | - |
+| GPU11 | a promised crate API from source to Core (parse, load libraries, give each definition's Core) for in-process lowering (its G11) | new | not yet planned; X_eTaL-gpu uses the crates xetal core uses, unpromised | - |
+| GPU12 | the macro contract stated as a promise in docs/reference.md: a macro receives its arguments' source text unchanged and its result is spliced as written (its G12) | new | not yet planned; MC10 and MC31 decide it, the reference does not yet state it as a promise | - |
+| GPU13 | stronger lint-, macro- and compile-time checks for what is now caught at run time on the device (a Float literal no device width holds, a written position outside its table, ...) (its G13) | new | not yet planned | - |
 
 ## X_eTaL-fpga
 
@@ -380,6 +392,11 @@ late, 2026-11-29.
 | F8 | `e_ncode` of a negative number is unspecified in `docs/reference.md` | planned | the asks audit's small fixes step (documented as it is: the two's complement residue; plan.md, after Saga 38) | - |
 | F9 | a function of three arguments cannot be applied in one line | new | filed after the asks audit; operand binding (`(1 u:f_ 2)_ 3`, F8/F9) works but a new form needs a language decision | - |
 | F10 | a Rust API for evaluating X_eTaL in process: a plain value type and a session (with M5, GPU5) | planned | Saga 23, host bindings and native packages (a session object reusing the REPL's, binding typed host values) | - |
+| F11 | X_eTaL commits its generated site (pages/) to main, growing the repository's history with every rebuild | landed | D164: pages/ is not tracked on main; `just publish` force-pushes it as the gh-pages branch | - |
+| F12 | `xetal doc --out` names an imported library's pages by its path as found, so an absolute XETAL_PATH puts the build machine's directories in page names and links | new | not yet planned | - |
+| F13 | `f_ormat` of a tuple (TU6 defines how a tuple prints), so Check's k:i_s type-checks for tuples | new | not yet planned | - |
+| F14 | loops without a count: proper tail calls (a tail-recursive loop overflows at 3 000 000), or a loop until a condition holds | new | not yet planned; the same as X_eTaL-algorithms' AL2 (tail calls in constant stack) | - |
+| F15 | Float sigmoid, tanh and GELU in the base or a pinned library | partly landed | t_anh and e_rf are built-ins (B20, step 169); sigmoid, SiLU and GELU are left to libraries as one-line definitions over e_xp, t_anh or e_rf | passes |
 
 ## X_eTaL-data-structures
 
@@ -388,6 +405,7 @@ late, 2026-11-29.
 | DS1 | recursive types, for a SICP list of nested pairs | declined | TU13 (the user, 2026-11-28): the types stay scalars, arrays and tuples; a list is an index-linked tuple of arrays or a vector, as the repository now builds it (dropped there the same day) | - |
 | DS2 | a functional amend: an array with the items at given positions replaced | landed | bee71d5 (`a_mend`, G3) | - |
 | DS3 | `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically | planned | step 225 (unique-amend), with AL1 (their X1) | - |
+| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | new | not yet planned; still so at f5146333 (see E11); related to DS3 (storage reuse) | - |
 
 ## X_eTaL-algorithms
 
@@ -395,3 +413,4 @@ late, 2026-11-29.
 | - | --- | ----- | ---- | ----- |
 | AL1 | an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s) | planned | step 225 (unique-amend), with DS3 (their X1) | - |
 | AL2 | a call in tail position in constant stack, so a recursive loop runs past two million calls | planned | step 226 (tail-calls) (their X2) | - |
+| AL3 | a tuple pattern rebinds an immutable name: `a := 1` then `(a, c) := (3, 4)` binds a again with no error (its X3) | new | not yet planned; still so at f5146333 (a is 3); expected error[rebind] at the pattern, as for a plain binding | - |

@@ -28,7 +28,8 @@ Each notice's text is in `docs/asks.md`.
 
 ## Landed: drop the workaround
 
-None.
+- F11 (landed): X_eTaL commits its generated site (pages/) to main, growing the repository's history with every rebuild. Here: D164: pages/ is not tracked on main; `just publish` force-pushes it as the gh-pages branch
+- F15 (partly landed): Float sigmoid, tanh and GELU in the base or a pinned library. Here: t_anh and e_rf are built-ins (B20, step 169); sigmoid, SiLU and GELU are left to libraries as one-line definitions over e_xp, t_anh or e_rf
 
 ## Waiting here
 
@@ -41,6 +42,9 @@ None.
 - F8 (planned): `e_ncode` of a negative number is unspecified in `docs/reference.md`. Here: the asks audit's small fixes step (documented as it is: the two's complement residue; plan.md, after Saga 38)
 - F9 (new): a function of three arguments cannot be applied in one line. Here: filed after the asks audit; operand binding (`(1 u:f_ 2)_ 3`, F8/F9) works but a new form needs a language decision
 - F10 (planned): a Rust API for evaluating X_eTaL in process: a plain value type and a session (with M5, GPU5). Here: Saga 23, host bindings and native packages (a session object reusing the REPL's, binding typed host values)
+- F12 (new): `xetal doc --out` names an imported library's pages by its path as found, so an absolute XETAL_PATH puts the build machine's directories in page names and links. Here: not yet planned
+- F13 (new): `f_ormat` of a tuple (TU6 defines how a tuple prints), so Check's k:i_s type-checks for tuples. Here: not yet planned
+- F14 (new): loops without a count: proper tail calls (a tail-recursive loop overflows at 3 000 000), or a loop until a condition holds. Here: not yet planned; the same as X_eTaL-algorithms' AL2 (tail calls in constant stack)
 
 ## Declined
 
