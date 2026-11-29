@@ -4,7 +4,7 @@
 
 use std::sync::{Arc, OnceLock};
 
-use xetal_libdev::{Kind, Library};
+use xetal_libdev::{Drafts, Kind, Library};
 use xetal_play::{Memory, install};
 
 /// One store for every test here (the store in use is global).
@@ -67,4 +67,28 @@ fn the_start_checks_once_the_library_is_in_the_store() {
         let types = xetal_play::check(&program).join("\n");
         assert!(!types.contains("error"), "{kind:?}: {types}");
     }
+}
+
+/// Switching kind shows that kind's own draft: the starting library of
+/// functions and its program, not the macro library renamed `.xtl`
+/// (which failed with misdefined-macro); switching back brings the
+/// macro library back as it was edited.
+#[test]
+fn switching_kind_keeps_one_draft_per_kind() {
+    let mut drafts = Drafts::default();
+    assert_eq!(drafts.library().file(), "Twice.xtlm");
+    drafts.edit().0.text = "m:t_wice< := { @ b -> b }".to_string();
+    drafts.switch(Kind::Functions);
+    assert_eq!(drafts.library().file(), "Means.xtl");
+    assert!(drafts.library().text.contains("l:m_ean"));
+    assert!(drafts.program().contains("n:m_ean"));
+    drafts.switch(Kind::Macros);
+    assert_eq!(drafts.library().file(), "Twice.xtlm");
+    assert_eq!(drafts.library().text, "m:t_wice< := { @ b -> b }");
+    drafts.edit().0.name = "Again".to_string();
+    drafts.edit().1 = "x".to_string();
+    assert_eq!(
+        (drafts.library().name.as_str(), drafts.program()),
+        ("Again", "x")
+    );
 }

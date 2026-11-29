@@ -1,12 +1,13 @@
-//! The page: its bar (the library's name and kind, Leave) and the five
-//! panes in the splits the dividers move.
+//! The page: its bar (the library's name and kind, Leave), the five
+//! panes in the splits the dividers move, and Run with Boxed in the
+//! Program pane's heading.
 
 use web_sys::{HtmlInputElement, HtmlSelectElement};
 use xetal_layout::{Axis, divider, use_split};
 use yew::prelude::*;
 
-use crate::panes::{rendered, typed, types};
-use crate::{Kind, Library};
+use crate::panes::{output, rendered, typed, types};
+use crate::{Drafts, Kind};
 
 #[derive(Properties, PartialEq)]
 pub struct Props {
@@ -14,61 +15,73 @@ pub struct Props {
     pub leave: Callback<()>,
 }
 
-/// The library and the program using it; Leave goes back to the editor.
+/// The library and the program using it, one draft per kind; Run shows
+/// the program's output in place of its types until either text is
+/// edited; Leave goes back to the editor.
 #[function_component(LibDevPage)]
 pub fn page(p: &Props) -> Html {
-    let start = use_memo((), |_| Kind::Macros.start());
-    let lib = use_state(|| start.0.clone());
-    let program = use_state(|| start.1.clone());
+    let drafts = use_state(Drafts::default);
+    let ran = use_state(|| None::<String>);
+    let boxes = use_state(|| false);
     let split = use_split();
+    let (lib, program) = (drafts.library(), drafts.program().to_string());
     // The library in the store under its file's name, so the program's
     // u_se< finds it as it is typed.
     let _ = xetal_play::add_library(&lib.file(), &lib.text);
-    let l = lib.clone();
-    let edit_lib = Callback::from(move |text: String| {
-        l.set(Library {
-            text,
-            ..(*l).clone()
+    let edit = |f: fn(&mut (crate::Library, String), String)| {
+        let (d, r) = (drafts.clone(), ran.clone());
+        Callback::from(move |text: String| {
+            let mut next = (*d).clone();
+            f(next.edit(), text);
+            d.set(next);
+            r.set(None);
         })
-    });
-    let p2 = program.clone();
-    let edit_program = Callback::from(move |text: String| p2.set(text));
+    };
     let file = lib.file();
+    let below = match &*ran {
+        Some(text) => output(text),
+        None => types(&program),
+    };
     html! {
         <div class="app xetal-libdev">
-            { bar(&lib, &p.leave) }
+            { bar(&drafts, &ran, &p.leave) }
             <main class="panes libdev-panes" style={split.style()}>
-                { typed(format!("Library {file}"), "library", &lib.text, edit_lib) }
+                { typed(format!("Library {file}"), "library", &lib.text, edit(|d, t| d.0.text = t), Html::default()) }
                 { divider(Axis::Columns, &split) }
                 { rendered(format!("{file} rendered"), "library-drawn", &lib.text) }
-                { typed("Program".to_string(), "program", &program, edit_program) }
+                { typed("Program".to_string(), "program", &program, edit(|d, t| d.1 = t), run_controls(&drafts, &ran, &boxes)) }
                 { rendered("Program rendered".to_string(), "program-drawn", &program) }
                 { divider(Axis::Rows, &split) }
-                { types(&program) }
+                { below }
             </main>
         </div>
     }
 }
 
 /// The library's name (marked when it is not a library's name), its
-/// kind, and Leave.
-fn bar(lib: &UseStateHandle<Library>, leave: &Callback<()>) -> Html {
-    let l = lib.clone();
+/// kind (each kind keeps its own draft), and Leave.
+fn bar(
+    drafts: &UseStateHandle<Drafts>,
+    ran: &UseStateHandle<Option<String>>,
+    leave: &Callback<()>,
+) -> Html {
+    let lib = drafts.library();
+    let d = drafts.clone();
     let rename = Callback::from(move |e: InputEvent| {
         let input: HtmlInputElement = e.target_unchecked_into();
-        l.set(Library {
-            name: input.value(),
-            ..(*l).clone()
-        });
+        let mut next = (*d).clone();
+        next.edit().0.name = input.value();
+        d.set(next);
     });
-    let l = lib.clone();
+    let (d, r) = (drafts.clone(), ran.clone());
     let rekind = Callback::from(move |e: Event| {
         let select: HtmlSelectElement = e.target_unchecked_into();
-        let kind = Kind::of(&format!("x.{}", select.value())).unwrap_or(l.kind);
-        l.set(Library {
-            kind,
-            ..(*l).clone()
-        });
+        if let Some(kind) = Kind::of(&format!("x.{}", select.value())) {
+            let mut next = (*d).clone();
+            next.switch(kind);
+            d.set(next);
+            r.set(None);
+        }
     });
     let option = |k: Kind| {
         let label = format!("{} (.{})", k.label(), k.extension());
@@ -85,6 +98,32 @@ fn bar(lib: &UseStateHandle<Library>, leave: &Callback<()>) -> Html {
             </select>
             <button class="help" onclick={leave.reform(|_: MouseEvent| ())} title="Back to the editor">{ "Leave" }</button>
         </nav>
+    }
+}
+
+/// Run and Boxed, in the Program pane's heading: Run shows the program's
+/// output below in place of its types; Boxed draws results boxed, as the
+/// editor's Box does.
+fn run_controls(
+    drafts: &UseStateHandle<Drafts>,
+    ran: &UseStateHandle<Option<String>>,
+    boxes: &UseStateHandle<bool>,
+) -> Html {
+    let (d, r, b) = (drafts.clone(), ran.clone(), boxes.clone());
+    let run = Callback::from(move |_: MouseEvent| {
+        xetal_play::set_boxed(*b);
+        let done = xetal_play::run(d.program(), 1);
+        r.set(Some(format!("{}{}", done.out, done.err)));
+    });
+    let b = boxes.clone();
+    let toggle = Callback::from(move |_: Event| b.set(!*b));
+    html! {
+        <>
+            <button class="run" onclick={run} title="Run the program">{ "Run" }</button>
+            <label class="libdev-boxes" title="Draw results boxed">
+                <input type="checkbox" checked={**boxes} onchange={toggle}/>{ "Boxed" }
+            </label>
+        </>
     }
 }
 

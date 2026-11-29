@@ -282,9 +282,11 @@ class Run:
         """The Library button opens the library development view: five
         panes (the library and the program, each typed and rendered, and
         the types) and two dividers; the program's types read with no
-        error (the library is in the store); a bad name is marked, the
-        kind renames the file, a drag moves the column split, and Leave
-        returns to the editor."""
+        error (the library is in the store); Run in the Program pane shows
+        its output (boxed with Boxed); a bad name is marked; each kind
+        keeps its own draft (functions start as Means.xtl, which checks;
+        macros come back as Twice.xtlm); a drag moves the column split,
+        and Leave returns to the editor."""
         self.page.click("button:text-is('Library')")
         self.page.wait_for_selector(".xetal-libdev")
         panes = self.page.locator(".libdev-panes > .pane").count()
@@ -297,13 +299,24 @@ class Run:
             self.fail(f"libdev: the program's types: {types!r}")
         else:
             self.ok("libdev: the program checks against the library")
+        self.page.click(".libdev-panes .program h2 button.run")
+        self.expect("libdev: Run shows the output", self.page.inner_text(".libdev-panes .output pre"), ["100"])
+        self.page.check(".libdev-panes .program h2 .libdev-boxes input")
+        self.page.click(".libdev-panes .program h2 button.run")
+        self.expect("libdev: Boxed draws it boxed", self.page.inner_text(".libdev-panes .output pre"), ["100"])
         self.page.fill(".libdev-name", "twice")
         self.page.wait_for_selector(".libdev-name.bad")
         self.ok("libdev: a lowercase name is marked")
         self.page.fill(".libdev-name", "Twice")
         self.page.select_option(".libdev-kind", "xtl")
-        self.expect("libdev: the kind names the file", self.page.inner_text(".libdev-panes .library h2"), ["Twice.xtl"])
+        self.expect("libdev: functions have their own draft", self.page.inner_text(".libdev-panes .library h2"), ["Means.xtl"])
+        types = self.page.inner_text(".libdev-panes .output pre")
+        if "error" in types:
+            self.fail(f"libdev: the functions draft's types: {types!r}")
+        else:
+            self.ok("libdev: the functions draft checks")
         self.page.select_option(".libdev-kind", "xtlm")
+        self.expect("libdev: macros come back", self.page.inner_text(".libdev-panes .library h2"), ["Twice.xtlm"])
         bar = self.page.locator(".libdev-panes > .divider.columns").bounding_box()
         y = bar["y"] + bar["height"] / 2
         self.page.mouse.move(bar["x"] + 4, y)

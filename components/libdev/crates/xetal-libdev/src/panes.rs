@@ -6,16 +6,27 @@ use xetal_play::{check, decorated, rainbow_class};
 use yew::prelude::*;
 
 fn frame(title: String, area: &'static str, body: Html) -> Html {
+    framed(title, area, Html::default(), body)
+}
+
+/// A pane whose heading holds `tools` after its title (the program's Run).
+fn framed(title: String, area: &'static str, tools: Html, body: Html) -> Html {
     html! {
         <section class={classes!("pane", area)}>
-            <h2>{ title }</h2>
+            <h2>{ title }{ tools }</h2>
             { body }
         </section>
     }
 }
 
-/// A text as typed; each edit is given to `edit`.
-pub(crate) fn typed(title: String, area: &'static str, text: &str, edit: Callback<String>) -> Html {
+/// A text as typed, `tools` in its heading; each edit is given to `edit`.
+pub(crate) fn typed(
+    title: String,
+    area: &'static str,
+    text: &str,
+    edit: Callback<String>,
+    tools: Html,
+) -> Html {
     let oninput = Callback::from(move |e: InputEvent| {
         let typed: HtmlTextAreaElement = e.target_unchecked_into();
         edit.emit(typed.value());
@@ -24,7 +35,7 @@ pub(crate) fn typed(title: String, area: &'static str, text: &str, edit: Callbac
     let body = html! {
         <textarea value={text.to_string()} {oninput} spellcheck="false" autocomplete="off" aria-label={label}/>
     };
-    frame(title, area, body)
+    framed(title, area, tools, body)
 }
 
 /// A text drawn decorated, colored by token class.
@@ -40,4 +51,10 @@ pub(crate) fn rendered(title: String, area: &'static str, text: &str) -> Html {
 pub(crate) fn types(program: &str) -> Html {
     let body = html! { <pre tabindex="0">{ check(program).join("\n") }</pre> };
     frame("Types".to_string(), "output", body)
+}
+
+/// What a run of the program printed, in place of its types.
+pub(crate) fn output(text: &str) -> Html {
+    let body = html! { <pre tabindex="0">{ text }</pre> };
+    frame("Output".to_string(), "output", body)
 }
