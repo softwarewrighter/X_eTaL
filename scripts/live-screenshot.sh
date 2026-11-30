@@ -22,5 +22,5 @@ sleep 1
 echo "images/live-demo.png"
 # The same page as a phone shows it (needs node).
 if command -v node > /dev/null; then
-    node "$root/scripts/phone-screenshot.mjs" "http://127.0.0.1:$port/X_eTaL/" "$root/images/live-demo-phone.png"
+    CHROME="$chrome" node "$root/scripts/phone-screenshot.mjs" "http://127.0.0.1:$port/X_eTaL/" "$root/images/live-demo-phone.png"
 fi
