@@ -12,7 +12,7 @@ use xetal_store::Store;
 /// The pictures shown (`[]S_HOW`) and not yet taken by the output pane.
 static SHOWN: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
-const PREFIX: &str = "xetal:";
+use xetal_saved::PREFIX;
 
 fn storage() -> Result<web_sys::Storage, String> {
     web_sys::window()

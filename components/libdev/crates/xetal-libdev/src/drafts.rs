@@ -38,6 +38,11 @@ impl Drafts {
         &self.drafts[index(self.kind)].1
     }
 
+    /// The files of both drafts' libraries, which the page writes.
+    pub fn files(&self) -> [String; 2] {
+        self.drafts.each_ref().map(|(lib, _)| lib.file())
+    }
+
     /// The draft shown, to change: its library (name, text) and program.
     pub fn edit(&mut self) -> &mut (Library, String) {
         &mut self.drafts[index(self.kind)]

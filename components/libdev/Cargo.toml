@@ -2,7 +2,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-libdev"]
+members = ["crates/xetal-libdev", "crates/xetal-saved"]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,5 +14,7 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 [workspace.dependencies]
 xetal-play = { path = "../web/crates/xetal-play" }
 xetal-layout = { path = "../web/crates/xetal-layout" }
+xetal-saved = { path = "crates/xetal-saved" }
+xetal-store = { path = "../base/crates/xetal-store" }
 yew = { version = "0.21", features = ["csr"] }
 web-sys = { version = "0.3", features = ["Element", "HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement", "EventTarget"] }

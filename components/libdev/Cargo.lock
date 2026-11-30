@@ -1608,6 +1608,8 @@ dependencies = [
  "web-sys",
  "xetal-layout",
  "xetal-play",
+ "xetal-saved",
+ "xetal-store",
  "yew",
 ]
 
@@ -1889,6 +1891,13 @@ dependencies = [
  "xetal-array",
  "xetal-base",
  "xetal-value",
+]
+
+[[package]]
+name = "xetal-saved"
+version = "0.1.0"
+dependencies = [
+ "web-sys",
 ]
 
 [[package]]

@@ -22,6 +22,7 @@ xetal-typing.workspace = true
 xetal-terminal.workspace = true
 xetal-webdebug.workspace = true
 xetal-libdev.workspace = true
+xetal-saved.workspace = true
 xetal-libs.workspace = true
 xetal-macro.workspace = true
 xetal-store.workspace = true
