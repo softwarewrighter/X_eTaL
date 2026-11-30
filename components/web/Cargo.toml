@@ -50,6 +50,7 @@ xetal-layout = { path = "crates/xetal-layout" }
 xetal-runner = { path = "crates/xetal-runner" }
 xetal-webdebug = { path = "../webdebug/crates/xetal-webdebug" }
 xetal-libdev = { path = "../libdev/crates/xetal-libdev" }
+xetal-saved = { path = "../libdev/crates/xetal-saved" }
 xetal-terminal = { path = "crates/xetal-terminal" }
 xetal-libs = { path = "../macro/crates/xetal-libs" }
 xetal-store = { path = "../base/crates/xetal-store" }

@@ -1,6 +1,7 @@
 //! The page: its bar (the library's name and kind, Leave), the five
 //! panes in the splits the dividers move, and Run with Boxed in the
-//! Program pane's heading.
+//! Program pane's heading; a note when a saved library of the other
+//! kind and the same name is loaded with it.
 
 use web_sys::{HtmlInputElement, HtmlSelectElement};
 use xetal_layout::{Axis, divider, use_split};
@@ -38,6 +39,7 @@ pub fn page(p: &Props) -> Html {
         })
     };
     let file = lib.file();
+    let stray = xetal_saved::stray(&file, &drafts.files(), |p| xetal_store::read(p).is_ok());
     let below = match &*ran {
         Some(text) => output(text),
         None => types(&program),
@@ -45,6 +47,7 @@ pub fn page(p: &Props) -> Html {
     html! {
         <div class="app xetal-libdev">
             { bar(&drafts, &ran, &p.leave) }
+            { stray.map(|other| stray_note(&file, &other, &ran)).unwrap_or_default() }
             <main class="panes libdev-panes" style={split.style()}>
                 { typed(format!("Library {file}"), "library", &lib.text, edit(|d, t| d.0.text = t), Html::default()) }
                 { divider(Axis::Columns, &split) }
@@ -124,6 +127,26 @@ fn run_controls(
                 <input type="checkbox" checked={**boxes} onchange={toggle}/>{ "Boxed" }
             </label>
         </>
+    }
+}
+
+/// A saved library of the other kind and the same name, which `u_se<`
+/// loads with the one being written (an earlier session's, or the
+/// earlier page's, which saved a macro library as `.xtl`): named, with
+/// a button that removes it.
+fn stray_note(file: &str, other: &str, ran: &UseStateHandle<Option<String>>) -> Html {
+    let (path, r) = (other.to_string(), ran.clone());
+    let remove = Callback::from(move |_: MouseEvent| {
+        let done = xetal_saved::remove(&path).err();
+        r.set(done);
+    });
+    html! {
+        <p class="libdev-stray">
+            { format!("{other} is saved too, and u_se< loads it with {file}. ") }
+            <button class="remove" onclick={remove} title={format!("Delete the saved {other}")}>
+                { format!("Remove {other}") }
+            </button>
+        </p>
     }
 }
 

@@ -1,0 +1,11 @@
+[package]
+name = "xetal-saved"
+description = "The live demo's saved files in the browser's local storage: their key prefix, removing one, and the same-named library of the other kind that u_se< loads beside a library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+web-sys = { workspace = true, features = ["Storage", "Window"] }

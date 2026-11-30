@@ -286,9 +286,17 @@ class Run:
         its output (boxed with Boxed); a bad name is marked; each kind
         keeps its own draft (functions start as Means.xtl, which checks;
         macros come back as Twice.xtlm); a drag moves the column split,
-        and Leave returns to the editor."""
+        and Leave returns to the editor. A saved Twice.xtl holding macros
+        (what the page before saved on a switch of kind) is named, with
+        a button that removes it, after which the program checks."""
+        self.page.evaluate("localStorage.setItem('xetal:Twice.xtl', 'm:t_wice< := { @ b -> b }')")
         self.page.click("button:text-is('Library')")
         self.page.wait_for_selector(".xetal-libdev")
+        self.page.wait_for_selector(".libdev-stray")
+        self.expect("libdev: a stray twin is named", self.page.inner_text(".libdev-stray"), ["Twice.xtl is saved too"])
+        self.page.click(".libdev-stray button.remove")
+        self.page.wait_for_selector(".libdev-stray", state="detached")
+        self.ok("libdev: Remove deletes the stray twin")
         panes = self.page.locator(".libdev-panes > .pane").count()
         dividers = self.page.locator(".libdev-panes > .divider").count()
         self.expect("libdev: five panes, two dividers", f"{panes} {dividers}", ["5 2"])
