@@ -2,13 +2,16 @@
 // twice the pixels), over the DevTools protocol: headless Chrome will
 // not make a window that narrow from the command line.
 //   node scripts/phone-screenshot.mjs URL OUT.png
+// CHROME names the browser (live-screenshot.sh passes the one it
+// found); without it, the macOS Google Chrome.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const [url, out] = process.argv.slice(2);
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
+const browser = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chrome = spawn(browser, [
   '--headless=new', '--remote-debugging-port=9339',
   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'phone-')), 'about:blank',
 ], { stdio: 'ignore' });
