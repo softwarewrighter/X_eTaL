@@ -34,6 +34,7 @@ None.
 
 - AL1 (planned): an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s). Here: step 225 (unique-amend), with DS3 (their X1)
 - AL2 (planned): a call in tail position in constant stack, so a recursive loop runs past two million calls. Here: step 226 (tail-calls) (their X2)
+- AL3 (new): a tuple pattern rebinds an immutable name: `a := 1` then `(a, c) := (3, 4)` binds a again with no error (its X3). Here: not yet planned; still so at f5146333 (a is 3); expected error[rebind] at the pattern, as for a plain binding
 
 ## Declined
 

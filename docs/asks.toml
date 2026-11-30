@@ -1212,3 +1212,138 @@ repo = "X_eTaL-FBP"
 ask = "a guard ending in an error makes a tuple part that only passes through infer as Never (its X3)"
 state = "new"
 here = "not yet triaged; programs type-check and run, but `xetal type` shows (and libraries pin) `(a, Never)` where `(a, b)` is meant"
+
+[[ask]]
+id = "D22"
+repo = "X_eTaL-demos"
+ask = "possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine)"
+state = "new"
+here = "not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353)"
+
+[[ask]]
+id = "E9"
+repo = "X_eTaL-extensions"
+ask = "`xetal type` (and `xetal doc`) inferred different types for the same file from run to run (integer literals settled in a varying order)"
+state = "landed"
+here = "re-checked by X_eTaL-extensions at 8c49bd8 (10 identical runs); not traced to a commit"
+
+[[ask]]
+id = "E10"
+repo = "X_eTaL-extensions"
+ask = "`xetal doc` listed the hidden value a top-level tuple pattern binds (`%1`)"
+state = "landed"
+here = "re-checked by X_eTaL-extensions at 8c49bd8: `xetal doc --json` of `(a, b) := pair` lists no `%1`"
+
+[[ask]]
+id = "E11"
+repo = "X_eTaL-extensions"
+ask = "selecting one item copies the whole array, so a clock-by-clock replay is quadratic in its length (the same as X_eTaL-data-structures' DS4)"
+state = "new"
+here = "not yet planned; still so at f5146333 (3000 selections from a 100001-item vector take 3.6 s in a debug build); see DS4 and AL1/DS3 (storage reuse)"
+
+[[ask]]
+id = "E12"
+repo = "X_eTaL-extensions"
+ask = "array kernels on the browser's GPU: an element-wise program lowered through XIR to WGSL, kept on the device between frames"
+state = "new"
+here = "not yet planned; depends on the accelerator IR (GPU1, GPU2)"
+
+[[ask]]
+id = "E13"
+repo = "X_eTaL-extensions"
+ask = "a fix for `rebind` (bound once, M1): lint --fix or migrate rewriting the sure cases (an unread effect result to `_ :=`, a value grown line by line to one expression)"
+state = "new"
+here = "not yet planned"
+
+[[ask]]
+id = "E14"
+repo = "X_eTaL-extensions"
+ask = "a notice when the evaluator's public Rust types change (Value::Range broke an exhaustive match)"
+state = "landed"
+here = "the [[notice]] for Value::Range (step 202) added 2026-11-29; changes to xetal_value::Value are announced as notices from now on"
+
+[[ask]]
+id = "GPU9"
+repo = "X_eTaL-gpu"
+ask = "tuples in the lowering: a tuple parameter as several IR inputs, a tuple result as several outputs (its G9)"
+state = "new"
+here = "not yet planned; part of the accelerator IR (GPU1, GPU2)"
+
+[[ask]]
+id = "GPU10"
+repo = "X_eTaL-gpu"
+ask = "declare the minimum Rust version (`rust-version`): pinned 1998414 failed to build with rustc 1.88 (its G10)"
+state = "new"
+here = "not yet planned"
+
+[[ask]]
+id = "GPU11"
+repo = "X_eTaL-gpu"
+ask = "a promised crate API from source to Core (parse, load libraries, give each definition's Core) for in-process lowering (its G11)"
+state = "new"
+here = "not yet planned; X_eTaL-gpu uses the crates xetal core uses, unpromised"
+
+[[ask]]
+id = "GPU12"
+repo = "X_eTaL-gpu"
+ask = "the macro contract stated as a promise in docs/reference.md: a macro receives its arguments' source text unchanged and its result is spliced as written (its G12)"
+state = "new"
+here = "not yet planned; MC10 and MC31 decide it, the reference does not yet state it as a promise"
+
+[[ask]]
+id = "GPU13"
+repo = "X_eTaL-gpu"
+ask = "stronger lint-, macro- and compile-time checks for what is now caught at run time on the device (a Float literal no device width holds, a written position outside its table, ...) (its G13)"
+state = "new"
+here = "not yet planned"
+
+[[ask]]
+id = "F11"
+repo = "X_eTaL-fpga"
+ask = "X_eTaL commits its generated site (pages/) to main, growing the repository's history with every rebuild"
+state = "landed"
+here = "D164: pages/ is not tracked on main; `just publish` force-pushes it as the gh-pages branch"
+
+[[ask]]
+id = "F12"
+repo = "X_eTaL-fpga"
+ask = "`xetal doc --out` names an imported library's pages by its path as found, so an absolute XETAL_PATH puts the build machine's directories in page names and links"
+state = "new"
+here = "not yet planned"
+
+[[ask]]
+id = "F13"
+repo = "X_eTaL-fpga"
+ask = "`f_ormat` of a tuple (TU6 defines how a tuple prints), so Check's k:i_s type-checks for tuples"
+state = "new"
+here = "not yet planned"
+
+[[ask]]
+id = "F14"
+repo = "X_eTaL-fpga"
+ask = "loops without a count: proper tail calls (a tail-recursive loop overflows at 3 000 000), or a loop until a condition holds"
+state = "new"
+here = "not yet planned; the same as X_eTaL-algorithms' AL2 (tail calls in constant stack)"
+
+[[ask]]
+id = "F15"
+repo = "X_eTaL-fpga"
+ask = "Float sigmoid, tanh and GELU in the base or a pinned library"
+state = "partly landed"
+here = "t_anh and e_rf are built-ins (B20, step 169); sigmoid, SiLU and GELU are left to libraries as one-line definitions over e_xp, t_anh or e_rf"
+repro = "t_anh 0.0"
+works = "0.0"
+
+[[ask]]
+id = "DS4"
+repo = "X_eTaL-data-structures"
+ask = "reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length"
+state = "new"
+here = "not yet planned; still so at f5146333 (see E11); related to DS3 (storage reuse)"
+
+[[ask]]
+id = "AL3"
+repo = "X_eTaL-algorithms"
+ask = "a tuple pattern rebinds an immutable name: `a := 1` then `(a, c) := (3, 4)` binds a again with no error (its X3)"
+state = "new"
+here = "not yet planned; still so at f5146333 (a is 3); expected error[rebind] at the pattern, as for a plain binding"

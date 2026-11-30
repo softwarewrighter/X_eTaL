@@ -33,12 +33,18 @@ Each notice's text is in `docs/asks.md`.
 - E4 (partly landed): the time: a quad for the current time and a monotonic or CPU clock. Here: `[]TS` (the local time stamp) and `[]D_L` (a delay), through the host's clock (D84, quads lane step 2); no monotonic or CPU clock (APL's quad AI) yet, not planned
 - E6 (landed): `xetal --draw DIR run FILE` failed: options before the subcommand. Here: 5f00608 (options before the subcommand)
 - E7 (landed): `xetal type FILE` calls a library whose `l:` names all come from macro calls a program: it decides before expanding. Here: step 087 (D128): `xetal type`, `run` and `doc` decide a file is a library after its macros expand (`is_library_named`)
+- E9 (landed): `xetal type` (and `xetal doc`) inferred different types for the same file from run to run (integer literals settled in a varying order). Here: re-checked by X_eTaL-extensions at 8c49bd8 (10 identical runs); not traced to a commit
+- E10 (landed): `xetal doc` listed the hidden value a top-level tuple pattern binds (`%1`). Here: re-checked by X_eTaL-extensions at 8c49bd8: `xetal doc --json` of `(a, b) := pair` lists no `%1`
+- E14 (landed): a notice when the evaluator's public Rust types change (Value::Range broke an exhaustive match). Here: the [[notice]] for Value::Range (step 202) added 2026-11-29; changes to xetal_value::Value are announced as notices from now on
 
 ## Waiting here
 
 - E1 (planned): a native hook: X_eTaL code calling a function in a native library (`[]S_VO`). Here: Saga 23, host bindings and native packages (may start from this repo's ABI V1)
 - E5 (planned): an error in a library function also names the program line that called it. Here: Saga 27, readable type errors
 - E8 (new): a program `quakes.xtl` importing `Quakes` on a case-insensitive file system reports `import-cycle` on itself. Here: a name finds a file only when its directory entry matches exactly (design.md), but when the program's own entry is `Quakes.xtl` it still finds itself: `import cycle: ./Quakes.xtl -> ./Quakes.xtl` (2026-10-07); not yet planned
+- E11 (new): selecting one item copies the whole array, so a clock-by-clock replay is quadratic in its length (the same as X_eTaL-data-structures' DS4). Here: not yet planned; still so at f5146333 (3000 selections from a 100001-item vector take 3.6 s in a debug build); see DS4 and AL1/DS3 (storage reuse)
+- E12 (new): array kernels on the browser's GPU: an element-wise program lowered through XIR to WGSL, kept on the device between frames. Here: not yet planned; depends on the accelerator IR (GPU1, GPU2)
+- E13 (new): a fix for `rebind` (bound once, M1): lint --fix or migrate rewriting the sure cases (an unread effect result to `_ :=`, a value grown line by line to one expression). Here: not yet planned
 
 ## Declined
 

@@ -39,6 +39,11 @@ Each notice's text is in `docs/asks.md`.
 - GPU6 (new): device selection at the command line (`xetal run --target opencl FILE`), a backend registered downstream. Here: not yet planned; needs GPU2
 - GPU7 (planned): fold orders and Float printing specified in `docs/reference.md`. Here: the Float printing rule (10a) in the asks audit's small fixes step (plan.md, after Saga 38); the fold orders not yet planned
 - GPU8 (planned): the native hook, with arrays passed in binary (the same as E1). Here: Saga 23, host bindings and native packages
+- GPU9 (new): tuples in the lowering: a tuple parameter as several IR inputs, a tuple result as several outputs (its G9). Here: not yet planned; part of the accelerator IR (GPU1, GPU2)
+- GPU10 (new): declare the minimum Rust version (`rust-version`): pinned 1998414 failed to build with rustc 1.88 (its G10). Here: not yet planned
+- GPU11 (new): a promised crate API from source to Core (parse, load libraries, give each definition's Core) for in-process lowering (its G11). Here: not yet planned; X_eTaL-gpu uses the crates xetal core uses, unpromised
+- GPU12 (new): the macro contract stated as a promise in docs/reference.md: a macro receives its arguments' source text unchanged and its result is spliced as written (its G12). Here: not yet planned; MC10 and MC31 decide it, the reference does not yet state it as a promise
+- GPU13 (new): stronger lint-, macro- and compile-time checks for what is now caught at run time on the device (a Float literal no device width holds, a written position outside its table, ...) (its G13). Here: not yet planned
 
 ## Declined
 
