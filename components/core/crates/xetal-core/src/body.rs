@@ -122,7 +122,7 @@ impl Lower {
                 value,
                 span,
             } => {
-                let body = rest.unwrap_or_else(|| self.node(span, Kind::Var(name.clone())));
+                let body = rest.unwrap_or_else(|| self.read_back(&name, value.id, span));
                 let (value, body) = (Box::new(value), Box::new(body));
                 let kind = if set {
                     Kind::Set { name, value, body }

@@ -113,6 +113,9 @@ unsaved until Save.
 | `unknown-lint` | suspicious | warn | a `# lint:` comment with a bad level, no names, or an unknown name |
 | `unused-binding` | suspicious | warn | a lambda parameter or local `:=` nothing uses; `_ :=`, `_r`/`_l`, the unused parameter `_u` and top-level names are exempt |
 | `redundant-lambda` | complexity | warn | a lambda that only passes its arguments to a named function (`'{ x -> n_eg x }` is `'n_eg`) or returns its argument (`'i_d`); a definition's whole value is exempt, and so is power (`{ a b -> a ^ b }`: `'^` is an exponent, so power has no quoted form) |
+| `global-assigned-in-function` | correctness | warn | a plain top-level `!` variable a function (any lambda) assigns; fix: rename the global `h:NAME!` everywhere it is written (M6: a function changes a global only through a prefixed name; a function's own `!` variable is not reported) |
+| `global-mutable` | style | warn | a `!` variable bound at a file's top level (plain, `h:` or `l:`), once at its first binding (M6: functions use locals, globals are the exception); `# lint: allow global-mutable` where a global is the point |
+| `shadowed-global` | style | warn | a parameter or local `:=` named like a top-level `!` variable, which it hides (M6); a value that never changes may be shadowed as any lexical name is |
 | `mutable-constant` | style | warn | a mutable variable named like a constant (`Count!`) |
 | `missing-bang` | style | warn | a function calling an effect (`p_rint!`, a `!` function) directly, without `!` in its name |
 | `needless-bang` | pedantic | allow | a `!` function that could not have an effect |

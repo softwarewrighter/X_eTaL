@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-01
+
+- 08:12 `feat` M6 steps 235 and 236, the lints for globals, in a new crate xetal-globals (core): global-assigned-in-function (correctness, warn: a plain top-level `!` variable a function assigns; fix: rename it h:NAME! everywhere), global-mutable (style, warn: each top-level `!` variable, once; `# lint: allow global-mutable` where a global is the point; tour, keys and user-macros allow it) and shadowed-global (style, warn: a parameter or local named like a top-level `!` variable; values that never change are not reported, which keeps ordinary lexical shadowing quiet). Also: a function body's last binding is read back where its name is written, so a rename reaches it (Program::renamed gave up on `{ x -> n! := n! + x }`); the DAP fixture's global is h:total!. Counted over every sibling: one plain global changed in a function (X_eTaL-FBP audit/a6-mutable-trace.xtl). Goldens rebased on purpose: lint-list, lint-style, lint-deny, lint-pedantic, lint-directives, lint-allow-lint-over-group (the new global-mutable finding on their fixture's Count!), run-echo-tour and run-user-macros (the new directive lines).
+
 ## 2026-11-29
 
 - 16:27 `fix` The live demo's library view names a saved library of the other kind and the same name, which u_se< loads with the one being written, and removes it on request (the user: the view opened on misdefined-macro and Run seemed to do nothing). The page before this fix saved a macro library as Twice.xtl when the kind was switched; that file stayed in the browser's storage and broke `"n:" u_se< "Twice"`. A new crate, xetal-saved (components/libdev), holds the storage key prefix (xetal-web now uses it), the other kind's file name, the stray test and the removal; the nightly UI check saves such a Twice.xtl first and expects the note and a clean check after Remove.

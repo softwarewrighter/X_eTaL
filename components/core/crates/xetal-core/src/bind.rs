@@ -5,7 +5,7 @@
 
 use std::cell::Cell;
 
-use xetal_base::{Diagnostic, Span};
+use xetal_base::{Diagnostic, NodeId, Span};
 use xetal_syntax::{Expr as Surface, ExprKind, FunKind, Target};
 
 use crate::body::Piece;
@@ -13,6 +13,14 @@ use crate::lower::{Lower, err};
 use xetal_ir::{Expr, Kind};
 
 impl Lower {
+    /// A body's last binding read back as its value, where its name is
+    /// written (so a rename reaches it), else at the statement.
+    pub(crate) fn read_back(&mut self, name: &str, value: NodeId, span: Span) -> Expr {
+        let written = self.names.iter().find(|n| n.node == value && !n.param);
+        let at = written.map_or(span, |n| n.span);
+        self.node(at, Kind::Var(name.to_string()))
+    }
+
     /// A lambda's body, with its pattern parameters (TU3) taken apart
     /// first: each pattern binds the parts of its parameter's fresh name.
     pub(crate) fn patterned(

@@ -1,5 +1,7 @@
 warning[function-name-case]: function `N_extGen` is UpperCamel: write `n_extGen` (a capital start is for combinators) at reg/fixtures/lint/style.xtl:3:1
   note: `function-name-case` is in group `pedantic`; xetal lint --explain function-name-case
+warning[global-mutable]: `Count!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at reg/fixtures/lint/style.xtl:4:1
+  note: `global-mutable` is in group `style`; xetal lint --explain global-mutable
 warning[mutable-constant]: `Count!` is mutable but named like a constant: write `count!` at reg/fixtures/lint/style.xtl:4:1
   note: `mutable-constant` is in group `style`; xetal lint --explain mutable-constant
 warning[upper-case-name]: `MAXSIZE` is all capitals: write a constant UpperCamel (`MaxSize`) or a variable lowerCamel (`maxSize`) at reg/fixtures/lint/style.xtl:5:1
@@ -8,4 +10,4 @@ warning[shadows-builtin]: `r_ev` here shadows the built-in r_ev at reg/fixtures/
   note: `shadows-builtin` is in group `suspicious`; xetal lint --explain shadows-builtin
 warning[unused-binding]: parameter `y` is never used; write `_u` for a parameter nothing reads at reg/fixtures/lint/style.xtl:7:13
   note: `unused-binding` is in group `suspicious`; xetal lint --explain unused-binding
-5 warning(s), 0 error(s)
+6 warning(s), 0 error(s)

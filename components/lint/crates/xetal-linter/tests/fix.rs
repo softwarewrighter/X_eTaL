@@ -104,7 +104,10 @@ fn fix_needs_a_file() {
 #[test]
 fn json_is_one_object_a_line_on_standard_output() {
     let req = Request {
-        input: Some(("t.xtl".into(), format!("{REDUNDANT}\nCount! := 0"))),
+        input: Some((
+            "t.xtl".into(),
+            format!("{REDUNDANT}\nCount! := 0\n# lint-file: allow global-mutable"),
+        )),
         json: true,
         ..Request::default()
     };
@@ -218,8 +221,8 @@ fn a_mutable_constant_is_renamed_everywhere_together() {
 #[test]
 fn a_rename_onto_a_name_in_use_has_no_fix() {
     let found = lint("t.xtl", "Count! := 0\ncount! := 1\nCount! + count!", &[]).expect("loads");
-    assert_eq!(found[0].lint.name, "mutable-constant");
-    assert!(found[0].fix.is_empty());
+    let named = found.iter().find(|f| f.lint.name == "mutable-constant");
+    assert!(named.expect("found").fix.is_empty());
 }
 
 #[test]

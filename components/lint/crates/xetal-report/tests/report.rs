@@ -50,7 +50,7 @@ fn a_clean_text_has_the_count_only_and_nothing_to_fix() {
 
 #[test]
 fn a_denied_finding_is_an_error_line() {
-    let (lines, kinds) = texts("# lint-file: deny style\nCount! := 0");
+    let (lines, kinds) = texts("# lint-file: deny style\n# lint-file: allow global-mutable\nCount! := 0");
     assert!(lines[0].starts_with("error[mutable-constant]"), "{lines:?}");
     assert_eq!(lines[2], "0 warning(s), 1 error(s)");
     assert_eq!(kinds, [Kind::Error, Kind::Note, Kind::Note]);

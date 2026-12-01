@@ -798,6 +798,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-globals"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-ir",
+]
+
+[[package]]
 name = "xetal-glyphs"
 version = "0.1.0"
 
@@ -858,6 +866,7 @@ dependencies = [
  "xetal-base",
  "xetal-catalog",
  "xetal-complexity",
+ "xetal-globals",
  "xetal-ir",
 ]
 
