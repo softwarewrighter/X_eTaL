@@ -97,3 +97,9 @@ fn a_value_that_never_changes_may_be_shadowed() {
     assert!(all("x := 3\nu:f_ := { v -> x := v + 1\nx }\nu:f_ x").is_empty());
     assert!(all("x := 3\nu:f_ := { x -> x + 1 }\nu:f_ x").is_empty());
 }
+
+#[test]
+fn a_fresh_local_beside_a_global_is_shadowed_global_alone() {
+    let src = "n! := 1\nu:f_ := { x -> n! := x\nn! }\nu:f_ 3\nn!";
+    assert_eq!(codes(src), ["shadowed-global"]);
+}

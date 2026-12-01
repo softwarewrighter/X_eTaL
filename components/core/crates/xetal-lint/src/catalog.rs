@@ -104,16 +104,19 @@ guard meant to test an Int that is always 1 or 0 is silenced with `# lint: allow
         name: "global-assigned-in-function",
         group: Group::Correctness,
         level: Level::Warn,
-        summary: "a plain global `!` variable changed inside a function (write it h:)",
-        explain: "What it does: warns on a plain top-level `!` variable that a function \
-(any lambda) assigns, and its fix renames the global `h:NAME!` everywhere it is written.\n\n\
-Why: M6, decided with the user: a plain name bound in a function is the function's own \
-local, so a function does not change meaning when a global is added above it; a function \
-changes a global only through a prefixed name, `h:n!` (private to its file) or a \
-library's `l:n!`, which shows the write for what it is.\n\nExample:\n    \
+        summary: "a function makes a local from a global of the same name (write the global h:)",
+        explain: "What it does: warns on a function (any lambda) binding a `!` name that a \
+plain top-level variable has, from a value that reads that name (`n! := n! + x`), and \
+its fix renames the global `h:NAME!` everywhere it is written.\n\nWhy: M6, decided with \
+the user: a name bound in a function is the function's own, so a function does not \
+change meaning when a global is added above it. `n! := n! + x` in a function therefore \
+makes a local from the global's value and leaves the global unchanged; written to \
+change the global, the write is lost. A function changes a global only through a \
+prefixed name, `h:n!` (private to its file) or a library's `l:n!`.\n\nExample:\n    \
 n! := 0\n    u:b_ump := { x -> n! := n! + x }\nInstead:\n    \
 h:n! := 0\n    u:b_ump := { x -> h:n! := h:n! + x }\n\n\
-A function's own `!` variable (bound in it, or in a function around it) is not reported.",
+A function's own `!` variable (bound in it, or in a function around it) is not \
+reported; a fresh local beside a global (`n! := 0`) is `shadowed-global`'s.",
     },
     Lint {
         name: "global-mutable",

@@ -165,7 +165,7 @@ impl Lower {
                 let name = self.binding_name(target, *span)?;
                 self.once(target, &name, *span)?;
                 let rec = is_function_literal(value);
-                let set = name.ends_with('!') && self.is_bound(&name);
+                let set = crate::strand::assigns(&self.scopes, &name);
                 if rec && crate::strand::scoped(&name) {
                     self.bind(&name);
                 }

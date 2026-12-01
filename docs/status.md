@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 142 | 0 | 0 |
 | Language decisions | 197 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 553 | 0 | 0 |
+| Spec cases | 557 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,9 +35,9 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 118 | 3 |
+| `+` | `Num a => a -> a -> a` | works | 120 | 3 |
 | `-` | `Num a => a -> a -> a` | works | 30 | 2 |
-| `*` | `Num a => a -> a -> a` | works | 56 | 2 |
+| `*` | `Num a => a -> a -> a` | works | 57 | 2 |
 | `^` | `Num a => a -> a -> a` | works | 12 | 2 |
 | `m_ax` | `Num a => a -> a -> a` | works | 5 | 2 |
 | `m_in` | `Num a => a -> a -> a` | works | 1 | 2 |
@@ -182,7 +182,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 79 | 2 |
+| `r_eshape` | `Int -> a -> a` | works | 80 | 2 |
 | `t_ake` | `Int -> a -> a` | works | 22 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 4 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
@@ -202,7 +202,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_ach` | `(a -> b) -> a -> b` | works | 21 | 3 |
+| `e_ach` | `(a -> b) -> a -> b` | works | 22 | 3 |
 | `m_ap` | `Any b => (a -> b) -> a -> Box b` | works | 9 | 5 |
 | `t_able` | `(a -> b -> c) -> a -> b -> c` | works | 6 | 1 |
 
@@ -239,7 +239,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 3 | 2 |
 | `g_lyphs` | `Char -> Box Char` | works | 3 | 3 |
-| `d_isplay` | `a -> Char` | works | 8 | 5 |
+| `d_isplay` | `a -> Char` | works | 9 | 5 |
 | `p_artition` | `Truthy a => a -> b -> Box b` | works | 4 | 4 |
 
 ### B12, B18: encode and decode (radix on the left; decode on any numbers)
@@ -339,7 +339,7 @@ conventions (naming, layout) work without a spec case citing them.
 | M3 | Discard: `_ := expr` evaluates `expr` for its effect and binds nothing, so it prints nothing at the top (...) | works | 2 |
 | M4 | In an interactive session (the REPL, the browser REPL, notebook and org-babel sessions), `[]E_X "a"` (...) | works | 2 |
 | M5 | A `!` variable keeps the type its first binding gives it: `a! := 42` then `a! := 3.2` is a type error (...) | works | 2 |
-| M6 | Functions use locals; globals are the exception (the user, 2026-11-28) | works | 0 |
+| M6 | Functions use locals; globals are the exception (the user, 2026-11-28) | works | 3 |
 | E1 | Evaluation is strict by default | works | 3 |
 | E2 | A function is evaluated before its argument, so the evaluator knows whether the parameter is lazy | works | 0 |
 | E4 | Evaluation order is the function first, then its arguments right to left (APL order): in `x f y`, `f`, (...) | works | 2 |

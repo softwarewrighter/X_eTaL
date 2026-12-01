@@ -81,7 +81,7 @@ impl Lower {
                 Target::Tuple(_) => pieces.extend(self.pattern(part, proj, span)?),
                 name => {
                     let name = self.binding_name(name, span)?;
-                    let set = name.ends_with('!') && self.is_bound(&name);
+                    let set = crate::strand::assigns(&self.scopes, &name);
                     if crate::strand::scoped(&name) {
                         self.bind(&name);
                     }

@@ -1,0 +1,16 @@
+# M6: a function means the same whether a global of the same name is
+# written before it or not: f and g are the same text, one above the
+# global k! and one below it, and neither touches the global.
+== SOURCE
+u:f_ := { x -> k! := x; k! := k! * 2; k! }
+u:f_ 3
+k! := 50
+u:g_ := { x -> k! := x; k! := k! * 2; k! }
+u:g_ 3
+u:f_ 3
+k!
+== RESULT
+6
+6
+6
+50

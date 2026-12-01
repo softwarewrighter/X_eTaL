@@ -78,6 +78,17 @@ count! := 0
 count! := count! + 1
 count!                   # 1
 #   count! := "one"      # error[type-mismatch]: expected Int, found Char
+## u:t_ally y: a function's own count!, which leaves the outer one alone.
+u:t_ally := { y -> count! := y; count! := count! + 1; count! }
+u:t_ally 10              # 11: a name bound in a function is its own
+count!                   # 1: the outer count! is unchanged
+# A function changes a file's variable through a prefixed name: h:
+# keeps it private to the file and shows the write for what it is.
+h:total! := 0
+## u:a_dd! y: y added to h:total!, and the new total.
+u:a_dd! := { y -> h:total! := h:total! + y; h:total! }
+u:a_dd! 5                # 5
+h:total!                 # 5
 # At the REPL only, []E_X "x" unbinds a name, so it may be bound again,
 # with a new type too; in a file that is error[erase-outside-session]:
 # a program binds a new name instead.

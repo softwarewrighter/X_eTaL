@@ -1,0 +1,10 @@
+# M6: a function's own ! variable is changed by a function inside it
+# (here the lambda e_ach applies), not by a global of the same name.
+== SOURCE
+acc! := 7
+u:s_um := { v -> acc! := 0; _ := '{ x -> acc! := acc! + x } e_ach v; acc! }
+u:s_um 1 2 3
+acc!
+== RESULT
+6
+7
