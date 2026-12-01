@@ -1,0 +1,1 @@
+global-assigned-in-function (correctness, warn) with a fix renaming the global h:NAME!, in a new crate xetal-globals; counted over every sibling: one finding (X_eTaL-FBP audit/a6-mutable-trace.xtl); the DAP fixture renamed; a notice in docs/asks.toml

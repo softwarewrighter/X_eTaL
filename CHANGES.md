@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-01
 
+- 08:16 `chore` Steps 235 (global-assigned-lint) and 236 (global-lints) closed.
 - 08:12 `feat` M6 steps 235 and 236, the lints for globals, in a new crate xetal-globals (core): global-assigned-in-function (correctness, warn: a plain top-level `!` variable a function assigns; fix: rename it h:NAME! everywhere), global-mutable (style, warn: each top-level `!` variable, once; `# lint: allow global-mutable` where a global is the point; tour, keys and user-macros allow it) and shadowed-global (style, warn: a parameter or local named like a top-level `!` variable; values that never change are not reported, which keeps ordinary lexical shadowing quiet). Also: a function body's last binding is read back where its name is written, so a rename reaches it (Program::renamed gave up on `{ x -> n! := n! + x }`); the DAP fixture's global is h:total!. Counted over every sibling: one plain global changed in a function (X_eTaL-FBP audit/a6-mutable-trace.xtl). Goldens rebased on purpose: lint-list, lint-style, lint-deny, lint-pedantic, lint-directives, lint-allow-lint-over-group (the new global-mutable finding on their fixture's Count!), run-echo-tour and run-user-macros (the new directive lines).
 
 ## 2026-11-29
