@@ -20,6 +20,7 @@ the asks that have landed, whose workarounds can go.
 
 ## Notices
 
+- **lints for globals: global-assigned-in-function, global-mutable, shadowed-global (M6)**
 - **Interactive programs in a page: xetal_play::Interactive, no replay**
 - **t_anh, s_qrt, e_xpm1, l_og1p, e_rf and e_rfc are built-ins: drop private versions**
 - **an unused parameter is _u: drop # lint: allow unused-binding**

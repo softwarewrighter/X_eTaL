@@ -101,6 +101,48 @@ reported: it is a truth that becomes an Int only in arithmetic. On by default; a
 guard meant to test an Int that is always 1 or 0 is silenced with `# lint: allow int-condition`.",
     },
     Lint {
+        name: "global-assigned-in-function",
+        group: Group::Correctness,
+        level: Level::Warn,
+        summary: "a plain global `!` variable changed inside a function (write it h:)",
+        explain: "What it does: warns on a plain top-level `!` variable that a function \
+(any lambda) assigns, and its fix renames the global `h:NAME!` everywhere it is written.\n\n\
+Why: M6, decided with the user: a plain name bound in a function is the function's own \
+local, so a function does not change meaning when a global is added above it; a function \
+changes a global only through a prefixed name, `h:n!` (private to its file) or a \
+library's `l:n!`, which shows the write for what it is.\n\nExample:\n    \
+n! := 0\n    u:b_ump := { x -> n! := n! + x }\nInstead:\n    \
+h:n! := 0\n    u:b_ump := { x -> h:n! := h:n! + x }\n\n\
+A function's own `!` variable (bound in it, or in a function around it) is not reported.",
+    },
+    Lint {
+        name: "global-mutable",
+        group: Group::Style,
+        level: Level::Warn,
+        summary: "a top-level `!` variable (a global that changes)",
+        explain: "What it does: warns on a `!` variable bound at a file's top level, plain, \
+`h:` or `l:`, once, where it is first bound.\n\nWhy: M6, decided with the user: functions \
+use locals and globals are the exception; state kept in a function is easier to follow \
+and to test than a global any function may change.\n\nExample:\n    \
+h:n! := 0\n    u:b_ump := { x -> h:n! := h:n! + x }\nInstead:\n    \
+u:s_um := { v -> n! := 0\n    ...\n    n! }\n\nWhere a global is the point (a \
+program's running total, a library's state), say so: `# lint: allow global-mutable`.",
+    },
+    Lint {
+        name: "shadowed-global",
+        group: Group::Style,
+        level: Level::Warn,
+        summary: "a parameter or local named like a top-level `!` variable (it hides it)",
+        explain: "What it does: warns on a lambda's parameter or a local `:=` with the name \
+of a `!` variable bound at the file's top level.\n\nWhy: a plain name bound in a \
+function is the function's own (M6), so `n! := 0` there declares a local beside the \
+global `n!`, and a reader who expects the global to change is misled. A value that \
+never changes is shadowed as any lexical name is, and is not reported. \
+`shadows-builtin` is the same warning for a built-in's name.\n\nExample:\n    \
+n! := 0\n    u:c_ount := { v -> n! := t_ally v\n    n! }\nInstead:\n    \
+n! := 0\n    u:c_ount := { v -> k! := t_ally v\n    k! }",
+    },
+    Lint {
         name: "underline-not-first",
         group: Group::Style,
         level: Level::Warn,

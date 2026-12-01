@@ -6,8 +6,11 @@ use xetal_linter::{Request, command, command_line, lint};
 fn found(text: &str) -> Vec<(String, usize, Level)> {
     let rules = command_line([&[], &[], &[]]).unwrap();
     let findings = lint("t.xtl", text, &rules).expect("loads");
+    // global-mutable fires on every top-level `!` variable these use;
+    // its own tests are in xetal-lint.
     findings
         .into_iter()
+        .filter(|f| f.lint.name != "global-mutable")
         .map(|f| (f.lint.name.to_string(), f.line, f.level))
         .collect()
 }
@@ -76,7 +79,7 @@ fn denied_findings_fail_the_command_and_are_written_with_a_note() {
     let result = command(&req, &mut Vec::new(), &mut err);
     assert_eq!(result.unwrap_err().code, "lint-denied");
     let text = String::from_utf8(err).unwrap();
-    assert!(text.starts_with("error[mutable-constant]: "), "{text}");
+    assert!(text.contains("error[mutable-constant]: "), "{text}");
     assert!(text.contains("at t.xtl:1:"), "{text}");
     assert!(
         text.contains("xetal lint --explain mutable-constant"),

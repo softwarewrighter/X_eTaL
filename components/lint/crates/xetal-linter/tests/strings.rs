@@ -72,6 +72,10 @@ fn a_directive_written_in_a_string_sets_no_level() {
     let found = findings(text, &[]);
     assert_eq!(
         names(&found),
-        [("string-holds-directive", 1, 7), ("mutable-constant", 2, 1)]
+        [
+            ("string-holds-directive", 1, 7),
+            ("global-mutable", 2, 1),
+            ("mutable-constant", 2, 1)
+        ]
     );
 }

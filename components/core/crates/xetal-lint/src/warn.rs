@@ -15,6 +15,8 @@ pub fn lints(program: &Program) -> Vec<Diagnostic> {
     let mut out = warnings(program);
     out.extend(naming(program));
     out.extend(unused(program));
+    out.extend(xetal_globals::assigned(program));
+    out.extend(xetal_globals::style(program));
     out.extend(xetal_bang::bangs(program));
     out.extend(xetal_complexity::redundant(program));
     out

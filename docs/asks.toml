@@ -19,6 +19,23 @@
 # repository should act on; it is printed after the summary.
 
 [[notice]]
+title = "lints for globals: global-assigned-in-function, global-mutable, shadowed-global (M6)"
+breaking = false
+since = "steps 235 and 236, 2026-12-01"
+fix = "run `xetal lint FILE`; where it reports global-assigned-in-function, `xetal lint --fix FILE` renames the global `h:NAME!` everywhere it is written (works at any pin with step 234). Where a top-level `!` variable is the point, write `# lint: allow global-mutable` above it. Counted 2026-12-01 over every sibling's .xtl files: one plain global changed in a function, X_eTaL-FBP audit/a6-mutable-trace.xtl (trace!); none in X_eTaL-algorithms, -circuits, -data-structures, -demos, -extensions, -fine-tuning, -fpga, -games, -gpu, -libraries, -manifolds, -microservices, -ML, -RSI, -tensors or -video. In X_eTaL itself: reg/fixtures/dap/count.xtl (renamed h:total!)."
+text = """
+Three lints prepare M6 (functions use locals; a function changes a
+global only through a prefixed name). `global-assigned-in-function`
+(correctness, warn) reports a plain top-level `!` variable that a
+function (any lambda) assigns; its fix renames the global `h:NAME!`.
+`global-mutable` (style, warn) reports each top-level `!` variable
+once. `shadowed-global` (style, warn) reports a parameter or local
+named like a top-level `!` variable. Nothing changes at run time yet:
+once no program assigns a plain global in a function, step 237 makes
+a name bound in a function always the function's own.
+"""
+
+[[notice]]
 title = "a_ssert< stops; c_heck< reports and goes on (MC34)"
 breaking = true
 since = "step 198, 2026-11-21"

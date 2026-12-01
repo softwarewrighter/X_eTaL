@@ -2,7 +2,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-core", "crates/xetal-explain", "crates/xetal-ir", "crates/xetal-lint", "crates/xetal-bang", "crates/xetal-complexity"]
+members = ["crates/xetal-core", "crates/xetal-explain", "crates/xetal-ir", "crates/xetal-lint", "crates/xetal-bang", "crates/xetal-complexity", "crates/xetal-globals"]
 
 [workspace.package]
 version = "0.1.0"
@@ -19,6 +19,7 @@ xetal-ir = { path = "crates/xetal-ir" }
 xetal-lint = { path = "crates/xetal-lint" }
 xetal-bang = { path = "crates/xetal-bang" }
 xetal-complexity = { path = "crates/xetal-complexity" }
+xetal-globals = { path = "crates/xetal-globals" }
 xetal-base = { path = "../base/crates/xetal-base" }
 xetal-lex = { path = "../syntax/crates/xetal-lex" }
 xetal-syntax = { path = "../syntax/crates/xetal-syntax" }

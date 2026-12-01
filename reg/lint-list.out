@@ -1,33 +1,36 @@
-LINT                   GROUP        LEVEL  SUMMARY
-shadows-builtin        suspicious   warn   a parameter or local binding shadows a built-in
-deprecated-private     deprecated   warn   a library's bare top-level function (write it h:)
-unknown-lint           suspicious   warn   a `# lint:` directive names no lint, group or level
-unused-binding         suspicious   warn   a lambda parameter or local binding that is never used
-redundant-lambda       complexity   warn   a lambda that only passes its arguments to a named function
-missing-bang           style        warn   a function that calls an effect but has no `!` in its name
-needless-bang          pedantic     allow  a `!` function that calls no effect
-int-condition          suspicious   warn   a guard whose condition is an Int (a count), not a truth
-underline-not-first    style        warn   a function name underlined on a later letter (the first letter is)
-function-name-case     pedantic     allow  a function named UpperCamel (functions are lowerCamel)
-mutable-constant       style        warn   a mutable variable named like a constant (UpperCamel)
-upper-case-name        pedantic     allow  a variable named in all capitals
-macro-capture          suspicious   warn   a macro binds a name the call's own text reads (a capture)
-unused-anaphor         pedantic     allow  a call's text never reads a name the macro binds for it
-macro-internals        pedantic     allow  a finding in code a macro wrote, not the call's text
-shape-mismatch         correctness  warn   shapes that surely differ where they must agree (fails at run time)
-shape-check-proven     pedantic     allow  an `r_equireShape` check the shape lint proves always passes
-needless-raw-hashes    style        warn   a raw string with more `#` than it needs
-needless-raw-string    pedantic     allow  a raw string with no backslash, quote or newline (plain is the same)
-escapes-could-be-raw   pedantic     allow  a string with several `\"` or `\\` escapes (clearer raw)
-string-holds-directive suspicious   warn   a line inside a string that reads as a `# lint:` directive
-gensym-unused          suspicious   warn   a fresh name from []G_ENSYM that the macro never uses
-gensym-not-name        correctness  warn   []G_ENSYM given a literal that is not a plain name
-reject-bad-place       suspicious   warn   a []R_EJECT code whose place is not left, right or call
-reject-undocumented    pedantic     allow  a macro rejects its call with a code its doc block never mentions
-reject-unplaced        pedantic     allow  a []R_EJECT code with no place, so the error lands on the macro's name
-missing-example        pedantic     allow  a macro with no `## >>` example in its doc block
-takes-mismatch         suspicious   warn   a macro's `## takes:` line that its parameters contradict
-ignored-argument       correctness  warn   a copying macro that never reads one of its sides
-string-kind            style        warn   a plain string where a macro takes code, or a code string where it takes text
-code-check             correctness  deny   the inside of a code string a macro takes as code does not check on its own
-binds-unwritten        suspicious   warn   a `## binds:` name that no text the macro writes contains
+LINT                        GROUP        LEVEL  SUMMARY
+shadows-builtin             suspicious   warn   a parameter or local binding shadows a built-in
+deprecated-private          deprecated   warn   a library's bare top-level function (write it h:)
+unknown-lint                suspicious   warn   a `# lint:` directive names no lint, group or level
+unused-binding              suspicious   warn   a lambda parameter or local binding that is never used
+redundant-lambda            complexity   warn   a lambda that only passes its arguments to a named function
+missing-bang                style        warn   a function that calls an effect but has no `!` in its name
+needless-bang               pedantic     allow  a `!` function that calls no effect
+int-condition               suspicious   warn   a guard whose condition is an Int (a count), not a truth
+global-assigned-in-function correctness  warn   a plain global `!` variable changed inside a function (write it h:)
+global-mutable              style        warn   a top-level `!` variable (a global that changes)
+shadowed-global             style        warn   a parameter or local named like a top-level `!` variable (it hides it)
+underline-not-first         style        warn   a function name underlined on a later letter (the first letter is)
+function-name-case          pedantic     allow  a function named UpperCamel (functions are lowerCamel)
+mutable-constant            style        warn   a mutable variable named like a constant (UpperCamel)
+upper-case-name             pedantic     allow  a variable named in all capitals
+macro-capture               suspicious   warn   a macro binds a name the call's own text reads (a capture)
+unused-anaphor              pedantic     allow  a call's text never reads a name the macro binds for it
+macro-internals             pedantic     allow  a finding in code a macro wrote, not the call's text
+shape-mismatch              correctness  warn   shapes that surely differ where they must agree (fails at run time)
+shape-check-proven          pedantic     allow  an `r_equireShape` check the shape lint proves always passes
+needless-raw-hashes         style        warn   a raw string with more `#` than it needs
+needless-raw-string         pedantic     allow  a raw string with no backslash, quote or newline (plain is the same)
+escapes-could-be-raw        pedantic     allow  a string with several `\"` or `\\` escapes (clearer raw)
+string-holds-directive      suspicious   warn   a line inside a string that reads as a `# lint:` directive
+gensym-unused               suspicious   warn   a fresh name from []G_ENSYM that the macro never uses
+gensym-not-name             correctness  warn   []G_ENSYM given a literal that is not a plain name
+reject-bad-place            suspicious   warn   a []R_EJECT code whose place is not left, right or call
+reject-undocumented         pedantic     allow  a macro rejects its call with a code its doc block never mentions
+reject-unplaced             pedantic     allow  a []R_EJECT code with no place, so the error lands on the macro's name
+missing-example             pedantic     allow  a macro with no `## >>` example in its doc block
+takes-mismatch              suspicious   warn   a macro's `## takes:` line that its parameters contradict
+ignored-argument            correctness  warn   a copying macro that never reads one of its sides
+string-kind                 style        warn   a plain string where a macro takes code, or a code string where it takes text
+code-check                  correctness  deny   the inside of a code string a macro takes as code does not check on its own
+binds-unwritten             suspicious   warn   a `## binds:` name that no text the macro writes contains

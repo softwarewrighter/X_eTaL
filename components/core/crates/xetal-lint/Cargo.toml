@@ -13,6 +13,7 @@ xetal-catalog.workspace = true
 xetal-ir.workspace = true
 xetal-bang.workspace = true
 xetal-complexity.workspace = true
+xetal-globals.workspace = true
 
 [dev-dependencies]
 xetal-core.workspace = true

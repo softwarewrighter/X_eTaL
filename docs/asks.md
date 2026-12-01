@@ -26,6 +26,18 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
 | All | 70 | 11 | 23 | 10 | 29 |
 
+## Notice: lints for globals: global-assigned-in-function, global-mutable, shadowed-global (M6)
+
+Three lints prepare M6 (functions use locals; a function changes a
+global only through a prefixed name). `global-assigned-in-function`
+(correctness, warn) reports a plain top-level `!` variable that a
+function (any lambda) assigns; its fix renames the global `h:NAME!`.
+`global-mutable` (style, warn) reports each top-level `!` variable
+once. `shadowed-global` (style, warn) reports a parameter or local
+named like a top-level `!` variable. Nothing changes at run time yet:
+once no program assigns a plain global in a function, step 237 makes
+a name bound in a function always the function's own.
+
 ## Notice: a_ssert< stops; c_heck< reports and goes on (MC34)
 
 `"cond" a_ssert< "message"` now stops the program when the condition

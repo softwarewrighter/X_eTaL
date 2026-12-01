@@ -1,0 +1,12 @@
+[package]
+name = "xetal-globals"
+description = "The lints for globals over Core (M6): global-assigned-in-function, global-mutable, shadowed-global"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-base.workspace = true
+xetal-ir.workspace = true

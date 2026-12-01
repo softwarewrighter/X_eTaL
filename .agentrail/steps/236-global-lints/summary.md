@@ -1,0 +1,1 @@
+global-mutable (style, warn) and shadowed-global (style, warn; limited to ! variables, since every top-level name gave ~50 findings of ordinary lexical scoping in X_eTaL's demos); tour, keys and user-macros allow global-mutable; docs/lint.md, lint-list rebased

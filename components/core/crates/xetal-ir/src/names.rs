@@ -62,6 +62,10 @@ impl Program {
             }
             self.spans_in(value, (old, new), &mut spans)?;
         }
+        // A value read where its name is written (a body's last binding)
+        // shares that span: one edit each.
+        spans.sort_by_key(|s| (s.start, s.end));
+        spans.dedup();
         Some(spans.into_iter().map(|s| (s, new.to_string())).collect())
     }
 

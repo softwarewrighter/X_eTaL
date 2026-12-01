@@ -31,6 +31,8 @@ s_in (p_i @) / 2         # trigonometry in radians; `p_i @` is pi (niladic)
 a_tan 1                  # and c_os
 
 ### Mutation
+# A top-level ! variable is what this section shows.
+# lint: allow global-mutable
 ## A counter: the one kind of name that may be bound again.
 count! := 0              # only names ending in ! (like `count!`) may be reassigned
 count! := count! + 1

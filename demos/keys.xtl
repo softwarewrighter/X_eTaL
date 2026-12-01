@@ -12,6 +12,8 @@
 ## x: a plain variable. := binds it; it is drawn as a left arrow.
 x := 5                                  # typed: x := 5
 
+# A top-level ! variable is what this line shows.
+# lint: allow global-mutable
 ## count!: a variable whose name ends in ! may be bound again
 ## (mutation); the ! is part of the name wherever it is used.
 count! := 0                             # typed: count! := 0
