@@ -1,0 +1,1 @@
+a plain name bound in a function is the function's own, a ! one too; a function changes a global only through h: or l: (strand.rs assigns). Spec cases local-beside-global, local-before-and-after-global, local-in-inner-function; retry counters in specs and docs written h:; global-assigned-in-function now finds n! := n! + x making a local from a global; D223, a breaking notice

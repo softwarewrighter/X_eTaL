@@ -32,8 +32,11 @@ pub fn style(program: &Program) -> Vec<Diagnostic> {
         | Item::Let { value, .. }
         | Item::Set { value, .. }
         | Item::Eval(value)) = item;
-        binders(program, value, &mut |name, at| {
-            if name.ends_with('!') && globals.contains(name) {
+        binders(program, value, &mut |name, at, from| {
+            // A local made from the global's own value is
+            // global-assigned-in-function's (a lost write), not this one.
+            let rebound = from.is_some_and(|v| crate::assigned::reads(v, name));
+            if name.ends_with('!') && globals.contains(name) && !rebound {
                 let message = format!(
                     "`{name}` here hides the global `{name}`: name one of them differently"
                 );
@@ -45,18 +48,18 @@ pub fn style(program: &Program) -> Vec<Diagnostic> {
 }
 
 /// Call `f` with each name `e` binds (a lambda's parameter, a local
-/// `:=`), at any depth, and where that name is written.
-fn binders(program: &Program, e: &Expr, f: &mut dyn FnMut(&str, Span)) {
+/// `:=`), at any depth, where that name is written, and a local's value.
+fn binders(program: &Program, e: &Expr, f: &mut dyn FnMut(&str, Span, Option<&Expr>)) {
     let bound = match &e.kind {
         Kind::Lam {
             param: Param::Name(name),
             ..
-        } => Some((name, program.param_span(e.id))),
-        Kind::Let { name, value, .. } => Some((name, program.name_span(value.id))),
+        } => Some((name, program.param_span(e.id), None)),
+        Kind::Let { name, value, .. } => Some((name, program.name_span(value.id), Some(&**value))),
         _ => None,
     };
-    if let Some((name, at)) = bound {
-        f(name, at.unwrap_or(e.span));
+    if let Some((name, at, value)) = bound {
+        f(name, at.unwrap_or(e.span), value);
     }
     for child in e.children() {
         binders(program, child, f);

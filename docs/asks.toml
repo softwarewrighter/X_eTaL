@@ -19,6 +19,22 @@
 # repository should act on; it is printed after the summary.
 
 [[notice]]
+title = "a name bound in a function is the function's own, a ! one too (M6)"
+breaking = true
+since = "step 237, 2026-12-01"
+fix = "a function that changed a plain top-level `n!` (`n! := n! + x` in a lambda) now makes a local from its value and leaves the global unchanged: write the global `h:n!` everywhere (`xetal lint --fix FILE` does it: global-assigned-in-function). Retry counters in a `t_ry<` body or a `[]T_RAP` operand are such globals. Found before the change across the siblings: X_eTaL-FBP audit/a6-mutable-trace.xtl, renamed on its main (cdcdec5); no other sibling has one. A sibling moving its pin past this commit needs nothing else."
+text = """
+A plain name bound in a function is now always the function's own
+local, a `!` name too: `acc! := 0` in a function declares a local
+`acc!` even beside a global `acc!`, and the function's later `:=`
+change that local. A function changes a global only through a
+prefixed name: `h:acc!`, private to its file, or a library's
+`l:acc!`. So a function means the same whether a global of the same
+name is written above it or not. Before, `n! := ...` in a function
+changed a plain global `n!` when one existed.
+"""
+
+[[notice]]
 title = "lints for globals: global-assigned-in-function, global-mutable, shadowed-global (M6)"
 breaking = false
 since = "steps 235 and 236, 2026-12-01"

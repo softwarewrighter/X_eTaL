@@ -7,7 +7,7 @@ redundant-lambda            complexity   warn   a lambda that only passes its ar
 missing-bang                style        warn   a function that calls an effect but has no `!` in its name
 needless-bang               pedantic     allow  a `!` function that calls no effect
 int-condition               suspicious   warn   a guard whose condition is an Int (a count), not a truth
-global-assigned-in-function correctness  warn   a plain global `!` variable changed inside a function (write it h:)
+global-assigned-in-function correctness  warn   a function makes a local from a global of the same name (write the global h:)
 global-mutable              style        warn   a top-level `!` variable (a global that changes)
 shadowed-global             style        warn   a parameter or local named like a top-level `!` variable (it hides it)
 underline-not-first         style        warn   a function name underlined on a later letter (the first letter is)

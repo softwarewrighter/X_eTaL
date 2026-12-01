@@ -238,8 +238,8 @@ s:r_ecover< := { @ value -> "[]R_ECOVER (" c_at (h:t_rim value) c_at ")" }
 
 ## In a handler: run the body again (at most 1000 times; []R_ETRY).
 ## takes: @ @
-## >> n! := 0
-## >> c#"n! := n! + 1; n! < 3 ? "again" []S_IGNAL "not yet"; n!"# t_ry< c"@ r_etry< @"
+## >> h:n! := 0
+## >> c#"h:n! := h:n! + 1; h:n! < 3 ? "again" []S_IGNAL "not yet"; h:n!"# t_ry< c"@ r_etry< @"
 ## 3
 s:r_etry< := { @ @ -> "[]R_ETRY e" }
 

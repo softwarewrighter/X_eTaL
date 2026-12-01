@@ -78,3 +78,17 @@ pub(crate) fn hidden(ns: &Option<String>) -> bool {
 pub(crate) fn scoped(name: &str) -> bool {
     !name.contains(':') || (name.ends_with('!') && !name.contains('_'))
 }
+
+/// Whether `name := ...` changes a variable already bound rather than
+/// binding a new one (M2, M6): only a `!` name does. A prefixed one
+/// (`h:n!`) is its file's global wherever it is assigned; a plain one
+/// in a function only when that function, or one around it, binds it
+/// (else it is the function's own new local, beside any global of the
+/// same name); at the top level, when the top level binds it.
+pub(crate) fn assigns(scopes: &[std::collections::HashSet<String>], name: &str) -> bool {
+    let within = match scopes.split_first() {
+        Some((_, inner)) if !inner.is_empty() && !name.contains(':') => inner,
+        _ => scopes,
+    };
+    name.ends_with('!') && within.iter().any(|s| s.contains(name))
+}

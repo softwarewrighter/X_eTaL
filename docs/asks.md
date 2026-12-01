@@ -26,6 +26,17 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
 | All | 70 | 11 | 23 | 10 | 29 |
 
+## Notice: a name bound in a function is the function's own, a ! one too (M6)
+
+A plain name bound in a function is now always the function's own
+local, a `!` name too: `acc! := 0` in a function declares a local
+`acc!` even beside a global `acc!`, and the function's later `:=`
+change that local. A function changes a global only through a
+prefixed name: `h:acc!`, private to its file, or a library's
+`l:acc!`. So a function means the same whether a global of the same
+name is written above it or not. Before, `n! := ...` in a function
+changed a plain global `n!` when one existed.
+
 ## Notice: lints for globals: global-assigned-in-function, global-mutable, shadowed-global (M6)
 
 Three lints prepare M6 (functions use locals; a function changes a

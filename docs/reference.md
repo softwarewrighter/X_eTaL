@@ -2036,7 +2036,7 @@ The handler's answer: run the body again. After 1000 runs the trap
 gives up with error[retry-limit].
 
 ```
-      n! := 0; '{ @ -> n! := n! + 1; n! < 3 ? "again" []S_IGNAL "not yet"; n! } []T_RAP '{ e -> []R_ETRY e }
+      h:n! := 0; '{ @ -> h:n! := h:n! + 1; h:n! < 3 ? "again" []S_IGNAL "not yet"; h:n! } []T_RAP '{ e -> []R_ETRY e }
 3
       '{ @ -> "a" []S_IGNAL "b" } []T_RAP '{ e -> []R_ETRY e }
 error[retry-limit]: the body was retried 1000 times

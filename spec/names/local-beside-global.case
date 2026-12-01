@@ -1,0 +1,12 @@
+# M6: a plain name bound in a function is the function's own. A ! one
+# too: `n! := 0` in a function declares a local n! even beside a
+# global n!, and the function's later := change the local; the global
+# is unchanged.
+== SOURCE
+n! := 100
+u:s_um := { x -> n! := 0; n! := n! + x; n! }
+u:s_um 5
+n!
+== RESULT
+5
+100
