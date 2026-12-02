@@ -1,8 +1,9 @@
 number = 216
 slug = "explore-tree"
-status = "pending"
+status = "completed"
 description = "Saga 45 step 2: the expression tree model, each node with its partial value; ..."
 role = "production"
 context_files = []
 created_at = "2026-11-24T09:27:05"
-commits = []
+completed_at = "2026-12-02T21:17:46"
+commits = ["37f183230448a6d48e2fb51c6773fce2fa135051"]

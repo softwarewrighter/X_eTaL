@@ -1,0 +1,1 @@
+explore-tree: crate xetal-explore-tree (tree from the surface syntax, trains by shape: fork, hook, atop; lambda, binding, guard, tuple), each node with its value, runs and static type (xetal_types::node_types, opt-in); text outline and SVG layouts with goldens
