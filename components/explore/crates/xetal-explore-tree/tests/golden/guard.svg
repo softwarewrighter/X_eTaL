@@ -5,45 +5,81 @@
 <path d="M132.0 119.0L66.0 150.0" stroke="#cbd5e1" fill="none"/>
 <path d="M66.0 183.0L45.0 214.0" stroke="#cbd5e1" fill="none"/>
 <path d="M45.0 247.0L28.5 278.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="18" data-end="19">
 <text x="28.5" y="292.0" text-anchor="middle" fill="#1f2937">n</text>
 <text x="28.5" y="306.0" text-anchor="middle" class="v">0</text>
+</g>
 <path d="M45.0 247.0L61.5 278.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="22" data-end="23">
 <text x="61.5" y="292.0" text-anchor="middle" fill="#1f2937">0</text>
+</g>
+<g class="node" data-start="18" data-end="23">
 <text x="45.0" y="228.0" text-anchor="middle" fill="#1f2937" class="f">&lt;</text>
 <text x="45.0" y="242.0" text-anchor="middle" class="v">0</text>
+</g>
 <path d="M66.0 183.0L99.0 214.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="26" data-end="28">
 <text x="99.0" y="228.0" text-anchor="middle" fill="#1f2937">-1</text>
+</g>
+<g class="node" data-start="18" data-end="28">
 <text x="66.0" y="164.0" text-anchor="middle" fill="#1f2937" class="f">?</text>
 <text x="66.0" y="178.0" text-anchor="middle" class="v">0</text>
+</g>
 <path d="M132.0 119.0L169.5 150.0" stroke="#cbd5e1" fill="none"/>
 <path d="M169.5 183.0L153.0 214.0" stroke="#cbd5e1" fill="none"/>
 <path d="M153.0 247.0L136.5 278.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="30" data-end="31">
 <text x="136.5" y="292.0" text-anchor="middle" fill="#1f2937">n</text>
 <text x="136.5" y="306.0" text-anchor="middle" class="v">0</text>
+</g>
 <path d="M153.0 247.0L169.5 278.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="34" data-end="35">
 <text x="169.5" y="292.0" text-anchor="middle" fill="#1f2937">0</text>
+</g>
+<g class="node" data-start="30" data-end="35">
 <text x="153.0" y="228.0" text-anchor="middle" fill="#1f2937" class="f">&gt;</text>
 <text x="153.0" y="242.0" text-anchor="middle" class="v">0</text>
+</g>
 <path d="M169.5 183.0L202.5 214.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="38" data-end="39">
 <text x="202.5" y="228.0" text-anchor="middle" fill="#1f2937">1</text>
+</g>
+<g class="node" data-start="30" data-end="39">
 <text x="169.5" y="164.0" text-anchor="middle" fill="#1f2937" class="f">?</text>
 <text x="169.5" y="178.0" text-anchor="middle" class="v">0</text>
+</g>
 <path d="M132.0 119.0L235.5 150.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="41" data-end="42">
 <text x="235.5" y="164.0" text-anchor="middle" fill="#1f2937">0</text>
+</g>
+<g class="node" data-start="11" data-end="44">
 <text x="132.0" y="100.0" text-anchor="middle" fill="#1f2937" class="f">{ n →</text>
+</g>
+<g class="node" data-start="0" data-end="44">
 <text x="132.0" y="36.0" text-anchor="middle" fill="#1f2937" class="b">ᵘs̲ign ←</text>
+</g>
 <path d="M81.0 399.0L46.5 430.0" stroke="#cbd5e1" fill="none"/>
 <path d="M46.5 463.0L46.5 494.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="54" data-end="56">
 <text x="46.5" y="508.0" text-anchor="middle" fill="#1f2937">-5</text>
 <text x="46.5" y="522.0" text-anchor="middle" class="v">-5</text>
+</g>
+<g class="node" data-start="46" data-end="56">
 <text x="46.5" y="444.0" text-anchor="middle" fill="#1f2937" class="f">ᵘs̲ign</text>
 <text x="46.5" y="458.0" text-anchor="middle" class="v">-1</text>
+</g>
 <path d="M81.0 399.0L115.5 430.0" stroke="#cbd5e1" fill="none"/>
 <path d="M115.5 463.0L115.5 494.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="66" data-end="67">
 <text x="115.5" y="508.0" text-anchor="middle" fill="#1f2937">0</text>
 <text x="115.5" y="522.0" text-anchor="middle" class="v">0</text>
+</g>
+<g class="node" data-start="58" data-end="67">
 <text x="115.5" y="444.0" text-anchor="middle" fill="#1f2937" class="f">ᵘs̲ign</text>
 <text x="115.5" y="458.0" text-anchor="middle" class="v">0</text>
+</g>
+<g class="node" data-start="45" data-end="68">
 <text x="81.0" y="380.0" text-anchor="middle" fill="#1f2937">( , )</text>
 <text x="81.0" y="394.0" text-anchor="middle" class="v">(-1, 0)</text>
+</g>
 </svg>

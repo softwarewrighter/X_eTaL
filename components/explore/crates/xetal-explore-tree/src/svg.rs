@@ -73,7 +73,9 @@ fn place(node: &TreeNode, (x, y): (f64, f64), out: &mut String) {
     labels(node, (mid, y), out);
 }
 
-/// A node's label as drawn, and its value under it, centered on mid.
+/// A node's label as drawn, and its value under it, centered on mid,
+/// in a group naming the node's span (`data-start`, `data-end`), so a
+/// page can tell which node a click is on.
 fn labels(node: &TreeNode, (mid, y): (f64, f64), out: &mut String) {
     let class = match node.shape {
         Shape::Value | Shape::Tuple => "",
@@ -81,6 +83,10 @@ fn labels(node: &TreeNode, (mid, y): (f64, f64), out: &mut String) {
         _ => " class=\"f\"",
     };
     let label = escape(&labeled(node));
+    let (start, end) = (node.start, node.end);
+    out.push_str(&format!(
+        "<g class=\"node\" data-start=\"{start}\" data-end=\"{end}\">\n"
+    ));
     out.push_str(&format!(
         "<text x=\"{mid:.1}\" y=\"{:.1}\" text-anchor=\"middle\" fill=\"{INK}\"{class}>{label}</text>\n",
         y + 12.0
@@ -92,6 +98,7 @@ fn labels(node: &TreeNode, (mid, y): (f64, f64), out: &mut String) {
             "<text x=\"{mid:.1}\" y=\"{vy:.1}\" text-anchor=\"middle\" class=\"v\">{v}</text>\n"
         ));
     }
+    out.push_str("</g>\n");
 }
 
 fn escape(s: &str) -> String {

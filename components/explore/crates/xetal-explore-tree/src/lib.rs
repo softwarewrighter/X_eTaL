@@ -3,15 +3,17 @@
 //! its arguments and a train drawn by its shape (fork, hook, atop),
 //! every node with the value it had in one run within a step budget
 //! (`xetal-explore`) and its static type; laid out as text for a
-//! terminal and as an SVG. The live demo's Explore mode and
-//! `xetal explore` draw it.
+//! terminal and as an SVG; and the node at a place in the text, which
+//! the live demo's Explore mode and `xetal explore` point at.
 
 mod build;
+mod find;
 mod funs;
 mod model;
 mod svg;
 mod text;
 
+pub use find::{at_span, innermost, nodes};
 pub use model::{Shape, Tree, TreeNode};
 pub use svg::svg;
 pub use text::text;
