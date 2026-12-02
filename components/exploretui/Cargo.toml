@@ -1,0 +1,21 @@
+# X_eTaL component `exploretui`: one Cargo workspace (see docs/architecture.md).
+
+[workspace]
+resolver = "3"
+members = ["crates/xetal-exploretui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Michael A Wright"]
+repository = "https://github.com/softwarewrighter/X_eTaL"
+
+[workspace.dependencies]
+xetal-explore-tree = { path = "../explore/crates/xetal-explore-tree" }
+xetal-buffer = { path = "../tui/crates/xetal-buffer" }
+xetal-keys = { path = "../tui/crates/xetal-keys", default-features = false }
+xetal-panes = { path = "../tui/crates/xetal-panes" }
+xetal-term = { path = "../tui/crates/xetal-term" }
+xetal-view = { path = "../view/crates/xetal-view" }
+ratatui = { version = "0.30", default-features = false, features = ["all-widgets", "macros", "std", "layout-cache", "underline-color"] }

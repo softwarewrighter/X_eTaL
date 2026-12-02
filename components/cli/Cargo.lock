@@ -2157,6 +2157,7 @@ dependencies = [
  "xetal-dap",
  "xetal-debugtui",
  "xetal-edit",
+ "xetal-exploretui",
  "xetal-grid",
  "xetal-keys",
  "xetal-line",
@@ -2479,6 +2480,45 @@ dependencies = [
  "xetal-base",
  "xetal-ir",
  "xetal-syntax",
+]
+
+[[package]]
+name = "xetal-explore"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-base",
+ "xetal-core",
+ "xetal-inspect",
+ "xetal-program",
+ "xetal-sources",
+ "xetal-step",
+ "xetal-types",
+ "xetal-value",
+]
+
+[[package]]
+name = "xetal-explore-tree"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-explore",
+ "xetal-render",
+ "xetal-svg",
+ "xetal-syntax",
+]
+
+[[package]]
+name = "xetal-exploretui"
+version = "0.1.0"
+dependencies = [
+ "ratatui",
+ "xetal-buffer",
+ "xetal-explore-tree",
+ "xetal-keys",
+ "xetal-panes",
+ "xetal-term",
+ "xetal-view",
 ]
 
 [[package]]

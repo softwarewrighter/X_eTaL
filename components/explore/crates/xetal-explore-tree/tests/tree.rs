@@ -162,3 +162,21 @@ fn a_node_is_found_by_its_span_and_all_are_listed_in_order() {
         .collect();
     assert_eq!(order, [(0, "+"), (1, "1"), (1, "*"), (2, "2"), (2, "3")]);
 }
+
+#[test]
+fn a_failed_run_keeps_the_last_good_tree_beside_its_error() {
+    use xetal_explore_tree::{BUDGET, Kept};
+    let good = Kept::first("t.xtl", "1 + 2", BUDGET);
+    assert_eq!((good.error.as_deref(), good.earlier), (None, false));
+    let bad = good.next("t.xtl", "1 +", BUDGET);
+    assert!(bad.error.is_some() && bad.earlier);
+    assert_eq!(bad.src, "1 + 2");
+    assert_eq!(bad.tree.roots[0].value.as_deref(), Some("3"));
+    let again = bad.next("t.xtl", "2 * 3", BUDGET);
+    assert_eq!(
+        (again.src.as_str(), again.error.as_deref()),
+        ("2 * 3", None)
+    );
+    let first_bad = Kept::first("t.xtl", "1 +", BUDGET);
+    assert!(first_bad.error.is_some() && !first_bad.earlier);
+}

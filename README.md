@@ -41,7 +41,8 @@ keeps every part of an expression with the value it had: hover over or
 click a part of the rendered text to see its value and type, click a
 value to mark its expression, and Tree draws the values as the
 expression's tree (a train by its shape); it runs again a moment after
-typing stops. On a
+typing stops ([exploring](docs/exploring.md); `xetal explore FILE` in a
+terminal). On a
 phone the toolbar wraps and the panes stack, and the demo installs as
 an app (Add to Home Screen) that works offline.
 
@@ -393,6 +394,10 @@ Other fonts, checked against the font files:
   VS Code, Emacs or Neovim with `xetal dap`, or in the terminal with
   `xetal debug FILE`: breakpoints, the stack, variables, watches, the
   array viewer, and stepping back in time
+- [`docs/exploring.md`](docs/exploring.md) -- the expression explorer:
+  every part of an expression with the value it had, as a list or a
+  tree, run again as you type, in the live demo (Explore) and in the
+  terminal (`xetal explore FILE`)
 - [`docs/debugger-plan.md`](docs/debugger-plan.md) -- the time-traveling
   debugger (DAP, the terminal, the live demo) and
   [`docs/editors-plan.md`](docs/editors-plan.md), X_eTaL in Emacs,

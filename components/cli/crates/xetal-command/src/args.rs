@@ -315,6 +315,34 @@ pub enum Command {
         )]
         size: String,
     },
+    /// Explore an expression in the terminal: typed as written beside
+    /// its rendering, run again when typing pauses, every part with
+    /// the value it had; the cursor's expression is in focus, Tab moves
+    /// to the values, Ctrl-T draws them as the tree, Esc quits.
+    Explore {
+        /// The program to explore.
+        file: String,
+        /// Print the screen as text after the keys given with --keys
+        /// and the pause after them.
+        #[arg(long)]
+        screen: bool,
+        /// With --screen, the keys pressed (`<Tab>`, `<Down>`, `x`, ...).
+        #[arg(
+            long,
+            requires = "screen",
+            value_name = "KEYS",
+            allow_hyphen_values = true
+        )]
+        keys: Option<String>,
+        /// With --screen, the screen's size as COLSxROWS.
+        #[arg(
+            long,
+            requires = "screen",
+            value_name = "COLSxROWS",
+            default_value = "120x32"
+        )]
+        size: String,
+    },
     /// Edit a file: ASCII left, live decorated view right, types below
     /// (Ctrl-S save, Ctrl-R run, Ctrl-Q quit).
     Edit {
@@ -366,6 +394,7 @@ impl Command {
             Command::Dap { .. } => "dap",
             Command::Edit { .. } => "edit",
             Command::Debug { .. } => "debug",
+            Command::Explore { .. } => "explore",
         }
     }
 
@@ -413,7 +442,8 @@ impl Command {
             | Command::Repl
             | Command::Dap { .. }
             | Command::Edit { .. }
-            | Command::Debug { .. } => None,
+            | Command::Debug { .. }
+            | Command::Explore { .. } => None,
         }
     }
 }

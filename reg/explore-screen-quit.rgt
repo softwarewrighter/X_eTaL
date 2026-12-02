@@ -1,0 +1,3 @@
+command = "./target/debug/xetal explore reg/fixtures/explore/sum.xtl --screen --size 100x24 --keys '<Esc>x'"
+exit_code = 0
+desc = "xetal explore: Esc quits (keys after it are not taken)"

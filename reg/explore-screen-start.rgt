@@ -1,0 +1,3 @@
+command = "./target/debug/xetal explore reg/fixtures/explore/sum.xtl --screen --size 100x24 --keys ''"
+exit_code = 0
+desc = "xetal explore: the file run once, the first expression in focus"

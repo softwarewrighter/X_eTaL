@@ -14,7 +14,7 @@ mod svg;
 mod text;
 
 pub use find::{at_span, innermost, nodes};
-pub use model::{Shape, Tree, TreeNode};
+pub use model::{BUDGET, Kept, Shape, Tree, TreeNode};
 pub use svg::svg;
 pub use text::text;
 

@@ -1,0 +1,3 @@
+command = "./target/debug/xetal explore reg/fixtures/explore/mean.xtl --screen --size 100x24 --keys '<Down><C-t>'"
+exit_code = 0
+desc = "xetal explore: Ctrl-T draws the values as the tree (a fork by its shape)"
