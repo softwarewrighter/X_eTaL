@@ -1,0 +1,23 @@
+# The X_eTaL repositories, as the footer's Repositories dialog lists
+# them: owner, repository, group, what it is (tab-separated; a line
+# starting # is a comment). The links are made from the first two:
+# https://github.com/OWNER/NAME and https://OWNER.github.io/NAME/.
+softwarewrighter	X_eTaL	The language	the language: lexer to evaluator in Rust, the CLI, the terminal editor, and this live editor
+softwarewrighter	X_eTaL-libraries	The language	.xtl libraries and .xtlm macro libraries, each with tests, demos and a reference page
+softwarewrighter	X_eTaL-extensions	The language	native extensions (Rust, a C ABI) with X_eTaL facades: Blender, Three.js, audio, images, SQLite, the assembly cell
+softwarewrighter	X_eTaL-gpu	The language	X_eTaL programs on GPUs: the lowering to an IR, OpenCL and Mojo kernels, and a ray tracer on CPU and GPU
+hardwarewrighter	X_eTaL-fpga	The language	X_eTaL programs as hardware: Verilog from array programs, simulated and built for Tang FPGA boards
+softwarewrighter	X_eTaL-graphics	The language	portable GPU graphics for X_eTaL programs: wgpu and WGSL through the extension interface
+softwarewrighter	X_eTaL-demos	Programs	a gallery of small visual programs, each with its array steps shown
+softwarewrighter	X_eTaL-games	Programs	small games, each teaching an array-programming idea, playable in the terminal and the browser
+softwarewrighter	X_eTaL-algorithms	Programs	classic algorithms, several ways each, with their laws as tests and their runs traced
+softwarewrighter	X_eTaL-data-structures	Programs	data structures built from scalars, arrays and tuples, with measured costs
+softwarewrighter	X_eTaL-tensors	Programs	tensors as X_eTaL arrays: reference libraries and demos, shapes checked
+softwarewrighter	X_eTaL-FBP	Programs	flow-based programming: packets, ports, bounded connections and a deterministic scheduler
+softwarewrighter	X_eTaL-microservices	Programs	microservice and integration patterns as specifications, pure policies and simulations
+softwarewrighter	X_eTaL-ML	Machine learning	visual machine-learning demos and the ML libraries they are built from
+softwarewrighter	X_eTaL-fine-tuning	Machine learning	beginner-first lessons on model adaptation, fine-tuning and weight editing
+softwarewrighter	X_eTaL-manifolds	Machine learning	the geometry of machine learning: experiments that change the space a problem is solved in
+softwarewrighter	X_eTaL-circuits	Machine learning	finding, testing and drawing circuits inside language models
+softwarewrighter	X_eTaL-RSI	Machine learning	recursive self-improvement experiments, deterministic and measured
+softwarewrighter	X_eTaL-video	Videos	educational videos about X_eTaL, made from the live demos

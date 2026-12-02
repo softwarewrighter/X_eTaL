@@ -144,6 +144,22 @@ class Run:
         time.sleep(0.3)
         self.expect("help: closed by Escape", str(dialog.count()), ["0"])
 
+    def check_repos(self):
+        """The footer's Repositories button opens the dialog of every
+        X_eTaL repository (repos.tsv): each row with its code and its
+        live demos; Escape closes it."""
+        self.page.click("footer button.link:text-is('Repositories')")
+        dialog = self.page.locator("#repos:popover-open")
+        if dialog.count() == 0:
+            return self.fail("Repositories did not open its dialog")
+        rows = self.page.locator("#repos tr:not(.group)").count()
+        self.expect("repos: every repository listed", str(rows >= 19), ["True"])
+        first = self.page.locator("#repos tr:not(.group) a").first.get_attribute("href")
+        self.expect("repos: the language first", first, ["github.com/softwarewrighter/X_eTaL"])
+        self.page.keyboard.press("Escape")
+        time.sleep(0.3)
+        self.expect("repos: closed by Escape", str(dialog.count()), ["0"])
+
     def check_open(self):
         self.page.click("button.open")
         self.page.click(".menu .group-header:has-text('Demos')")

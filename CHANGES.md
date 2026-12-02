@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-02
+
+- 07:32 `feat` The live demo's footer lists every X_eTaL repository (the user): its Repository link is now Repositories, a dialog (a browser popover: Escape or a click outside closes it) with a scrolling table of the 19 repositories in four groups, what each is, and links to its code and its live demos, on the editor and the Rosetta page, light or dark, stacked on a phone. The list is data, components/web/crates/xetal-chrome/src/repos.tsv (owner, name, group, description; the links are made from the first two), tested (tests/repos.rs) and checked nightly (ui-check `repos`). The Rosetta page's keys are left to the page while a dialog is open, so Escape closes it there too. check-pages: the web and Rosetta parts also watch .tsv files, and the Rosetta part its stylesheets (a CSS-only change did not mark it stale). Also: a test line in xetal-report left unformatted by the M6 work, formatted.
+
 ## 2026-12-01
 
 - 08:28 `chore` Step 237 (locals-in-functions) closed.

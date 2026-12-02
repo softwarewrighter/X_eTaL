@@ -95,8 +95,17 @@ pub fn use_keys(send: Callback<String>, listening: bool) {
 
 /// Whether a key event comes from a control the key should operate
 /// (a list, a field), not the stone.
+/// Whether a key belongs to the page, not the program: typed into a
+/// control, or pressed while a dialog (the footer's Repositories
+/// popover) is open, so Escape closes it.
 fn in_control(e: &KeyboardEvent) -> bool {
-    e.target()
+    let control = e
+        .target()
         .and_then(|t| t.dyn_into::<Element>().ok())
-        .is_some_and(|el| matches!(el.tag_name().as_str(), "SELECT" | "INPUT" | "TEXTAREA"))
+        .is_some_and(|el| matches!(el.tag_name().as_str(), "SELECT" | "INPUT" | "TEXTAREA"));
+    let dialog = web_sys::window()
+        .and_then(|w| w.document())
+        .and_then(|d| d.query_selector(":popover-open").ok().flatten())
+        .is_some();
+    control || dialog
 }
