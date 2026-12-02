@@ -32,6 +32,11 @@ pub(crate) fn views() -> Html {
                 <li><b>{ "Debug" }</b>{ " steps through the file: Continue (F5), Over (F10), In (F11), Out (Shift-F11), \
                        Back (Shift-F5); a click in the margin sets a breakpoint; the variables, watches (type one) \
                        and the viewer (a grid, slices or cubes of an array) at each stop; Leave returns." }</li>
+                <li><b>{ "Explore" }</b>{ " runs an expression (the file, to begin with) and keeps every part's \
+                       value: type it in ASCII, see it rendered, and it runs again a moment after you stop (an \
+                       error is shown above the last result that ran); hover over or click a part to see its \
+                       value and type, click a value to mark its expression; Tree draws the values as the \
+                       expression's tree; Leave returns." }</li>
                 <li><b>{ "Library" }</b>{ " writes a library beside a program using it: the library's name and \
                        kind (macros, Name.xtlm, or functions, Name.xtl) above, its text typed and rendered, the \
                        program (\"n:\" u_se< \"Name\") typed and rendered under it, and the program's types below; \

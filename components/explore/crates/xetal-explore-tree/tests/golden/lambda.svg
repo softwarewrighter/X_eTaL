@@ -4,18 +4,30 @@
 <path d="M135.0 55.0L69.0 86.0" stroke="#cbd5e1" fill="none"/>
 <path d="M69.0 119.0L69.0 150.0" stroke="#cbd5e1" fill="none"/>
 <path d="M69.0 183.0L52.5 214.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="8" data-end="9">
 <text x="52.5" y="228.0" text-anchor="middle" fill="#1f2937">x</text>
 <text x="52.5" y="242.0" text-anchor="middle" class="v">1</text>
+</g>
 <path d="M69.0 183.0L85.5 214.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="12" data-end="13">
 <text x="85.5" y="228.0" text-anchor="middle" fill="#1f2937">2</text>
 <text x="85.5" y="242.0" text-anchor="middle" class="v">2</text>
+</g>
+<g class="node" data-start="8" data-end="13">
 <text x="69.0" y="164.0" text-anchor="middle" fill="#1f2937" class="f">×</text>
 <text x="69.0" y="178.0" text-anchor="middle" class="v">2</text>
+</g>
+<g class="node" data-start="1" data-end="15">
 <text x="69.0" y="100.0" text-anchor="middle" fill="#1f2937" class="f">{ x →</text>
 <text x="69.0" y="114.0" text-anchor="middle" class="v">&lt;function&gt;</text>
+</g>
 <path d="M135.0 55.0L192.0 86.0" stroke="#cbd5e1" fill="none"/>
+<g class="node" data-start="22" data-end="27">
 <text x="192.0" y="100.0" text-anchor="middle" fill="#1f2937">1 2 3</text>
 <text x="192.0" y="114.0" text-anchor="middle" class="v">Int 3: 1 2 3</text>
+</g>
+<g class="node" data-start="0" data-end="27">
 <text x="135.0" y="36.0" text-anchor="middle" fill="#1f2937" class="f">'{ x → x × 2 } e̲ach</text>
 <text x="135.0" y="50.0" text-anchor="middle" class="v">Int 3: 2 4 6</text>
+</g>
 </svg>

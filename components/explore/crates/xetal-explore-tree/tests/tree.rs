@@ -128,3 +128,37 @@ fn a_program_that_does_not_parse_has_no_tree() {
     assert!(t.roots.is_empty());
     assert!(t.run.error.is_some());
 }
+
+#[test]
+fn the_innermost_node_over_a_place_is_the_deepest_holding_it() {
+    let t = tree("t.xtl", "a := 1 + 2 * 3\na", BUDGET);
+    let two = "a := 1 + ".len();
+    assert_eq!(
+        xetal_explore_tree::innermost(&t, two).map(|n| n.label.as_str()),
+        Some("2")
+    );
+    let times = "a := 1 + 2 ".len();
+    let node = xetal_explore_tree::innermost(&t, times).expect("the product");
+    assert_eq!(
+        (node.label.as_str(), node.value.as_deref()),
+        ("*", Some("6"))
+    );
+    let bind = xetal_explore_tree::innermost(&t, 0).expect("the binding");
+    assert_eq!(bind.shape, Shape::Bind);
+    assert!(
+        xetal_explore_tree::innermost(&t, 14).is_none(),
+        "the newline"
+    );
+}
+
+#[test]
+fn a_node_is_found_by_its_span_and_all_are_listed_in_order() {
+    let t = tree("t.xtl", "1 + 2 * 3", BUDGET);
+    let times = xetal_explore_tree::at_span(&t, (4, 9)).expect("2 * 3");
+    assert_eq!(times.value.as_deref(), Some("6"));
+    let order: Vec<(usize, &str)> = xetal_explore_tree::nodes(&t)
+        .into_iter()
+        .map(|(d, n)| (d, n.label.as_str()))
+        .collect();
+    assert_eq!(order, [(0, "+"), (1, "1"), (1, "*"), (2, "2"), (2, "3")]);
+}

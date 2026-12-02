@@ -1,0 +1,15 @@
+[package]
+name = "xetal-webexplore"
+description = "The live demo's Explore mode: an expression typed in ASCII, shown rendered, run again a moment after typing stops, with every subexpression's value; hover or select one to see its value, select a value to mark its expression; a values list or the tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-explore-tree.workspace = true
+xetal-view.workspace = true
+yew.workspace = true
+wasm-bindgen.workspace = true
+web-sys.workspace = true

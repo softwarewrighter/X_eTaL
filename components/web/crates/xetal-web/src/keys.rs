@@ -62,13 +62,14 @@ pub(crate) fn toggles(
 }
 
 /// The page shown in place of the editor: the terminal page (and how
-/// it is left and what it opened), the debugger page, or the library
-/// development view.
+/// it is left and what it opened), the debugger page, Explore mode, or
+/// the library development view.
 pub(crate) struct Pages {
     pub(crate) tui: UseStateHandle<bool>,
     pub(crate) leave: UseStateHandle<u32>,
     pub(crate) opened: UseStateHandle<(u32, String)>,
     pub(crate) debugging: UseStateHandle<bool>,
+    pub(crate) exploring: UseStateHandle<bool>,
     pub(crate) library: UseStateHandle<bool>,
 }
 
@@ -79,6 +80,21 @@ pub(crate) fn use_pages() -> Pages {
         leave: use_state(|| 0u32),
         opened: use_state(|| (0u32, String::new())),
         debugging: use_state(|| false),
+        exploring: use_state(|| false),
         library: use_state(|| false),
+    }
+}
+
+/// The page shown in place of the editor, when one is: the debugger,
+/// Explore mode or the library development view, on the file.
+pub(crate) fn other_page(pages: &Pages, name: &str, text: &str) -> Option<Html> {
+    if *pages.debugging {
+        Some(xetal_webdebug::page_on(name, text, &pages.debugging))
+    } else if *pages.exploring {
+        Some(xetal_webexplore::page_on(name, text, &pages.exploring))
+    } else if *pages.library {
+        Some(xetal_libdev::page_on(&pages.library))
+    } else {
+        None
     }
 }

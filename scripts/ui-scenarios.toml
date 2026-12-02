@@ -9,7 +9,7 @@
 # pane (`rendered`: substrings of its text), the Types pane
 # (`types`), and, when `run` is true, the output pane after Run
 # (`output`). Named checks (`check`) exercise the chrome: help, open,
-# save, zoom, focus, lint, complete, terminal, collection. Add a
+# save, zoom, focus, lint, complete, terminal, debug, explore, collection. Add a
 # scenario by adding a table.
 
 [[site]]
@@ -17,7 +17,7 @@ name = "X_eTaL live editor"
 url = "https://softwarewrighter.github.io/X_eTaL/"
 repo = "softwarewrighter/X_eTaL"
 stamp = "main"
-checks = ["help", "repos", "open", "save", "zoom", "focus", "lint", "complete", "terminal", "debug", "libdev", "collection"]
+checks = ["help", "repos", "open", "save", "zoom", "focus", "lint", "complete", "terminal", "debug", "explore", "libdev", "collection"]
 
 [[site]]
 name = "X_eTaL-libraries site"

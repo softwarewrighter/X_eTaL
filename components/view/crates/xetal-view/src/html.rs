@@ -7,8 +7,9 @@ use xetal_lex::Bracket;
 
 use crate::{Class, Segment};
 
-/// The CSS class of a class of token; none for plain text.
-fn css(class: Class) -> Option<String> {
+/// The CSS class of a class of token; none for plain text (the live
+/// demo's names, which a page drawing its own spans uses too).
+pub fn css(class: Class) -> Option<String> {
     match class {
         Class::Variable | Class::Punct | Class::Unit | Class::Space => None,
         other => Some(format!("c-{other:?}").to_lowercase()),

@@ -13,7 +13,7 @@ mod segment;
 
 pub use ansi::{RAINBOW, ansi, ansi_rainbow, rainbow_on};
 pub use class::Class;
-pub use html::{html, html_rainbow, rainbow_class};
+pub use html::{css, html, html_rainbow, rainbow_class};
 pub use map::{column, lines, width};
 pub use segment::{Segment, view};
 pub use xetal_lex::Bracket;

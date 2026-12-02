@@ -3209,6 +3209,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-explore"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-base",
+ "xetal-core",
+ "xetal-inspect",
+ "xetal-program",
+ "xetal-sources",
+ "xetal-step",
+ "xetal-types",
+ "xetal-value",
+]
+
+[[package]]
+name = "xetal-explore-tree"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-explore",
+ "xetal-render",
+ "xetal-svg",
+ "xetal-syntax",
+]
+
+[[package]]
 name = "xetal-fmt"
 version = "0.1.0"
 dependencies = [
@@ -3981,6 +4007,7 @@ dependencies = [
  "xetal-typing",
  "xetal-webclock",
  "xetal-webdebug",
+ "xetal-webexplore",
  "xetal-webtui",
  "yew",
 ]
@@ -4004,6 +4031,17 @@ dependencies = [
  "xetal-debug",
  "xetal-debugtui",
  "xetal-keys",
+ "yew",
+]
+
+[[package]]
+name = "xetal-webexplore"
+version = "0.1.0"
+dependencies = [
+ "wasm-bindgen",
+ "web-sys",
+ "xetal-explore-tree",
+ "xetal-view",
  "yew",
 ]
 
