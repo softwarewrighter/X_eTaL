@@ -1,8 +1,9 @@
 number = 245
 slug = "explore-core"
-status = "pending"
+status = "completed"
 description = "Saga 45 (the expression explorer, docs/plan.md), step 1: an expression's node..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T19:30:39"
-commits = []
+completed_at = "2026-12-02T19:30:57"
+commits = ["aa03d350b1d1457078599da555085c14d44ad3c4"]
