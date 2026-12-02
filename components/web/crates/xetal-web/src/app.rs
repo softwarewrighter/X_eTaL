@@ -49,11 +49,8 @@ pub fn app() -> Html {
     let (edit, load) = editing(&text, &name, (&runs.clear, &lint), running);
     let save = saving(text.clone(), name.clone(), files.clone());
     let suggest = xetal_suggest::use_suggest((*files).clone(), area.clone(), edit.clone());
-    if *pages.debugging {
-        return xetal_webdebug::page_on(&name, &text, &pages.debugging);
-    }
-    if *pages.library {
-        return xetal_libdev::page_on(&pages.library);
+    if let Some(page) = crate::keys::other_page(&pages, &name, &text) {
+        return page;
     }
     if *pages.tui {
         return terminal_view((&text, &name, &files), &pages, (show_help, *help));
@@ -219,7 +216,7 @@ fn terminal_view(
 }
 
 /// The toolbar's controls: what Open, Save, the run buttons, Zoom,
-/// Terminal, Debug, Library and Help do, and what it shows.
+/// Terminal, Debug, Explore, Library and Help do, and what it shows.
 fn bar(
     (load, save, runs): (
         Callback<(String, String)>,
@@ -229,9 +226,10 @@ fn bar(
     (zoom, help, pages): (Callback<()>, Callback<bool>, &crate::keys::Pages),
     (files, name, zoomed): (&UseStateHandle<Vec<String>>, &UseStateHandle<String>, bool),
 ) -> chrome::Bar {
-    let (t, d, l) = (
+    let (t, d, x, l) = (
         pages.tui.clone(),
         pages.debugging.clone(),
+        pages.exploring.clone(),
         pages.library.clone(),
     );
     chrome::Bar {
@@ -241,6 +239,7 @@ fn bar(
         zoom,
         terminal: Callback::from(move |_: ()| t.set(true)),
         debug: Callback::from(move |_: ()| d.set(true)),
+        explore: Callback::from(move |_: ()| x.set(true)),
         library: Callback::from(move |_: ()| l.set(true)),
         help,
         options: choices(files),

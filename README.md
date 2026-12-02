@@ -36,7 +36,12 @@ nothing saved, its demos are in Open, and an equation's notation call
 is typeset in the Rendered pane.
 Output appears as it is printed, with Stop while a program runs;
 Notebook runs it showing each statement above its output, and Step runs
-one statement at a time ([notebooks](docs/notebook.md)). On a
+one statement at a time ([notebooks](docs/notebook.md)). Explore
+keeps every part of an expression with the value it had: hover over or
+click a part of the rendered text to see its value and type, click a
+value to mark its expression, and Tree draws the values as the
+expression's tree (a train by its shape); it runs again a moment after
+typing stops. On a
 phone the toolbar wraps and the panes stack, and the demo installs as
 an app (Add to Home Screen) that works offline.
 

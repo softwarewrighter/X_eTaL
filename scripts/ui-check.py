@@ -281,6 +281,43 @@ class Run:
         self.page.wait_for_selector(SOURCE)
         self.expect("debug: Leave brings the file back", self.page.input_value(SOURCE), ["b := a * 2"])
 
+    def check_explore(self):
+        """The Explore button opens Explore mode on the file: every part
+        has its value, a value row selects its expression, a hover over
+        the rendered text shows the part there, the text runs again a
+        moment after typing stops, an error keeps the last good values,
+        Tree draws the tree (a click on a node selects it), and Leave
+        returns to the editor with the file."""
+        self.type_source("v := 1 2 3\n'+ r_/ v * 2")
+        self.page.click("button:text-is('Explore')")
+        self.page.wait_for_selector(".xetal-explorer")
+        values = ".ex-values"
+        self.expect("explore: the values", self.page.inner_text(values), ["2 4 6", "12"])
+        self.page.click(".ex-row:has(td.ex-val:has-text('2 4 6'))")
+        self.expect("explore: a value selects its expression", self.page.inner_text(".ex-focus"), ["2 4 6"])
+        if self.page.locator(".ex-rendered .ex-sel").count() == 0:
+            self.fail("explore: the selected expression is not marked in the rendered text")
+        else:
+            self.ok("explore: the selected expression is marked")
+        box = 'textarea[aria-label="expression, as typed"]'
+        self.page.fill(box, "1 + 2 * 3")
+        time.sleep(0.8)
+        self.expect("explore: runs again after typing", self.page.inner_text(values), ["7", "6"])
+        self.page.hover(".ex-rendered span:text-is('\u00d7')")  # `*` as rendered
+        self.expect("explore: a hover shows the part there", self.page.inner_text(".ex-focus"), ["6"])
+        self.page.fill(box, "1 +")
+        time.sleep(0.8)
+        self.expect("explore: an error beside the last good values", self.page.inner_text(".xetal-explorer"), ["without an error", "7"])
+        self.page.fill(box, "1 + 2 * 3")
+        time.sleep(0.8)
+        self.page.click("button:text-is('Tree')")
+        self.page.wait_for_selector(".ex-tree svg")
+        self.page.click(".ex-tree g.node:has(text:text-is('+'))")
+        self.expect("explore: a click on a node selects it", self.page.inner_text(".ex-focus"), ["7"])
+        self.page.click("button:text-is('Leave')")
+        self.page.wait_for_selector(SOURCE)
+        self.expect("explore: Leave brings the file back", self.page.input_value(SOURCE), ["v := 1 2 3"])
+
     def same_screen(self, what, golden):
         """The page's terminal rows against a golden's screen, line by
         line, trailing blanks ignored."""

@@ -857,9 +857,27 @@ value and the type in aligned columns; the SVG draws each statement's
 tree top down. Goldens in the crate's tests/golden (`XETAL_BLESS=1`).
 Left: a number literal inside a polymorphic function has no value
 shown (elaboration replaces its node); a train of one element or with
-a value on its left (TR6, TR5) is one node until they land. Not used
-yet: the live demo's Explore mode and `xetal explore` are steps 3 and
-4.
+a value on its left (TR6, TR5) is one node until they land.
+
+explore-web done (2026-12-02): the live demo's Explore button opens
+Explore mode on the file (component `webexplore`, crate
+`xetal-webexplore`, `page_on` beside the debugger's). The text is typed
+in ASCII in a box and drawn rendered under it; a key starts a 300 ms
+wait that a later key cancels (a generation counter and a
+`setTimeout`), then the text runs within 200000 steps. A run that fails
+keeps the last good tree and its text, the error shown above them and
+saying so; a first run that fails is shown as it is. A hover over a
+rendered token marks the smallest node holding it
+(`xetal_explore_tree::innermost`) and shows its text, static type,
+first value and run count; a click selects it (again: none). The
+values are a list (every node in order, indented by depth, its text
+rendered; a click selects, a hover marks) or, with Tree, the tree's
+SVG, whose node groups name their spans (`data-start`, `data-end`) so a
+click maps to a node and a stylesheet marks the hovered and selected
+ones. A hover maps to nodes only while the text is the one the shown
+tree ran from. ui-check `explore` covers values, selection both ways,
+the re-run, the error, the tree and Leave. Left: `xetal explore` (step
+4).
 
 The live demo comes first: it reaches the videos' audience, and the
 videos can record it (the planned `t-trains` episode animates trains
