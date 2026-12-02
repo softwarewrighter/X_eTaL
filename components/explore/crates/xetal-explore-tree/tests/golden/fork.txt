@@ -1,0 +1,6 @@
+ᵘa̲vg ←       2.5             Float
+└─ ÷ (fork)  2.5             Float
+   ├─ '+ r̲/  10              Int
+   └─ t̲ally  4               Int
+ᵘa̲vg         2.5             Float
+└─ 1 2 3 4   Int 4: 1 2 3 4  Int

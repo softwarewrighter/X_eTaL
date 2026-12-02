@@ -714,6 +714,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-explore-tree"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-explore",
+ "xetal-render",
+ "xetal-svg",
+ "xetal-syntax",
+]
+
+[[package]]
 name = "xetal-fmt"
 version = "0.1.0"
 dependencies = [

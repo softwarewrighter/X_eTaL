@@ -5,6 +5,9 @@
 use std::collections::HashMap;
 
 use xetal_base::{NodeId, Span};
+
+/// Each node's static type, by id (`xetal_types::node_types`).
+type Types = HashMap<NodeId, String>;
 use xetal_core::{Expr, Item, Program};
 use xetal_sources::Sources;
 
@@ -13,7 +16,7 @@ use crate::Node;
 /// The program's nodes in file `name`, and each one's index by id.
 pub(crate) fn nodes(
     program: &Program,
-    sources: &Sources,
+    (sources, types): (&Sources, &Types),
     name: &str,
 ) -> (Vec<Node>, HashMap<NodeId, usize>) {
     let mut out = (Vec::new(), HashMap::new());
@@ -28,7 +31,7 @@ pub(crate) fn nodes(
         | Item::Let { value, .. }
         | Item::Set { value, .. }
         | Item::Eval(value)) = item;
-        walk(value, None, (sources, file), &mut out);
+        walk(value, None, (sources, file, types), &mut out);
     }
     out
 }
@@ -37,10 +40,10 @@ pub(crate) fn nodes(
 fn walk(
     e: &Expr,
     parent: Option<usize>,
-    at: (&Sources, usize),
+    at: (&Sources, usize, &Types),
     out: &mut (Vec<Node>, HashMap<NodeId, usize>),
 ) {
-    let here = written(e.span, at).map(|(start, end, text)| {
+    let here = written(e.span, (at.0, at.1)).map(|(start, end, text)| {
         out.0.push(Node {
             text,
             start,
@@ -50,6 +53,7 @@ fn walk(
             value: None,
             type_name: None,
             shape: None,
+            static_type: at.2.get(&e.id).cloned(),
         });
         out.1.insert(e.id, out.0.len() - 1);
         out.0.len() - 1

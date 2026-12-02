@@ -19,6 +19,9 @@ pub struct Node {
     pub value: Option<String>,
     pub type_name: Option<String>,
     pub shape: Option<Vec<usize>>,
+    /// Its type before the program runs, as the checker infers it
+    /// (`Num a => a` where it stays polymorphic).
+    pub static_type: Option<String>,
 }
 
 /// One run explored: the nodes in the order they are written within

@@ -43,6 +43,9 @@ pub(crate) struct Record {
     /// Each binding's value: its span, and what gives its type when a
     /// built-in does (for the words a type mismatch says, D165).
     pub bound: HashMap<NodeId, (Span, Option<String>)>,
+    /// Every node's type as inferred, when asked for (the explorer's
+    /// static types, `node_types`); none for an ordinary check.
+    pub types: Option<Vec<(NodeId, Type)>>,
 }
 
 impl Record {

@@ -1,0 +1,18 @@
+ᵘs̲ign ←                    (Num a, Num b) => a -> b
+└─ { n →                   (Num a, Num b) => a -> b
+   ├─ ?        0 (2 runs)  Num a => a
+   │  ├─ <     0 (2 runs)  Truthy a => a
+   │  │  ├─ n  0 (2 runs)  Num a => a
+   │  │  └─ 0              Num a => a
+   │  └─ -1                Num a => a
+   ├─ ?        0           Num a => a
+   │  ├─ >     0           Truthy a => a
+   │  │  ├─ n  0           Num a => a
+   │  │  └─ 0              Num a => a
+   │  └─ 1                 Num a => a
+   └─ 0                    Num a => a
+( , )          (-1, 0)     (Int, Int)
+├─ ᵘs̲ign       -1          Int
+│  └─ -5       -5          Int
+└─ ᵘs̲ign       0           Int
+   └─ 0        0           Int

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="584" viewBox="0 0 264 584" role="img">
+<rect width="264" height="584" fill="#f8fafc"/>
+<style>text{font:15px JuliaMono,"DejaVu Sans Mono",monospace}.v{font-size:12px;fill:#64748b}.f{fill:#1d4ed8}.b{fill:#15803d}</style>
+<path d="M132.0 55.0L132.0 86.0" stroke="#cbd5e1" fill="none"/>
+<path d="M132.0 119.0L66.0 150.0" stroke="#cbd5e1" fill="none"/>
+<path d="M66.0 183.0L45.0 214.0" stroke="#cbd5e1" fill="none"/>
+<path d="M45.0 247.0L28.5 278.0" stroke="#cbd5e1" fill="none"/>
+<text x="28.5" y="292.0" text-anchor="middle" fill="#1f2937">n</text>
+<text x="28.5" y="306.0" text-anchor="middle" class="v">0</text>
+<path d="M45.0 247.0L61.5 278.0" stroke="#cbd5e1" fill="none"/>
+<text x="61.5" y="292.0" text-anchor="middle" fill="#1f2937">0</text>
+<text x="45.0" y="228.0" text-anchor="middle" fill="#1f2937" class="f">&lt;</text>
+<text x="45.0" y="242.0" text-anchor="middle" class="v">0</text>
+<path d="M66.0 183.0L99.0 214.0" stroke="#cbd5e1" fill="none"/>
+<text x="99.0" y="228.0" text-anchor="middle" fill="#1f2937">-1</text>
+<text x="66.0" y="164.0" text-anchor="middle" fill="#1f2937" class="f">?</text>
+<text x="66.0" y="178.0" text-anchor="middle" class="v">0</text>
+<path d="M132.0 119.0L169.5 150.0" stroke="#cbd5e1" fill="none"/>
+<path d="M169.5 183.0L153.0 214.0" stroke="#cbd5e1" fill="none"/>
+<path d="M153.0 247.0L136.5 278.0" stroke="#cbd5e1" fill="none"/>
+<text x="136.5" y="292.0" text-anchor="middle" fill="#1f2937">n</text>
+<text x="136.5" y="306.0" text-anchor="middle" class="v">0</text>
+<path d="M153.0 247.0L169.5 278.0" stroke="#cbd5e1" fill="none"/>
+<text x="169.5" y="292.0" text-anchor="middle" fill="#1f2937">0</text>
+<text x="153.0" y="228.0" text-anchor="middle" fill="#1f2937" class="f">&gt;</text>
+<text x="153.0" y="242.0" text-anchor="middle" class="v">0</text>
+<path d="M169.5 183.0L202.5 214.0" stroke="#cbd5e1" fill="none"/>
+<text x="202.5" y="228.0" text-anchor="middle" fill="#1f2937">1</text>
+<text x="169.5" y="164.0" text-anchor="middle" fill="#1f2937" class="f">?</text>
+<text x="169.5" y="178.0" text-anchor="middle" class="v">0</text>
+<path d="M132.0 119.0L235.5 150.0" stroke="#cbd5e1" fill="none"/>
+<text x="235.5" y="164.0" text-anchor="middle" fill="#1f2937">0</text>
+<text x="132.0" y="100.0" text-anchor="middle" fill="#1f2937" class="f">{ n →</text>
+<text x="132.0" y="36.0" text-anchor="middle" fill="#1f2937" class="b">ᵘs̲ign ←</text>
+<path d="M81.0 399.0L46.5 430.0" stroke="#cbd5e1" fill="none"/>
+<path d="M46.5 463.0L46.5 494.0" stroke="#cbd5e1" fill="none"/>
+<text x="46.5" y="508.0" text-anchor="middle" fill="#1f2937">-5</text>
+<text x="46.5" y="522.0" text-anchor="middle" class="v">-5</text>
+<text x="46.5" y="444.0" text-anchor="middle" fill="#1f2937" class="f">ᵘs̲ign</text>
+<text x="46.5" y="458.0" text-anchor="middle" class="v">-1</text>
+<path d="M81.0 399.0L115.5 430.0" stroke="#cbd5e1" fill="none"/>
+<path d="M115.5 463.0L115.5 494.0" stroke="#cbd5e1" fill="none"/>
+<text x="115.5" y="508.0" text-anchor="middle" fill="#1f2937">0</text>
+<text x="115.5" y="522.0" text-anchor="middle" class="v">0</text>
+<text x="115.5" y="444.0" text-anchor="middle" fill="#1f2937" class="f">ᵘs̲ign</text>
+<text x="115.5" y="458.0" text-anchor="middle" class="v">0</text>
+<text x="81.0" y="380.0" text-anchor="middle" fill="#1f2937">( , )</text>
+<text x="81.0" y="394.0" text-anchor="middle" class="v">(-1, 0)</text>
+</svg>

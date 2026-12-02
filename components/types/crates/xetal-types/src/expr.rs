@@ -15,7 +15,7 @@ fn fun(a: Type, b: Type) -> Type {
 
 impl Infer {
     pub(crate) fn expr(&mut self, e: &Expr) -> Result<Type, Diagnostic> {
-        Ok(match &e.kind {
+        let t = match &e.kind {
             Kind::Lit(Number::Int(_)) => self.int_literal(e.id),
             Kind::Lit(Number::Float(_)) => Type::Float,
             Kind::Str(_) => Type::Char,
@@ -53,12 +53,16 @@ impl Infer {
                 body,
             } => self.let_in(name, *rec, value, body)?,
             Kind::Set { name, value, body } => {
-                self.set(name, value)?;
-                self.expr(body)?
+                self.set(name, value).and_then(|_| self.expr(body))?
             }
             Kind::If { cond, then, other } => self.guard(cond, then, other)?,
             Kind::NoMatch => self.u.fresh(),
-        })
+        };
+        self.rec
+            .types
+            .iter_mut()
+            .for_each(|ts| ts.push((e.id, t.clone())));
+        Ok(t)
     }
 
     fn lambda(&mut self, param: &Param, body: &Expr) -> Result<Type, Diagnostic> {
