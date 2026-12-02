@@ -9,6 +9,6 @@ mod running;
 mod toolbar;
 
 pub use dialog::help;
-pub use footer::{footer, footer_at};
+pub use footer::{footer, footer_at, repositories};
 pub use running::RunButtons;
 pub use toolbar::{Bar, terminal_bar, toolbar};

@@ -196,3 +196,43 @@ footer .sep { opacity: 0.6; }
 .toolbar .open-menu .item { padding: 5px 10px 5px 30px; font-size: 14px; }
 
 /* The terminal pane's own rules: xetal-terminal/terminal.css. */
+
+/* The footer's Repositories button, drawn as its links are, and the
+   dialog it opens (a popover: Escape or a click outside closes it): a
+   table of every X_eTaL repository that scrolls inside the dialog. */
+footer button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--dim); cursor: pointer; text-decoration: underline; }
+footer button.link:hover { color: var(--bright, var(--ink)); }
+.repos {
+  width: min(960px, 94vw); max-height: 86vh; padding: 18px 24px; overflow: hidden;
+  flex-direction: column; gap: 6px;
+  background: var(--panel, #1e1e1e); color: var(--ink, #ddd);
+  border: 2px solid var(--bright, #ffd23f); border-radius: 10px;
+  font: 14px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.repos:popover-open { display: flex; }
+.repos::backdrop { background: rgba(0, 0, 0, 0.6); }
+.repos h1 { margin: 0; font-size: 20px; color: var(--bright, #ffd23f); }
+.repos p { margin: 0 0 6px; color: var(--dim); }
+.repos .scroll { overflow: auto; min-height: 0; }
+.repos table { border-collapse: collapse; width: 100%; }
+.repos td { padding: 4px 12px 4px 0; vertical-align: top; }
+.repos td.name { font-family: var(--mono, monospace); white-space: nowrap; }
+.repos td.links { white-space: nowrap; }
+.repos tr.group th { text-align: left; padding: 12px 0 4px; color: var(--bright, #ffd23f); border-bottom: 1px solid var(--line, #444); }
+.repos a { color: #7fbfff; }
+.repos .close {
+  position: absolute; top: 8px; right: 10px; font-size: 22px; line-height: 1;
+  background: none; border: 0; color: var(--dim); cursor: pointer;
+}
+.repos .close:hover { color: var(--bright, var(--ink)); }
+/* Narrow screens: each repository's name and links on a line, what it
+   is below them at full width. */
+@media (max-width: 720px) {
+  .repos { padding: 14px 12px; }
+  .repos tr:not(.group) { display: grid; grid-template-columns: 1fr auto; padding: 4px 0; }
+  .repos td.name { grid-column: 1; grid-row: 1; }
+  .repos td.links { grid-column: 2; grid-row: 1; padding-right: 0; }
+  .repos td:not(.name):not(.links) { grid-column: 1 / -1; grid-row: 2; padding: 0 0 4px; }
+  .repos tr.group, .repos tr.group th { display: block; }
+}
+.repos { color: var(--text); }
