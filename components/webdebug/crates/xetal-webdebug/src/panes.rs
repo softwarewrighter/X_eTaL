@@ -1,24 +1,32 @@
 //! The panes: the source with its margin (a click sets a breakpoint),
 //! the stack, the variables, the watches (a box to add one), the
-//! breakpoints, and the output or the viewer.
+//! breakpoints, and the output or the viewer; the source's width and
+//! the output's height are the editor's splits, moved by its dividers.
 
 use xetal_debugtui::{Session, Tab};
+use xetal_layout::{Axis, Split, divider};
 use yew::prelude::*;
 
 use crate::act::Act;
 
 /// Every pane of the session at its stop.
-pub(crate) fn panes(s: &Session, act: &Callback<Act>, heat: &UseStateHandle<bool>) -> Html {
+pub(crate) fn panes(
+    s: &Session,
+    act: &Callback<Act>,
+    (heat, split): (&UseStateHandle<bool>, &UseStateHandle<Split>),
+) -> Html {
     let out = String::from_utf8_lossy(&s.out.borrow()).into_owned();
     html! {
-        <div class="dbg-panes">
+        <div class="dbg-panes" style={split.style()}>
             <section class="dbg-source">{ source(s, act) }</section>
+            { divider(Axis::Columns, split) }
             <aside class="dbg-side">
                 { list("Stack", &s.shown.frames) }
                 { list("Variables", &s.shown.vars) }
                 { watches(s, act) }
                 { list("Breakpoints", &breakpoints(s)) }
             </aside>
+            { divider(Axis::Rows, split) }
             <section class="dbg-below">
                 { crate::viewer::viewer(s, act, heat) }
                 <h2>{ "Output" }</h2>
@@ -42,7 +50,8 @@ fn source(s: &Session, act: &Callback<Act>) -> Html {
     let marks = s.breakpoints.get(&file).cloned().unwrap_or_default();
     let stop = s.stop_line();
     let text = s.text();
-    let lines = text.lines().enumerate().map(|(i, line)| {
+    let drawn = crate::code::lines(&text, s.tab != Tab::Written);
+    let lines = drawn.into_iter().enumerate().map(|(i, line)| {
         let n = i + 1;
         let class = classes!("dbg-line", (stop == Some(n)).then_some("stop"), marks.contains(&n).then_some("break"));
         let onclick = act.reform(move |_: MouseEvent| Act::Toggle(n));
@@ -51,7 +60,7 @@ fn source(s: &Session, act: &Callback<Act>) -> Html {
     html! {
         <>
             <h2>{ format!("{} — {}", s.file, s.why()) }</h2>
-            <div class="dbg-tabs">{ tab(Tab::Written, "As written") }if expanded { { tab(Tab::Expanded, "Expanded") } }</div>
+            <div class="dbg-tabs">{ tab(Tab::Rendered, "Rendered") }{ tab(Tab::Written, "As written") }if expanded { { tab(Tab::Expanded, "Expanded") } }</div>
             <pre class="dbg-code">{ for lines }</pre>
         </>
     }

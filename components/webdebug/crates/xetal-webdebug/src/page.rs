@@ -1,6 +1,9 @@
 //! The page: the controls, the panes, and Help.
 
+use web_sys::{ScrollIntoViewOptions, ScrollLogicalPosition};
+use xetal_debugtui::Tab;
 use xetal_keys::{Code, Key};
+use xetal_layout::use_split;
 use yew::prelude::*;
 
 use crate::act::{Act, Shared, acting, key};
@@ -21,8 +24,20 @@ pub struct Props {
 #[function_component(DebugPage)]
 pub fn page(p: &Props) -> Html {
     let (name, text, seed) = (p.name.clone(), p.text.clone(), p.seed);
-    let session: Shared = use_mut_ref(move || xetal_debugtui::Session::start(&name, &text, seed));
+    let session: Shared = use_mut_ref(move || {
+        let mut started = xetal_debugtui::Session::start(&name, &text, seed);
+        if let Ok(s) = started.as_mut() {
+            s.tab = Tab::Rendered;
+        }
+        started
+    });
     let (redraw, help, heat) = (use_force_update(), use_state(|| false), use_state(|| false));
+    let split = use_split();
+    let at = match &*session.borrow() {
+        Ok(s) => (s.stop_line(), s.out.borrow().len()),
+        Err(_) => (None, 0),
+    };
+    use_effect_with(at, |_| follow());
     let act = acting(&session, &redraw);
     let a = act.clone();
     let onkeydown = Callback::from(move |e: KeyboardEvent| {
@@ -32,7 +47,7 @@ pub fn page(p: &Props) -> Html {
         }
     });
     let body = match &*session.borrow() {
-        Ok(s) => crate::panes::panes(s, &act, &heat),
+        Ok(s) => crate::panes::panes(s, &act, (&heat, &split)),
         Err(e) => html! { <pre class="dbg-error">{ e }</pre> },
     };
     let (h1, h2) = (help.clone(), help.clone());
@@ -82,4 +97,20 @@ pub fn page_on(name: &str, text: &str, shown: &UseStateHandle<bool>) -> Html {
     let leave = Callback::from(move |_: ()| s.set(false));
     let seed = (js_sys::Math::random() * 1e9) as u64;
     html! { <DebugPage name={name.to_string()} text={text.to_string()} {seed} {leave}/> }
+}
+
+/// Keep the stop and the newest output in view: the stop's line
+/// scrolled into the source pane, the output pane at its end.
+fn follow() {
+    let Some(doc) = web_sys::window().and_then(|w| w.document()) else {
+        return;
+    };
+    if let Ok(Some(out)) = doc.query_selector(".dbg-output") {
+        out.set_scroll_top(out.scroll_height());
+    }
+    if let Ok(Some(line)) = doc.query_selector(".dbg-line.stop") {
+        let options = ScrollIntoViewOptions::new();
+        options.set_block(ScrollLogicalPosition::Nearest);
+        line.scroll_into_view_with_scroll_into_view_options(&options);
+    }
 }

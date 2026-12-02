@@ -16,7 +16,9 @@ xetal-debugtui = { path = "../debugtui/crates/xetal-debugtui", default-features 
 xetal-debug = { path = "../debug/crates/xetal-debug" }
 xetal-keys = { path = "../tui/crates/xetal-keys", default-features = false }
 xetal-arrayview = { path = "../view/crates/xetal-arrayview" }
+xetal-view = { path = "../view/crates/xetal-view" }
+xetal-layout = { path = "../web/crates/xetal-layout" }
 yew = { version = "0.21", features = ["csr"] }
 js-sys = "0.3"
 wasm-bindgen = "0.2"
-web-sys = { version = "0.3", features = ["Element", "HtmlInputElement", "KeyboardEvent", "EventTarget"] }
+web-sys = { version = "0.3", features = ["Document", "Element", "HtmlInputElement", "KeyboardEvent", "EventTarget", "ScrollIntoViewOptions", "ScrollLogicalPosition", "Window"] }

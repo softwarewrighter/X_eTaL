@@ -1,0 +1,1 @@
+Debugger page: rendered, colored source by default (As written a tab away), the editor's dividers resize its panes, the output scrolls and stays at its newest line, the stop stays in view; ui-check debug extended (0 failures against a local build).

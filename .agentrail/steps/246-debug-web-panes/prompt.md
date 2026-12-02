@@ -1,0 +1,1 @@
+The live demo's debugger page (the user's report): source rendered and colored by default with As written a tab away, resizable panes through the editor's dividers, the output pane scrolling and kept at its newest line, the stop kept in view; ui-check debug extended.
