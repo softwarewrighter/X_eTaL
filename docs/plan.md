@@ -824,6 +824,21 @@ Steps (after Saga 43's debug-core, which they build on):
 4. explore-tui: `xetal explore`, the same in the terminal on the
    editor's panes.
 
+Progress: explore-core done (2026-12-02, the user: "can we make
+progress on the expression explorer?"): `components/explore`, crate
+`xetal-explore`, `explore(name, src, budget)`. Each node of Core
+written in the program's own file (library code left out; a macro
+call's expansion mapped back to the call) with its byte range, text
+and parent; one run of the steppable evaluator a transition at a
+time, a node's value being the first returned when the stack is back
+at the depth it was evaluated at, so a function's body counts its
+runs and keeps its first value; the output, the error (loading,
+checking or running) and whether the run finished within its budget.
+A value's type and shape are its own at run time; the checker's
+static type per node, the subexpression's type before it runs, is
+left for explore-tree, where it is shown. Not used yet: the tree,
+the live demo's Explore mode and `xetal explore` are steps 2 to 4.
+
 The live demo comes first: it reaches the videos' audience, and the
 videos can record it (the planned `t-trains` episode animates trains
 with its tree view).
