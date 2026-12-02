@@ -1,0 +1,1 @@
+Debugger page: keys on the buttons and in Help, Restart (Shift-R) keeping breakpoints/watches/tab, Clear output (Shift-L), Source dialog (edit, clear, paste, upload, Debug); ui-check debug extended, 0 failures locally; docs/debugging.md.

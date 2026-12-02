@@ -1,0 +1,1 @@
+The live demo's debugger (the user's list, 2026-12-02): hot keys shown on the buttons and in Help, Restart keeping breakpoints and watches, Clear output, and a Source dialog to type, clear, paste or upload a program to debug; ui-check debug extended; docs/debugging.md.
