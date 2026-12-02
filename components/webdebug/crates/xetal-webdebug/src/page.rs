@@ -1,12 +1,13 @@
-//! The page: the controls, the panes, and Help.
+//! The page: the controls (each with its keys), the panes, and the
+//! dialogs (Help, and the program to debug).
 
 use web_sys::{ScrollIntoViewOptions, ScrollLogicalPosition};
-use xetal_debugtui::Tab;
 use xetal_keys::{Code, Key};
 use xetal_layout::use_split;
 use yew::prelude::*;
 
-use crate::act::{Act, Shared, acting, key};
+use crate::act::{Act, Debugging, Shared, act_of, acting};
+use crate::dialogs::{Dialog, SourceDialog};
 
 #[derive(Properties, PartialEq)]
 pub struct Props {
@@ -24,67 +25,87 @@ pub struct Props {
 #[function_component(DebugPage)]
 pub fn page(p: &Props) -> Html {
     let (name, text, seed) = (p.name.clone(), p.text.clone(), p.seed);
-    let session: Shared = use_mut_ref(move || {
-        let mut started = xetal_debugtui::Session::start(&name, &text, seed);
-        if let Ok(s) = started.as_mut() {
-            s.tab = Tab::Rendered;
-        }
-        started
-    });
-    let (redraw, help, heat) = (use_force_update(), use_state(|| false), use_state(|| false));
+    let shared: Shared = use_mut_ref(move || Debugging::start(&name, &text, seed));
+    let (redraw, dialog, heat) = (use_force_update(), use_state(|| None), use_state(|| false));
     let split = use_split();
-    let at = match &*session.borrow() {
-        Ok(s) => (s.stop_line(), s.out.borrow().len()),
-        Err(_) => (None, 0),
-    };
+    let d = shared.borrow();
+    let at = d
+        .session
+        .as_ref()
+        .ok()
+        .map(|s| (s.stop_line(), s.out.borrow().len()));
     use_effect_with(at, |_| follow());
-    let act = acting(&session, &redraw);
+    let act = acting(&shared, &redraw);
     let a = act.clone();
     let onkeydown = Callback::from(move |e: KeyboardEvent| {
-        if let Some(k) = key(&e) {
+        if let Some(act) = act_of(&e) {
             e.prevent_default();
-            a.emit(Act::Key(k));
+            a.emit(act);
         }
     });
-    let body = match &*session.borrow() {
+    let body = match &d.session {
         Ok(s) => crate::panes::panes(s, &act, (&heat, &split)),
         Err(e) => html! { <pre class="dbg-error">{ e }</pre> },
     };
-    let (h1, h2) = (help.clone(), help.clone());
-    let (open, close) = (
-        Callback::from(move |_: ()| h1.set(true)),
-        Callback::from(move |_: ()| h2.set(false)),
-    );
+    let open = |which: Dialog| {
+        let w = dialog.clone();
+        Callback::from(move |_: MouseEvent| w.set(Some(which)))
+    };
+    let shown = shown(&dialog, &d, &act);
     html! {
         <div class="xetal-debugger" tabindex="0" {onkeydown}>
-            { controls(&act, &p.leave, open) }
+            { controls(&act, &p.leave, (open(Dialog::Help), open(Dialog::Source))) }
             { body }
-            if *help { { crate::help::dialog(close) } }
+            { shown }
         </div>
     }
 }
 
-/// The step buttons (each with its key), Help and Leave.
-fn controls(act: &Callback<Act>, leave: &Callback<()>, help: Callback<()>) -> Html {
-    let button = |label: &str, title: &str, code: Code, shift: bool| {
-        let k = Key {
+/// The dialog open, if one is: Help, or the program to debug (which
+/// starts the program written in it).
+fn shown(dialog: &UseStateHandle<Option<Dialog>>, d: &Debugging, act: &Callback<Act>) -> Html {
+    let w = dialog.clone();
+    let close = Callback::from(move |_: ()| w.set(None));
+    match **dialog {
+        Some(Dialog::Help) => crate::dialogs::help(close),
+        Some(Dialog::Source) => html! {
+            <SourceDialog name={d.name.clone()} text={d.text.clone()}
+                load={act.reform(|(n, t)| Act::Load(n, t))} {close}/>
+        },
+        None => Html::default(),
+    }
+}
+
+/// The step buttons, Restart and Source, each with its key shown;
+/// Help and Leave.
+fn controls(
+    act: &Callback<Act>,
+    leave: &Callback<()>,
+    (help, source): (Callback<MouseEvent>, Callback<MouseEvent>),
+) -> Html {
+    let button = |label: &str, keys: &str, title: &str, a: Act| {
+        let onclick = act.reform(move |_: MouseEvent| a.clone());
+        html! { <button {onclick} title={title.to_string()}>{ label }<kbd>{ keys }</kbd></button> }
+    };
+    let step = |code: Code, shift: bool| {
+        Act::Key(Key {
             code,
             ctrl: false,
             alt: false,
             shift,
-        };
-        let onclick = act.reform(move |_: MouseEvent| Act::Key(k));
-        html! { <button {onclick} title={title.to_string()}>{ label }</button> }
+        })
     };
     html! {
         <nav class="dbg-controls">
-            { button("Continue", "F5: to the next breakpoint", Code::F(5), false) }
-            { button("Over", "F10: the next statement here or outside", Code::F(10), false) }
-            { button("In", "F11: each application, then into the call", Code::F(11), false) }
-            { button("Out", "Shift-F11: out of this call", Code::F(11), true) }
-            { button("Back", "Shift-F5: the statement before", Code::F(5), true) }
-            { button("Reverse", "r: back to the breakpoint hit before", Code::Char('r'), false) }
-            <button class="help" onclick={help.reform(|_: MouseEvent| ())}>{ "Help" }</button>
+            { button("Continue", "F5", "F5 or c: to the next breakpoint", step(Code::F(5), false)) }
+            { button("Over", "F10", "F10 or n: the next statement here or outside", step(Code::F(10), false)) }
+            { button("In", "F11", "F11 or s: each application, then into the call", step(Code::F(11), false)) }
+            { button("Out", "\u{21e7}F11", "Shift-F11 or o: out of this call", step(Code::F(11), true)) }
+            { button("Back", "\u{21e7}F5", "Shift-F5 or b: the statement before", step(Code::F(5), true)) }
+            { button("Reverse", "r", "r: back to the breakpoint hit before", step(Code::Char('r'), false)) }
+            { button("Restart", "\u{21e7}R", "Shift-R: from the start again, breakpoints and watches kept", Act::Restart) }
+            <button onclick={source} title="Debug other code: type it, paste it or upload a file">{ "Source\u{2026}" }</button>
+            <button class="help" onclick={help} title="The keys and the clicks">{ "Help" }</button>
             <button onclick={leave.reform(|_: MouseEvent| ())} title="Back to the editor">{ "Leave" }</button>
         </nav>
     }

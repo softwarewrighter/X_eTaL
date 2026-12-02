@@ -21,4 +21,5 @@ xetal-layout = { path = "../web/crates/xetal-layout" }
 yew = { version = "0.21", features = ["csr"] }
 js-sys = "0.3"
 wasm-bindgen = "0.2"
-web-sys = { version = "0.3", features = ["Document", "Element", "HtmlInputElement", "KeyboardEvent", "EventTarget", "ScrollIntoViewOptions", "ScrollLogicalPosition", "Window"] }
+web-sys = { version = "0.3", features = ["Document", "Element", "HtmlInputElement", "KeyboardEvent", "EventTarget", "ScrollIntoViewOptions", "ScrollLogicalPosition", "Window", "Navigator", "Clipboard", "File", "FileList", "Blob", "HtmlTextAreaElement"] }
+wasm-bindgen-futures = "0.4"

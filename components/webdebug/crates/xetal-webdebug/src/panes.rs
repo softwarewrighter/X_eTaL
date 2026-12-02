@@ -29,7 +29,7 @@ pub(crate) fn panes(
             { divider(Axis::Rows, split) }
             <section class="dbg-below">
                 { crate::viewer::viewer(s, act, heat) }
-                <h2>{ "Output" }</h2>
+                <h2>{ "Output" }<button class="dbg-x dbg-clear" onclick={act.reform(|_: MouseEvent| Act::ClearOutput)} title="Shift-L: clear the output shown">{ "Clear" }</button></h2>
                 <pre class="dbg-output">{ out }</pre>
             </section>
         </div>

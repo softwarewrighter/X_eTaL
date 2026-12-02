@@ -60,15 +60,36 @@ xetal debug reg/fixtures/debug/double.xtl --screen --size 100x20 --keys 'nn<F11>
 ## In the live demo
 
 The live demo's **Debug** button opens the same debugger on the file
-being edited, in the page: the buttons Continue (F5), Over (F10), In
-(F11), Out (Shift-F11), Back (Shift-F5) and Reverse; a click in the
-source's margin sets or clears a breakpoint; the stack, the variables,
-the watches (type an expression in the box, Enter) and the breakpoints
-beside the source; the program's output below, and the viewer, which
-draws the last watch (or the first array among the variables) as a
-grid, slices or a block of cubes, colored by magnitude if asked. A
-file with macro calls has an Expanded tab. Leave returns to the
-editor.
+being edited, in the page. Each button shows its key:
+
+| Button | Key | What it does |
+| --- | --- | --- |
+| Continue | F5 or c | to the next breakpoint |
+| Over | F10 or n | the next statement here or outside |
+| In | F11 or s | each application, then into the call |
+| Out | Shift-F11 or o | out of this call |
+| Back | Shift-F5 or b | the statement before |
+| Reverse | r | back to the breakpoint hit before |
+| Restart | Shift-R | the program again from its start, its breakpoints and watches kept |
+| Clear (above the output) | Shift-L | clear the output shown |
+| Source... | | debug other code: type it, paste it or upload a file |
+
+The source is shown rendered (decorated and colored by token, as the
+editor's Rendered pane draws it), with As written a tab away, and a
+file with macro calls has an Expanded tab. A click in the source's
+margin sets or clears a breakpoint. Beside the source are the stack,
+the variables, the watches (type an expression in the box, Enter) and
+the breakpoints; below it the program's output, kept at its newest
+line, and the viewer, which draws the last watch (or the first array
+among the variables) as a grid, slices or a block of cubes, colored by
+magnitude if asked. The dividers between the panes resize them, as in
+the editor (double-click one to reset it).
+
+Source... opens a dialog holding the program being debugged: edit it,
+Clear it and type or paste another, Paste the clipboard's text (the
+browser may ask first), or Upload a file from your computer; Debug
+starts it from its first statement. The editor's file is not changed.
+Help lists the keys; Leave returns to the editor.
 
 ## VS Code
 

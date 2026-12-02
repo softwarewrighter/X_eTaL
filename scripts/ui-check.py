@@ -319,8 +319,37 @@ class Run:
         else:
             self.fail(f"debug: the divider drag left the source {before} -> {after} wide")
         self.page.dblclick(".dbg-panes > .divider.columns")
+        self.check_debug_tools()
         self.page.click("button:text-is('Leave')")
         self.page.wait_for_selector(SOURCE)
+
+    def check_debug_tools(self):
+        """On the debugger page (the program above run to its end): the
+        buttons show their keys; Clear (Shift-L) empties the output;
+        Restart (Shift-R) starts again from the first statement; Source
+        takes a program typed in, or a file uploaded, and debugs it."""
+        self.expect("debug: the buttons show their keys", self.page.inner_text(".dbg-controls"), ["F5", "F10", "F11"])
+        self.page.click(".dbg-clear")
+        self.expect("debug: Clear empties the output", repr(self.page.inner_text(".dbg-output").strip()), ["''"])
+        self.page.focus(".xetal-debugger")
+        self.page.keyboard.press("Shift+R")
+        time.sleep(0.3)
+        self.expect("debug: Restart stops before the first statement", self.page.inner_text(".dbg-source h2"), ["line 1"])
+        self.page.click("button:text-is('Source\u2026')")
+        box = 'textarea[aria-label="program to debug, as typed"]'
+        self.page.fill(box, "x := 6 * 7\nx")
+        self.page.click(".dbg-sourcebox button:text-is('Debug')")
+        self.expect("debug: Source debugs the program typed in", self.page.inner_text(".dbg-code"), ["x \u2190 6 \u00d7 7"])
+        self.page.focus(".xetal-debugger")
+        self.page.keyboard.press("F5")
+        time.sleep(0.3)
+        self.expect("debug: and runs it", self.page.inner_text(".dbg-output"), ["42"])
+        self.page.click("button:text-is('Source\u2026')")
+        upload = {"name": "up.xtl", "mimeType": "text/plain", "buffer": b"y := 2 + 3\ny * 10\n"}
+        self.page.set_input_files(".dbg-sourcebox input[type=file]", files=[upload])
+        self.page.wait_for_function("document.querySelector('.dbg-sourcebox textarea').value.includes('y * 10')")
+        self.page.click(".dbg-sourcebox button:text-is('Debug')")
+        self.expect("debug: Source debugs an uploaded file under its name", self.page.inner_text(".dbg-source h2"), ["up.xtl"])
 
     def check_explore(self):
         """The Explore button opens Explore mode on the file: every part
