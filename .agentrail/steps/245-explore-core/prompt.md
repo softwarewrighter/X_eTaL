@@ -1,0 +1,1 @@
+Saga 45 (the expression explorer, docs/plan.md), step 1: an expression's nodes with spans, values, types and shapes, one run within a budget, as data (no display).
