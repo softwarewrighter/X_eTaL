@@ -100,3 +100,19 @@ fn every_node_is_text_written_in_the_program() {
         assert_eq!(&src[n.start..n.end], n.text, "{n:?}");
     }
 }
+
+#[test]
+fn a_node_has_its_static_type_beside_its_value() {
+    let x = explore("t.xtl", "u:h_alf := { n -> n / 2 }\nu:h_alf 3", 10_000);
+    let call = x
+        .nodes
+        .iter()
+        .find(|n| n.text == "u:h_alf 3")
+        .expect("call");
+    assert_eq!(call.static_type.as_deref(), Some("Float"));
+    let three = x.nodes.iter().find(|n| n.text == "3").expect("3");
+    // A literal at the top level takes the number type it defaults to (T10).
+    assert_eq!(three.static_type.as_deref(), Some("Int"), "{three:?}");
+    let body = x.nodes.iter().find(|n| n.text == "n / 2").expect("body");
+    assert!(body.static_type.is_some(), "{body:?}");
+}

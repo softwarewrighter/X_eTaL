@@ -1,7 +1,9 @@
 //! The checker's entry points: check a source or a lowered program, or
 //! report the types the typed lints need.
 
-use xetal_base::{Diagnostic, Span};
+use std::collections::HashMap;
+
+use xetal_base::{Diagnostic, NodeId, Span};
 use xetal_core::{Expr, Kind, Program};
 use xetal_ty::Type;
 use xetal_why::{Bound, said, signature};
@@ -27,9 +29,19 @@ pub fn check_program(program: &mut Program) -> Result<Vec<String>, Diagnostic> {
 /// polymorphic (a `Truthy` that defaults to Bool). For the typed lints;
 /// a program that does not type-check is an error.
 pub fn guard_types(program: &Program) -> Result<Vec<(Span, Type)>, Diagnostic> {
-    let inf = inferred(program)?;
+    let inf = inferred(program, false)?;
     let resolve = |(span, ty): &(Span, Type)| (*span, inf.u.resolve(ty));
     Ok(inf.rec.guards.iter().map(resolve).collect())
+}
+
+/// Every node of `program` with the type inference gives it, shown
+/// with its classes where it stays polymorphic (`Num a => a`): the
+/// type before the program runs, which the expression explorer shows
+/// beside each value. A program that does not type-check is an error.
+pub fn node_types(program: &Program) -> Result<HashMap<NodeId, String>, Diagnostic> {
+    let inf = inferred(program, true)?;
+    let shown = |(id, ty): &(NodeId, Type)| (*id, inf.u.generalize(ty, &[]).to_string());
+    Ok(inf.rec.types.iter().flatten().map(shown).collect())
 }
 
 impl Infer {

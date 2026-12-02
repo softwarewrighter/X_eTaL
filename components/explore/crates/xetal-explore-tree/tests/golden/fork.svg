@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="392" viewBox="0 0 174 392" role="img">
+<rect width="174" height="392" fill="#f8fafc"/>
+<style>text{font:15px JuliaMono,"DejaVu Sans Mono",monospace}.v{font-size:12px;fill:#64748b}.f{fill:#1d4ed8}.b{fill:#15803d}</style>
+<path d="M81.0 55.0L81.0 86.0" stroke="#cbd5e1" fill="none"/>
+<path d="M81.0 119.0L46.5 150.0" stroke="#cbd5e1" fill="none"/>
+<text x="46.5" y="164.0" text-anchor="middle" fill="#1f2937" class="f">'+ r̲/</text>
+<text x="46.5" y="178.0" text-anchor="middle" class="v">10</text>
+<path d="M81.0 119.0L115.5 150.0" stroke="#cbd5e1" fill="none"/>
+<text x="115.5" y="164.0" text-anchor="middle" fill="#1f2937" class="f">t̲ally</text>
+<text x="115.5" y="178.0" text-anchor="middle" class="v">4</text>
+<text x="81.0" y="100.0" text-anchor="middle" fill="#1f2937" class="f">÷ (fork)</text>
+<text x="81.0" y="114.0" text-anchor="middle" class="v">2.5</text>
+<text x="81.0" y="36.0" text-anchor="middle" fill="#1f2937" class="b">ᵘa̲vg ←</text>
+<text x="81.0" y="50.0" text-anchor="middle" class="v">2.5</text>
+<path d="M87.0 271.0L87.0 302.0" stroke="#cbd5e1" fill="none"/>
+<text x="87.0" y="316.0" text-anchor="middle" fill="#1f2937">1 2 3 4</text>
+<text x="87.0" y="330.0" text-anchor="middle" class="v">Int 4: 1 2 3 4</text>
+<text x="87.0" y="252.0" text-anchor="middle" fill="#1f2937" class="f">ᵘa̲vg</text>
+<text x="87.0" y="266.0" text-anchor="middle" class="v">2.5</text>
+</svg>

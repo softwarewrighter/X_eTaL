@@ -1,0 +1,10 @@
+a ←          7             Int
+└─ +         7             Int
+   ├─ 3      3             Int
+   └─ 4      4             Int
+b ←                        Int
+└─ s̲elect                  Int
+   ├─ 5      5             Int
+   └─ 1 2 3  Int 3: 1 2 3  Int
+a                          Int
+error: index: index 5 is outside 1..3

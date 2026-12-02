@@ -1,10 +1,11 @@
 # X_eTaL component `explore`: one Cargo workspace (see docs/architecture.md).
 # The expression explorer (Saga 45, docs/plan.md): an expression's
-# subexpressions with their values, from one run within a budget.
+# subexpressions with their values, from one run within a budget, and
+# the tree they make, laid out as text and as SVG.
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-explore"]
+members = ["crates/xetal-explore", "crates/xetal-explore-tree"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,6 +16,10 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 
 [workspace.dependencies]
 xetal-explore = { path = "crates/xetal-explore" }
+xetal-explore-tree = { path = "crates/xetal-explore-tree" }
+xetal-syntax = { path = "../syntax/crates/xetal-syntax" }
+xetal-render = { path = "../render/crates/xetal-render" }
+xetal-svg = { path = "../draw/crates/xetal-svg" }
 xetal-base = { path = "../base/crates/xetal-base" }
 xetal-core = { path = "../core/crates/xetal-core" }
 xetal-step = { path = "../step/crates/xetal-step" }

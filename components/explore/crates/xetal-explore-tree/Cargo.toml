@@ -1,0 +1,15 @@
+[package]
+name = "xetal-explore-tree"
+description = "The expression explorer's tree: a program's statements as trees, trains by their shape, each node with its value, laid out as text and as SVG"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-explore.workspace = true
+xetal-syntax.workspace = true
+xetal-render.workspace = true
+xetal-svg.workspace = true
+xetal-base.workspace = true

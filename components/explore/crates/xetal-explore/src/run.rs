@@ -18,10 +18,14 @@ pub fn explore(name: &str, src: &str, budget: usize) -> Exploration {
         Ok(l) => l,
         Err(e) => return failed(e),
     };
+    let types = match xetal_types::node_types(&loaded.program) {
+        Ok(t) => t,
+        Err(e) => return failed(e),
+    };
     if let Err(e) = xetal_types::check_program(&mut loaded.program) {
         return failed(e);
     }
-    let (nodes, index) = crate::tree::nodes(&loaded.program, &loaded.sources, name);
+    let (nodes, index) = crate::tree::nodes(&loaded.program, (&loaded.sources, &types), name);
     let mut found = Exploration {
         nodes,
         ..Exploration::default()

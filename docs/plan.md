@@ -836,8 +836,30 @@ runs and keeps its first value; the output, the error (loading,
 checking or running) and whether the run finished within its budget.
 A value's type and shape are its own at run time; the checker's
 static type per node, the subexpression's type before it runs, is
-left for explore-tree, where it is shown. Not used yet: the tree,
-the live demo's Explore mode and `xetal explore` are steps 2 to 4.
+left for explore-tree, where it is shown.
+
+explore-tree done (2026-12-02): crate `xetal-explore-tree`,
+`tree(name, src, budget)`, `text(&tree)` and `svg(&tree)`. The tree
+is built from the surface syntax, where trains keep their shape (Core
+has desugared them, TR3): an application's function above its
+arguments, a fork's middle element above the outer two (a hook when
+the left one is `i_d`, B9), an atop's first above its second, a lambda
+above its body's statements (also when it is a derived function's
+operand, `'{ x -> x * 2 } e_ach`), a binding above its value, a guard
+above its condition and result, a tuple above its parts. Each node
+takes the value, run count and static type of the explorer's first
+node written where it is (an application before the function it
+applies); a train's node takes its middle (or first) element's, which
+is the train applied. The static type is the checker's, per node
+(`xetal_types::node_types`, recorded only when asked for, shown with
+its classes: `Num a => a`). The text layout is an outline with the
+value and the type in aligned columns; the SVG draws each statement's
+tree top down. Goldens in the crate's tests/golden (`XETAL_BLESS=1`).
+Left: a number literal inside a polymorphic function has no value
+shown (elaboration replaces its node); a train of one element or with
+a value on its left (TR6, TR5) is one node until they land. Not used
+yet: the live demo's Explore mode and `xetal explore` are steps 3 and
+4.
 
 The live demo comes first: it reaches the videos' audience, and the
 videos can record it (the planned `t-trains` episode animates trains

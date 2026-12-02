@@ -46,7 +46,7 @@ pub(crate) struct Infer {
 /// bindings and definitions, the type for expressions) and the facts
 /// elaboration needs.
 pub fn infer_program(program: &Program) -> Result<(Vec<String>, Dicts), Diagnostic> {
-    let inf = inferred(program)?;
+    let inf = inferred(program, false)?;
     let lines = inf.lines.iter().map(|(name, scheme)| {
         let scheme = Scheme {
             ty: inf.u.resolve(&scheme.ty),
@@ -60,8 +60,9 @@ pub fn infer_program(program: &Program) -> Result<(Vec<String>, Dicts), Diagnost
     Ok((lines.collect(), inf.dicts()))
 }
 
-/// Every item of `program` inferred, and no name left undefined.
-pub(crate) fn inferred(program: &Program) -> Result<Infer, Diagnostic> {
+/// Every item of `program` inferred, and no name left undefined; with
+/// `types`, every node's type recorded too.
+pub(crate) fn inferred(program: &Program, types: bool) -> Result<Infer, Diagnostic> {
     let mut inf = Infer {
         u: Unifier::default(),
         globals: BTreeMap::new(),
@@ -70,6 +71,7 @@ pub(crate) fn inferred(program: &Program) -> Result<Infer, Diagnostic> {
         rec: Record::default(),
         mark: 0,
     };
+    inf.rec.types = types.then(Vec::new);
     for item in &program.items {
         inf.item(item)
             .map_err(|d| xetal_why::hinted(program.annotate(d)))?;
