@@ -1,8 +1,9 @@
 number = 218
 slug = "explore-tui"
-status = "pending"
+status = "completed"
 description = "Saga 45 step 4: xetal explore, the same in the terminal on the editor's panes..."
 role = "production"
 context_files = []
 created_at = "2026-11-24T09:27:05"
-commits = []
+completed_at = "2026-12-02T23:19:08"
+commits = ["4821220e1392d41e2c28d9974f35c572f22c4e9a"]
