@@ -280,6 +280,47 @@ class Run:
         self.page.click("button:text-is('Leave')")
         self.page.wait_for_selector(SOURCE)
         self.expect("debug: Leave brings the file back", self.page.input_value(SOURCE), ["b := a * 2"])
+        self.check_debug_panes()
+
+    def check_debug_panes(self):
+        """The debugger's source is rendered (decorated, colored by token)
+        with As written a tab away; its output pane scrolls inside the
+        page and keeps the newest line in view; the editor's dividers
+        resize its panes."""
+        self.type_source("n! := 0\n" + "n! := n! + 1\nn!\n" * 30)
+        self.page.click("button:text-is('Debug')")
+        self.page.wait_for_selector(".xetal-debugger")
+        self.expect("debug: the source is rendered", self.page.inner_text(".dbg-code"), ["\u2190"])
+        if self.page.locator(".dbg-code span.c-number").count() == 0:
+            self.fail("debug: the rendered source is not colored by token")
+        else:
+            self.ok("debug: the rendered source is colored by token")
+        self.page.click(".dbg-tab:text-is('As written')")
+        self.expect("debug: As written shows the source as typed", self.page.inner_text(".dbg-code"), [":="])
+        self.page.focus(".xetal-debugger")
+        self.page.keyboard.press("F5")
+        time.sleep(0.5)
+        self.expect("debug: the output", self.page.inner_text(".dbg-output"), ["30"])
+        fits = self.page.evaluate("""() => {
+            const o = document.querySelector('.dbg-output'), b = o.getBoundingClientRect();
+            return b.bottom <= window.innerHeight + 1 && o.scrollTop + o.clientHeight >= o.scrollHeight - 2;
+        }""")
+        self.expect("debug: the output pane is on screen, scrolled to its end", str(fits), ["True"])
+        before = self.page.evaluate("document.querySelector('.dbg-source').getBoundingClientRect().width")
+        bar = self.page.locator(".dbg-panes > .divider.columns").bounding_box()
+        y = bar["y"] + bar["height"] / 2
+        self.page.mouse.move(bar["x"] + 4, y)
+        self.page.mouse.down()
+        self.page.mouse.move(bar["x"] - 150, y, steps=5)
+        self.page.mouse.up()
+        after = self.page.evaluate("document.querySelector('.dbg-source').getBoundingClientRect().width")
+        if after < before - 100:
+            self.ok("debug: a drag of the divider narrows the source")
+        else:
+            self.fail(f"debug: the divider drag left the source {before} -> {after} wide")
+        self.page.dblclick(".dbg-panes > .divider.columns")
+        self.page.click("button:text-is('Leave')")
+        self.page.wait_for_selector(SOURCE)
 
     def check_explore(self):
         """The Explore button opens Explore mode on the file: every part

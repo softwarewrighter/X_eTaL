@@ -2999,6 +2999,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-layout"
+version = "0.1.0"
+dependencies = [
+ "web-sys",
+ "yew",
+]
+
+[[package]]
 name = "xetal-lex"
 version = "0.1.0"
 dependencies = [
@@ -3430,6 +3438,8 @@ dependencies = [
  "xetal-debug",
  "xetal-debugtui",
  "xetal-keys",
+ "xetal-layout",
+ "xetal-view",
  "yew",
 ]
 

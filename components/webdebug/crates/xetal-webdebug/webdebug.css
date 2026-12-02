@@ -6,10 +6,19 @@
 .xetal-debugger pre { margin: 0; white-space: pre; overflow: auto; }
 .dbg-controls { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line, #333); }
 .dbg-controls .help { margin-left: auto; }
-.dbg-panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 3fr 2fr; gap: 6px; padding: 6px; }
-.dbg-source { overflow: auto; border: 1px solid var(--bright, #ffd21f); padding: 4px; }
-.dbg-side { grid-row: 1 / span 2; grid-column: 2; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
-.dbg-below { overflow: auto; border: 1px solid var(--line, #333); padding: 4px; }
+/* The panes: the source over the output (or viewer) on the left, the
+   lists on the right; --source and --output are the editor's splits
+   (xetal-layout), moved by its dividers. minmax(0, ...) keeps a row
+   from growing with its content, so each pane scrolls inside itself. */
+.dbg-panes { flex: 1; min-height: 0; display: grid; padding: 6px;
+  grid-template-columns: minmax(0, var(--source, 64%)) 8px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 8px minmax(0, var(--output, 32%));
+  grid-template-areas: "source columns side" "rows columns side" "below columns side"; }
+.dbg-source { grid-area: source; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--bright, #ffd21f); padding: 4px; }
+.dbg-code { flex: 1; min-height: 0; overflow: auto; }
+.dbg-side { grid-area: side; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.dbg-below { grid-area: below; min-height: 0; overflow: auto; display: flex; flex-direction: column; border: 1px solid var(--line, #333); padding: 4px; }
+.dbg-below .dbg-output { flex: 1; min-height: 2em; overflow: auto; }
 .dbg-list { border: 1px solid var(--line, #333); padding: 4px; }
 .dbg-list input { width: 100%; box-sizing: border-box; margin-top: 4px; font-family: inherit; }
 .dbg-line { white-space: pre; }
@@ -25,3 +34,7 @@
 .dbg-error { color: #ff6b6b; padding: 8px; }
 .dbg-help { position: fixed; top: 10%; left: 50%; transform: translateX(-50%); background: var(--bg, #16181d); border: 1px solid var(--bright, #ffd21f); padding: 12px 16px; max-width: 640px; z-index: 10; }
 .dbg-help td { padding: 2px 8px; vertical-align: top; }
+@media (max-width: 800px) {
+  .dbg-panes { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 32%) auto; grid-template-areas: "source" "below" "side"; }
+  .dbg-panes .divider { display: none; }
+}
