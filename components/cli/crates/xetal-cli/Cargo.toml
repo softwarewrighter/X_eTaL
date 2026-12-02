@@ -18,6 +18,7 @@ xetal-edit = { workspace = true, features = ["terminal"] }
 xetal-shell.workspace = true
 xetal-dap.workspace = true
 xetal-debugtui.workspace = true
+xetal-exploretui.workspace = true
 xetal-keys.workspace = true
 xetal-repl = { workspace = true, features = ["terminal"] }
 xetal-line = { workspace = true, features = ["terminal"] }

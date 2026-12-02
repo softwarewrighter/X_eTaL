@@ -1,0 +1,3 @@
+command = "./target/debug/xetal explore reg/fixtures/explore/sum.xtl --screen --size 100x24 --keys '<Down><Tab><Down>'"
+exit_code = 0
+desc = "xetal explore: Tab to the values at the cursor's expression, Down to the next"

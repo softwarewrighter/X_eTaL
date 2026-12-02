@@ -87,6 +87,9 @@ fn xetal(shell: &mut Shell, words: Vec<String>) {
         Command::Debug { .. } => shell.print(&red(
             "error: xetal debug takes a terminal of its own; run it on a computer",
         )),
+        Command::Explore { .. } => shell.print(&red(
+            "error: xetal explore takes a terminal of its own; run it on a computer (the page's Explore button is the same here)",
+        )),
         _ => run(shell, &command),
     }
 }

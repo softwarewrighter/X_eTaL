@@ -2,6 +2,8 @@
 //! each node with its shape, its label (as written and as drawn) and
 //! the value it had in one run.
 
+use std::rc::Rc;
+
 use xetal_explore::{Exploration, Node};
 
 /// What a node is, which decides how it is drawn.
@@ -96,4 +98,60 @@ impl TreeNode {
 /// `text` as rendered, or as written when it is not whole tokens.
 fn drawn(text: &str) -> String {
     xetal_render::decorate(text).unwrap_or_else(|_| text.to_string())
+}
+
+/// The steps a run takes before an explorer shows what it reached.
+pub const BUDGET: usize = 200_000;
+
+/// What an explorer shows as the text changes: the last good tree and
+/// the text it ran from, the latest run's error when it failed, and
+/// whether the tree is an earlier run's (a first run is kept even when
+/// it fails, so there is always a tree).
+#[derive(Debug, Clone)]
+pub struct Kept {
+    pub src: String,
+    pub tree: Rc<Tree>,
+    pub error: Option<String>,
+    pub earlier: bool,
+}
+
+impl Kept {
+    /// The first run of `src` (named `name`), kept whether it fails or not.
+    pub fn first(name: &str, src: &str, budget: usize) -> Kept {
+        let tree = crate::tree(name, src, budget);
+        Kept {
+            src: src.to_string(),
+            error: failure(&tree),
+            tree: Rc::new(tree),
+            earlier: false,
+        }
+    }
+
+    /// The run of `src` after this one: its tree when it is good, else
+    /// this tree with the new run's error.
+    pub fn next(&self, name: &str, src: &str, budget: usize) -> Kept {
+        let tree = crate::tree(name, src, budget);
+        match failure(&tree) {
+            None => Kept {
+                src: src.to_string(),
+                tree: Rc::new(tree),
+                error: None,
+                earlier: false,
+            },
+            Some(e) => Kept {
+                error: Some(e),
+                earlier: true,
+                ..self.clone()
+            },
+        }
+    }
+}
+
+/// Why a run is not good: its error, or nothing to show.
+fn failure(tree: &Tree) -> Option<String> {
+    match (&tree.run.error, tree.roots.is_empty()) {
+        (Some(e), _) => Some(e.to_string()),
+        (None, true) => Some("nothing to explore".to_string()),
+        (None, false) => None,
+    }
 }

@@ -876,8 +876,26 @@ SVG, whose node groups name their spans (`data-start`, `data-end`) so a
 click maps to a node and a stylesheet marks the hovered and selected
 ones. A hover maps to nodes only while the text is the one the shown
 tree ran from. ui-check `explore` covers values, selection both ways,
-the re-run, the error, the tree and Leave. Left: `xetal explore` (step
-4).
+the re-run, the error, the tree and Leave.
+
+explore-tui done (2026-12-02): `xetal explore FILE`, component
+`exploretui` (crate `xetal-exploretui`), a host-free state machine as
+`xetal debug` is. The text is typed in the editor's panes (xetal-panes,
+xetal-buffer: ASCII beside rendered); the cursor's expression is in
+focus (the smallest node at the cursor or just before it), marked in
+both panes and shown with its rendered text, static type, first value
+and run count. Tab moves to the values, a list (each node's expression
+rendered, indented by depth, its value in a column) or, with Ctrl-T,
+the tree's text outline (`xetal_explore_tree::text`, a row per node in
+the same order), where Up and Down choose a node and Enter goes to it
+in the text. An edit marks the text stale; the terminal loop runs it
+again when no key comes for 300 ms (`event::poll`), and `--screen`
+settles once after its keys. Keeping the last good tree beside an error
+moved into `xetal-explore-tree` (`Kept`, `BUDGET`), which the live
+demo's page uses too. The CLI's terminal commands (edit, debug,
+explore) moved to xetal-cli's terminal.rs. Goldens:
+reg/explore-screen-{start,values,tree,error,edit,goto,quit}; the user
+page is docs/exploring.md. Saga 45's four steps are done.
 
 The live demo comes first: it reaches the videos' audience, and the
 videos can record it (the planned `t-trains` episode animates trains

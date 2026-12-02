@@ -1,0 +1,22 @@
+[package]
+name = "xetal-exploretui"
+description = "xetal explore FILE: the expression explorer in the terminal (the text typed and rendered, every subexpression's value, a values list or the tree, run again after typing stops) on ratatui, a host-free state machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[features]
+default = ["terminal"]
+# Running on a terminal (xetal explore): crossterm keys and the terminal.
+terminal = ["dep:xetal-term", "xetal-keys/crossterm"]
+
+[dependencies]
+ratatui.workspace = true
+xetal-explore-tree.workspace = true
+xetal-buffer.workspace = true
+xetal-keys.workspace = true
+xetal-panes.workspace = true
+xetal-term = { workspace = true, optional = true }
+xetal-view.workspace = true

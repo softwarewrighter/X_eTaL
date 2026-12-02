@@ -1,0 +1,3 @@
+command = "./target/debug/xetal explore reg/fixtures/explore/sum.xtl --screen --size 100x24 --keys '<Tab><End><Enter>'"
+exit_code = 0
+desc = "xetal explore: Enter on a value goes to its expression in the text"
