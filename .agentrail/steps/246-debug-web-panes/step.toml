@@ -1,0 +1,12 @@
+number = 246
+slug = "debug-web-panes"
+status = "completed"
+description = "The live demo's debugger page (the user's report): source rendered and colore..."
+role = "production"
+context_files = []
+created_at = "2026-12-02T23:10:33"
+completed_at = "2026-12-02T23:10:45"
+commits = [
+    "ef477b1b5c427a1106bb7d9b1dde718284143a65",
+    "fceaed649108acde010b0b760f871f290891da50",
+]
