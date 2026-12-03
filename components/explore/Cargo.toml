@@ -16,7 +16,6 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 
 [workspace.dependencies]
 xetal-explore = { path = "crates/xetal-explore" }
-xetal-explore-tree = { path = "crates/xetal-explore-tree" }
 xetal-syntax = { path = "../syntax/crates/xetal-syntax" }
 xetal-render = { path = "../render/crates/xetal-render" }
 xetal-svg = { path = "../draw/crates/xetal-svg" }

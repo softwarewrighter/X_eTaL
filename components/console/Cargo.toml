@@ -14,6 +14,3 @@ authors = ["Michael A Wright"]
 repository = "https://github.com/softwarewrighter/X_eTaL"
 
 [workspace.dependencies]
-xetal-screen = { path = "crates/xetal-screen" }
-xetal-lineedit = { path = "crates/xetal-lineedit" }
-xetal-tty = { path = "crates/xetal-tty" }

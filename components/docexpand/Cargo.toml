@@ -20,4 +20,3 @@ xetal-expand = { path = "../expand/crates/xetal-expand" }
 xetal-macro = { path = "../macro/crates/xetal-macro" }
 xetal-sources = { path = "../macro/crates/xetal-sources" }
 xetal-program = { path = "../macro/crates/xetal-program" }
-xetal-docexpand = { path = "crates/xetal-docexpand" }
