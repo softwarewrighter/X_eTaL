@@ -1,0 +1,9 @@
+number = 249
+slug = "cli-example"
+status = "completed"
+description = "docs/cli-example.md (the user, 2026-12-02): a command-line program worked thr..."
+role = "production"
+context_files = []
+created_at = "2026-12-03T01:48:50"
+completed_at = "2026-12-03T01:48:58"
+commits = ["2003c41e63177ad2baa91455b1ddaff4ca2cb870"]

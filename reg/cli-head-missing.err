@@ -1,0 +1,5 @@
+error[io]: []N_GET: nope.txt: No such file or directory (os error 2)
+  --> demos/cli/head.xtl:40:24
+   |
+40 |   (u:c_ount w) u:h_ead []N_GET d_isclose f_irst f
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
