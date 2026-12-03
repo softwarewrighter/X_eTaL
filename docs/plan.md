@@ -1317,11 +1317,13 @@ value model, not from TOML or JSON (the reasons are in research5.txt).
 
 | Step | Slug | Content |
 | ---- | ---- | ------- |
-| 1 | xtln-design | With the user: the syntax, from the value model; what a reader accepts; the error reporting; recorded in lang-choices. |
-| 2 | xtln-reader | A reader crate (no evaluator dependency), round-trip tests over every value kind, fuzz tests on malformed and hostile input. |
-| 3 | xtln-writer | `xetal` writes it (the REPL, `[]N_PUT`-style built-ins); `read (write x)` is `x`. |
-| 4 | xtln-table | `[]T_ABLE` and a general reader built-in over `.xtln`; Rosetta's `data.toml` converted as the first user, TOML kept as an input format. |
-| 5 | xtln-release | Reference, literate section, CHANGES. |
+| 1 | xtln-design | Done with the user (2026-12-03): a strict subset of `.xtl`, no new types, objects, tables and dictionaries as tuple conventions, `d_ata<`, `f_ield<`, `[]X_GET` and `[]X_PUT`; lang-choices XN1 to XN12, docs/xtln.md. |
+| 2 | xtln-convert | Converters written in X_eTaL (demos/xtln/, built-ins only) between JSON, TOML, YAML and `.xtln` through a node table; a golden per use case (U1 to U12) showing each round trip; docs/xtln-convert.md. Proves the design before any Rust. |
+| 3 | xtln-reader | `xetal-xtln`: the XN6 grammar, the reader and the canonical writer, no evaluator dependency (wasm too); round-trip property tests over every value kind; fuzz tests on malformed and hostile input; the XN1 check (reader against `xetal run`). |
+| 4 | xtln-io | `[]X_GET` and `[]X_PUT` (XN12) in the catalog, with the example-typed check and its errors. |
+| 5 | xtln-macros | `d_ata<` (XN10), `f_ield<` (XN11) and the row macros `k_eepRows<`, `o_rderRows<`, `r_ow<` (docs/xtln.md, option c). |
+| 6 | xtln-table | `[]T_ABLE` and `[]L_IST` over `.xtln`; Rosetta's `data.toml` converted as the first user, TOML kept as an input format. |
+| 7 | xtln-release | Reference, literate section, CHANGES; the siblings told (asks G12, F6). |
 
 ## Saga 13a -- retrofit (newer features in older programs)
 

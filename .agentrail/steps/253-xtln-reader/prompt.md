@@ -1,0 +1,1 @@
+Saga 37 step 3: the xetal-xtln crate: XN6's grammar, reader and canonical writer, no evaluator dependency (wasm too); round-trip property tests over every value kind; fuzz tests on malformed and hostile input; a check that the reader and xetal run agree (XN1).

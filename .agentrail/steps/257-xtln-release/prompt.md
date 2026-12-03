@@ -1,0 +1,1 @@
+Saga 37 step 7: reference entries, a literate section, CHANGES; the siblings told (asks G12, F6); the idiom finder (X_eTaL-idioms) can then write its catalog in .xtln.

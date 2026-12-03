@@ -1,0 +1,1 @@
+Designed .xtln with the user over five revisions: a strict subset of .xtl, no new types, tuple conventions for objects/tables/dictionaries, d_ata<, f_ield<, []X_GET/[]X_PUT. docs/xtln.md, lang-choices XN1-XN12, D226; Saga 37 replanned as 251-257.

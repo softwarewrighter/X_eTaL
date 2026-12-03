@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-03
 
+- 11:29 `design` `.xtln`, data in X_eTaL's own notation, designed with the user (Saga 37 step 1, D226): a strict subset of `.xtl` (a data file is a program that gives the same values), no new types (objects, tables and dictionaries are tuple conventions: `("name", value)` pairs, columns, `keys` and `values`; Bool is `1 = 1`), doc comments that add meaning but never values, `d_ata<` at build time, `f_ield<`, `[]X_GET` and `[]X_PUT` at run time. docs/xtln.md (the subset, twelve use cases against JSON, TOML and YAML, dictionaries and table rows weighed, the formats to compare and interoperate with, homoiconicity); lang-choices 9e, XN1 to XN12; Saga 37 replanned in seven steps (251 to 257).
 - 10:04 `fix` An empty text the system made keeps the character kind (T9, D225; ask X23 of X_eTaL-libraries, step 250): `0 t_ake []D`, `26 d_rop []A`, `f_ormat` of an empty number vector, an empty argument or line read, and a table's missing cell are Char empties, not the numeric empty. Every text made from a string comes from one constructor, `xetal_value::text`; an array built without a kind takes it from its first item; `c_at` of two empties keeps the one that is not numbers. `e_nlist` and `m_ix` of no boxes are unchanged (a box array does not remember its items' kind). Spec: eval/empty-kind-from-text. Goldens rebased on purpose: run-table and data-path-beside (missing cells now draw as text); just-list (the `warnings` and `toolchain-bump` recipes, missing since #178).
 
 ## 2026-12-02

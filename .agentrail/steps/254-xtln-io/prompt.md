@@ -1,0 +1,1 @@
+Saga 37 step 4: []X_GET and []X_PUT (XN12) in the catalog, test-first: the example-typed read with its errors (missing entry, type, field names), the canonical write.

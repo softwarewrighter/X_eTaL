@@ -1,0 +1,8 @@
+number = 256
+slug = "xtln-table"
+status = "pending"
+description = "Saga 37 step 6: []T_ABLE and []L_IST over .xtln; Rosetta's data.toml converte..."
+role = "production"
+context_files = []
+created_at = "2026-12-03T19:30:09"
+commits = []

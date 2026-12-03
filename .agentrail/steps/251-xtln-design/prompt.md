@@ -1,0 +1,1 @@
+Saga 37 step 1 (docs/plan.md): design .xtln with the user. Done 2026-12-03: docs/xtln.md, lang-choices 9e (XN1 to XN12), design.md D226.
