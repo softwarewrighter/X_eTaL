@@ -1,12 +1,19 @@
 //! A `.xtln` value as the runtime value `xetal run` binds for it (XN1):
 //! what `xetal data` prints and `[]X_GET` gives a program.
 
+mod example;
+mod from;
+
+pub use example::{example_ty, same_names};
+pub use from::from_value;
+
 use std::rc::Rc;
 
 use xetal_array::Kind;
 use xetal_base::Diagnostic;
 use xetal_value::Value;
-use xetal_xtln_data::{Atom, Data, Ty};
+pub use xetal_xtln_data::Ty;
+use xetal_xtln_data::{Atom, Data};
 
 /// The runtime value of `d`.
 pub fn to_value(d: &Data) -> Value<'static> {
