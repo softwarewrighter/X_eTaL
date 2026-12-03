@@ -4,7 +4,11 @@
 .xetal-debugger { display: flex; flex-direction: column; height: 100vh; outline: none; font-family: "JuliaMono", monospace; }
 .xetal-debugger h2 { font-size: 13px; margin: 4px 0; color: var(--dim, #9aa0aa); font-weight: normal; }
 .xetal-debugger pre { margin: 0; white-space: pre; overflow: auto; }
-.dbg-controls { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line, #333); }
+.dbg-controls { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line, #333); }
+/* Each button's key, beside its label; Help lists them all. */
+.dbg-controls kbd { margin-left: 0.4em; font-size: 0.8em; opacity: 0.65; font-family: inherit; }
+.dbg-help kbd { font-family: inherit; color: var(--bright, #ffd21f); }
+.dbg-clear { margin-left: 0.8em; font-size: 11px; }
 .dbg-controls .help { margin-left: auto; }
 /* The panes: the source over the output (or viewer) on the left, the
    lists on the right; --source and --output are the editor's splits
@@ -38,3 +42,9 @@
   .dbg-panes { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 32%) auto; grid-template-areas: "source" "below" "side"; }
   .dbg-panes .divider { display: none; }
 }
+/* The program to debug: typed, pasted or uploaded. */
+.dbg-sourcebox { width: min(90vw, 900px); max-width: none; display: flex; flex-direction: column; gap: 8px; }
+.dbg-sourcebox textarea { height: 50vh; font: 15px/1.4 "JuliaMono", monospace; background: var(--bg, #16181d); color: inherit; border: 1px solid var(--line, #333); padding: 6px; resize: vertical; }
+.dbg-sourcebar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dbg-sourcebar .dbg-go { border-color: var(--bright, #ffd21f); color: var(--bright, #ffd21f); }
+.dbg-upload { font-size: 13px; }

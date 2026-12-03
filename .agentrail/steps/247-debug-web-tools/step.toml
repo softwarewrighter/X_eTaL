@@ -1,0 +1,9 @@
+number = 247
+slug = "debug-web-tools"
+status = "completed"
+description = "The live demo's debugger (the user's list, 2026-12-02): hot keys shown on the..."
+role = "production"
+context_files = []
+created_at = "2026-12-02T23:28:38"
+completed_at = "2026-12-02T23:28:49"
+commits = ["2123ed9c039ec46eb38280bee8de685b2423f3b7"]
