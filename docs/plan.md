@@ -2082,6 +2082,33 @@ Retrospective (worked as the transpose lane; its saga is archived in
 - Left for later: diagonals (`1 1 t_ranspose M`), if a program asks;
   the X_eTaL-demos attention and PCA demos can now be written.
 
+## Step 248 -- program arguments (the user, 2026-12-03)
+
+X_eTaL-demos' ask D19: a program run in a terminal cannot read its
+arguments, so it can take no flags. Decided with the user as QD10
+(D224): `[]ARGS`, the words after the program's file as boxed texts.
+One step, test-first:
+
+- The catalog: `["[]ARGS", 0, "Box Char"]` in builtins.toml, a value
+  read like `[]TS`; the checker types it, the evaluator reads it from
+  the host (empty unless a file was run).
+- The CLI: `xetal run FILE [ARGS]...` and `xetal FILE [ARGS]...` take
+  every word after FILE verbatim (clap's trailing arguments), so a
+  `#!/usr/bin/env xetal` script gets its flags; a word that is not
+  UTF-8 is an error before the run. `xetal-x` passes them through
+  unchanged (it reuses the same parser).
+- Tests: spec cases for the type and the empty value; reg-rs goldens
+  for `run` with no words, with `-n 5 --verbose`, with `--`, with
+  xetal's own options before FILE, and a shebang script; a
+  normalization test that `xetal FILE a b` and `xetal run FILE a b`
+  agree.
+- Docs: reference.md (`[]ARGS`, with an example that reads a flag),
+  docs/terminal.md, the CLI help, CHANGES, the asks ledger (D19
+  landed), and X_eTaL-demos told.
+- Follow-up outside this repo: a Flags library proposed to
+  X_eTaL-libraries (flags, options with values, the words left, a
+  usage text), on `[]ARGS`.
+
 ## Later -- system I/O
 
 After the quads: file functions in the quad namespace (read and write
