@@ -51,7 +51,7 @@ Each notice's text is in `docs/asks.md`.
 - D3 (planned): `xetal-play`: arrays in and out without text, or a session between runs. Here: Saga 23, host bindings and native packages
 - D5 (planned): complex numbers (Mandelbrot, Julia). Here: Saga 31, complex numbers, on Saga 29's types
 - D8 (planned): a per-operation evaluation trace through `xetal-play`. Here: a step of Saga 17, trace and explain
-- D19 (new): program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments. Here: not yet decided or planned: needs a name for the arguments (a quad) and the CLI's rule for what follows FILE
+- D19 (planned): program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments. Here: step 248, args-quad (QD10, D224): `[]ARGS`, the words after FILE as boxed texts
 - D21 (new): the `deprecated-private` lint (PN2) warns on a bare function in an `.xtl` library, not in a macro library (`.xtlm`). Here: filed after the asks audit; confirmed 2026-10-07 (a bare helper in an imported `.xtlm` warns nothing)
 - D22 (new): possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine). Here: not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353)
 
