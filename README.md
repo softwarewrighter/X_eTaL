@@ -390,6 +390,9 @@ Other fonts, checked against the font files:
 - [`docs/terminal.md`](docs/terminal.md) -- interactive programs: lines,
   keys and events read, colors and placed text, the same at the command
   line and in the live demo, and `xetal-play` for a page of your own
+- [`docs/cli-example.md`](docs/cli-example.md) -- a command-line
+  program (`demos/cli/head.xtl`): a shebang, its arguments as `[]ARGS`,
+  a `-N` flag with a default, `-h` and `--help`, a usage message
 - [`docs/debugging.md`](docs/debugging.md) -- debugging a program from
   VS Code, Emacs or Neovim with `xetal dap`, or in the terminal with
   `xetal debug FILE`: breakpoints, the stack, variables, watches, the

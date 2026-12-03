@@ -1,0 +1,5 @@
+error[panic]: usage: head.xtl [-N] FILE  (the first N lines of FILE, 10 by default)
+  --> demos/cli/head.xtl:39:19
+   |
+39 |   1 != t_ally f ? []P_ANIC usage
+   |                   ^^^^^^^^^^^^^^

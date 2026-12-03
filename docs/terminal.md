@@ -44,6 +44,9 @@ u:s_tars := { w ->
 
 prints five stars when run with `-n 5`, and three without it.
 
+A whole command-line program, flags, `-h` and `--help` and a usage
+message included, is worked through in docs/cli-example.md.
+
 ## Drawing
 
 | Call | Gives |

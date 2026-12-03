@@ -1,0 +1,1 @@
+docs/cli-example.md (the user, 2026-12-02): a command-line program worked through, demos/cli/head.xtl (-N lines, default 10; -h/--help; a usage message; the file required), with goldens.
