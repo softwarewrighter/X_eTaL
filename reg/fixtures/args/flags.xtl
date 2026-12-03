@@ -1,0 +1,13 @@
+#!/usr/bin/env xetal
+## A flag read from the program's arguments: `-n N` says how many
+## stars to print, 3 when it is not given.
+
+## u:s_tars w: the number after `-n` among the words w; 3 when `-n` is
+## not one of them or has no word after it.
+u:s_tars := { w ->
+  at := w i_ndexOf e_nclose "-n"
+  at >= t_ally w ? 3
+  f_loor f_irst n_umbers d_isclose f_irst (at + 1) s_elect w
+}
+
+(u:s_tars []ARGS) r_eshape "*"

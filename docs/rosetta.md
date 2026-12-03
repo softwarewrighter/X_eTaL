@@ -344,8 +344,8 @@ it starts, so neither runs ahead of the faces. The page holds no geometry, trave
   index; each idiom's X_eTaL cell links to the reference entry of its
   built-in; the microscope view (a later step) shows the matrix with
   the two cursors, so the array under the object is visible.
-- Serviceability: `xetal run demos/rosetta/rosetta.xtl --events
-  FILE --draw DIR` reproduces any frame from a bug report's URL and
+- Serviceability: `xetal run --events FILE --draw DIR
+  demos/rosetta/rosetta.xtl` reproduces any frame from a bug report's URL and
   event log; the data file is checked by `just rosetta-check` (every
   idiom has a name, every language a name, both axes alphabetical by
   display name so the page's lists stay sorted, every X_eTaL cell runs),

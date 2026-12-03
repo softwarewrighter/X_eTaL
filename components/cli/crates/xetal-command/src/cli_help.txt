@@ -55,6 +55,7 @@ EXAMPLES:
   xetal render --latex -e 'o_-_12 x^2'
   xetal run demos/factorial.xtl
   xetal run --untyped demos/fixed-point.xtl
+  xetal run prog.xtl -n 5 --verbose   (the words after FILE are []ARGS)
 
 AI CODING AGENT INSTRUCTIONS:
   1. The language is defined by its tests: spec/**/*.case (run by

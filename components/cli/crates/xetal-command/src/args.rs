@@ -42,6 +42,9 @@ pub struct Cli {
     pub command: Option<Command>,
     /// A script to run (`xetal FILE` is `xetal run FILE`; for shebangs).
     pub script: Option<String>,
+    /// The words after SCRIPT, the program's own, verbatim (`[]ARGS`).
+    #[arg(value_name = "ARGS", requires = "script", allow_hyphen_values = true)]
+    pub script_args: Vec<String>,
     /// Where pictures shown with []S_HOW are written, as NAME-1.svg,
     /// NAME-2.svg, ... (default: XETAL_DRAW, else the current directory).
     #[arg(long, global = true, value_name = "DIR")]
@@ -270,6 +273,10 @@ pub enum Command {
         /// continuation, showing only this one's output (org-babel sessions).
         #[arg(long, value_name = "FILE", conflicts_with_all = ["echo", "untyped"])]
         context: Option<String>,
+        /// The words after FILE, the program's own, verbatim, options
+        /// and `--` included; the program reads them as `[]ARGS` (QD10).
+        #[arg(value_name = "ARGS", allow_hyphen_values = true)]
+        args: Vec<String>,
     },
     /// Start an interactive session.
     Repl,
@@ -395,6 +402,20 @@ impl Command {
             Command::Edit { .. } => "edit",
             Command::Debug { .. } => "debug",
             Command::Explore { .. } => "explore",
+        }
+    }
+
+    /// `xetal FILE ARGS...`: a bare script, run as `xetal run FILE
+    /// ARGS...` is (for shebangs).
+    pub fn script(file: String, args: Vec<String>) -> Command {
+        Command::Run {
+            file,
+            untyped: false,
+            seed: None,
+            echo: false,
+            delay: None,
+            context: None,
+            args,
         }
     }
 

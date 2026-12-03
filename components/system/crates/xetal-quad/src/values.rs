@@ -14,3 +14,13 @@ pub(crate) fn atomic<'a>() -> Value<'a> {
         (0u8..128).map(|b| Value::Char(char::from(b))).collect(),
     ))
 }
+
+/// `[]ARGS`: the program's arguments (QD10), each a boxed text.
+pub(crate) fn args<'a>() -> Value<'a> {
+    to_value(Array::vector(
+        xetal_store::args()
+            .iter()
+            .map(|w| Value::Boxed(std::rc::Rc::new(text(w))))
+            .collect(),
+    ))
+}

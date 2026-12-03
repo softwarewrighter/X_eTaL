@@ -1,0 +1,13 @@
+# The program's arguments (QD10): []ARGS is a read-only system value,
+# the words given after the program's file as boxed texts. Without a
+# file (here, as in -e text, the REPL and the live demo) it is empty,
+# never an error, so a program reads it unconditionally.
+== SOURCE
+t_ally []ARGS
+0 = t_ally []ARGS
+== TYPE
+Int
+Bool
+== RESULT
+0
+1

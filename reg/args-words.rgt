@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/args/words.xtl -n 5 --verbose -- 'two words'"
+exit_code = 0
+desc = "[]ARGS: every word after FILE, verbatim, flags and -- included"

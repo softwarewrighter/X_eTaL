@@ -45,13 +45,13 @@ Each notice's text is in `docs/asks.md`.
 - D16 (landed): `xetal-play`: a run with a page's own macro library, and the program after expansion. Here: step 087 (D128): `xetal_play::add_library` puts a page's `.xtl` or `.xtlm` into the store a run reads, and `xetal_play::expanded` gives the program after expansion; `Memory` and `install` re-exported (test page_library)
 - D17 (landed): `xetal run --context CTX FILE` reads standard input twice. Here: step 087 (D128): a session replays the lines its accepted source read, so a block after a context reads standard input once
 - D18 (landed): end of input: `[]R_EAD @` at the end of standard input fails, and nothing can test for it or recover. Here: `[]T_RAP` recovers from it (ER2, D89): `'{ @ -> []R_EAD @ } []T_RAP '{ e -> []R_ECOVER "<end>" }` gives `<end>` at the end of input (checked 2026-10-07); the idiom is written in `docs/reference.md` by the asks audit's small fixes step
+- D19 (landed): program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments. Here: step 248 (QD10, D224): `[]ARGS` holds the words after FILE as boxed texts; `xetal run FILE ARGS...`, `xetal FILE ARGS...` and a `#!/usr/bin/env xetal` script; xetal's options go before FILE
 
 ## Waiting here
 
 - D3 (planned): `xetal-play`: arrays in and out without text, or a session between runs. Here: Saga 23, host bindings and native packages
 - D5 (planned): complex numbers (Mandelbrot, Julia). Here: Saga 31, complex numbers, on Saga 29's types
 - D8 (planned): a per-operation evaluation trace through `xetal-play`. Here: a step of Saga 17, trace and explain
-- D19 (planned): program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments. Here: step 248, args-quad (QD10, D224): `[]ARGS`, the words after FILE as boxed texts
 - D21 (new): the `deprecated-private` lint (PN2) warns on a bare function in an `.xtl` library, not in a macro library (`.xtlm`). Here: filed after the asks audit; confirmed 2026-10-07 (a bare helper in an imported `.xtlm` warns nothing)
 - D22 (new): possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine). Here: not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353)
 

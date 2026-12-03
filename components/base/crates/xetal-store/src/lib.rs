@@ -14,6 +14,6 @@ mod stores;
 pub use current::{install, read, read_line, show, take_shown, write};
 pub use drawing::Drawing;
 pub use memory::Memory;
-pub use origin::{beside, set_origins};
+pub use origin::{args, beside, set_args, set_origins};
 pub use stores::{Disk, Store};
 pub use xetal_replay::{Mark, forget_lines, mark, muted, replay, rewind, shown, written};

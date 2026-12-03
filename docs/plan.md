@@ -2082,7 +2082,7 @@ Retrospective (worked as the transpose lane; its saga is archived in
 - Left for later: diagonals (`1 1 t_ranspose M`), if a program asks;
   the X_eTaL-demos attention and PCA demos can now be written.
 
-## Step 248 -- program arguments (the user, 2026-12-03)
+## Step 248 -- program arguments (the user, 2026-12-03)  [DONE]
 
 X_eTaL-demos' ask D19: a program run in a terminal cannot read its
 arguments, so it can take no flags. Decided with the user as QD10
@@ -2108,6 +2108,18 @@ One step, test-first:
 - Follow-up outside this repo: a Flags library proposed to
   X_eTaL-libraries (flags, options with values, the words left, a
   usage text), on `[]ARGS`.
+
+Done: the catalog entry, the store (`xetal_store::set_args`), the quad;
+the command line puts a `--` after FILE (found with clap's own option
+table) so every later word is the program's; a non-UTF-8 word stops
+the run; goldens args-*, the moved goldens (run-events, run-rosetta-*:
+options before FILE) and cli-script-and-command (a subcommand's name
+after a script is one of its words). Left: X_eTaL-demos told (D19
+landed at their next pin), the Flags library proposed to
+X_eTaL-libraries, and an ask to X_eTaL-extensions: `xetal-x` takes its
+`--ext` options only before everything else, so a program's words
+reach `[]ARGS` untouched, but it turns each word into text lossily, so
+a word that is not UTF-8 is replaced there instead of stopping the run.
 
 ## Later -- system I/O
 

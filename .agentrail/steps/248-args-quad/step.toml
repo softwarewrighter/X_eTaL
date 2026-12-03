@@ -1,8 +1,9 @@
 number = 248
 slug = "args-quad"
-status = "pending"
+status = "completed"
 description = "Step 248 (docs/plan.md, 'Step 248 -- program arguments'): implement QD10 (D22..."
 role = "production"
 context_files = []
 created_at = "2026-12-03T00:46:58"
-commits = []
+completed_at = "2026-12-03T01:09:25"
+commits = ["ea628f7065382493f0945735f1d8a073cc3fb308"]

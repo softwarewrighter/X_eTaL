@@ -1534,6 +1534,24 @@ error.
 error[domain]: a delay is a finite number of seconds, 0 or more, not -1
 ```
 
+### `[]ARGS`
+
+`Box Char`, a system value, no arguments.
+
+The program's arguments: the words given after its file, in
+order and as given, each a boxed text. Every word after the file is
+the program's, flags and `--` included, so `xetal run prog.xtl -n 5`
+and a `#!/usr/bin/env xetal` script run as `./prog.xtl -n 5` both give
+`-n` and `5`; xetal's own options go before the file. Without a file
+(`-e`, the REPL, the live demo) it is empty, never an error.
+
+```
+      t_ally []ARGS
+0
+      "-v" "-n" "5" i_ndexOf e_nclose "-n"
+2
+```
+
 ## Effects, identity, text and files
 
 ### `p_rint!`

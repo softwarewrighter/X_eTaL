@@ -439,8 +439,8 @@ here = "`[]T_RAP` recovers from it (ER2, D89): `'{ @ -> []R_EAD @ } []T_RAP '{ e
 id = "D19"
 repo = "X_eTaL-demos"
 ask = "program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments"
-state = "planned"
-here = "step 248, args-quad (QD10, D224): `[]ARGS`, the words after FILE as boxed texts"
+state = "landed"
+here = "step 248 (QD10, D224): `[]ARGS` holds the words after FILE as boxed texts; `xetal run FILE ARGS...`, `xetal FILE ARGS...` and a `#!/usr/bin/env xetal` script; xetal's options go before FILE"
 
 [[ask]]
 id = "D20"
