@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run --seed 3 reg/fixtures/args/words.xtl --seed 4 --help"
+exit_code = 0
+desc = "xetal's options before FILE are its own; after FILE, the program's"

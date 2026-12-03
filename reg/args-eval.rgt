@@ -1,0 +1,3 @@
+command = "./target/debug/xetal eval -e 't_ally []ARGS'"
+exit_code = 0
+desc = "[]ARGS without a file is empty, not an error"

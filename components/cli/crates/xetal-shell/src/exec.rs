@@ -68,14 +68,7 @@ fn xetal(shell: &mut Shell, words: Vec<String>) {
     xetal_system::set_flags(cli.cfg.clone());
     let command = match (cli.command, cli.script) {
         (Some(c), None) => c,
-        (None, Some(file)) => Command::Run {
-            file,
-            untyped: false,
-            seed: None,
-            echo: false,
-            delay: None,
-            context: None,
-        },
+        (None, Some(file)) => Command::script(file, cli.script_args),
         _ => return shell.print(&red("error: give a subcommand or a script FILE")),
     };
     match &command {

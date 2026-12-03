@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/args/words.xtl"
+exit_code = 0
+desc = "[]ARGS without words after FILE: empty"

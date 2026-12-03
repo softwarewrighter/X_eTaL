@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+## The program's arguments (QD10): how many words came after this
+## file, then each one, as given.
+
+t_ally []ARGS
+[]ARGS

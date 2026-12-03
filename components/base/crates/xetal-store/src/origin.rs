@@ -2,6 +2,7 @@
 //! file a program names with a relative path (`[]T_ABLE`, `[]L_IST`) is
 //! found beside the file that names it, as `@ i_nclude<` finds its
 //! file, so a program reads its data from any working directory.
+//! The words after the program's file are kept here too (QD10).
 
 use std::path::Path;
 use std::sync::RwLock;
@@ -38,4 +39,22 @@ pub fn beside(path: &str, at: usize) -> String {
         Some((_, f)) if !f.is_empty() => Path::new(f).join(path).to_string_lossy().into_owned(),
         _ => path.to_string(),
     }
+}
+
+/// The words given after the running program's file (QD10), empty
+/// without one; read by `[]ARGS`.
+static ARGS: RwLock<Vec<String>> = RwLock::new(Vec::new());
+
+/// The running program's arguments: `xetal run FILE` sets them before
+/// each run, every other command sets none, so nothing lingers from an
+/// earlier run in the same process (the browser's terminal).
+pub fn set_args(words: Vec<String>) {
+    if let Ok(mut args) = ARGS.write() {
+        *args = words;
+    }
+}
+
+/// The running program's arguments, as `set_args` left them.
+pub fn args() -> Vec<String> {
+    ARGS.read().unwrap_or_else(|e| e.into_inner()).clone()
 }

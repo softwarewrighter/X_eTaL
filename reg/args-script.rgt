@@ -1,0 +1,3 @@
+command = "./target/debug/xetal reg/fixtures/args/words.xtl -x --ascii"
+exit_code = 0
+desc = "a bare script (xetal FILE, a shebang) takes its words as run does"

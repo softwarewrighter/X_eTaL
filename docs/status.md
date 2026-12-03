@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 142 | 0 | 0 |
-| Language decisions | 197 | 0 | 3 |
+| Built-in functions | 143 | 0 | 0 |
+| Language decisions | 198 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 557 | 0 | 0 |
+| Spec cases | 559 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -76,7 +76,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 39 | 2 |
+| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 40 | 2 |
 | `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 6 | 1 |
 | `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 21 | 1 |
 | `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
@@ -109,6 +109,12 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]D_L` | `Num a => a -> Float` | works | 2 | 2 |
 | `[]U_CS` | `Char -> Int` | works | 4 | 2 |
 | `[]U_CHAR` | `Int -> Char` | works | 5 | 4 |
+
+### QD10: the program's arguments, the words after its file
+
+| Name | Type | State | Spec cases | Reference examples |
+| ---- | ---- | ----- | ---------- | ------------------ |
+| `[]ARGS` | `Box Char` | works | 2 | 2 |
 
 ### QD4: system functions (files, the keyboard) and numbers as text
 
@@ -177,7 +183,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `s_hape` | `a -> Int` | works | 18 | 2 |
-| `t_ally` | `a -> Int` | works | 31 | 5 |
+| `t_ally` | `a -> Int` | works | 32 | 5 |
 | `r_ange` | `Int -> Int` | works | 53 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
@@ -420,6 +426,7 @@ conventions (naming, layout) work without a spec case citing them.
 | QD7 | One static type per quad name: `[]U_CS` is `Char -> Int` (the code of each character) and `[]U_CHAR` is (...) | works | 8 |
 | QD8 | Numbers drawn on a grid (X_eTaL-games' ask G2): `s []N_GRID m` draws a number vector or matrix as (...) | works | 3 |
 | QD9 | Paths read by `[]T_ABLE` and `[]L_IST` resolve against the folder of the file that names them, as `@ (...) | works | 0 |
+| QD10 | The program's arguments (X_eTaL-demos' ask D19; the user, 2026-12-03): `[]ARGS` is a read-only system (...) | works | 2 |
 | MC1 | A macro phase runs between the lexer and the parser | works | 0 |
 | MC2 | A macro is a function-shaped name ending in `<` ("slurp in"): `u_se<` | works | 2 |
 | MC3 | `u_se<` is applied like a dyadic function: `"c:" u_se< "Combinators"` inlines the library with its (...) | works | 2 |

@@ -4,7 +4,8 @@
 //! `[]U_CHAR` (codes to characters), one static type each; the
 //! clock: `[]TS` (the local time stamp) and `[]D_L` (a delay), read
 //! from the host's clock (`xetal-clock`); `[]S_IGNAL`, an error of
-//! one's own (ER1); and events from the host (RS1).
+//! one's own (ER1); events from the host (RS1); and `[]ARGS`, the
+//! program's arguments (QD10).
 
 mod clock;
 mod codes;
@@ -27,6 +28,7 @@ pub fn call<'a>(
         ("[]D", []) => Ok(values::text("0123456789")),
         ("[]AV", []) => Ok(values::atomic()),
         ("[]IO", []) => Ok(Value::Int(1)),
+        ("[]ARGS", []) => Ok(values::args()),
         ("[]TS", []) => clock::stamp(),
         ("[]D_L", [s]) => clock::delay(s),
         ("[]U_CS", [t]) => codes::codes(t),

@@ -18,6 +18,32 @@ Piped input is read the same way, which is how the goldens play the
 interactive demos: `printf '1122\n3344\n' | xetal run --seed 3
 demos/classics/mastermind-play.xtl`.
 
+## Arguments
+
+The words after a program's file are its own, as given: `[]ARGS` holds
+them, each a boxed text. `xetal run prog.xtl -n 5 --verbose`, `xetal
+prog.xtl -n 5 --verbose` and a script that starts with `#!/usr/bin/env
+xetal`, run as `./prog.xtl -n 5 --verbose`, all give it `-n`, `5` and
+`--verbose`. Every word after the file is the program's, even one
+that looks like an option of xetal's (`--seed`, `--draw`, `--help`) or
+`--`, so xetal's own options go before the file: `xetal run --seed 3
+prog.xtl -n 5`. Without a file (`xetal eval -e`, the REPL, the live
+demo's editor) `[]ARGS` is empty, so a program reads it without
+asking first. A word that is not UTF-8 stops the run before it starts.
+
+A flag is read by its position among the words:
+
+```
+u:s_tars := { w ->
+  at := w i_ndexOf e_nclose "-n"
+  at >= t_ally w ? 3
+  f_loor f_irst n_umbers d_isclose f_irst (at + 1) s_elect w
+}
+(u:s_tars []ARGS) r_eshape "*"
+```
+
+prints five stars when run with `-n 5`, and three without it.
+
 ## Drawing
 
 | Call | Gives |

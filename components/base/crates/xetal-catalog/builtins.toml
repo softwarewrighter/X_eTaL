@@ -91,6 +91,12 @@ entries = [
 ]
 
 [[group]]
+rule = "QD10: the program's arguments, the words after its file"
+entries = [
+  ["[]ARGS", 0, "Box Char"],
+]
+
+[[group]]
 rule = "QD4: system functions (files, the keyboard) and numbers as text"
 entries = [
   ["[]N_PUT", 2, "Char -> Char -> Int"],

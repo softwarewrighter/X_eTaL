@@ -1,0 +1,9 @@
+# []ARGS is read-only (QD10): it cannot be bound.
+== SOURCE
+[]ARGS := 1
+== ERROR
+error[bad-binding]: a plain variable takes no namespace prefix; libraries export with l:
+ --> -e:1:1
+  |
+1 | []ARGS := 1
+  | ^^^^^^^^^^^

@@ -13,7 +13,7 @@ build already does what the ask wants.
 
 | Repository | Landed | Partly landed | Planned | Declined | New |
 | ---------- | ------ | ------------- | ------- | -------- | --- |
-| X_eTaL-demos | 13 | 2 | 4 | 1 | 2 |
+| X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 15 | 3 | 3 | 1 | 1 |
 | X_eTaL-libraries | 17 | 2 | 0 | 3 | 0 |
@@ -24,7 +24,7 @@ build already does what the ask wants.
 | X_eTaL-fpga | 1 | 1 | 4 | 1 | 8 |
 | X_eTaL-data-structures | 1 | 0 | 1 | 1 | 1 |
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
-| All | 70 | 11 | 24 | 10 | 28 |
+| All | 71 | 11 | 23 | 10 | 28 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -262,7 +262,7 @@ late, 2026-11-29.
 | D16 | `xetal-play`: a run with a page's own macro library, and the program after expansion | landed | step 087 (D128): `xetal_play::add_library` puts a page's `.xtl` or `.xtlm` into the store a run reads, and `xetal_play::expanded` gives the program after expansion; `Memory` and `install` re-exported (test page_library) | - |
 | D17 | `xetal run --context CTX FILE` reads standard input twice | landed | step 087 (D128): a session replays the lines its accepted source read, so a block after a context reads standard input once | golden `run-context-reads-once` |
 | D18 | end of input: `[]R_EAD @` at the end of standard input fails, and nothing can test for it or recover | landed | `[]T_RAP` recovers from it (ER2, D89): `'{ @ -> []R_EAD @ } []T_RAP '{ e -> []R_ECOVER "<end>" }` gives `<end>` at the end of input (checked 2026-10-07); the idiom is written in `docs/reference.md` by the asks audit's small fixes step | - |
-| D19 | program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments | planned | step 248, args-quad (QD10, D224): `[]ARGS`, the words after FILE as boxed texts | - |
+| D19 | program arguments: `xetal run FILE` takes nothing after the file, and a program cannot read its arguments | landed | step 248 (QD10, D224): `[]ARGS` holds the words after FILE as boxed texts; `xetal run FILE ARGS...`, `xetal FILE ARGS...` and a `#!/usr/bin/env xetal` script; xetal's options go before FILE | - |
 | D20 | `s_ort` (and `g_rade`) of a list of boxed strings | declined | for now (B16): boxes compare by what they hold but are not ordered (not `Ord`), so `s_ort` of boxes is a type error; pad into a Char matrix and grade its rows | fails |
 | D21 | the `deprecated-private` lint (PN2) warns on a bare function in an `.xtl` library, not in a macro library (`.xtlm`) | new | filed after the asks audit; confirmed 2026-10-07 (a bare helper in an imported `.xtlm` warns nothing) | - |
 | D22 | possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine) | new | not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353) | - |

@@ -8,8 +8,13 @@ use crate::host::Host;
 /// Run the pipeline as far as `command` asks against `host`. Every
 /// stage runs the earlier ones first, so an early error is reported by
 /// any command. The interactive commands (`repl`, `edit`) are the
-/// host's own and are reported unsupported here.
+/// host's own and are reported unsupported here. A run's words after
+/// FILE are the program's `[]ARGS`; any other command leaves it empty.
 pub fn run(command: &Command, host: &mut Host) -> Result<String, Diagnostic> {
+    xetal_store::set_args(match command {
+        Command::Run { args, .. } => args.clone(),
+        _ => Vec::new(),
+    });
     if let Command::Lint(args) = command {
         let request = args.request(host)?;
         let Host { out, err, .. } = host;

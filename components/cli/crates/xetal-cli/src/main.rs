@@ -17,13 +17,13 @@ fn main() -> ExitCode {
     // disposition ends the process with the signal instead.
     sigpipe::reset();
     xetal_tty::install(std::sync::Arc::new(xetal_line::Terminal));
-    let cli = xetal_command::parse(std::env::args()).unwrap_or_else(|e| e.exit());
+    let cli = xetal_command::parse(words()).unwrap_or_else(|e| e.exit());
     let draw = cli.draw.clone();
     let events = cli.events.clone();
     xetal_grid::set_ascii(cli.ascii);
     xetal_grid::set_boxed(cli.boxed);
     xetal_system::set_flags(cli.cfg.clone());
-    let command = command(cli.command, cli.script);
+    let command = command(cli.command, cli.script, cli.script_args);
     install_drawing(draw, events, &command);
     let (mut out, mut err) = (std::io::stdout(), std::io::stderr());
     let mut host = Host {
@@ -77,8 +77,24 @@ fn placed(d: Diagnostic, command: &Command, host: &Host) -> Diagnostic {
     }
 }
 
+/// The command line's words. One that is not UTF-8 stops the run
+/// before it starts, with its position, never silently replaced
+/// (QD10: a program's arguments are text).
+fn words() -> Vec<String> {
+    let text = |(at, word): (usize, std::ffi::OsString)| {
+        word.into_string().unwrap_or_else(|w| {
+            let shown = w.to_string_lossy();
+            eprintln!(
+                "error[args]: the command line's word {at} after xetal is not UTF-8: {shown}"
+            );
+            std::process::exit(2)
+        })
+    };
+    std::env::args_os().enumerate().map(text).collect()
+}
+
 /// The command to run: a subcommand, or `run` for a bare script.
-fn command(command: Option<Command>, script: Option<String>) -> Command {
+fn command(command: Option<Command>, script: Option<String>, words: Vec<String>) -> Command {
     match (command, script) {
         // Options such as --draw may come before or after the subcommand
         // (they are global); a bare script cannot go with one.
@@ -92,14 +108,7 @@ fn command(command: Option<Command>, script: Option<String>) -> Command {
                 .exit()
         }
         (Some(command), None) => command,
-        (None, Some(file)) => Command::Run {
-            file,
-            untyped: false,
-            seed: None,
-            echo: false,
-            delay: None,
-            context: None,
-        },
+        (None, Some(file)) => Command::script(file, words),
         (None, None) => {
             use clap::CommandFactory;
             Cli::command()

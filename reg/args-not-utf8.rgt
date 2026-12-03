@@ -1,0 +1,3 @@
+command = '''./target/debug/xetal run reg/fixtures/args/words.xtl ok $(printf '\377')'''
+exit_code = 2
+desc = "a word that is not UTF-8 stops the run before it starts"
