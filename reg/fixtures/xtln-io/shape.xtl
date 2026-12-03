@@ -1,0 +1,2 @@
+# A scalar where the example has a vector (types do not say rank).
+("settings.xtln", "version") []X_GET 1 r_eshape 0

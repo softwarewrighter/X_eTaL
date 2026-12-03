@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-io-field && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-io/field.xtl work/reg-xtln-io-field/ && rm -f work/reg-xtln-io-field/out.xtln && ./target/debug/xetal run  work/reg-xtln-io-field/field.xtl'''
+exit_code = 1
+desc = "xtln-io: A field named otherwise than in the example is an error naming it."

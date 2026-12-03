@@ -1801,6 +1801,62 @@ stone reads its idioms this way: `("data.toml" "source") []T_ABLE
 'e--------------'
 ```
 
+### `[]X_GET`
+
+`Any a => (Char, Char) -> a -> a`, two arguments.
+
+An entry of a `.xtln` data file (docs/xtln.md), read when the program
+runs: `("file.xtln", "entry") []X_GET example`. The value has the
+example's type, which must be fixed where the program is compiled: in a
+function that takes any type there it is an error, `xtln-type`. The
+entry must have that type, the example's shape (a scalar, or an array
+of the example's rank) and its field names, or it is an error naming
+the file, the entry and what differs; the example's values are not
+used. A relative file is found beside the program. Nothing in the file
+is run: a file holding anything but values is refused, naming its line.
+
+```
+      ("demos/xtln/cases/settings.xtln", "db") []X_GET (("host", ""), ("port", 0), ("tls", 1 = 1))
+((host, x.local), (port, 5432), (tls, 0))
+      ("demos/xtln/cases/settings.xtln", "grid") []X_GET 2 2 r_eshape 0
+1 2 3
+4 5 6
+      ("demos/xtln/cases/settings.xtln", "version") []X_GET 0.5
+error[xtln-type]: demos/xtln/cases/settings.xtln: entry `version`: the file has type Int, the program reads Float
+```
+
+### `[]X_PUT`
+
+`Any a => Char -> (Char, a) -> Int`, two arguments.
+
+Write an entry to a `.xtln` file in the canonical form:
+`"file.xtln" []X_PUT ("entry", value)` replaces the entry of that name,
+or comes after the others, and keeps the rest of the file; it gives the
+file's length in characters. The value's type, fixed where the program
+is compiled, says how an empty array is written (`0 r_eshape 0.0`).
+
+```
+      "work/reference.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
+25
+      "work/reference.xtln" []X_PUT ("db", (("host", "x.local"), ("port", 5432)))
+69
+```
+
+### `[]X_TEXT`
+
+`(Char, Char) -> Char`, one argument.
+
+An entry of a `.xtln` file as text, written as `.xtln` writes it,
+whatever its type: what to read further (`n_umbers`) where a program
+has no type to give.
+
+```
+      []X_TEXT ("work/reference.xtln", "scores")
+0 r_eshape 0.0
+      []X_TEXT ("demos/xtln/cases/settings.xtln", "ragged")
+(e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
+```
+
 ### `[]E_VENT`
 
 `Unit -> Event`, one argument.

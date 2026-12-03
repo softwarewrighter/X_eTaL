@@ -1,0 +1,12 @@
+# XN12, D229: in a function that takes any type, `[]X_GET`'s type is not
+# known where the program is compiled; it is refused there, never
+# guessed when the program runs.
+== SOURCE
+u:l_oad := {e -> ("app.xtln", "x") []X_GET e}
+u:l_oad 0
+== ERROR
+error[xtln-type]: []X_GET reads a value of type a, not known where the program is compiled: use it where the type is fixed (at the top level, or in a function whose type gives it)
+ --> -e:1:36
+  |
+1 | u:l_oad := {e -> ("app.xtln", "x") []X_GET e}
+  |                                    ^^^^^^^

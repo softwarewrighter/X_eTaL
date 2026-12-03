@@ -1,0 +1,2 @@
+command = '''mkdir -p work/reg-xtln-io-write && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-io/write.xtl work/reg-xtln-io-write/ && rm -f work/reg-xtln-io-write/out.xtln && ./target/debug/xetal run  work/reg-xtln-io-write/write.xtl && ./target/debug/xetal data work/reg-xtln-io-write/out.xtln'''
+desc = "xtln-io: []X_PUT: entries written in the canonical form, one replaced, the"

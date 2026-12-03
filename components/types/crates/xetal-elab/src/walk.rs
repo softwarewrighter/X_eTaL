@@ -66,7 +66,9 @@ impl Walker<'_> {
             Kind::Var(_) | Kind::Global(_) => self.pass(e),
             Kind::Axes { f, .. } if self.dicts.prims.contains_key(&f.id) => self.subscripted(e),
             Kind::Prim(_) => {
-                if let Some((t, arity)) = self.dicts.prims.get(&e.id) {
+                if let Some(ty) = self.dicts.examples.get(&e.id) {
+                    *e = crate::example::typed_io(e, ty);
+                } else if let Some((t, arity)) = self.dicts.prims.get(&e.id) {
                     *e = typed_result(e, t, *arity, &self.scope);
                 }
             }

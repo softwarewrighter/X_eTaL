@@ -125,8 +125,10 @@ components/
                            limits on size, depth, items and strings,
                            XN14), xetal-xtln-value (a value as the
                            runtime value xetal run binds, XN1; what
-                           xetal data prints); no evaluator in the
-                           first two, which build for wasm
+                           xetal data prints), xetal-xtln-io
+                           ([]X_GET, []X_PUT, []X_TEXT, XN12); no
+                           evaluator in the first two, which build
+                           for wasm
   view/                    xetal-view: the front-end-agnostic view
                            model (styled segments, classes, raw <->
                            rendered map, ANSI output); xetal-grid:

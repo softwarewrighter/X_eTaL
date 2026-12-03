@@ -8,7 +8,7 @@ use xetal_base::Diagnostic;
 use xetal_base::{NodeId, Span};
 use xetal_core::Expr;
 use xetal_elab::Dicts;
-use xetal_prim_types::{TYPED_IDENTITY, prim_type};
+use xetal_prim_types::{TYPED_IDENTITY, XTLN_IO, prim_type};
 use xetal_ty::{Scheme, Type, TypeVar};
 
 use crate::infer::Infer;
@@ -46,6 +46,9 @@ pub(crate) struct Record {
     /// Every node's type as inferred, when asked for (the explorer's
     /// static types, `node_types`); none for an ordinary check.
     pub types: Option<Vec<(NodeId, Type)>>,
+    /// Each use of `[]X_GET` or `[]X_PUT`: its name, place and type,
+    /// whose value part is passed to it when the program runs (XN12).
+    pub examples: Vec<(NodeId, Span, String, Type)>,
 }
 
 impl Record {
@@ -84,6 +87,10 @@ impl Infer {
         }
         if TYPED_IDENTITY.contains(&name) {
             self.rec.prims.push((e.id, (result.clone(), arity)));
+        }
+        if XTLN_IO.contains(&name) {
+            let use_ = (e.id, e.span, name.to_string(), t.clone());
+            self.rec.examples.push(use_);
         }
         Ok(t)
     }
@@ -139,6 +146,7 @@ impl Infer {
                 .iter()
                 .map(|(id, (t, n))| (*id, (self.u.resolve(t), *n)))
                 .collect(),
+            examples: HashMap::new(),
         }
     }
 }

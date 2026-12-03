@@ -1,0 +1,10 @@
+# []X_GET: entries of settings.xtln read with the type the program gives
+# (XN12); a relative file is found beside the program.
+db := ("settings.xtln", "db") []X_GET (("host", ""), ("port", 0), ("tls", 1 = 1))
+db
+("settings.xtln", "grid") []X_GET 2 2 r_eshape 0
+("settings.xtln", "languages") []X_GET "a" "b"
+("settings.xtln", "initial") []X_GET f_irst "a"
+("settings.xtln", "ragged") []X_GET (e_nclose 1) c_at e_nclose 2
+[]X_TEXT ("settings.xtln", "ragged")
+[]X_TEXT ("settings.xtln", "db")

@@ -22,11 +22,9 @@ pub fn example_ty(v: &Value<'_>) -> Result<Ty, String> {
                 (Some(item), _) => example_ty(item)?,
                 (None, Kind::Char) => Ty::Char,
                 (None, _) => {
-                    return Err(
-                        "an empty array in the example does not say its items' type \
-                                when the program runs: give it one item (`1 r_eshape 0.0`)"
-                            .into(),
-                    );
+                    return Err("an empty array does not say its items' type when the \
+                                program runs: give it one item (`1 r_eshape 0.0`)"
+                        .into());
                 }
             }
         }
@@ -80,4 +78,34 @@ fn a_text(a: &xetal_xtln_data::Array) -> Option<String> {
             })
             .collect()
     })
+}
+
+/// The first place where `d` is shaped otherwise than the example: a
+/// scalar for an array or an array of another rank, at the top or in a
+/// tuple's parts (a type says neither).
+pub fn same_shape(example: &Value<'_>, d: &Data) -> Result<(), String> {
+    let rank = |v: &Value<'_>| match v {
+        Value::Array(_) | Value::Range(_) => as_array(v).rank(),
+        _ => 0,
+    };
+    let (want, got) = match (example, d) {
+        (Value::Tuple(ps), Data::Tuple(ds)) => {
+            return ps.iter().zip(ds).try_for_each(|(p, d)| same_shape(p, d));
+        }
+        (_, Data::Array(a)) => (rank(example), a.shape.len()),
+        (_, _) => (rank(example), 0),
+    };
+    let what = |r: usize| match r {
+        0 => "a scalar".to_string(),
+        1 => "a vector".to_string(),
+        r => format!("an array of rank {r}"),
+    };
+    match want == got {
+        true => Ok(()),
+        false => Err(format!(
+            "{} where the example has {}",
+            what(got),
+            what(want)
+        )),
+    }
 }

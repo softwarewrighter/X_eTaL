@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-io-missing && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-io/missing.xtl work/reg-xtln-io-missing/ && rm -f work/reg-xtln-io-missing/out.xtln && ./target/debug/xetal run  work/reg-xtln-io-missing/missing.xtl'''
+exit_code = 1
+desc = "xtln-io: A missing entry is an error listing the entries there are."

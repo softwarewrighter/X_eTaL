@@ -1,0 +1,5 @@
+error[xtln-type]: settings.xtln: entry `version`: the file has type Int, the program reads Float
+ --> work/reg-xtln-io-type/type.xtl:2:30
+  |
+2 | ("settings.xtln", "version") []X_GET 0.5
+  |                              ^^^^^^^

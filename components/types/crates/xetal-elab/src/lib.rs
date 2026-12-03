@@ -7,6 +7,7 @@
 
 mod build;
 mod dicts;
+mod example;
 mod walk;
 
 pub use dicts::Dicts;

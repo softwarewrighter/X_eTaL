@@ -1,0 +1,2 @@
+command = '''mkdir -p work/reg-xtln-io-read && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-io/read.xtl work/reg-xtln-io-read/ && rm -f work/reg-xtln-io-read/out.xtln && ./target/debug/xetal run  work/reg-xtln-io-read/read.xtl'''
+desc = "xtln-io: []X_GET: entries of settings.xtln read with the type the program gives"

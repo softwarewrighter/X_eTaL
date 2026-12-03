@@ -3,7 +3,7 @@
 `.xtln` is how X_eTaL writes data to a file and reads it back: a
 plain-text form of X_eTaL values, with their element types, shapes,
 nesting, names and empty kinds. This page is the design. The decisions
-are rules XN1 to XN12 in lang-choices (section 9e); the history and
+are rules XN1 to XN15 in lang-choices (section 9e); the history and
 the roadmap are in docs/plan.md, Saga 37.
 
 ## In one example
@@ -135,18 +135,32 @@ whether a program uses the convention or not.
   projection, so its type is exact (5432, an Int). It is a macro, not
   a `[]` built-in, because the result's type depends on the name. An
   unknown name is a compile error listing the fields.
-- **At run time, `[]X_GET` and `[]X_PUT` (XN12):**
+- **At run time, `[]X_GET`, `[]X_PUT` and `[]X_TEXT` (XN12, XN15):**
   - `("app.xtln", "db") []X_GET (("host", ""), ("port", 0))` reads the
     entry `db` of a file the program meets only when it runs. Its type
     is the type of the example on the right, which also names the
     fields expected.
-  - A missing entry, a different type, a different shape kind, or
-    different field names is an error naming the file, the entry and
-    what differs. The example's values are never used, only its type
+  - That type is fixed where the program is compiled and passed to
+    `[]X_GET`, so an empty example (`0 r_eshape 0.0`) still says
+    Float. In a function that takes any type there, the type is not
+    known, and the use is refused when the program is compiled, never
+    guessed when it runs. A condition in the example (`1 = 1`) reads a
+    Bool. Run untyped (`xetal run --untyped`), the example's value
+    gives the type, and an empty array in it is refused.
+  - A missing entry (the error lists the entries), a different type, a
+    different shape (a scalar for a vector, another rank), or different
+    field names is an error naming the file, the entry and what
+    differs. The example's values are never used, only its type, shape
     and names.
   - `"out.xtln" []X_PUT ("db", db)` writes one entry in the canonical
-    form. Writing a whole file is a vector of such pairs (or one
-    object).
+    form: it replaces the entry of that name or comes after the others,
+    and the rest of the file is kept, doc lines included. It gives the
+    file's length in characters.
+  - `[]X_TEXT ("app.xtln", "db")` gives an entry as text, written as
+    `.xtln` writes it, whatever its type: for a program that has no
+    type to give, which reads the text further itself (`n_umbers`).
+  - A relative file is found beside the program, as `[]T_ABLE` finds
+    its file (QD9).
 
 ## Dictionaries: pairs or two vectors (Q13)
 

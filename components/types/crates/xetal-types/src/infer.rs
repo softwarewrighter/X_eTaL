@@ -57,7 +57,34 @@ pub fn infer_program(program: &Program) -> Result<(Vec<String>, Dicts), Diagnost
             None => scheme.to_string(),
         }
     });
-    Ok((lines.collect(), inf.dicts()))
+    let mut dicts = inf.dicts();
+    // XN12: the type each `[]X_GET` and `[]X_PUT` reads or writes is
+    // fixed here and passed to it as text; one not fixed is refused now,
+    // never guessed when the program runs.
+    for (id, span, name, t) in &inf.rec.examples {
+        // A condition only (`1 = 1`, Truthy, T1) is read as a Bool, which
+        // serves both as a number and as a condition.
+        let t = inf.u.resolve(t);
+        let bools = inf.u.conditions(&t).into_iter().map(|v| (v, Type::Bool));
+        let t = t.rename(&bools.collect());
+        let Some(value) = xetal_prim_types::xtln_value(name, &t) else {
+            continue;
+        };
+        let text = xetal_prim_types::data_text(&value).map_err(|why| {
+            let hint = match why.starts_with("not known") {
+                true => ": use it where the type is fixed (at the top level, or in a function whose type gives it)",
+                false => "",
+            };
+            let verb = if name == "[]X_GET" { "reads" } else { "writes" };
+            Diagnostic::new(
+                "xtln-type",
+                format!("{name} {verb} a value of type {value}, {why}{hint}"),
+            )
+            .with_span(*span)
+        })?;
+        dicts.examples.insert(*id, text);
+    }
+    Ok((lines.collect(), dicts))
 }
 
 /// Every item of `program` inferred, and no name left undefined; with
