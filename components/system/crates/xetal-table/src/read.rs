@@ -68,11 +68,7 @@ fn strings(doc: &toml::Table, file: &str, key: &str) -> Result<Vec<String>, Diag
 /// Boxed texts as a vector value.
 fn boxed<'a>(texts: impl Iterator<Item = String>) -> Vec<Value<'a>> {
     texts
-        .map(|t| {
-            Value::Boxed(Rc::new(xetal_value::to_value(xetal_array::Array::vector(
-                t.chars().map(Value::Char).collect(),
-            ))))
-        })
+        .map(|t| Value::Boxed(Rc::new(xetal_value::text(&t))))
         .collect()
 }
 

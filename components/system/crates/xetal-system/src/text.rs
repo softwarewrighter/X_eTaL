@@ -1,18 +1,12 @@
 //! Text values (Char vectors), and numbers as text.
 
-use std::rc::Rc;
-
 use xetal_array::Array;
 use xetal_base::Diagnostic;
 use xetal_value::{Value, as_array, to_value};
 
-/// A Char vector holding `s`.
+/// A Char vector holding `s` (of the character kind even when empty, T9).
 pub(crate) fn text<'a>(s: &str) -> Value<'a> {
-    let chars: Vec<Value<'a>> = s.chars().map(Value::Char).collect();
-    match Array::new(vec![chars.len()], chars) {
-        Ok(a) => Value::Array(Rc::new(a)),
-        Err(_) => Value::Unit,
-    }
+    xetal_value::text(s)
 }
 
 /// The characters of a text value.

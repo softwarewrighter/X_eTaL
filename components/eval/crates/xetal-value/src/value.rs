@@ -108,3 +108,12 @@ pub fn lookup<'a>(env: &Env<'a>, name: &str) -> Option<Rc<RefCell<Slot<'a>>>> {
     }
     None
 }
+
+/// `s` as a character vector, of the character kind even when empty
+/// (T9): what every built-in that makes a text from a string gives.
+pub fn text<'a>(s: &str) -> Value<'a> {
+    let chars = s.chars().map(Value::Char).collect();
+    Value::Array(Rc::new(
+        Array::vector(chars).with_kind(xetal_array::Kind::Char),
+    ))
+}

@@ -5,7 +5,7 @@ use xetal_value::{Value, to_value};
 
 /// A Char vector of `s`.
 pub(crate) fn text<'a>(s: &str) -> Value<'a> {
-    to_value(Array::vector(s.chars().map(Value::Char).collect()))
+    xetal_value::text(s)
 }
 
 /// `[]AV`: every character, ASCII 0 to 127 (source is ASCII).

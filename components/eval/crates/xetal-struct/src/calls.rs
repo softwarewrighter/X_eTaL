@@ -117,5 +117,6 @@ fn lines_matrix<'a>(lines: &[String]) -> Value<'a> {
         .flat_map(|l| l.chars().chain(std::iter::repeat(' ')).take(width))
         .map(Value::Char)
         .collect();
-    to_value(Array::new(vec![lines.len(), width], chars).expect("the shape fits the items"))
+    let rows = Array::new(vec![lines.len(), width], chars).expect("the shape fits the items");
+    to_value(rows.with_kind(xetal_array::Kind::Char))
 }

@@ -75,9 +75,7 @@ impl Inbox {
 /// A fed line as the value a built-in wants.
 pub fn value_of<'a>(wants: Wants, line: &str) -> Result<Value<'a>, Diagnostic> {
     Ok(match wants {
-        Wants::Line => Value::Array(Rc::new(xetal_array::Array::vector(
-            line.chars().map(Value::Char).collect(),
-        ))),
+        Wants::Line => xetal_value::text(line),
         Wants::Key => Value::Tag("Key", xetal_value::key_named(line).unwrap_or(0)),
         Wants::Event => match Event::parse(line) {
             Some(e) => Value::Event(Rc::new(e)),
