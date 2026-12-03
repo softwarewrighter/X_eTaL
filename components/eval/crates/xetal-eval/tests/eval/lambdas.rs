@@ -88,8 +88,14 @@ fn mutable_variables() {
         run("count! := 0; count! := count! + 1; count! := count! + 1; count!"),
         "2"
     );
+    // A function changes a global only through its prefixed name (D223).
+    assert_eq!(
+        run("h:c! := 0; u:b_ump! := { @ -> h:c! := h:c! + 1 }; u:b_ump! @; u:b_ump! @; h:c!"),
+        "1\n2\n2"
+    );
+    // A plain c! bound in a function is the function's own local.
     assert_eq!(
         run("c! := 0; u:b_ump! := { @ -> c! := c! + 1 }; u:b_ump! @; u:b_ump! @; c!"),
-        "1\n2\n2"
+        "1\n1\n0"
     );
 }
