@@ -1,0 +1,1 @@
+Saga 37 step 6: []T_ABLE and []L_IST over .xtln; Rosetta's data.toml converted as the first user, TOML kept as an input format.

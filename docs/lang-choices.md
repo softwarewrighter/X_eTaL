@@ -291,6 +291,25 @@ tuples, with no records, sums or recursive types.
 | TU12 | A name followed by `:` and a space inside parentheses (`(w: w0, k: 0)`) means nothing in a tuple and is an error (there are no records, TU13); a namespace prefix touches its name (`u:f_`), a field colon is followed by a space. |
 | TU13 | X_eTaL's types are what inference gives today and no more: scalars (Int, Float, Bool, Char, and the built-in nominal types such as Color and Key), arrays of one element type (nested through `Box a`), and tuples. No records, structs, sum types, recursive types or user-declared types are added: a structure is arrays and tuples (a linked list or tree as parallel index vectors, a graph as CSR arrays or a matrix, a choice as a small Int code), named access is a pattern or an accessor macro over a tuple, and recursive algorithms need no recursive types. Saga 29 (algebraic data) is retired. Decided by the user, 2026-11-28, with X_eTaL-data-structures and X_eTaL-algorithms (their research2, "Keeping X_eTaL Simple"); their ask for recursive types (DS1) is declined. |
 
+## 9e. Data files: .xtln (X_eTaL notation)
+
+Decided with the user, 2026-12-03 (Saga 37 step 1, docs/xtln.md has the design, the use cases and the comparison).
+
+| Rule | Decision |
+|------|----------|
+| XN1 | `.xtln` is a strict subset of `.xtl`: every `.xtln` file is a valid X_eTaL program, and `xetal run` gives exactly the values the `.xtln` reader gives. No syntax is added for data (no superset), so data is code, as in Lisp. |
+| XN2 | No new types for data: scalars, arrays and tuples (TU13). Objects, tables and dictionaries are tuples by convention (XN7 to XN9); a Boolean is X_eTaL's Bool written `1 = 1` and `1 = 0`; 0 and 1 stay Ints. JSON's and YAML's null is an absent entry; TOML's dates and times are ISO text. |
+| XN3 | Values only: the `.xtln` reader is its own parser, with no X_eTaL parser or evaluator behind it, and accepts only the forms of XN6, so a hostile file is as inert as JSON (M4). Fuzz tests check it. |
+| XN4 | `#` comments and `##` doc comments as in `.xtl`; a doc comment documents the file or the entry below it and is shown by `xetal doc`, but never changes a value. |
+| XN5 | One canonical writer: `read (write x)` is `x`, and `xetal run (write x)` is `x`, for every value. |
+| XN6 | The subset: top-level entries `name := value` (N1 names); number literals and strands; texts and strands of texts; `1 = 1`, `1 = 0` and a strand `= 1` for Bools; `f_irst "c"` for one Char; a literal shape `r_eshape` literal items, as many as the shape holds; `0 r_eshape 0`, `""` and `0 r_eshape e_nclose ""` for empties; `e_nclose` values joined by `c_at` for boxes; tuples, nested and across lines. Anything else is an error naming the form and its line. |
+| XN7 | An object is a tuple of two or more `("name", value)` pairs with distinct names; the names travel with the value. A one-field object is the pair itself; an empty object is an absent entry. |
+| XN8 | A table is an object whose values are vectors of one length (columns, struct-of-arrays). A missing cell is its kind's fill with a Bool column `<name>Given` beside it. |
+| XN9 | A dictionary is an object with exactly the fields `keys` and `values`, vectors of one length: keys that are data, not a schema. Converters write one only when told (`--dict PATH`). |
+| XN10 | `"d:" d_ata< "file.xtln"` reads a file when the program is compiled and binds each entry under the alias (`d:db`) with its exact type, and each object field as a camel-case leaf (`d:dbHost`). The values enter the program as values, never as source text parsed again. |
+| XN11 | `"name" f_ield< obj` is a macro: it finds the field when the program is compiled and expands to its projection, so the type is exact; an unknown name is a compile error listing the fields. |
+| XN12 | At run time, `("file.xtln", "entry") []X_GET example` reads an entry whose type and field names are those of the example (only its type and names are used), an error naming the file, the entry and the difference otherwise; `"file.xtln" []X_PUT ("entry", value)` writes one entry in the canonical form. |
+
 ## 10. Input and display
 
 | #  | Decision |

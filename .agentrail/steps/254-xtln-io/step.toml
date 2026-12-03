@@ -1,0 +1,8 @@
+number = 254
+slug = "xtln-io"
+status = "pending"
+description = "Saga 37 step 4: []X_GET and []X_PUT (XN12) in the catalog, test-first: the ex..."
+role = "production"
+context_files = []
+created_at = "2026-12-03T19:30:09"
+commits = []

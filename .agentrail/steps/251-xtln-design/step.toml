@@ -1,0 +1,8 @@
+number = 251
+slug = "xtln-design"
+status = "pending"
+description = "Saga 37 step 1 (docs/plan.md): design .xtln with the user. Done 2026-12-03: d..."
+role = "production"
+context_files = []
+created_at = "2026-12-03T19:30:09"
+commits = []
