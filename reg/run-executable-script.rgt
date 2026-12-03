@@ -1,0 +1,2 @@
+command = '''mkdir -p work && printf '#!/usr/bin/env xetal\n1 + 2\n' > work/reg-run-script && chmod +x work/reg-run-script && ./target/debug/xetal work/reg-run-script; s=$?; rm -f work/reg-run-script; exit $s'''
+desc = "a #! script with no extension runs when it is executable (XN13)"

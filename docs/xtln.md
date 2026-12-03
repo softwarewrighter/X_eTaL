@@ -252,19 +252,26 @@ anything, as unpickling a Python pickle or loading some YAML can.
 `.xtln` is safe by construction rather than by a mode to switch on:
 
 - **The reader runs nothing (XN3).** It is its own parser of the
-  value forms of XN6. A function, a lambda, a quad (`[]N_PUT`), a
-  macro, `u_se<` or any name it does not know is an error naming the
-  line; there is no include, so a file cannot make the reader open
-  another. `d_ata<` puts values into a program as values, never as
-  source text parsed again (XN10). `demos/xtln/cases/hostile.xtln`
-  shows a quad refused.
-- **A data file is never run as a program (XN13).** Every `.xtln` is
-  valid X_eTaL (XN1), so `xetal run` would evaluate whatever a hostile
-  file holds. The CLI therefore treats a `.xtln` file as data: `xetal
-  run`, `u_se<` and `[]I_NCLUDE` on one go through the reader or
-  refuse, naming `d_ata<` and `[]X_GET`. Only the reader, `d_ata<` and
-  `[]X_GET` open a `.xtln` file. Data is code (XN1), but a data file
-  is never run as code.
+  value forms of XN6, over X_eTaL's own lexer, so numbers and strings
+  read exactly as in a program (the Rust crate `xetal-xtln`, which
+  depends on no evaluator and builds for the browser too). A
+  function, a lambda, a quad (`[]N_PUT`), a macro, `u_se<` or any
+  name it does not know is an error naming the line; there is no
+  include, so a file cannot make the reader open another. `d_ata<`
+  puts values into a program as values, never as source text parsed
+  again (XN10). `demos/xtln/cases/hostile.xtln` shows a quad refused.
+- **A data file is not a program (XN13).** Every `.xtln` is valid
+  X_eTaL (XN1), so running one would evaluate whatever a hostile file
+  holds. `xetal data FILE` shows a data file's values through the
+  reader (`--types`, each entry's type) and runs nothing. `xetal run`
+  (and `xetal FILE`, for a `#!` script) runs a `.xtl` file; any other
+  file only when it is marked executable (`chmod +x`), as a script
+  is, and an executable `.xtln` or `.xtlm` with a warning, since
+  neither is meant to be run. A host with no executable mark (Windows,
+  the browser) runs only `.xtl`. The extension is a convention, not
+  the boundary: a hostile `.xtln` renamed `.xtl` and run is a program
+  someone chose to run. The boundary is the loading API: the reader,
+  `d_ata<` and `[]X_GET` take values, never code.
 - **Limits (XN14).** `r_eshape` must be given every item its shape
   holds and never repeats items (XN6), so a small file cannot declare a
   huge array. The reader also refuses, naming the line, a file past a
@@ -275,12 +282,19 @@ anything, as unpickling a Python pickle or loading some YAML can.
 - **Types are checked at run time (XN12).** `[]X_GET` compares the
   file with the example's type and field names, so a file cannot hand
   a program a shape it did not expect.
-- **What a file shows is what it holds.** The reader warns about
-  control characters and bidirectional-override characters in strings
-  and comments (text that displays differently from what it is); the
-  writer writes only ASCII, with escapes for the rest.
-- **Fuzzed.** The reader in Rust is fuzzed: no panic on any input, the
-  limits hold, and `read (write x)` is `x` (XN5).
+- **What a file shows is what it holds.** The reader refuses control
+  characters (other than tab and line ends) and the characters that
+  change the direction text is shown in (bidirectional overrides,
+  isolates and marks), anywhere in the file, so text cannot display
+  other than it is. The canonical writer writes only ASCII, with
+  escapes for a quote, a backslash, a newline and a tab, and refuses a
+  character it has no escape for.
+- **Tested against hostile input.** Property tests give the reader
+  arbitrary text and good files with bytes changed: it never panics,
+  and the limits hold; `read (write x)` is `x` for generated values of
+  every kind (XN5). `just check-xtln` checks that the reader and
+  `xetal run` agree, values and types, on every case and on every form
+  the converters write (XN1).
 
 ## Comparison and interoperation
 

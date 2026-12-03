@@ -118,6 +118,10 @@ literate:
 check-literate:
     scripts/literate.sh --check
 
+# The .xtln reader and xetal run agree on every case and written form (XN1)
+check-xtln:
+    scripts/check-xtln.sh
+
 # Draw images/name-forms.png, the name every way (docs/name.md, the live demo's Help)
 name-image:
     scripts/name-image.sh

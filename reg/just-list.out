@@ -8,6 +8,7 @@ Available recipes:
     build-release              # Build every component optimized (target/release/xetal: the run recipes use it)
     check-literate             # The literate documents' recorded results are current
     check-live                 # Are the live demos live? Fetch every github.io link in the six repositories' READMEs (network)
+    check-xtln                 # The .xtln reader and xetal run agree on every case and written form (XN1)
     clippy                     # Lint every component (warnings are errors)
     default                    # List the recipes
     diagrams                   # Regenerate the annotated diagrams (images/*-annotated.svg) from docs/diagrams/*.notes

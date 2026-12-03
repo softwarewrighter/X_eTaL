@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 050f6d46ab7172b934649c5aef94a4614278ca7c1f338acee0f0c5436b813e9b # shrinks to doc = Document { doc: [], entries: [Entry { name: "e0", doc: [], value: Tuple([Scalar(Box(Array(Array { ty: Int, shape: [0], items: [] }))), Scalar(Int(0))]) }] }

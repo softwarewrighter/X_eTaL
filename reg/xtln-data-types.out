@@ -1,0 +1,10 @@
+title : Char
+version : Int
+languages : Box Char
+grid : Int
+ready : Bool
+initial : Char
+db : ((Char, Char), (Char, Int), (Char, Bool))
+idiom : ((Char, Box Char), (Char, Int), (Char, Box Char))
+greeting : ((Char, Box Char), (Char, Box Char))
+ragged : Box Int

@@ -14,7 +14,7 @@ mod live;
 mod once;
 mod stages;
 
-pub use args::{Cli, Command, DocArgs, EvalArgs, Input, LintArgs, RenderArgs};
+pub use args::{Cli, Command, DataArgs, DocArgs, EvalArgs, Input, LintArgs, RenderArgs};
 pub use host::{Files, Host, Local};
 pub use stages::run;
 

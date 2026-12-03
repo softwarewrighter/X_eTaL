@@ -28,6 +28,7 @@ xetal-linter.workspace = true
 xetal-sources.workspace = true
 xetal-diagram.workspace = true
 xetal-store.workspace = true
+xetal-xtln-value.workspace = true
 clap.workspace = true
 
 [build-dependencies]

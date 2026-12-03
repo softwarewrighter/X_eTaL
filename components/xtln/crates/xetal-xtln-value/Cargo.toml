@@ -1,0 +1,16 @@
+[package]
+name = "xetal-xtln-value"
+description = "A .xtln value as a runtime value, as xetal run would bind it (XN1)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-array.workspace = true
+xetal-base.workspace = true
+xetal-xtln.workspace = true
+xetal-value.workspace = true
+xetal-xtln-data.workspace = true
+

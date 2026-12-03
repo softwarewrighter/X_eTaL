@@ -1,0 +1,2 @@
+command = "./target/debug/xetal data --types demos/xtln/cases/settings.xtln"
+desc = "xetal data --types: each entry's type as the reader infers it, as xetal type writes types (XN1)"

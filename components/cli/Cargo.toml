@@ -46,4 +46,5 @@ xetal-dap = { path = "../debug/crates/xetal-dap" }
 xetal-debugtui = { path = "../debugtui/crates/xetal-debugtui" }
 xetal-exploretui = { path = "../exploretui/crates/xetal-exploretui" }
 xetal-spec = { path = "crates/xetal-spec" }
+xetal-xtln-value = { path = "../xtln/crates/xetal-xtln-value" }
 clap = { version = "4", features = ["derive"] }

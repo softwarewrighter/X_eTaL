@@ -1,0 +1,1 @@
+error[not-runnable]: demos/xtln/cases/settings.xtln is not run: xetal runs a .xtl program, or another file marked executable (chmod +x); this is a .xtln data file; `xetal data` shows its values

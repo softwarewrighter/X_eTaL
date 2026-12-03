@@ -30,7 +30,10 @@ STAGES:
             expression's value (--untyped skips the checker)
     run     type-check and run a .xtl script (also: xetal FILE, for
             #! scripts; --untyped skips the checker; --echo shows each
-            statement pretty-printed, then its output)
+            statement pretty-printed, then its output); a file not
+            spelled .xtl runs only when executable (chmod +x)
+    data    a .xtln data file's entries and values, read without
+            running anything (--types: each entry's type)
     diagram an annotated SVG of a line of source, from a notes file
             (== SOURCE, == TITLE, == NOTE anchor sections)
     edit    full-screen editor for a FILE: ASCII on the left, the

@@ -118,6 +118,15 @@ components/
                            xetal-bang (the effect lints),
                            xetal-complexity (the complexity lints)
   render/                  xetal-render: decorated, LaTeX, canonical
+  xtln/                    xetal-xtln-data (a .xtln document as
+                           data: entries, values, types; the canonical
+                           writer, XN5), xetal-xtln (the reader: XN6's
+                           forms through X_eTaL's lexer, nothing run,
+                           limits on size, depth, items and strings,
+                           XN14), xetal-xtln-value (a value as the
+                           runtime value xetal run binds, XN1; what
+                           xetal data prints); no evaluator in the
+                           first two, which build for wasm
   view/                    xetal-view: the front-end-agnostic view
                            model (styled segments, classes, raw <->
                            rendered map, ANSI output); xetal-grid:
@@ -379,7 +388,11 @@ xetal type   <FILE|-e EXPR>    inferred type of each top-level item
 xetal eval   <FILE|-e EXPR>    type-check, evaluate; print each value
                                (--untyped skips the checker)
 xetal run    FILE.xtl          type-check and run a script (--untyped)
-xetal FILE.xtl                 the same (for #!/usr/bin/env xetal)
+xetal FILE.xtl                 the same (for #!/usr/bin/env xetal); a
+                               file not spelled .xtl runs only when
+                               executable (XN13)
+xetal data   <FILE|-e TEXT>    a .xtln file's values, read without running
+                               anything (--types: each entry's type)
 xetal repl                     interactive session (lines from stdin)
 xetal diagram NOTES            annotated SVG of a line of source (callouts
                                anchored to its tokens)

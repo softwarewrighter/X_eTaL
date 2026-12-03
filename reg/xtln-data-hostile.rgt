@@ -1,0 +1,3 @@
+command = "./target/debug/xetal data demos/xtln/cases/hostile.xtln"
+exit_code = 1
+desc = "xetal data: a .xtln with a quad is refused, naming the line; nothing is run (XN3)"

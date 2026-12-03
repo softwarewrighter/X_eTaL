@@ -9,6 +9,12 @@ use xetal_base::Diagnostic;
 pub trait Files {
     /// The text of the file at `path`, or why it cannot be read.
     fn read(&self, path: &str) -> Result<String, String>;
+
+    /// Whether the file at `path` is marked executable. A host with no
+    /// such mark (Windows, a browser's store) says no.
+    fn executable(&self, _path: &str) -> bool {
+        false
+    }
 }
 
 /// The process's own files: the disk.
@@ -17,6 +23,12 @@ pub struct Local;
 impl Files for Local {
     fn read(&self, path: &str) -> Result<String, String> {
         std::fs::read_to_string(path).map_err(|e| e.to_string())
+    }
+
+    #[cfg(unix)]
+    fn executable(&self, path: &str) -> bool {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::metadata(path).is_ok_and(|m| m.permissions().mode() & 0o111 != 0)
     }
 }
 
@@ -43,6 +55,39 @@ impl Host<'_> {
             (None, None) => Err(Diagnostic::new(
                 "no-input",
                 "give source with -e EXPR or a FILE path",
+            )),
+        }
+    }
+
+    /// Whether `path` may be run (XN13): a `.xtl` file always; any
+    /// other only when it is marked executable, as a script is (a
+    /// shebang line), with a warning when it is spelled as a macro
+    /// library or a data file, which are not meant to be run.
+    pub(crate) fn runnable(&mut self, path: &str) -> Result<(), Diagnostic> {
+        let ext = std::path::Path::new(path).extension();
+        let ext = ext.and_then(|e| e.to_str()).unwrap_or("");
+        let what = match ext {
+            "xtl" => return Ok(()),
+            "xtln" => "a .xtln data file; `xetal data` shows its values",
+            "xtlm" => "a .xtlm macro library, imported by a program",
+            _ => "",
+        };
+        match (self.files.executable(path), what) {
+            (true, "") => Ok(()),
+            (true, _) => {
+                self.warn(format!("warning: running {path}, {what}"));
+                Ok(())
+            }
+            (false, _) => Err(Diagnostic::new(
+                "not-runnable",
+                format!(
+                    "{path} is not run: xetal runs a .xtl program, or another file \
+                     marked executable (chmod +x){}",
+                    match what {
+                        "" => String::new(),
+                        w => format!("; this is {w}"),
+                    }
+                ),
             )),
         }
     }
