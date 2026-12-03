@@ -1,0 +1,15 @@
+# one row per idiom
+[[idiom]]
+name = "Sum"
+arity = 1
+expr = "+/"
+
+[[idiom]]
+name = "Reverse"
+arity = 1
+expr = "r_ev"
+
+[[idiom]]
+name = "Take"
+arity = 2
+expr = "t_ake"

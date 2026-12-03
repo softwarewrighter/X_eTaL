@@ -19,9 +19,9 @@ conventions (naming, layout) work without a spec case citing them.
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
 | Built-in functions | 143 | 0 | 0 |
-| Language decisions | 198 | 0 | 3 |
+| Language decisions | 212 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 559 | 0 | 0 |
+| Spec cases | 560 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -101,8 +101,8 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `[]A` | `Char` | works | 2 | 2 |
-| `[]D` | `Char` | works | 1 | 1 |
+| `[]A` | `Char` | works | 3 | 2 |
+| `[]D` | `Char` | works | 2 | 1 |
 | `[]AV` | `Char` | works | 1 | 2 |
 | `[]IO` | `Int` | works | 1 | 1 |
 | `[]TS` | `Int` | works | 1 | 2 |
@@ -154,7 +154,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]B_OLD` | `Char -> Char` | works | 0 | 1 |
 | `[]A_T` | `Int -> Char -> Char` | works | 0 | 1 |
 | `[]C_LS` | `Unit -> Char` | works | 0 | 1 |
-| `f_ormat` | `a -> Char` | works | 11 | 2 |
+| `f_ormat` | `a -> Char` | works | 12 | 2 |
 | `n_umbers` | `Char -> Float` | works | 4 | 1 |
 
 ### MC20: macro hooks (only in a macro body, while a call is expanded)
@@ -188,13 +188,13 @@ conventions (naming, layout) work without a spec case citing them.
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 80 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 22 | 7 |
-| `d_rop` | `Int -> a -> a` | works | 4 | 4 |
+| `r_eshape` | `Int -> a -> a` | works | 81 | 2 |
+| `t_ake` | `Int -> a -> a` | works | 23 | 7 |
+| `d_rop` | `Int -> a -> a` | works | 5 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
-| `c_at` | `a -> a -> a` | works | 23 | 5 |
+| `c_at` | `a -> a -> a` | works | 24 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
@@ -240,12 +240,12 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 11 | 5 |
+| `e_nclose` | `Any a => a -> Box a` | works | 12 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
-| `e_nlist` | `Any a => Box a -> a` | works | 3 | 2 |
+| `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
 | `g_lyphs` | `Char -> Box Char` | works | 3 | 3 |
-| `d_isplay` | `a -> Char` | works | 9 | 5 |
+| `d_isplay` | `a -> Char` | works | 10 | 5 |
 | `p_artition` | `Truthy a => a -> b -> Box b` | works | 4 | 4 |
 
 ### B12, B18: encode and decode (radix on the left; decode on any numbers)
@@ -336,7 +336,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 6 |
 | T7 | Array types are rank-erased, as in APL: every value is an array and a type names only the element type | works | 10 |
 | T8 | Comparisons: `=` and `!=` work on two values of any one scalar type (numbers compare exactly across Int (...) | works | 4 |
-| T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 7 |
+| T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
 | T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 2 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
@@ -372,6 +372,20 @@ conventions (naming, layout) work without a spec case citing them.
 | TU11 | Every name a pattern binds is a binder for macro hygiene (MC30) and for the shadowing warning (L7) | works | 1 |
 | TU12 | A name followed by `:` and a space inside parentheses (`(w: w0, k: 0)`) means nothing in a tuple and is an (...) | works | 1 |
 | TU13 | X_eTaL's types are what inference gives today and no more: scalars (Int, Float, Bool, Char, and the (...) | works | 0 |
+| XN1 | `.xtln` is a strict subset of `.xtl`: every `.xtln` file is a valid X_eTaL program, and `xetal run` gives (...) | works | 0 |
+| XN2 | No new types for data: scalars, arrays and tuples (TU13) | works | 0 |
+| XN3 | Values only: the `.xtln` reader is its own parser, with no X_eTaL parser or evaluator behind it, and (...) | works | 0 |
+| XN4 | `#` comments and `##` doc comments as in `.xtl`; a doc comment documents the file or the entry below it (...) | works | 0 |
+| XN5 | One canonical writer: `read (write x)` is `x`, and `xetal run (write x)` is `x`, for every value | works | 0 |
+| XN6 | The subset: top-level entries `name := value` (N1 names); number literals and strands; texts and strands (...) | works | 0 |
+| XN7 | An object is a tuple of two or more `("name", value)` pairs with distinct names; the names travel with the (...) | works | 0 |
+| XN8 | A table is an object whose values are vectors of one length (columns, struct-of-arrays) | works | 0 |
+| XN9 | A dictionary is an object with exactly the fields `keys` and `values`, vectors of one length: keys that (...) | works | 0 |
+| XN10 | `"d:" d_ata< "file.xtln"` reads a file when the program is compiled and binds each entry under the alias (...) | works | 0 |
+| XN11 | `"name" f_ield< obj` is a macro: it finds the field when the program is compiled and expands to its (...) | works | 0 |
+| XN12 | At run time, `("file.xtln", "entry") []X_GET example` reads an entry whose type and field names are those (...) | works | 0 |
+| XN13 | A `.xtln` file is data, never run as a program: `xetal run`, `u_se<` and `[]I_NCLUDE` on a `.xtln` file go (...) | works | 0 |
+| XN14 | The reader has limits, each refused with the line: file size, nesting depth, item count and string length, (...) | works | 0 |
 | I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |
 | I3 | The display may render a multi-character token as one glyph: `:=` as the left arrow, `->` as an arrow, `;` (...) | works | 3 |

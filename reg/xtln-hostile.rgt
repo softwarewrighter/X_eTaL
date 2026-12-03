@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/hostile.xtln"
+exit_code = 1
+desc = "xtln reader: a .xtln with a quad is refused, as the reader knows only value forms (XN3) (demos/xtln)"

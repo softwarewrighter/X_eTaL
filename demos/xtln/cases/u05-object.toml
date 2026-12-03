@@ -1,0 +1,7 @@
+# an object, and one inside it
+[db]
+host = "x.local"
+port = 5432
+
+[db.pool]
+size = 4

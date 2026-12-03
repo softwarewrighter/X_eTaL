@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u11-date.toml"
+exit_code = 0
+desc = "xtln round trip: U11 a TOML date kept as text, written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

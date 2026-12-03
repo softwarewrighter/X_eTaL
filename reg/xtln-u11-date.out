@@ -1,0 +1,27 @@
+== demos/xtln/cases/u11-date.toml
+# a date is kept as its text
+release = 2026-12-03
+title = "X_eTaL"
+== node table: kind parent key text
+1 0 "" ""
+3 1 "release" "2026-12-03"
+3 1 "title" "X_eTaL"
+== json
+{
+  "release": "2026-12-03",
+  "title": "X_eTaL"
+}
+== toml
+release = "2026-12-03"
+title = "X_eTaL"
+== yaml
+release: "2026-12-03"
+title: "X_eTaL"
+== xtln
+release := "2026-12-03"
+title := "X_eTaL"
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

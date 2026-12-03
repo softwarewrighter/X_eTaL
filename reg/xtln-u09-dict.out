@@ -1,0 +1,31 @@
+== demos/xtln/cases/u09-dict.json
+{"greeting": {"en": "Hello", "fr": "Bonjour", "es": "Hola"}}
+== node table: kind parent key text
+1 0 "" ""
+1 1 "greeting" ""
+3 2 "en" "Hello"
+3 2 "fr" "Bonjour"
+3 2 "es" "Hola"
+== json
+{
+  "greeting": {
+    "en": "Hello",
+    "fr": "Bonjour",
+    "es": "Hola"
+  }
+}
+== toml
+greeting = { en = "Hello", fr = "Bonjour", es = "Hola" }
+== yaml
+greeting:
+  en: "Hello"
+  fr: "Bonjour"
+  es: "Hola"
+== xtln
+## dictionary
+greeting := (("keys", "en" "fr" "es"), ("values", "Hello" "Bonjour" "Hola"))
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u07-table.toml"
+exit_code = 0
+desc = "xtln round trip: U7 a table from TOML arrays of tables, written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

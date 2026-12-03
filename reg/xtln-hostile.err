@@ -1,0 +1,9 @@
+error[panic]: xtln: "[" is not part of a value form (XN6), on line 4
+   --> demos/xtln/Xtln.xtl:273:3
+    |
+273 |   []P_ANIC "xtln: " c_at (tr:q_uote "" c_at c) c_at " is not part of a value form (XN6), on line " c_at f_ormat 1 + '+ r_/ (i - 1) t_ake s = f_irst "\n"
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: demos/xtln/roundtrip.xtl:27:21
+    |
+ 27 |   "xtln" m_atch f ? xn:r_ead s
+    |                     ---------- called from the program here

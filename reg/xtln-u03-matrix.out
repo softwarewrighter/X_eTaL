@@ -1,0 +1,44 @@
+== demos/xtln/cases/u03-matrix.json
+{"grid": [[1, 2, 3], [4, 5, 6]], "weights": [[0.5, 1.5]]}
+== node table: kind parent key text
+1 0 "" ""
+2 1 "grid" ""
+2 2 "" ""
+4 3 "" "1"
+4 3 "" "2"
+4 3 "" "3"
+2 2 "" ""
+4 7 "" "4"
+4 7 "" "5"
+4 7 "" "6"
+2 1 "weights" ""
+2 11 "" ""
+5 12 "" "0.5"
+5 12 "" "1.5"
+== json
+{
+  "grid": [
+    [1, 2, 3],
+    [4, 5, 6]
+  ],
+  "weights": [
+    [0.5, 1.5]
+  ]
+}
+== toml
+grid = [[1, 2, 3], [4, 5, 6]]
+weights = [[0.5, 1.5]]
+== yaml
+grid:
+  - [1, 2, 3]
+  - [4, 5, 6]
+weights:
+  - [0.5, 1.5]
+== xtln
+grid := 2 3 r_eshape 1 2 3 4 5 6
+weights := 1 2 r_eshape 0.5 1.5
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

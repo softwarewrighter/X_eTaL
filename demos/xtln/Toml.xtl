@@ -1,0 +1,163 @@
+## Toml: a subset of TOML read into the node table and written from it
+## (docs/xtln-convert.md).
+##
+##     "tm:" u_se< "Toml"
+##
+## Read: `key = value` lines, `[a.b]` table headers, `[[a.b]]` array of
+## tables headers, `#` comments on their own lines or after a value,
+## and the values JSON's flow parser reads (strings in either quote,
+## numbers, true, false, arrays, inline tables `{ k = v }`), with a
+## date or a time left as its text, a string. Not read: dotted keys,
+## multi-line strings, and comments inside an array.
+## Written: one `key = value` line for each field of the top object, in
+## order, every nested value inline, so the keys keep their order. A
+## null is not written (TOML has none): its field is left out.
+
+"tr:" u_se< "Tree"
+"js:" u_se< "Json"
+
+## The characters a bare key is made of.
+keyChars := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"
+
+## h:e_ol (s, i): the position after the end of the line at i, past a
+## comment.
+h:e_ol := { s i ->
+  i > t_ally s ? i
+  (i s_elect s) = f_irst "\n" ? i + 1
+  s h:e_ol i + 1
+}
+
+## h:g_ap (s, i): the first position at or after i that is not a
+## blank, an empty line or a comment.
+h:g_ap := { s i ->
+  j := s js:s_kip i
+  (s js:a_t j) = f_irst "#" ? s h:g_ap s h:e_ol j
+  j
+}
+
+## h:k_ey (s, i): the key at i, bare or quoted: the position after it,
+## and its text.
+h:k_ey := { s i ->
+  (s js:a_t i) m_ember? "\"'" ? s js:s_tring i
+  e := i + -1 + (0 + ((i - 1) d_rop s) m_ember? keyChars) i_ndexOf 0
+  e = i ? []P_ANIC "TOML: no key at character " c_at f_ormat i
+  (e, (e - i) t_ake (i - 1) d_rop s)
+}
+
+## h:p_ath (s, i, a): the dotted keys of a header from i, with a read
+## so far: the position after them, and the keys as boxes.
+h:p_ath := { (s, i, a) ->
+  (e, k) := s h:k_ey s js:s_kip i
+  b := a c_at e_nclose k
+  f := s js:s_kip e
+  (s js:a_t f) = f_irst "." ? h:p_ath (s, f + 1, b)
+  (f, b)
+}
+
+## h:c_hild (t, n, k): the row of node n's child with key k, 0 when it
+## has none.
+h:c_hild := { (t, n, k) ->
+  (_, p, y, _) := t
+  r := w_here (p = n) * (e_nclose k) = y
+  0 = t_ally r ? 0
+  f_irst r
+}
+
+## h:s_tep (t, n, k): the object reached from node n by key k, made
+## when missing; through an array of tables, its last table: the
+## table, and the row.
+h:s_tep := { (t, n, k) ->
+  c := h:c_hild (t, n, k)
+  c = 0 ? (t tr:a_dd (1, n, k, ""), 1 + tr:s_ize t)
+  (t tr:k_ind c) = 2 ? (t, f_irst -1 t_ake t tr:k_ids c)
+  (t, c)
+}
+
+## h:w_alk (t, n, a): the object at the end of the keys a from node n.
+h:w_alk := { (t, n, a) ->
+  0 = t_ally a ? (t, n)
+  (u, c) := h:s_tep (t, n, d_isclose f_irst a)
+  h:w_alk (u, c, 1 d_rop a)
+}
+
+## h:a_rray (t, n, k): a new table at the end of the array of tables k
+## under node n, the array made when missing: the table, and the row.
+h:a_rray := { (t, n, k) ->
+  c := h:c_hild (t, n, k)
+  c = 0 ? (t tr:a_dd (2, n, k, "")) h:t_able 1 + tr:s_ize t
+  t h:t_able c
+}
+
+## h:t_able (t, a): a new table, in the table t, at the end of the
+## array a: the table, and the row.
+h:t_able := { t a -> (t tr:a_dd (1, a, "", ""), 1 + tr:s_ize t) }
+
+## h:h_eader (s, i, t): the header at i ([a.b] or [[a.b]]): the
+## position after it, the table, and the row its keys go under.
+h:h_eader := { (s, i, t) ->
+  d := (s js:a_t i + 1) = f_irst "["
+  (e, a) := h:p_ath (s, i + 1 + d, 0 r_eshape e_nclose "")
+  (s js:a_t e + d) != f_irst "]" ? []P_ANIC "TOML: a header is not closed at character " c_at f_ormat e
+  0 < d ? (e + 2) h:a_fter t h:a_rrayAt a
+  (e + 1) h:a_fter h:w_alk (t, 1, a)
+}
+
+## h:a_rrayAt (t, a): a new table of the array of tables at the keys a.
+h:a_rrayAt := { t a ->
+  (u, n) := h:w_alk (t, 1, -1 d_rop a)
+  h:a_rray (u, n, d_isclose f_irst -1 t_ake a)
+}
+
+## h:a_fter (e, r): the position e with the table and row r.
+h:a_fter := { e r -> (u, n) := r; (e, u, n) }
+
+## h:s_tatements (s, i, t, n): every statement from i on, key-value
+## pairs going under node n.
+h:s_tatements := { (s, i, t, n) ->
+  j := s h:g_ap i
+  j > t_ally s ? t
+  (s js:a_t j) = f_irst "[" ? s h:o_nward h:h_eader (s, j, t)
+  (e, k) := s h:k_ey j
+  f := s js:s_kip e
+  (s js:a_t f) != f_irst "=" ? []P_ANIC "TOML: expected = at character " c_at f_ormat f
+  (m, u) := js:v_alue (s, f + 1, t, n, k)
+  h:s_tatements (s, m, u, n)
+}
+
+## h:o_nward (s, r): the statements after a header, r being the
+## position after it, the table, and the row its keys go under.
+h:o_nward := { s r -> (e, u, m) := r; h:s_tatements (s, e, u, m) }
+
+## l:r_ead s: the TOML text s as a node table, its top an object.
+l:r_ead := { s -> h:s_tatements (s, 1, tr:empty tr:a_dd (1, 0, "", ""), 1) }
+
+## h:k_eyText k: the key k bare when it can be, else quoted.
+h:k_eyText := { k ->
+  b := (0 < t_ally k) * '* r_/ 0 + k m_ember? keyChars
+  b ? k
+  tr:q_uote k
+}
+
+## h:i_nline (t, n): node n of table t as an inline TOML value.
+h:i_nline := { t n ->
+  k := t tr:k_ind n
+  k = 7 ? []P_ANIC "TOML: a null in a list cannot be written (TOML has no null)"
+  k = 3 ? tr:q_uote t tr:t_ext n
+  k > 3 ? t tr:t_ext n
+  c := t tr:k_ids n
+  k = 2 ? "[" c_at (", " tr:j_oin '{ i -> t h:i_nline i } m_ap c) c_at "]"
+  f := (0 + (t tr:k_ind c) != 7) r_eplicate c
+  0 = t_ally f ? "{}"
+  "{ " c_at (", " tr:j_oin '{ i -> t h:f_ield i } m_ap f) c_at " }"
+}
+
+## h:f_ield (t, n): node n as `key = value`.
+h:f_ield := { t n -> (h:k_eyText t tr:k_ey n) c_at " = " c_at t h:i_nline n }
+
+## l:w_rite t: the node table t (its top an object) as TOML text: one
+## line for each field that is not null.
+l:w_rite := { t ->
+  c := t tr:k_ids 1
+  f := (0 + (t tr:k_ind c) != 7) r_eplicate c
+  e_nlist '{ i -> (t h:f_ield i) c_at "\n" } m_ap f
+}

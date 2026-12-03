@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u05-object.toml"
+exit_code = 0
+desc = "xtln round trip: U5 an object inside an object, from TOML headers, written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

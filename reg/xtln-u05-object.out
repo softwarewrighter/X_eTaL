@@ -1,0 +1,40 @@
+== demos/xtln/cases/u05-object.toml
+# an object, and one inside it
+[db]
+host = "x.local"
+port = 5432
+
+[db.pool]
+size = 4
+== node table: kind parent key text
+1 0 "" ""
+1 1 "db" ""
+3 2 "host" "x.local"
+4 2 "port" "5432"
+1 2 "pool" ""
+4 5 "size" "4"
+== json
+{
+  "db": {
+    "host": "x.local",
+    "port": 5432,
+    "pool": {
+      "size": 4
+    }
+  }
+}
+== toml
+db = { host = "x.local", port = 5432, pool = { size = 4 } }
+== yaml
+db:
+  host: "x.local"
+  port: 5432
+  pool:
+    size: 4
+== xtln
+db := (("host", "x.local"), ("port", 5432), ("pool", ("size", 4)))
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

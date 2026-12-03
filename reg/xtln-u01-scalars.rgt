@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u01-scalars.json"
+exit_code = 0
+desc = "xtln round trip: U1 scalars (Int, Float, text, Bool), written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

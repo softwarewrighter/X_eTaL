@@ -1,0 +1,216 @@
+## Yaml: a subset of YAML read into the node table and written from it
+## (docs/xtln-convert.md).
+##
+##     "ym:" u_se< "Yaml"
+##
+## Read: block mappings (`key: value`, the value on the line or in an
+## indented block below), block sequences (`- item`, `- key: value`
+## starting a mapping, `- - item`), the flow values JSON's parser reads
+## (`[1, 2]`, `{"a": 1}`, quoted strings) and plain scalars (a number,
+## true, false, null, ~, or else a string: the rest of the line).
+## Comments on their own lines. Not read: anchors, tags, multi-line
+## strings, documents (---), comments after a value.
+## Written: block style, two blanks a level; a list of scalars, an
+## empty list and an empty object in flow style on one line; every
+## string double-quoted.
+
+"tr:" u_se< "Tree"
+"js:" u_se< "Json"
+
+## The characters a key may be written bare with.
+keyChars := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"
+
+## h:l_ead s: how many blanks the line s starts with.
+h:l_ead := { s -> -1 + (0 + s = f_irst " ") i_ndexOf 0 }
+
+## h:t_rim s: the text s without blanks at either end.
+h:t_rim := { s ->
+  m := 0 + s != f_irst " "
+  0 = '+ r_/ m ? ""
+  a := -1 + m i_ndexOf 1
+  b := -1 + (r_ev m) i_ndexOf 1
+  (n_eg b) d_rop a d_rop s
+}
+
+## h:k_ey? c: 1 when the line's content c is `key:` or `key: value`.
+h:k_ey? := { c ->
+  0 = t_ally c ? 0
+  (f_irst c) m_ember? "[{" ? 0
+  (f_irst c) m_ember? "\"'" ? (c js:a_t h:e_nd c) = f_irst ":"
+  0 < (0 < t_ally (": " c_at "") h:f_ind c) + (f_irst -1 t_ake c) = f_irst ":"
+}
+
+## h:e_nd c: the position after the quoted string c starts with.
+h:e_nd := { c -> (e, _) := c js:s_tring 1; e }
+
+## h:f_ind (a, s): the positions in s where the text a starts.
+h:f_ind := { a s -> w_here '{ i -> a m_atch (t_ally a) t_ake (i - 1) d_rop s } e_ach r_ange t_ally s }
+
+## h:s_plit (n, c): the line of content c at indent n as one or more
+## lines (indents, and contents as boxes): `- key: v` and `- - v`
+## become `-` and the rest two blanks deeper.
+h:s_plit := { n c ->
+  d := ("-" m_atch c) + "- " m_atch 2 t_ake c
+  0 = d ? (1 r_eshape n, 1 r_eshape e_nclose c)
+  r := h:t_rim 1 d_rop c
+  0 < (0 = t_ally r) + (0 = h:k_ey? r) * 0 = "- " m_atch 2 t_ake r ? (1 r_eshape n, 1 r_eshape e_nclose c)
+  (m, b) := (n + 2) h:s_plit r
+  (n c_at m, (e_nclose "-") c_at b)
+}
+
+## h:l_ines s: the text s as lines without blanks or comments: their
+## indents, and their contents as boxes, `- key: v` split.
+h:l_ines := { s ->
+  a := (s != f_irst "\n") p_artition s
+  k := '{ b -> c := h:t_rim d_isclose b; (0 < t_ally c) * (f_irst c c_at " ") != f_irst "#" } e_ach a
+  h:j_oin (0 r_eshape 0, 0 r_eshape e_nclose "", k r_eplicate a)
+}
+
+## h:j_oin (n, c, a): the lines a split one by one onto the indents n
+## and contents c.
+h:j_oin := { (n, c, a) ->
+  0 = t_ally a ? (n, c)
+  l := d_isclose f_irst a
+  (m, b) := (h:l_ead l) h:s_plit h:t_rim l
+  h:j_oin (n c_at m, c c_at b, 1 d_rop a)
+}
+
+## h:d_ash? c: 1 when the content c is a sequence item.
+h:d_ash? := { c -> 0 < ("-" m_atch c) + "- " m_atch 2 t_ake c }
+
+## h:s_calar (r, t, p, y): the text r after a key or a dash as a node
+## under p with key y: a flow value or quoted string by JSON's parser,
+## else a plain scalar.
+h:s_calar := { (r, t, p, y) ->
+  (f_irst r) m_ember? "[{\"'" ? h:s_econd js:v_alue (r, 1, t, p, y)
+  k := js:c_lass r
+  t tr:a_dd (k, p, y, k js:t_extOf r)
+}
+
+## h:b_lock (L, i, t, p, y): the block starting at line i (a mapping or
+## a sequence, by its first line) under p with key y: the next line,
+## and the table.
+h:b_lock := { (L, i, t, p, y) ->
+  (I, C) := L
+  n := 1 + tr:s_ize t
+  h:d_ash? d_isclose i s_elect C ? h:s_eq (L, i, i s_elect I, t tr:a_dd (2, p, y, ""), n)
+  h:m_ap (L, i, i s_elect I, t tr:a_dd (1, p, y, ""), n)
+}
+
+## h:b_elow (L, i, n, t, p, y): the value of the key or dash on line i
+## (indent n) that has nothing after it: a block on the lines below,
+## or a null.
+h:b_elow := { (L, i, n, t, p, y) ->
+  (I, C) := L
+  j := i + 1
+  j > t_ally I ? (j, t tr:a_dd (7, p, y, "null"))
+  m := j s_elect I
+  (m > n) + (m = n) * (h:d_ash? d_isclose j s_elect C) * 0 = h:d_ash? d_isclose i s_elect C ? h:b_lock (L, j, t, p, y)
+  (j, t tr:a_dd (7, p, y, "null"))
+}
+
+## h:m_ap (L, i, n, t, o): the entries of the mapping o at indent n
+## from line i.
+h:m_ap := { (L, i, n, t, o) ->
+  (I, C) := L
+  i > t_ally I ? (i, t)
+  (i s_elect I) != n ? (i, t)
+  c := d_isclose i s_elect C
+  h:d_ash? c ? (i, t)
+  (e, k) := h:k_eyIn c
+  r := h:t_rim e d_rop c
+  0 = t_ally r ? h:m_ore (L, n, o, h:b_elow (L, i, n, t, o, k))
+  h:m_ap (L, i + 1, n, h:s_calar (r, t, o, k), o)
+}
+
+## h:m_ore (L, n, o, r): the mapping's entries after a block, r being
+## the next line and the table.
+h:m_ore := { (L, n, o, r) -> (j, u) := r; h:m_ap (L, j, n, u, o) }
+
+## h:k_eyIn c: the key of the content c: the position after its colon,
+## and its text.
+h:k_eyIn := { c ->
+  (f_irst c) m_ember? "\"'" ? c js:s_tring 1
+  e := c i_ndexOf f_irst ":"
+  (e, h:t_rim (e - 1) t_ake c)
+}
+
+## h:s_eq (L, i, n, t, o): the items of the sequence o at indent n
+## from line i.
+h:s_eq := { (L, i, n, t, o) ->
+  (I, C) := L
+  i > t_ally I ? (i, t)
+  (i s_elect I) != n ? (i, t)
+  c := d_isclose i s_elect C
+  0 = h:d_ash? c ? (i, t)
+  r := h:t_rim 1 d_rop c
+  0 = t_ally r ? h:s_eqMore (L, n, o, h:b_elow (L, i, n, t, o, ""))
+  h:s_eq (L, i + 1, n, h:s_calar (r, t, o, ""), o)
+}
+
+## h:s_eqMore (L, n, o, r): the sequence's items after a block.
+h:s_eqMore := { (L, n, o, r) -> (j, u) := r; h:s_eq (L, j, n, u, o) }
+
+## h:s_econd r: the table of a position and a table.
+h:s_econd := { r -> (_, t) := r; t }
+
+## l:r_ead s: the YAML text s as a node table.
+l:r_ead := { s ->
+  L := h:l_ines s
+  (I, _) := L
+  0 = t_ally I ? tr:empty tr:a_dd (1, 0, "", "")
+  h:s_econd h:b_lock (L, 1, tr:empty, 0, "")
+}
+
+## h:k_eyText k: the key k bare when it can be, else quoted.
+h:k_eyText := { k ->
+  b := (0 < t_ally k) * ('* r_/ 0 + k m_ember? keyChars) * 3 = js:c_lass k
+  b ? k
+  tr:q_uote k
+}
+
+## h:f_low? (t, n): 1 when node n is written on one line: a scalar, a
+## list of scalars, or an empty object.
+h:f_low? := { t n ->
+  k := t tr:k_ind n
+  k > 2 ? 1
+  c := t tr:k_ids n
+  k = 1 ? 0 = t_ally c
+  (t_ally c) = '+ r_/ 0 + (t tr:k_ind c) > 2
+}
+
+## h:f_lowText (t, n): node n on one line.
+h:f_lowText := { t n ->
+  k := t tr:k_ind n
+  k = 3 ? tr:q_uote t tr:t_ext n
+  k > 3 ? t tr:t_ext n
+  k = 1 ? "{}"
+  "[" c_at (", " tr:j_oin '{ i -> t h:f_lowText i } m_ap t tr:k_ids n) c_at "]"
+}
+
+## h:b_lockText (t, n, d): node n (an object or a list) as lines at
+## depth d.
+h:b_lockText := { (t, n, d) ->
+  (t tr:k_ind n) = 1 ? "\n" tr:j_oin '{ i -> h:e_ntry (t, i, d) } m_ap t tr:k_ids n
+  "\n" tr:j_oin '{ i -> h:i_tem (t, i, d) } m_ap t tr:k_ids n
+}
+
+## h:e_ntry (t, n, d): field n as `key: value` or `key:` and a block.
+h:e_ntry := { (t, n, d) ->
+  a := (tr:i_ndent d) c_at (h:k_eyText t tr:k_ey n) c_at ":"
+  0 < t h:f_low? n ? a c_at " " c_at t h:f_lowText n
+  a c_at "\n" c_at h:b_lockText (t, n, d + 1)
+}
+
+## h:i_tem (t, n, d): item n as `- value`, or a block whose first line
+## starts with the dash.
+h:i_tem := { (t, n, d) ->
+  0 < t h:f_low? n ? (tr:i_ndent d) c_at "- " c_at t h:f_lowText n
+  (tr:i_ndent d) c_at "- " c_at (2 * d + 1) d_rop h:b_lockText (t, n, d + 1)
+}
+
+## l:w_rite t: the node table t (its top an object) as YAML text.
+l:w_rite := { t ->
+  0 = t_ally t tr:k_ids 1 ? "{}\n"
+  (h:b_lockText (t, 1, 0)) c_at "\n"
+}
