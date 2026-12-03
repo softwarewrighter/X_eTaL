@@ -32,6 +32,9 @@ install dir="~/.local/bin": build-release
     dest="${1:-$HOME/.local/bin}"
     dest="${dest/#\~/$HOME}"
     mkdir -p "$dest"
+    # A new file, not one overwritten in place: macOS kills a binary whose
+    # signature it cached for the old contents ("zsh: killed").
+    rm -f "$dest/xetal"
     cp target/release/xetal "$dest/xetal"
     ln -sf xetal "$dest/x_etal"
     echo "installed $dest/xetal ($(target/release/xetal --version | head -1))"

@@ -28,7 +28,6 @@ const VERSION: &str = concat!(
     name = LANG_NAME,
     bin_name = "xetal",
     version = VERSION,
-    about,
     long_about = "A terse, statically typed, functional array language whose \
                   source is plain ASCII. An underlined letter makes a name a \
                   function (`r_ev` is reverse), `_digits` give its axes \
