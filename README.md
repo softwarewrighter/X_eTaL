@@ -260,13 +260,17 @@ annotated diagrams, and a live web demo. What comes next is in
 
 ## Prerequisites
 
-- [Rust](https://rustup.rs) (stable, via rustup) and
+- [Rust](https://rustup.rs) via rustup, which builds with the version
+  `rust-toolchain.toml` names (`rustup toolchain install` once
+  installs it)
+  ([`docs/toolchain.md`](docs/toolchain.md): moving it after `rustup
+  update`), and
   [`just`](https://github.com/casey/just) (`brew install just` or
   `cargo install just`): enough to build, run and edit programs.
 - For the live demo in the browser: the WebAssembly target and
   [trunk](https://trunkrs.dev):
-  `rustup target add wasm32-unknown-unknown`, then `brew install trunk`
-  or `cargo install trunk`.
+  `brew install trunk` or `cargo install trunk` (the toolchain file
+  brings the WebAssembly target).
 - For the full pre-commit gate (maintainers): `reg-rs` (the CLI
   goldens), `sw-checklist` and `sw-markdown-checker`; Emacs for the
   literate documents; vhs, ffmpeg and ImageMagick to regenerate the

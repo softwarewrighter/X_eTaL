@@ -724,7 +724,6 @@ dependencies = [
  "xetal-struct",
  "xetal-system",
  "xetal-transpose",
- "xetal-types",
  "xetal-value",
 ]
 
@@ -1015,7 +1014,6 @@ name = "xetal-render"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
- "xetal-core",
  "xetal-fmt",
  "xetal-glyphs",
  "xetal-lex",

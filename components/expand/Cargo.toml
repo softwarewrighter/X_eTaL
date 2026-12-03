@@ -19,4 +19,3 @@ xetal-fmt = { path = "../render/crates/xetal-fmt" }
 xetal-reflow = { path = "crates/xetal-reflow" }
 xetal-mapped = { path = "crates/xetal-mapped" }
 xetal-contract = { path = "crates/xetal-contract" }
-xetal-expand = { path = "crates/xetal-expand" }

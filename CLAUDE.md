@@ -278,6 +278,29 @@ a safety net for what is not yet committed.
 
 <!-- agentrail:global:end -->
 
+## Before every commit and push: no compiler or clippy warnings
+
+Decided with the user (2026-12-02). Checks run at two speeds: fast
+ones before each commit, slow ones (the full gate, every golden, the
+pages) nightly or when a step closes, and a test failure those find
+may be fixed forward. Two checks are never deferred. Before any commit
+or push, in every Rust workspace the change touches (a component, a
+demo's or a page's web crate, a trainer, a tool):
+
+- `cargo build --all-targets` gives no warnings, and
+- `cargo clippy --all-targets --all-features -- -D warnings` passes.
+
+A warning is fixed, never silenced (no `#[allow]`), before the commit
+is made, whoever caused it. When a new Rust release brings new
+warnings into code that was clean, making the build and clippy clean
+again is the first commit, before any other work. A commit made over
+a warning is a mistake to fix at once, not a later cleanup.
+
+`just warnings` runs both checks over every component (or those named).
+The Rust version is pinned in `rust-toolchain.toml`; after `rustup
+update`, `just toolchain-bump` moves it and runs the check, and the
+move is its own commit, with any fixes it needs (docs/toolchain.md).
+
 <!-- X_eTaL repo-specific policy below: keep it OUTSIDE the agentrail
      markers so `agentrail instructions apply` never overwrites it.
      AGENTS.md is a symlink to this file; never edit AGENTS.md with a
@@ -395,9 +418,11 @@ fails until the case is flipped to active in a deliberate commit.
 
 ## Checks: minimal before a commit, the rest after it
 
-Decided with the user 2026-10-20: the checks do not gate. Before a
-commit: the compiler, clippy and the tests of the crates the change
-touches, then sw-checklist (a second). Commit, push, use the change.
+Decided with the user 2026-10-20: the slower checks do not gate. Before a
+commit: a clean compile and clean clippy (no warnings at all, in every
+component the change touches; absolute, never deferred, see "Before
+every commit and push" above, the user 2026-12-02), the tests of the
+crates the change touches, then sw-checklist (a second). Commit, push, use the change.
 After the push, in the background: `just spot` (a random fifth of the
 goldens plus the spec cases, about a minute) for early detection,
 `just gate` when a step closes or a train lands. All the tests run

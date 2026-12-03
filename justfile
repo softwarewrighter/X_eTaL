@@ -36,6 +36,14 @@ install dir="~/.local/bin": build-release
     ln -sf xetal "$dest/x_etal"
     echo "installed $dest/xetal ($(target/release/xetal --version | head -1))"
 
+# The never-deferred checks: no build warning and clippy -D warnings, every component or those named
+warnings *components:
+    scripts/check-warnings.sh {{components}}
+
+# After rustup update: move rust-toolchain.toml to the new stable (or VERSION) and run the warning check
+toolchain-bump *version:
+    scripts/toolchain-bump.sh {{version}}
+
 # Run every component's tests
 test:
     for c in $(scripts/components.sh); do (cd components/$c && cargo test -q --workspace) || exit 1; done

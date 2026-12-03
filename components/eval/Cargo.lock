@@ -1097,7 +1097,6 @@ name = "xetal-render"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
- "xetal-core",
  "xetal-fmt",
  "xetal-glyphs",
  "xetal-lex",

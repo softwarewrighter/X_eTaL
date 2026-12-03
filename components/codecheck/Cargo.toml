@@ -22,4 +22,3 @@ xetal-core = { path = "../core/crates/xetal-core" }
 xetal-lint = { path = "../core/crates/xetal-lint" }
 xetal-types = { path = "../types/crates/xetal-types" }
 xetal-strtext = { path = "../render/crates/xetal-strtext" }
-xetal-codecheck = { path = "crates/xetal-codecheck" }

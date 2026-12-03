@@ -16,7 +16,6 @@ xetal-debug = { path = "crates/xetal-debug" }
 xetal-inspect = { path = "crates/xetal-inspect" }
 xetal-watch = { path = "crates/xetal-watch" }
 xetal-travel = { path = "crates/xetal-travel" }
-xetal-dap = { path = "crates/xetal-dap" }
 xetal-store = { path = "../base/crates/xetal-store" }
 xetal-value = { path = "../eval/crates/xetal-value" }
 xetal-array = { path = "../eval/crates/xetal-array" }
