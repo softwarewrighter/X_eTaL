@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/cli/head.xtl -3"
+exit_code = 1
+desc = "docs/cli-example.md: without a FILE the usage is an error (exit 1)"

@@ -1,0 +1,2 @@
+usage: head.xtl [-N] FILE  (the first N lines of FILE, 10 by default)
+usage: head.xtl [-N] FILE  (the first N lines of FILE, 10 by default)

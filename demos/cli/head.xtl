@@ -1,0 +1,43 @@
+#!/usr/bin/env xetal
+## head.xtl: print the first lines of a file, as head(1) does.
+##
+##     head.xtl [-N] FILE     the first N lines of FILE (10 without -N)
+##     head.xtl -h | --help   this usage
+##
+## FILE is required: this program does not read standard input.
+
+## The text printed for -h or --help, and on stderr for a mistake.
+usage := "usage: head.xtl [-N] FILE  (the first N lines of FILE, 10 by default)"
+
+## u:d_ash? b: 1 when the boxed word b starts with "-".
+u:d_ash? := { b -> (f_irst "-") = f_irst d_isclose b }
+
+## u:h_elp? w: 1 when -h or --help is among the words w.
+u:h_elp? := { w -> 0 < '+ r_/ ((e_nclose "-h") = w) + (e_nclose "--help") = w }
+
+## u:c_ount w: N from the first -N among the words w; 10 without one.
+u:c_ount := { w ->
+  o := (w_here 'u:d_ash? e_ach w) s_elect w
+  0 = t_ally o ? 10
+  f_loor f_irst n_umbers 1 d_rop d_isclose f_irst o
+}
+
+## u:h_ead (n, t): the first n lines of the text t, without the last
+## line's newline; all of t when it has n lines or fewer.
+u:h_ead := { n t ->
+  0 = t_ally t ? t
+  e := w_here t = f_irst "\n"
+  n >= t_ally e ? (n_eg (f_irst "\n") = (t_ally t) s_elect t) d_rop t
+  ((n s_elect e) - 1) t_ake t
+}
+
+## u:m_ain w: the usage for -h or --help, else the head of the one
+## file the words name; any other use is a mistake.
+u:m_ain := { w ->
+  u:h_elp? w ? usage
+  f := (w_here n_ot 'u:d_ash? e_ach w) s_elect w
+  1 != t_ally f ? []P_ANIC usage
+  (u:c_ount w) u:h_ead []N_GET d_isclose f_irst f
+}
+
+u:m_ain []ARGS

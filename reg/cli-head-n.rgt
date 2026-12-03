@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/cli/head.xtl -3 reg/fixtures/args/fifteen.txt"
+exit_code = 0
+desc = "docs/cli-example.md: head.xtl -3 prints the first 3 lines"

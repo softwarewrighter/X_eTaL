@@ -1,0 +1,1 @@
+docs/cli-example.md and demos/cli/head.xtl (-N, default 10; -h/--help; usage; file required) with six cli-head goldens; linked from terminal.md and README.
