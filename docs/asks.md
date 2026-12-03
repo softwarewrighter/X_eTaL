@@ -16,7 +16,7 @@ build already does what the ask wants.
 | X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 15 | 3 | 3 | 1 | 1 |
-| X_eTaL-libraries | 17 | 2 | 0 | 3 | 0 |
+| X_eTaL-libraries | 18 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 7 | 1 | 2 | 0 | 4 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
@@ -24,7 +24,7 @@ build already does what the ask wants.
 | X_eTaL-fpga | 1 | 1 | 4 | 1 | 8 |
 | X_eTaL-data-structures | 1 | 0 | 1 | 1 | 1 |
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
-| All | 71 | 11 | 23 | 10 | 28 |
+| All | 72 | 11 | 23 | 10 | 28 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -346,6 +346,7 @@ late, 2026-11-29.
 | X20 | the redundant-lambda lint suggested a quote no one can write for power (`'^`) | landed | D146 (vendored at 76c4833): redundant-lambda no longer fires on power | - |
 | X21 | a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math | landed | d5d54ae8 (step 154, MC32, D178) | - |
 | X22 | a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates) | landed | 4aedfb12 (step 169, B20, D187); also answered under M19 | passes |
+| X23 | an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `"" c_at e` draw the numbers mark though typed Char (T9) | landed | step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user) | passes |
 
 ## X_eTaL-extensions
 

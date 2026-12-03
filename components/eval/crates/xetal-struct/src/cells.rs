@@ -1,7 +1,7 @@
 //! Major cells: select, first, replicate, and joining along the
 //! leading axis.
 
-use xetal_array::{Array, ArrayError, size};
+use xetal_array::{Array, ArrayError, Kind, size};
 use xetal_base::Diagnostic;
 
 /// Items in one major cell of `a` (rank 1 or more).
@@ -67,16 +67,13 @@ pub fn cat<T: Clone>(a: &Array<T>, b: &Array<T>) -> Result<Array<T>, ArrayError>
         _ => None,
     };
     match (cells(a), cells(b)) {
-        // The kind of the one that has items, else the left one's (T9).
+        // The kind of the one that has items (T9); of two empties, the
+        // one that is not numbers, so "" c_at e is text either way round.
         (Some((na, ca)), Some((nb, cb))) if ca == cb => Ok(Array::new(
             [&[na + nb], &ca[..]].concat(),
             [a.data(), b.data()].concat(),
         )?
-        .with_kind(if a.data().is_empty() {
-            b.kind()
-        } else {
-            a.kind()
-        })),
+        .with_kind(joined_kind(a, b))),
         _ => Err(ArrayError::Shape {
             left: a.shape().to_vec(),
             right: b.shape().to_vec(),
@@ -94,4 +91,11 @@ pub(crate) fn retrieved(e: ArrayError) -> Diagnostic {
         ),
         other => other.into(),
     }
+}
+
+/// The kind of `a c_at b` (T9): the left one's if it has items, else
+/// the right one's, unless both are empty and the left is not numbers.
+fn joined_kind<T>(a: &Array<T>, b: &Array<T>) -> Kind {
+    let left_wins = !a.data().is_empty() || (b.data().is_empty() && a.kind() != Kind::Number);
+    if left_wins { a.kind() } else { b.kind() }
 }

@@ -1,0 +1,1 @@
+X23: texts made from strings keep the Char kind (one constructor, xetal_value::text); to_value takes an unlabeled array's kind from its items; c_at of two empties keeps the non-Number kind. D225, spec eval/empty-kind-from-text, X23 landed in the ledger. e_nlist/m_ix of no boxes unchanged (T9 question for the user).

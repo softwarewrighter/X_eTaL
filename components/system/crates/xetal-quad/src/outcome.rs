@@ -9,9 +9,7 @@ use xetal_value::{Outcome, Value};
 
 /// The characters of `s` as a Char vector.
 fn text<'a>(s: &str) -> Value<'a> {
-    xetal_value::to_value(xetal_array::Array::vector(
-        s.chars().map(Value::Char).collect(),
-    ))
+    xetal_value::text(s)
 }
 
 /// The error a handler was given, or a domain error.

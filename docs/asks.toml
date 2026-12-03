@@ -1194,6 +1194,15 @@ repro = "t_anh 0.0"
 works = "0.0"
 
 [[ask]]
+id = "X23"
+repo = "X_eTaL-libraries"
+ask = "an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `\"\" c_at e` draw the numbers mark though typed Char (T9)"
+state = "landed"
+here = "step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user)"
+repro = "\"[\" c_at (2 t_ake 0 t_ake []D) c_at \"]\""
+works = "[  ]"
+
+[[ask]]
 id = "GPU14"
 repo = "X_eTaL-gpu"
 ask = "`xetal lint --fix` drops an underline-not-first rename when an imported library has a local of the same name (its G14)"

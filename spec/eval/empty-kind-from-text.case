@@ -1,0 +1,33 @@
+# T9 (ask X23 of X_eTaL-libraries): a text the system makes from a
+# string ([]D, f_ormat) is a character vector, so emptying it keeps
+# the character kind; and joining two empties keeps the one that is
+# not numbers, whichever side it is on (e_nlist of no boxes is the
+# numeric empty: a box array does not remember its items' kind).
+== SOURCE
+d_isplay 0 t_ake []D
+d_isplay 26 d_rop []A
+d_isplay f_ormat 0 r_eshape 0
+d_isplay "" c_at e_nlist 0 r_eshape e_nclose ""
+d_isplay (e_nlist 0 r_eshape e_nclose "") c_at ""
+== TYPE
+Char
+Char
+Char
+Char
+Char
+== RESULT
+┌⊖┐
+│ │
+└─┘
+┌⊖┐
+│ │
+└─┘
+┌⊖┐
+│ │
+└─┘
+┌⊖┐
+│ │
+└─┘
+┌⊖┐
+│ │
+└─┘

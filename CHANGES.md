@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-03
+
+- 10:04 `fix` An empty text the system made keeps the character kind (T9, D225; ask X23 of X_eTaL-libraries, step 250): `0 t_ake []D`, `26 d_rop []A`, `f_ormat` of an empty number vector, an empty argument or line read, and a table's missing cell are Char empties, not the numeric empty. Every text made from a string comes from one constructor, `xetal_value::text`; an array built without a kind takes it from its first item; `c_at` of two empties keeps the one that is not numbers. `e_nlist` and `m_ix` of no boxes are unchanged (a box array does not remember its items' kind). Spec: eval/empty-kind-from-text. Goldens rebased on purpose: run-table and data-path-beside (missing cells now draw as text); just-list (the `warnings` and `toolchain-bump` recipes, missing since #178).
+
 ## 2026-12-02
 
 - 19:05 `fix` `just install` removes the installed `xetal` before copying the new one: overwriting it in place left macOS holding the old file's code signature, so the next run was killed ("zsh: killed xetal -h", exit 137). `xetal -h` describes the language again (the doc comment), not the xetal-command crate's Cargo description.

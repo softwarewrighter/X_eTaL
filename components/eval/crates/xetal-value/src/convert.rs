@@ -33,10 +33,17 @@ pub fn as_vector<'a>(v: &Value<'a>) -> Array<Value<'a>> {
     }
 }
 
-/// An array as a value: rank 0 is its one item, a scalar.
+/// An array as a value: rank 0 is its one item, a scalar. An array
+/// with items takes its kind from them (T9), so one built without a
+/// kind (a text made from a string) still keeps it once a primitive
+/// empties it.
 pub fn to_value(a: Array<Value<'_>>) -> Value<'_> {
-    match a.rank() {
-        0 => a.data()[0].clone(),
+    match (a.rank(), a.data().first()) {
+        (0, Some(item)) => item.clone(),
+        (_, Some(item)) if a.kind() == Kind::Number => {
+            let kind = kind_of(item);
+            Value::Array(Rc::new(a.with_kind(kind)))
+        }
         _ => Value::Array(Rc::new(a)),
     }
 }

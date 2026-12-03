@@ -43,6 +43,7 @@ Available recipes:
     stop-serve                 # Stop a trunk serve left running (it rebuilds on every change and slows every build and gate)
     test                       # Run every component's tests
     test-emacs                 # The Emacs mode and Org Babel language, with ERT in a batch Emacs (skipped without Emacs)
+    toolchain-bump *version    # After rustup update: move rust-toolchain.toml to the new stable (or VERSION) and run the warning check
     tour                       # The language tour: every feature, commented, each line with its output
     tttml                      # TTTML: a machine that learns tic-tac-toe by playing itself, as a notebook (optimized build)
     tttml-play                 # TTTML part 2: play the saved model (run tttml-train first); you are X
@@ -50,4 +51,5 @@ Available recipes:
     ui-check *ARGS             # The UI tests of the published live demos in a headless browser (docs/ui-nightly.md)
     ui-nightly                 # The nightly UI tests: pull main, run them, keep the log, open an issue on failure
     videos                     # Regenerate the videos (vhs, ffmpeg, gif2webp)
+    warnings *components       # The never-deferred checks: no build warning and clippy -D warnings, every component or those named
     web                        # Serve the live demo locally (http://127.0.0.1:8490/), rebuilt when a source changes [alias: serve]

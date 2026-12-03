@@ -43,9 +43,7 @@ fn text(v: &Value<'_>) -> Result<String, Diagnostic> {
 
 /// A text as a boxed Char vector.
 fn boxed<'a>(t: &str) -> Value<'a> {
-    Value::Boxed(Rc::new(xetal_value::to_value(xetal_array::Array::vector(
-        t.chars().map(Value::Char).collect(),
-    ))))
+    Value::Boxed(Rc::new(xetal_value::text(t)))
 }
 
 /// `[]V_IEW src`: the segments, runs of one class merged, as an n x 2

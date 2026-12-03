@@ -3,9 +3,6 @@
 //! grid interprets them), the built-in enumerated types' constructors
 //! for libraries (`[]C_OLOR`, `[]K_NAMED`), and a key's character.
 
-use std::rc::Rc;
-
-use xetal_array::Array;
 use xetal_base::{Diagnostic, Span};
 use xetal_value::{COLORS, KEYS, SCALES, Value, as_array};
 
@@ -39,7 +36,7 @@ fn key_char(k: u32) -> String {
 }
 
 fn text<'a>(s: &str) -> Value<'a> {
-    Value::Array(Rc::new(Array::vector(s.chars().map(Value::Char).collect())))
+    xetal_value::text(s)
 }
 
 fn chars(v: &Value<'_>) -> String {

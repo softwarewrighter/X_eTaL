@@ -49,6 +49,7 @@ Each notice's text is in `docs/asks.md`.
 - X20 (landed): the redundant-lambda lint suggested a quote no one can write for power (`'^`). Here: D146 (vendored at 76c4833): redundant-lambda no longer fires on power
 - X21 (landed): a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math. Here: d5d54ae8 (step 154, MC32, D178)
 - X22 (landed): a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates). Here: 4aedfb12 (step 169, B20, D187); also answered under M19
+- X23 (landed): an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `"" c_at e` draw the numbers mark though typed Char (T9). Here: step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user)
 
 ## Waiting here
 

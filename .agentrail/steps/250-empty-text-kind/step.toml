@@ -1,0 +1,9 @@
+number = 250
+slug = "empty-text-kind"
+status = "completed"
+description = "Ask X23 (X_eTaL-libraries, docs/xetal-asks.md; the user, 2026-12-03: 'take X2..."
+role = "production"
+context_files = []
+created_at = "2026-12-03T17:58:19"
+completed_at = "2026-12-03T18:04:39"
+commits = ["79303ade4a38172f5a3a0c75098612b0ebec88d2"]
