@@ -384,7 +384,7 @@ conventions (naming, layout) work without a spec case citing them.
 | XN10 | `"d:" d_ata< "file.xtln"` reads a file when the program is compiled and binds each entry under the alias (...) | works | 0 |
 | XN11 | `"name" f_ield< obj` is a macro: it finds the field when the program is compiled and expands to its (...) | works | 0 |
 | XN12 | At run time, `("file.xtln", "entry") []X_GET example` reads an entry whose type and field names are those (...) | works | 0 |
-| XN13 | A `.xtln` file is data, never run as a program: `xetal run`, `u_se<` and `[]I_NCLUDE` on a `.xtln` file go (...) | works | 0 |
+| XN13 | A `.xtln` file is data, not a program: `xetal data FILE` shows its values through the reader and runs nothing | works | 0 |
 | XN14 | The reader has limits, each refused with the line: file size, nesting depth, item count and string length, (...) | works | 0 |
 | I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |

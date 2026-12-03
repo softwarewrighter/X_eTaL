@@ -1,0 +1,2 @@
+command = "./target/debug/xetal data demos/xtln/cases/settings.xtln"
+desc = "xetal data: a .xtln file's entries, each name and its value as xetal run prints it, read by the reader, which runs nothing (XN3, XN13)"

@@ -1,0 +1,5 @@
+error[xtln]: `[]N_PUT` after the value: one value to an entry
+ --> demos/xtln/cases/hostile.xtln:4:23
+  |
+4 | owned := "/tmp/owned" []N_PUT "x"
+  |                       ^^^^^^^

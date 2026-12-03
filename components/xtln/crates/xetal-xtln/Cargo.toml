@@ -1,0 +1,17 @@
+[package]
+name = "xetal-xtln"
+description = "The .xtln reader: XN6's value forms only, with limits; nothing runs (XN3, XN14)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-base.workspace = true
+xetal-lex.workspace = true
+xetal-token.workspace = true
+xetal-xtln-data.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

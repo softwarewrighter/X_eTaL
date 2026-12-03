@@ -1,8 +1,9 @@
 number = 253
 slug = "xtln-reader"
-status = "pending"
+status = "completed"
 description = "Saga 37 step 3: the xetal-xtln crate: XN6's grammar, reader and canonical wri..."
 role = "production"
 context_files = []
 created_at = "2026-12-03T19:30:09"
-commits = []
+completed_at = "2026-12-03T21:28:52"
+commits = ["c1a9cf6269d82227cc3d5cb29ede116a11ded6db"]

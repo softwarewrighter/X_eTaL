@@ -222,6 +222,16 @@ pub struct RenderArgs {
     pub rainbow: bool,
 }
 
+/// `data` options.
+#[derive(Args)]
+pub struct DataArgs {
+    #[command(flatten)]
+    pub input: Input,
+    /// Print each entry's type (`name : type`) instead of its value.
+    #[arg(long)]
+    pub types: bool,
+}
+
 #[derive(Subcommand)]
 pub enum Command {
     /// Print the token stream.
@@ -251,6 +261,10 @@ pub enum Command {
     Core(Input),
     /// Print the inferred type of each top-level item.
     Type(Input),
+    /// Show the values of a .xtln data file through the reader, which
+    /// runs nothing (XN3): each entry's name and value, as `xetal run`
+    /// would print it, or `--types`.
+    Data(DataArgs),
     /// Type-check, evaluate and print each result.
     Eval(EvalArgs),
     /// Type-check and run a program file.
@@ -394,6 +408,7 @@ impl Command {
             Command::Lint(_) => "lint",
             Command::Core(_) => "core",
             Command::Type(_) => "type",
+            Command::Data(_) => "data",
             Command::Eval(_) => "eval",
             Command::Run { .. } => "run",
             Command::Repl => "repl",
@@ -424,7 +439,8 @@ impl Command {
             Command::Run { file, .. } => return file.clone(),
             Command::Eval(EvalArgs { input, .. })
             | Command::Render(RenderArgs { input, .. })
-            | Command::Doc(DocArgs { input, .. }) => input,
+            | Command::Doc(DocArgs { input, .. })
+            | Command::Data(DataArgs { input, .. }) => input,
             Command::Lex(i)
             | Command::Expand(i)
             | Command::Parse(i)
@@ -454,7 +470,8 @@ impl Command {
                 Some(host.input(i.expr.as_deref(), i.file.as_deref()))
             }
             Command::Render(RenderArgs { input: i, .. })
-            | Command::Doc(DocArgs { input: i, .. }) => {
+            | Command::Doc(DocArgs { input: i, .. })
+            | Command::Data(DataArgs { input: i, .. }) => {
                 Some(host.input(i.expr.as_deref(), i.file.as_deref()))
             }
             Command::Run { file, .. } => Some(host.input(None, Some(file))),

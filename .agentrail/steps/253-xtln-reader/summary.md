@@ -1,0 +1,1 @@
+xetal-xtln component (reader over X_eTaL's lexer with XN14 limits and control/bidi refusal; data model and canonical writer; runtime value), property and hostile tests, xetal data FILE [--types], XN13 revised run policy (.xtl always, others only when executable, .xtln/.xtlm with a warning), check-xtln XN1 check in the gate (15 files agree), D228

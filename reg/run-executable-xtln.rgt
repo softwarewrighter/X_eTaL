@@ -1,0 +1,2 @@
+command = '''mkdir -p work && cp demos/xtln/cases/settings.xtln work/reg-run-exec.xtln && chmod +x work/reg-run-exec.xtln && printf 'version\n' >> work/reg-run-exec.xtln && ./target/debug/xetal run work/reg-run-exec.xtln; s=$?; rm -f work/reg-run-exec.xtln; exit $s'''
+desc = "xetal run runs an executable .xtln, warning that it is a data file (XN13)"

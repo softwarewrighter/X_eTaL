@@ -118,7 +118,7 @@ fi
 export GATE_BUILT=1
 # The end-to-end checks share nothing once the CLI is built: all at once,
 # each to its own log, reported in order when all are done.
-step "end-to-end checks, in parallel: goldens, spec cases, doc tests, reference, status, data tables, spelling, markdown"
+step "end-to-end checks, in parallel: goldens, spec cases, doc tests, reference, status, data tables, .xtln reader, spelling, markdown"
 logs="$(mktemp -d "${TMPDIR:-/tmp}/gate.XXXXXX")"
 run() { local name="$1"; shift; ( set +e; started_at=$SECONDS; "$@" > "$logs/$name" 2>&1; echo "$? $((SECONDS - started_at))" > "$logs/$name.status" ) & }
 doctests() { for f in lib/*.xtl lib/*.xtlm; do target/debug/xetal doc --test "$f" || return 1; done; echo "doc tests: lib/ passes"; }
@@ -131,10 +131,11 @@ run rosetta bash -c 'scripts/py scripts/rosetta-check.py --self-test && scripts/
 run rosettarun scripts/py scripts/rosetta-run.py
 run idioms bash -c 'scripts/py scripts/idioms.py --self-test && scripts/py scripts/idioms.py --check'
 run spelling bash -c 'scripts/py scripts/check-spelling.py --self-test && scripts/py scripts/check-spelling.py'
+run xtln scripts/check-xtln.sh
 run markdown sw-markdown-checker -f README.md
 wait
 failed=0
-for name in goldens spec doctests reference status rosetta rosettarun idioms spelling markdown; do
+for name in goldens spec doctests reference status rosetta rosettarun idioms xtln spelling markdown; do
     read -r code took < "$logs/$name.status"
     printf '    %-10s %3ss  %s\n' "$name" "$took" "$(tail -1 "$logs/$name" | cut -c1-100)"
     if [ "$code" -ne 0 ]; then failed=1; printf '\n--- %s failed:\n' "$name"; tail -40 "$logs/$name"; fi
