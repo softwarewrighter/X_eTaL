@@ -1,4 +1,4 @@
-# XN12, D229: in a function that takes any type, `[]X_GET`'s type is not
+# XN12, XN15, D229: in a function that takes any type, `[]X_GET`'s type is not
 # known where the program is compiled; it is refused there, never
 # guessed when the program runs.
 == SOURCE

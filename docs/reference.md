@@ -1836,10 +1836,8 @@ file's length in characters. The value's type, fixed where the program
 is compiled, says how an empty array is written (`0 r_eshape 0.0`).
 
 ```
-      "work/reference.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
+      "work/reference-xput.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
 25
-      "work/reference.xtln" []X_PUT ("db", (("host", "x.local"), ("port", 5432)))
-69
 ```
 
 ### `[]X_TEXT`
@@ -1851,7 +1849,7 @@ whatever its type: what to read further (`n_umbers`) where a program
 has no type to give.
 
 ```
-      []X_TEXT ("work/reference.xtln", "scores")
+      []X_TEXT ("work/reference-xput.xtln", "scores")
 0 r_eshape 0.0
       []X_TEXT ("demos/xtln/cases/settings.xtln", "ragged")
 (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0

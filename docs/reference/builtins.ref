@@ -792,14 +792,13 @@ Write an entry to a `.xtln` file in the canonical form:
 or comes after the others, and keeps the rest of the file; it gives the
 file's length in characters. The value's type, fixed where the program
 is compiled, says how an empty array is written (`0 r_eshape 0.0`).
-> "work/reference.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
-> "work/reference.xtln" []X_PUT ("db", (("host", "x.local"), ("port", 5432)))
+> "work/reference-xput.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
 
 == []X_TEXT
 An entry of a `.xtln` file as text, written as `.xtln` writes it,
 whatever its type: what to read further (`n_umbers`) where a program
 has no type to give.
-> []X_TEXT ("work/reference.xtln", "scores")
+> []X_TEXT ("work/reference-xput.xtln", "scores")
 > []X_TEXT ("demos/xtln/cases/settings.xtln", "ragged")
 
 == []E_VENT

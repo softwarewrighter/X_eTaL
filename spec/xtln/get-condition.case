@@ -1,4 +1,4 @@
-# XN12: a condition in the example (`1 = 1`, Truthy until it is used,
+# XN12, XN15: a condition in the example (`1 = 1`, Truthy until it is used,
 # T1) is read as a Bool, which serves as a number and as a condition.
 == SOURCE
 ready := ("app.xtln", "ready") []X_GET 1 = 1
