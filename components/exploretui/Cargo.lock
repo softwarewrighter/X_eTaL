@@ -2401,6 +2401,7 @@ dependencies = [
  "xetal-table",
  "xetal-transpose",
  "xetal-value",
+ "xetal-xtln-io",
 ]
 
 [[package]]
@@ -2700,6 +2701,42 @@ dependencies = [
  "xetal-base",
  "xetal-kernel",
  "xetal-value",
+]
+
+[[package]]
+name = "xetal-xtln"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-lex",
+ "xetal-token",
+ "xetal-xtln-data",
+]
+
+[[package]]
+name = "xetal-xtln-data"
+version = "0.1.0"
+
+[[package]]
+name = "xetal-xtln-io"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-store",
+ "xetal-value",
+ "xetal-xtln",
+ "xetal-xtln-value",
+]
+
+[[package]]
+name = "xetal-xtln-value"
+version = "0.1.0"
+dependencies = [
+ "xetal-array",
+ "xetal-base",
+ "xetal-value",
+ "xetal-xtln",
+ "xetal-xtln-data",
 ]
 
 [[package]]

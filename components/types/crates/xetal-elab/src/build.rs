@@ -8,7 +8,7 @@ use xetal_ty::{Type, TypeVar};
 /// Hidden parameters in scope: a quantified variable and its name.
 pub(crate) type Scope = Vec<(TypeVar, String)>;
 
-fn node(like: &Expr, kind: Kind) -> Expr {
+pub(crate) fn node(like: &Expr, kind: Kind) -> Expr {
     Expr {
         id: like.id,
         span: like.span,

@@ -1,15 +1,22 @@
 //! A `.xtln` value as the runtime value `xetal run` binds for it (XN1):
 //! what `xetal data` prints and `[]X_GET` gives a program.
 
+mod example;
+mod from;
+
+pub use example::{example_ty, same_names, same_shape};
+pub use from::from_value;
+
 use std::rc::Rc;
 
 use xetal_array::Kind;
 use xetal_base::Diagnostic;
 use xetal_value::Value;
-use xetal_xtln_data::{Atom, Data, Ty};
+pub use xetal_xtln_data::Ty;
+use xetal_xtln_data::{Atom, Data};
 
 /// The runtime value of `d`.
-pub fn to_value(d: &Data) -> Value<'static> {
+pub fn to_value<'a>(d: &Data) -> Value<'a> {
     match d {
         Data::Scalar(a) => atom(a),
         Data::Array(a) => {
@@ -23,7 +30,7 @@ pub fn to_value(d: &Data) -> Value<'static> {
     }
 }
 
-fn atom(a: &Atom) -> Value<'static> {
+fn atom<'a>(a: &Atom) -> Value<'a> {
     match a {
         Atom::Int(i) => Value::Int(*i),
         Atom::Float(x) => Value::Float(*x),

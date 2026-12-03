@@ -1,0 +1,5 @@
+error[xtln-type]: out.xtln: entry `none`: run untyped: an empty array does not say its items' type when the program runs: give it one item (`1 r_eshape 0.0`)
+ --> work/reg-xtln-io-untyped/untyped.xtl:2:1
+  |
+2 | "out.xtln" []X_PUT ("none", 0 r_eshape 0)
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

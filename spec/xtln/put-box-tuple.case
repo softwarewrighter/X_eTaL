@@ -1,0 +1,10 @@
+# XN12: `.xtln` has no box holding a tuple (XN6), so writing one is
+# refused where the program is compiled.
+== SOURCE
+"out.xtln" []X_PUT ("x", e_nclose (1, 2))
+== ERROR
+error[xtln-type]: []X_PUT writes a value of type Box (Int, Int), a box holding a tuple, which .xtln does not write
+ --> -e:1:12
+  |
+1 | "out.xtln" []X_PUT ("x", e_nclose (1, 2))
+  |            ^^^^^^^

@@ -1,0 +1,5 @@
+error[xtln-entry]: settings.xtln: no entry `dbs` (the entries: title, version, languages, grid, ready, initial, db, idiom, greeting, ragged)
+ --> work/reg-xtln-io-missing/missing.xtl:2:26
+  |
+2 | ("settings.xtln", "dbs") []X_GET 0
+  |                          ^^^^^^^

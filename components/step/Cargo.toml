@@ -31,6 +31,7 @@ xetal-radix = { path = "../radix/crates/xetal-radix" }
 xetal-system = { path = "../system/crates/xetal-system" }
 xetal-quad = { path = "../system/crates/xetal-quad" }
 xetal-table = { path = "../system/crates/xetal-table" }
+xetal-xtln-io = { path = "../xtln/crates/xetal-xtln-io" }
 xetal-source = { path = "../system/crates/xetal-source" }
 xetal-rotate = { path = "../axes/crates/xetal-rotate" }
 xetal-transpose = { path = "../axes/crates/xetal-transpose" }

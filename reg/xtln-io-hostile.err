@@ -1,0 +1,5 @@
+error[xtln]: hostile.xtln:4: `[]N_PUT` after the value: one value to an entry
+ --> work/reg-xtln-io-hostile/hostile.xtl:2:27
+  |
+2 | ("hostile.xtln", "owned") []X_GET ""
+  |                           ^^^^^^^

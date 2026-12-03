@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-io-type && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-io/type.xtl work/reg-xtln-io-type/ && rm -f work/reg-xtln-io-type/out.xtln && ./target/debug/xetal run  work/reg-xtln-io-type/type.xtl'''
+exit_code = 1
+desc = "xtln-io: An entry of another type than the program reads is an error."

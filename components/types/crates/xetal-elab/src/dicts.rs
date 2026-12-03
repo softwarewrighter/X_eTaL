@@ -22,4 +22,7 @@ pub struct Dicts {
     /// Functions under an axis subscript (A6), and how many arguments
     /// their types say they take.
     pub axes: HashMap<NodeId, usize>,
+    /// Uses of `[]X_GET` and `[]X_PUT` (XN12) and the type of the value
+    /// each reads or writes, as text, which elaboration passes to it.
+    pub examples: HashMap<NodeId, String>,
 }

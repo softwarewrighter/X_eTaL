@@ -1,0 +1,11 @@
+# XN12: `[]X_GET`'s value has the example's type, fixed where the
+# program is compiled (D229); `[]X_PUT` gives the file's length, and
+# `[]X_TEXT` an entry's text whatever its type.
+== SOURCE
+db := ("app.xtln", "db") []X_GET (("host", ""), ("port", 0))
+"out.xtln" []X_PUT ("db", db)
+[]X_TEXT ("app.xtln", "db")
+== TYPE
+db : ((Char, Char), (Char, Int))
+Int
+Char

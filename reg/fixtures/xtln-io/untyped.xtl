@@ -1,0 +1,2 @@
+# Run untyped, an empty array cannot say its type: refused.
+"out.xtln" []X_PUT ("none", 0 r_eshape 0)

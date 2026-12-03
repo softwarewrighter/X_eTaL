@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-io-shape && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-io/shape.xtl work/reg-xtln-io-shape/ && rm -f work/reg-xtln-io-shape/out.xtln && ./target/debug/xetal run  work/reg-xtln-io-shape/shape.xtl'''
+exit_code = 1
+desc = "xtln-io: A scalar where the example has a vector (types do not say rank)."

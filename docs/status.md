@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 143 | 0 | 0 |
-| Language decisions | 212 | 0 | 3 |
+| Built-in functions | 146 | 0 | 0 |
+| Language decisions | 213 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 560 | 0 | 0 |
+| Spec cases | 564 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,7 +35,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 120 | 3 |
+| `+` | `Num a => a -> a -> a` | works | 121 | 3 |
 | `-` | `Num a => a -> a -> a` | works | 30 | 2 |
 | `*` | `Num a => a -> a -> a` | works | 57 | 2 |
 | `^` | `Num a => a -> a -> a` | works | 12 | 2 |
@@ -76,7 +76,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 40 | 2 |
+| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 41 | 2 |
 | `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 6 | 1 |
 | `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 21 | 1 |
 | `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
@@ -143,6 +143,9 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]V_IEW` | `Char -> Box Char` | works | 0 | 1 |
 | `[]L_IST` | `Char -> Char -> Box Char` | works | 0 | 2 |
 | `[]T_ABLE` | `Box Char -> Box Char -> Box Char` | works | 0 | 2 |
+| `[]X_GET` | `Any a => (Char, Char) -> a -> a` | works | 3 | 3 |
+| `[]X_PUT` | `Any a => Char -> (Char, a) -> Int` | works | 2 | 1 |
+| `[]X_TEXT` | `(Char, Char) -> Char` | works | 1 | 2 |
 | `[]E_VENT` | `Unit -> Event` | works | 0 | 1 |
 | `[]E_KIND` | `Event -> Char` | works | 0 | 1 |
 | `[]E_AT` | `Event -> Float` | works | 0 | 1 |
@@ -240,7 +243,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 12 | 5 |
+| `e_nclose` | `Any a => a -> Box a` | works | 13 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
@@ -329,7 +332,7 @@ conventions (naming, layout) work without a spec case citing them.
 | S12 | Lint directives are ordinary comments: `# lint: LEVEL NAME...` (LEVEL allow, warn or deny; a NAME is a (...) | works | 0 |
 | S13 | `/>` joins the stages of a pipeline in a macro's text, typed `/>` and drawn as U+25B7, the white (...) | works | 2 |
 | S14 | `$` labels a pipeline stage's value in a macro's text, typed `$h` (or `$(q, k)` for a tuple) and drawn (...) | works | 3 |
-| T1 | A real `Bool` type; `=` and the comparisons return Bool | works | 9 |
+| T1 | A real `Bool` type; `=` and the comparisons return Bool | works | 10 |
 | T2 | `/` is true division and always returns a Float (`7 / 2` is `3.5`, `6 / 2` is `3.0`); integer quotient and (...) | works | 3 |
 | T3 | `=` is exact (IEEE) equality and transitive; `(0.1 + 0.2) = 0.3` is 0 | works | 2 |
 | T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 9 |
@@ -377,15 +380,16 @@ conventions (naming, layout) work without a spec case citing them.
 | XN3 | Values only: the `.xtln` reader is its own parser, with no X_eTaL parser or evaluator behind it, and (...) | works | 0 |
 | XN4 | `#` comments and `##` doc comments as in `.xtl`; a doc comment documents the file or the entry below it (...) | works | 0 |
 | XN5 | One canonical writer: `read (write x)` is `x`, and `xetal run (write x)` is `x`, for every value | works | 0 |
-| XN6 | The subset: top-level entries `name := value` (N1 names); number literals and strands; texts and strands (...) | works | 0 |
+| XN6 | The subset: top-level entries `name := value` (N1 names); number literals and strands; texts and strands (...) | works | 1 |
 | XN7 | An object is a tuple of two or more `("name", value)` pairs with distinct names; the names travel with the (...) | works | 0 |
 | XN8 | A table is an object whose values are vectors of one length (columns, struct-of-arrays) | works | 0 |
 | XN9 | A dictionary is an object with exactly the fields `keys` and `values`, vectors of one length: keys that (...) | works | 0 |
 | XN10 | `"d:" d_ata< "file.xtln"` reads a file when the program is compiled and binds each entry under the alias (...) | works | 0 |
 | XN11 | `"name" f_ield< obj` is a macro: it finds the field when the program is compiled and expands to its (...) | works | 0 |
-| XN12 | At run time, `("file.xtln", "entry") []X_GET example` reads an entry whose type and field names are those (...) | works | 0 |
+| XN12 | At run time, `("file.xtln", "entry") []X_GET example` reads an entry whose type and field names are those (...) | works | 4 |
 | XN13 | A `.xtln` file is data, not a program: `xetal data FILE` shows its values through the reader and runs nothing | works | 0 |
 | XN14 | The reader has limits, each refused with the line: file size, nesting depth, item count and string length, (...) | works | 0 |
+| XN15 | `[]X_GET`'s and `[]X_PUT`'s value type is fixed where the program is compiled and passed to them, so an (...) | works | 2 |
 | I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |
 | I3 | The display may render a multi-character token as one glyph: `:=` as the left arrow, `->` as an arrow, `;` (...) | works | 3 |

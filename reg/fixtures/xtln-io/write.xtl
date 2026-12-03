@@ -1,0 +1,7 @@
+# []X_PUT: entries written in the canonical form, one replaced, the
+# file read back (XN12). An empty Float vector keeps its type.
+"out.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
+[]X_TEXT ("out.xtln", "scores")
+"out.xtln" []X_PUT ("db", (("host", "x.local"), ("port", 5432)))
+"out.xtln" []X_PUT ("scores", 1.5 2.5)
+("out.xtln", "scores") []X_GET 0 r_eshape 0.0
