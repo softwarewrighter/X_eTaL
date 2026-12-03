@@ -1,0 +1,40 @@
+== demos/xtln/cases/u01-scalars.json
+{"version": 3, "title": "Idioms", "ratio": 0.75, "debug": false, "verbose": true}
+== node table: kind parent key text
+1 0 "" ""
+4 1 "version" "3"
+3 1 "title" "Idioms"
+5 1 "ratio" "0.75"
+6 1 "debug" "false"
+6 1 "verbose" "true"
+== json
+{
+  "version": 3,
+  "title": "Idioms",
+  "ratio": 0.75,
+  "debug": false,
+  "verbose": true
+}
+== toml
+version = 3
+title = "Idioms"
+ratio = 0.75
+debug = false
+verbose = true
+== yaml
+version: 3
+title: "Idioms"
+ratio: 0.75
+debug: false
+verbose: true
+== xtln
+version := 3
+title := "Idioms"
+ratio := 0.75
+debug := 1 = 0
+verbose := 1 = 1
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

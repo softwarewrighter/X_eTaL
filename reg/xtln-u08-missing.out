@@ -1,0 +1,49 @@
+== demos/xtln/cases/u08-missing.json
+{"rows": [{"n": "a", "note": "x", "size": 2}, {"n": "b"}, {"n": "c", "size": 5}]}
+== node table: kind parent key text
+1 0 "" ""
+2 1 "rows" ""
+1 2 "" ""
+3 3 "n" "a"
+3 3 "note" "x"
+4 3 "size" "2"
+1 2 "" ""
+3 7 "n" "b"
+1 2 "" ""
+3 9 "n" "c"
+4 9 "size" "5"
+== json
+{
+  "rows": [
+    {
+      "n": "a",
+      "note": "x",
+      "size": 2
+    },
+    {
+      "n": "b"
+    },
+    {
+      "n": "c",
+      "size": 5
+    }
+  ]
+}
+== toml
+rows = [{ n = "a", note = "x", size = 2 }, { n = "b" }, { n = "c", size = 5 }]
+== yaml
+rows:
+  - n: "a"
+    note: "x"
+    size: 2
+  - n: "b"
+  - n: "c"
+    size: 5
+== xtln
+## table
+rows := (("n", "a" "b" "c"), ("note", "x" "" ""), ("noteGiven", 1 0 0 = 1), ("size", 2 0 5), ("sizeGiven", 1 0 1 = 1))
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

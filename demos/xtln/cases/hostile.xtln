@@ -1,0 +1,4 @@
+## Not data: run as a program, this line would write a file. The
+## reader knows only value forms (XN3), so it refuses the file.
+title := "Idioms"
+owned := "/tmp/owned" []N_PUT "x"

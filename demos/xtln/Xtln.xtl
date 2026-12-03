@@ -1,0 +1,595 @@
+## Xtln: .xtln (docs/xtln.md) written from the node table and read
+## back into it (docs/xtln-convert.md).
+##
+##     "xn:" u_se< "Xtln"
+##
+## The reader is a small parser of the value forms of XN6 alone: names
+## it does not know, functions, quads and operators are errors, and
+## nothing in the file is run (XN3). A `## table`, `## dictionary` or
+## `## tree` line just above an entry says how to read it back (XN4):
+## a table's columns become a list of objects, a dictionary's keys and
+## values an object, a tree's node columns the nodes themselves.
+
+"tr:" u_se< "Tree"
+"js:" u_se< "Json"
+
+### Writing
+
+## h:v_ec (k, s): the scalars s (texts in boxes), all of kind k, as a
+## vector: a strand, `= 1` for Bools, `r_eshape` for one item or none.
+h:v_ec := { k s ->
+  n := t_ally s
+  0 = n ? h:e_mpty k
+  w := " " tr:j_oin '{ x -> k h:a_tom d_isclose x } m_ap s
+  (n = 1) * k = 3 ? "1 r_eshape e_nclose " c_at w
+  n = 1 ? "1 r_eshape " c_at w
+  w
+}
+
+## h:e_mpty k: an empty vector: of texts for kind 3, else of numbers.
+h:e_mpty := { k ->
+  k = 3 ? "0 r_eshape e_nclose \"\""
+  "0 r_eshape 0"
+}
+
+## h:a_tom (k, s): the scalar text s of kind k as written in a strand
+## (a Bool as 1 or 0; `= 1` follows the strand).
+h:a_tom := { k s ->
+  k = 3 ? tr:q_uote s
+  k = 6 ? h:b_it s
+  s
+}
+
+## h:b_it s: 1 for "true", 0 for "false".
+h:b_it := { s -> "true" m_atch s ? "1"; "0" }
+
+## h:s_trand (k, s): the vector with its `= 1` when it holds Bools.
+h:s_trand := { k s ->
+  (k = 6) * 0 < t_ally s ? (k h:v_ec s) c_at " = 1"
+  k h:v_ec s
+}
+
+## h:s_ame (t, c): the one kind of the nodes c, or 0 when they differ.
+h:s_ame := { t c ->
+  k := t tr:k_ind c
+  0 = t_ally k ? 0
+  (t_ally u_nique k) = 1 ? f_irst k
+  0
+}
+
+## h:t_exts (t, c): the texts of the nodes c.
+h:t_exts := { t c -> (_, _, _, x) := t; c s_elect x }
+
+## h:m_atrix? (t, c): 1 when the nodes c are lists of one length (one
+## or more), all of Ints or all of Floats.
+h:m_atrix? := { t c ->
+  (2 != t h:s_ame c) ? 0
+  r := '{ i -> t_ally t tr:k_ids i } e_ach c
+  0 < (1 != t_ally u_nique r) + 0 = f_irst r ? 0
+  g := e_nlist '{ i -> t tr:k_ids i } m_ap c
+  (t h:s_ame g) m_ember? 4 5
+}
+
+## h:v_ector? (t, n): 1 when node n is a list of scalars of one kind,
+## or empty.
+h:v_ector? := { t n ->
+  2 != t tr:k_ind n ? 0
+  c := t tr:k_ids n
+  0 = t_ally c ? 1
+  (t h:s_ame c) m_ember? 3 4 5 6
+}
+
+## h:f_orm (t, n): node n as an .xtln value.
+h:f_orm := { t n ->
+  k := t tr:k_ind n
+  k = 7 ? []P_ANIC "xtln: a null in a list cannot be written (.xtln has no null)"
+  k = 6 ? h:o_r ("true" m_atch t tr:t_ext n, "1 = 1", "1 = 0")
+  k > 2 ? k h:a_tom t tr:t_ext n
+  k = 1 ? t h:o_bject n
+  t h:l_ist n
+}
+
+## h:o_r (c, a, b): a when c, else b (texts).
+h:o_r := { (c, a, b) -> c ? a; b }
+
+## h:f_ields (t, n): node n's fields that are not null.
+h:f_ields := { t n -> c := t tr:k_ids n; (0 + (t tr:k_ind c) != 7) r_eplicate c }
+
+## h:o_bject (t, n): an object as a pair, or a tuple of pairs.
+h:o_bject := { t n ->
+  f := t h:f_ields n
+  0 = t_ally f ? []P_ANIC "xtln: an empty object inside a value cannot be written"
+  a := '{ i -> "(" c_at (tr:q_uote t tr:k_ey i) c_at ", " c_at (t h:f_orm i) c_at ")" } m_ap f
+  1 = t_ally a ? d_isclose f_irst a
+  "(" c_at (", " tr:j_oin a) c_at ")"
+}
+
+## h:l_ist (t, n): a list as a vector, a matrix, boxes or a tuple.
+h:l_ist := { t n ->
+  c := t tr:k_ids n
+  k := t h:s_ame c
+  0 = t_ally c ? "0 r_eshape 0"
+  k m_ember? 3 4 5 6 ? k h:s_trand t h:t_exts c
+  0 < t h:m_atrix? c ? t h:m_atrixText c
+  (t_ally c) = '+ r_/ '{ i -> t h:v_ector? i } e_ach c ? t h:b_oxes c
+  1 = t_ally c ? []P_ANIC "xtln: a list of one item of this kind cannot be written"
+  "(" c_at (", " tr:j_oin '{ i -> t h:f_orm i } m_ap c) c_at ")"
+}
+
+## h:m_atrixText (t, c): the rows c as `R C r_eshape items`.
+h:m_atrixText := { t c ->
+  g := e_nlist '{ i -> t tr:k_ids i } m_ap c
+  (f_ormat t_ally c) c_at " " c_at (f_ormat (t_ally g) d_iv t_ally c) c_at " r_eshape " c_at " " tr:j_oin t h:t_exts g
+}
+
+## h:b_oxes (t, c): the lists c, each a vector, as boxes joined by
+## c_at (one box reshaped to a vector).
+h:b_oxes := { t c ->
+  e := '{ i -> "e_nclose " c_at t h:v_ecOf i } m_ap c
+  1 = t_ally e ? "1 r_eshape " c_at d_isclose f_irst e
+  (" c_at " tr:j_oin '{ x -> "(" c_at (d_isclose x) c_at ")" } m_ap -1 d_rop e) c_at " c_at " c_at d_isclose f_irst -1 t_ake e
+}
+
+## h:v_ecOf (t, n): the list n (scalars of one kind) as a vector.
+h:v_ecOf := { t n ->
+  c := t tr:k_ids n
+  0 = t_ally c ? "0 r_eshape 0"
+  (t h:s_ame c) h:s_trand t h:t_exts c
+}
+
+### Tables, dictionaries and trees
+
+## h:t_able? (t, n): 1 when node n is a list of one or more objects
+## whose fields are scalars, each field of one kind in every row.
+h:t_able? := { t n ->
+  2 != t tr:k_ind n ? 0
+  c := t tr:k_ids n
+  0 < (0 = t_ally c) + 1 != t h:s_ame c ? 0
+  (k, p, y, _) := t
+  f := w_here (0 + p m_ember? c) * k != 7
+  0 = t_ally f ? 0
+  0 = '* r_/ 0 + (f s_elect k) > 2 ? 0
+  u := u_nique f s_elect y
+  '* r_/ '{ b -> 1 = t_ally u_nique ((e_nclose d_isclose b) = f s_elect y) r_eplicate f s_elect k } e_ach u
+}
+
+## h:t_ableText (t, n): the list of objects n as a tuple of columns,
+## with a Bool column <name>Given beside a column some rows lack.
+h:t_ableText := { t n ->
+  (k, p, y, _) := t
+  c := t tr:k_ids n
+  f := w_here (0 + p m_ember? c) * k != 7
+  u := u_nique f s_elect y
+  a := e_nlist '{ b -> h:c_olumn (t, c, f, d_isclose b) } m_ap u
+  1 = t_ally a ? d_isclose f_irst a
+  "(" c_at (", " tr:j_oin a) c_at ")"
+}
+
+## h:c_olumn (t, c, f, b): the column b of the rows c (f their fields)
+## as one pair, or two when some rows lack it.
+h:c_olumn := { (t, c, f, b) ->
+  (k, p, y, _) := t
+  g := ((e_nclose b) = f s_elect y) r_eplicate f
+  q := (g s_elect p)
+  h := 0 + c m_ember? q
+  m := f_irst g s_elect k
+  v := '{ r -> h:c_ell (t, g, q, m, r) } m_ap c
+  a := "(" c_at (tr:q_uote b) c_at ", " c_at (m h:s_trand v) c_at ")"
+  (t_ally c) = '+ r_/ h ? e_nclose a
+  (e_nclose a) c_at e_nclose "(" c_at (tr:q_uote b c_at "Given") c_at ", " c_at (6 h:s_trand '{ z -> h:o_r (z = 1, "true", "false") } m_ap h) c_at ")"
+}
+
+## h:c_ell (t, g, q, m, r): the text of row r's cell among the fields
+## g (their rows q), or the fill of kind m when it has none.
+h:c_ell := { (t, g, q, m, r) ->
+  (_, _, _, x) := t
+  w := (q = r) r_eplicate g
+  0 < t_ally w ? d_isclose (f_irst w) s_elect x
+  m = 3 ? ""
+  m = 5 ? "0.0"
+  m = 6 ? "false"
+  "0"
+}
+
+## h:d_ict (t, n): the object n (scalars of one kind) as keys and
+## values.
+h:d_ict := { t n ->
+  f := t h:f_ields n
+  k := t h:s_ame f
+  0 = k ? []P_ANIC "xtln: a dictionary's values must be scalars of one kind"
+  (_, _, y, x) := t
+  "((\"keys\", " c_at (3 h:s_trand f s_elect y) c_at "), (\"values\", " c_at ((t h:s_ame f) h:s_trand f s_elect x) c_at "))"
+}
+
+## h:n_odes (t, n): node n and all below it as its node columns.
+h:n_odes := { t n ->
+  (k, p, y, x) := t tr:g_ather t tr:u_nder n
+  "((\"kind\", " c_at (4 h:s_trand 'f_ormat m_ap k) c_at "), (\"parent\", " c_at (4 h:s_trand 'f_ormat m_ap p) c_at "), (\"key\", " c_at (3 h:s_trand y) c_at "), (\"text\", " c_at (3 h:s_trand x) c_at "))"
+}
+
+## h:n_ame? s: 1 when the key s is an X_eTaL name (N1): a letter, then
+## letters and digits.
+h:n_ame? := { s ->
+  l := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  (0 < t_ally s) * ((f_irst s c_at "0") m_ember? l) * '* r_/ 0 + s m_ember? l c_at "0123456789"
+}
+
+## h:e_ntry (t, n, o): the entry for field n of the top object, o
+## being the names to write as dictionaries and as trees (boxes, a
+## pair): its doc line when one is needed, and `name := value`.
+h:e_ntry := { (t, n, o) ->
+  (d, r) := o
+  y := t tr:k_ey n
+  0 = h:n_ame? y ? []P_ANIC "xtln: the key " c_at (tr:q_uote y) c_at " is not a name (a letter, then letters and digits)"
+  a := y c_at " := "
+  (e_nclose y) m_ember? r ? "## tree\n" c_at a c_at (t h:n_odes n) c_at "\n"
+  (e_nclose y) m_ember? d ? "## dictionary\n" c_at a c_at (t h:d_ict n) c_at "\n"
+  0 < t h:t_able? n ? "## table\n" c_at a c_at (t h:t_ableText n) c_at "\n"
+  a c_at (t h:f_orm n) c_at "\n"
+}
+
+## l:w_riteWith (t, d, r): the node table t (its top an object) as
+## .xtln, one entry for each field that is neither null nor an empty
+## object; the fields named in d (boxes) written as dictionaries and
+## those in r as node tables.
+l:w_riteWith := { (t, d, r) ->
+  c := t h:f_ields 1
+  e := (0 + '{ i -> 0 < (1 != t tr:k_ind i) + 0 < t_ally t tr:k_ids i } e_ach c) r_eplicate c
+  e_nlist '{ i -> h:e_ntry (t, i, (d, r)) } m_ap e
+}
+
+## l:w_rite t: the node table t as .xtln, no dictionaries or trees.
+l:w_rite := { t -> l:w_riteWith (t, 0 r_eshape e_nclose "", 0 r_eshape e_nclose "") }
+
+### Reading: tokens
+
+## The characters of a name, and of a number.
+nameChars := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"
+numberChars := "0123456789.eE+-"
+
+## h:r_un (s, i, a): the position after the run of characters a at i.
+h:r_un := { (s, i, a) -> i + -1 + (0 + ((i - 1) d_rop s) m_ember? a) i_ndexOf 0 }
+
+## h:t_ok (T, k, x): the tokens T (kinds, texts as boxes) with one more
+## of kind k and text x. Kinds: 1 name, 2 number, 3 string, 4 mark
+## (`(` `)` `,` `=` `:=`), 5 end of statement, 6 doc comment.
+h:t_ok := { (T, k, x) -> (K, X) := T; (K c_at k, X c_at e_nclose x) }
+
+## h:t_okens (s, i, d, T): the tokens of s from i, d being how many
+## parentheses are open (a newline inside them ends nothing).
+h:t_okens := { (s, i, d, T) ->
+  i > t_ally s ? T
+  c := i s_elect s
+  c m_ember? " \t" c_at []U_CHAR 13 ? h:t_okens (s, i + 1, d, T)
+  (c = f_irst "\n") + c = f_irst ";" ? h:t_okens (s, i + 1, d, h:o_rT (d = 0, h:t_ok (T, 5, ""), T))
+  c = f_irst "#" ? h:c_omment (s, i, d, T)
+  c = f_irst "\"" ? h:s_tringT (s, i, d, T)
+  c = f_irst "(" ? h:t_okens (s, i + 1, d + 1, h:t_ok (T, 4, "("))
+  c = f_irst ")" ? h:t_okens (s, i + 1, d - 1, h:t_ok (T, 4, ")"))
+  c m_ember? ",=" ? h:t_okens (s, i + 1, d, h:t_ok (T, 4, "" c_at c))
+  ":=" m_atch 2 t_ake (i - 1) d_rop s ? h:t_okens (s, i + 2, d, h:t_ok (T, 4, ":="))
+  (c m_ember? "0123456789") + (c = f_irst "-") * (s js:a_t i + 1) m_ember? "0123456789" ? h:w_ordT (s, i, d, T, 2, numberChars)
+  c m_ember? nameChars ? h:w_ordT (s, i, d, T, 1, nameChars)
+  []P_ANIC "xtln: " c_at (tr:q_uote "" c_at c) c_at " is not part of a value form (XN6), on line " c_at f_ormat 1 + '+ r_/ (i - 1) t_ake s = f_irst "\n"
+}
+
+## h:o_rT (c, a, b): the tokens a when c, else b.
+h:o_rT := { (c, a, b) -> c ? a; b }
+
+## h:w_ordT (s, i, d, T, k, a): a name or a number (k) of the
+## characters a at i.
+h:w_ordT := { (s, i, d, T, k, a) ->
+  e := h:r_un (s, i + 1, a)
+  h:t_okens (s, e, d, h:t_ok (T, k, (e - i) t_ake (i - 1) d_rop s))
+}
+
+## h:s_tringT (s, i, d, T): a string at i.
+h:s_tringT := { (s, i, d, T) ->
+  (e, x) := s js:s_tring i
+  h:t_okens (s, e, d, h:t_ok (T, 3, x))
+}
+
+## h:l_eft s: the text s without the blanks it starts with.
+h:l_eft := { s -> (-1 + (0 + s = f_irst " ") i_ndexOf 0) d_rop s }
+
+## h:c_omment (s, i, d, T): a comment at i, to the end of its line; a
+## doc comment (##) is kept as a token of its words.
+h:c_omment := { (s, i, d, T) ->
+  e := i + -1 + ((i - 1) d_rop s c_at "\n") i_ndexOf f_irst "\n"
+  l := (e - i) t_ake (i - 1) d_rop s
+  "##" m_atch 2 t_ake l ? h:t_okens (s, e, d, h:t_ok (T, 6, h:l_eft 2 d_rop l))
+  h:t_okens (s, e, d, T)
+}
+
+### Reading: values
+
+## h:k_at (T, j): the kind of token j, 0 past the end.
+h:k_at := { T j -> (K, _) := T; j > t_ally K ? 0; j s_elect K }
+
+## h:x_at (T, j): the text of token j, "" past the end.
+h:x_at := { T j -> (K, X) := T; j > t_ally K ? ""; d_isclose j s_elect X }
+
+## h:i_s (T, j, k, x): 1 when token j is of kind k with text x.
+h:i_s := { (T, j, k, x) -> ((T h:k_at j) = k) * x m_atch T h:x_at j }
+
+## h:e_xpect (T, j, x): j, after checking that token j is the mark x.
+h:e_xpect := { (T, j, x) ->
+  0 < (h:i_s (T, j, 4, x)) ? j
+  []P_ANIC "xtln: expected " c_at x c_at " at token " c_at (f_ormat j) c_at ", found " c_at tr:q_uote T h:x_at j
+}
+
+## h:r_unT (T, j, k): the token after the run of tokens of kind k at j.
+h:r_unT := { (T, j, k) -> (K, _) := T; j + -1 + (0 + ((j - 1) d_rop K) = k) i_ndexOf 0 }
+
+## h:w_ords (T, j, e): the texts of tokens j to e - 1, as boxes.
+h:w_ords := { (T, j, e) -> (_, X) := T; (e - j) t_ake (j - 1) d_rop X }
+
+## h:i_tems (T, j): the strand at j (numbers, maybe `= n`, or
+## strings): the token after it, its kind, and its texts.
+h:i_tems := { T j ->
+  k := T h:k_at j
+  k = 3 ? T h:s_trs j
+  k != 2 ? []P_ANIC "xtln: expected a value at token " c_at (f_ormat j) c_at ", found " c_at tr:q_uote T h:x_at j
+  e := h:r_unT (T, j, 2)
+  w := h:w_ords (T, j, e)
+  0 < (h:i_s (T, e, 4, "=")) ? h:b_ools (e + 2, w, T h:x_at e + 1)
+  f := 0 < '+ r_/ '{ b -> 5 = js:c_lass d_isclose b } e_ach w
+  f ? (e, 5, '{ b -> h:f_loatText d_isclose b } m_ap w)
+  (e, 4, w)
+}
+
+## T h:s_trs j: a strand of strings at j.
+h:s_trs := { T j -> e := h:r_unT (T, j, 3); (e, 3, h:w_ords (T, j, e)) }
+
+## h:b_ools (e, w, v): the numbers w each compared with v, as Bools.
+h:b_ools := { (e, w, v) -> (e, 6, '{ b -> h:o_r ((d_isclose b) m_atch v, "true", "false") } m_ap w) }
+
+## h:f_loatText s: the number s as a Float's text (an Int gains .0).
+h:f_loatText := { s -> 5 = js:c_lass s ? s; s c_at ".0" }
+
+## h:v_al (T, j, t, p, y): the value at token j added to the table t
+## under p with key y: the token after it, and the table.
+h:v_al := { (T, j, t, p, y) ->
+  k := T h:k_at j
+  x := T h:x_at j
+  n := 1 + tr:s_ize t
+  0 < (h:i_s (T, j, 4, "(")) ? h:p_aren (T, j, t, p, y)
+  (k = 1) * "f_irst" m_atch x ? h:c_har (T, j + 1, t, p, y)
+  (k = 1) * "e_nclose" m_atch x ? h:v_al (T, j + 1, t, p, y)
+  k = 1 ? []P_ANIC "xtln: " c_at (tr:q_uote x) c_at " is not a value form (XN6), at token " c_at f_ormat j
+  e := h:r_unT (T, j, k)
+  0 < (k = 2) * (h:i_s (T, e, 1, "r_eshape")) ? h:r_eshape (T, e + 1, h:w_ords (T, j, e), t, p, y)
+  (m, q, w) := T h:i_tems j
+  (1 = t_ally w) ? (m, t tr:a_dd (q, p, y, d_isclose f_irst w))
+  (m, (t tr:a_dd (2, p, y, "")) tr:a_ddAll (q, n, w))
+}
+
+## h:c_har (T, j, t, p, y): `f_irst "c"`: a string of its first
+## character.
+h:c_har := { (T, j, t, p, y) ->
+  3 != T h:k_at j ? []P_ANIC "xtln: f_irst takes a string, at token " c_at f_ormat j
+  (j + 1, t tr:a_dd (3, p, y, 1 t_ake T h:x_at j))
+}
+
+## h:r_eshape (T, j, s, t, p, y): `shape r_eshape items` from j: an
+## empty list, a list of items, a list of rows, or a list of the one
+## enclosed value.
+h:r_eshape := { (T, j, s, t, p, y) ->
+  z := '{ b -> f_loor f_irst n_umbers d_isclose b } e_ach s
+  n := 1 + tr:s_ize t
+  u := t tr:a_dd (2, p, y, "")
+  0 < (h:i_s (T, j, 1, "e_nclose")) * 0 = '* r_/ z ? (T h:e_nd j + 1, u)
+  0 < (h:i_s (T, j, 1, "e_nclose")) ? h:v_al (T, j + 1, u, n, "")
+  (m, q, w) := T h:i_tems j
+  0 = '* r_/ z ? (m, u)
+  (t_ally w) != '* r_/ z ? []P_ANIC "xtln: r_eshape needs as many items as its shape holds (the reader never repeats items), at token " c_at f_ormat j
+  1 = t_ally z ? (m, u tr:a_ddAll (q, n, w))
+  2 = t_ally z ? (m, h:r_ows (u, n, q, w, f_irst -1 t_ake z))
+  []P_ANIC "xtln: an array of rank 3 or more is not read, at token " c_at f_ormat j
+}
+
+## h:e_nd (T, j): the token after the value at j (the value is read
+## into a table of its own and dropped).
+h:e_nd := { T j -> (e, _) := h:v_al (T, j, tr:empty, 0, ""); e }
+
+## h:r_ows (t, n, q, w, c): the items w (kind q) as rows of c under n.
+h:r_ows := { (t, n, q, w, c) ->
+  0 = t_ally w ? t
+  r := 1 + tr:s_ize t
+  u := (t tr:a_dd (2, n, "", "")) tr:a_ddAll (q, r, c t_ake w)
+  h:r_ows (u, n, q, c d_rop w, c)
+}
+
+## h:a_rity (T, j): how many commas the parentheses opened at token j
+## hold at their own depth.
+h:a_rity := { T j ->
+  (K, X) := T
+  o := (K = 4) * (e_nclose "(") = X
+  c := (K = 4) * (e_nclose ")") = X
+  d := '+ s_\ (0 + o) - 0 + c
+  v := j s_elect d
+  r := r_ange t_ally K
+  m := f_irst ((0 + r > j) * (0 + c) * 0 + d = v - 1) r_eplicate r
+  '+ r_/ (0 + r > j) * (0 + r < m) * (0 + d = v) * (0 + K = 4) * 0 + (e_nclose ",") = X
+}
+
+## h:p_aren (T, j, t, p, y): a value opened by `(` at token j: boxes
+## joined by c_at, a pair (a one-field object), a tuple of pairs (an
+## object), a tuple (a list), or a value in parentheses.
+h:p_aren := { (T, j, t, p, y) ->
+  n := 1 + tr:s_ize t
+  a := T h:a_rity j
+  0 < (h:i_s (T, j + 1, 1, "e_nclose")) ? h:c_hain (T, j, t tr:a_dd (2, p, y, ""), n)
+  a = 0 ? T h:c_lose h:v_al (T, j + 1, t, p, y)
+  0 < (a = 1) * (3 = T h:k_at j + 1) * (h:i_s (T, j + 2, 4, ",")) ? h:f_ield (T, j, t tr:a_dd (1, p, y, ""), n)
+  0 < (h:i_s (T, j + 1, 4, "(")) * (3 = T h:k_at j + 2) * (h:i_s (T, j + 3, 4, ",")) * 1 = T h:a_rity j + 1 ? h:f_ieldsR (T, j + 1, t tr:a_dd (1, p, y, ""), n)
+  h:t_uple (T, j + 1, t tr:a_dd (2, p, y, ""), n)
+}
+
+## h:c_lose (T, r): r (a position and a table) past its `)`.
+h:c_lose := { T r -> (e, u) := r; (1 + h:e_xpect (T, e, ")"), u) }
+
+## h:f_ield (T, j, t, n): the pair `("key", value)` at token j, a field
+## of the object n: the token after it, and the table.
+h:f_ield := { (T, j, t, n) ->
+  T h:c_lose h:v_al (T, j + 3, t, n, T h:x_at j + 1)
+}
+
+## h:f_ieldsR (T, j, t, n): the pairs from token j to the `)` closing
+## the object n.
+h:f_ieldsR := { (T, j, t, n) ->
+  (e, u) := h:f_ield (T, j, t, n)
+  0 < (h:i_s (T, e, 4, ",")) ? h:f_ieldsR (T, e + 1, u, n)
+  (1 + h:e_xpect (T, e, ")"), u)
+}
+
+## h:t_uple (T, j, t, n): the items from token j to the `)` closing
+## the list n.
+h:t_uple := { (T, j, t, n) ->
+  (e, u) := h:v_al (T, j, t, n, "")
+  0 < (h:i_s (T, e, 4, ",")) ? h:t_uple (T, e + 1, u, n)
+  (1 + h:e_xpect (T, e, ")"), u)
+}
+
+## h:c_hain (T, j, t, n): boxes `(e_nclose v) c_at ... e_nclose v` from
+## token j, the items of the list n.
+h:c_hain := { (T, j, t, n) ->
+  0 < (h:i_s (T, j, 1, "e_nclose")) ? h:v_al (T, j + 1, t, n, "")
+  0 < (h:i_s (T, j + 1, 1, "e_nclose")) ? h:l_ink (T, n, T h:c_lose h:v_al (T, j + 2, t, n, ""))
+  []P_ANIC "xtln: expected e_nclose at token " c_at f_ormat j
+}
+
+## h:l_ink (T, n, r): after a box in parentheses, `c_at` and the next.
+h:l_ink := { (T, n, r) ->
+  (e, u) := r
+  0 < (h:i_s (T, e, 1, "c_at")) ? h:c_hain (T, e + 1, u, n)
+  (e, u)
+}
+
+### Reading: entries
+
+## h:c_ol (t, n): the texts of the children of node n, as boxes.
+h:c_ol := { t n -> t h:t_exts t tr:k_ids n }
+
+## h:n_amed (t, s): the row of the top object's field named s, 0 when
+## there is none.
+h:n_amed := { t s ->
+  c := t tr:k_ids 1
+  r := ((e_nclose s) = '{ i -> e_nclose t tr:k_ey i } e_ach c) r_eplicate c
+  0 = t_ally r ? 0
+  f_irst r
+}
+
+## h:r_ow (t, u, d, r, o): row r of the columns d of the table u (an
+## object of columns) added to t as an object under o, the cells a
+## Given column marks false left out.
+h:r_ow := { (t, u, d, r, o) ->
+  m := 1 + tr:s_ize t
+  a := t tr:a_dd (1, o, "", "")
+  g := '{ i -> h:g_iven (u, i, r) } e_ach d
+  e := (0 + g) r_eplicate d
+  h:c_ells (a, u, e, r, m)
+}
+
+## h:g_iven (u, i, r): 1 unless column i has a Given column whose
+## item r is false.
+h:g_iven := { (u, i, r) ->
+  g := u h:n_amed (u tr:k_ey i) c_at "Given"
+  g = 0 ? 1
+  0 = "false" m_atch d_isclose r s_elect u h:c_ol g
+}
+
+## h:c_ells (t, u, e, r, m): item r of each column e of u, as fields of
+## the object m.
+h:c_ells := { (t, u, e, r, m) ->
+  0 = t_ally e ? t
+  i := f_irst e
+  c := r s_elect u tr:k_ids i
+  v := t tr:a_dd (u tr:k_ind c, m, u tr:k_ey i, u tr:t_ext c)
+  h:c_ells (v, u, 1 d_rop e, r, m)
+}
+
+## h:d_ata? (u, i): 1 when column i of u is not a Given column beside
+## the column it marks.
+h:d_ata? := { u i ->
+  y := u tr:k_ey i
+  0 < (0 = "Given" m_atch -5 t_ake y) + 5 >= t_ally y ? 1
+  0 = u h:n_amed -5 d_rop y
+}
+
+## h:r_ebuild (u, h, y): the entry u (read on its own, its top row 1)
+## as the hint h says: a table's columns as a list of objects, a
+## dictionary as an object, node columns as the nodes; its top keyed y.
+h:r_ebuild := { (u, h, y) ->
+  "table" m_atch h ? u h:f_romTable y
+  "dictionary" m_atch h ? u h:f_romDict y
+  "tree" m_atch h ? u h:f_romNodes y
+  u
+}
+
+## h:f_romTable (u, y): the table u as a list of objects.
+h:f_romTable := { u y ->
+  c := u tr:k_ids 1
+  d := ('{ i -> u h:d_ata? i } e_ach c) r_eplicate c
+  n := t_ally u tr:k_ids f_irst d
+  h:r_owsT (tr:empty tr:a_dd (2, 0, y, ""), u, d, 1, n)
+}
+
+## h:r_owsT (t, u, d, r, n): rows r to n of the table u.
+h:r_owsT := { (t, u, d, r, n) ->
+  r > n ? t
+  h:r_owsT (h:r_ow (t, u, d, r, 1), u, d, r + 1, n)
+}
+
+## h:f_romDict (u, y): keys and values as an object.
+h:f_romDict := { u y ->
+  k := u h:c_ol u h:n_amed "keys"
+  v := u h:n_amed "values"
+  c := u tr:k_ids v
+  (q, p, z, x) := tr:empty tr:a_dd (1, 0, y, "")
+  (q c_at u tr:k_ind c, p c_at (t_ally c) r_eshape 1, z c_at k, x c_at u h:t_exts c)
+}
+
+## h:f_romNodes (u, y): node columns as the nodes.
+h:f_romNodes := { u y ->
+  n := '{ s -> f_loor n_umbers " " tr:j_oin u h:c_ol u h:n_amed d_isclose s } m_ap "kind" "parent"
+  k := d_isclose f_irst n
+  p := d_isclose f_irst -1 t_ake n
+  z := u h:c_ol u h:n_amed "key"
+  (k, p, (e_nclose y) c_at 1 d_rop z, u h:c_ol u h:n_amed "text")
+}
+
+## h:e_ntries (T, j, t, h): the entries from token j, h the doc words
+## just above.
+h:e_ntries := { (T, j, t, h) ->
+  k := T h:k_at j
+  k = 0 ? t
+  k = 5 ? h:e_ntries (T, j + 1, t, h)
+  k = 6 ? h:e_ntries (T, j + 1, t, T h:x_at j)
+  0 < (k = 1) * (h:i_s (T, j + 1, 4, ":=")) ? T h:a_fterEntry h:r_eadEntry (T, j, t, h)
+  []P_ANIC "xtln: expected `name := value` at token " c_at (f_ormat j) c_at ", found " c_at tr:q_uote T h:x_at j
+}
+
+## h:r_eadEntry (T, j, t, h): the entry at token j added to t.
+h:r_eadEntry := { (T, j, t, h) ->
+  y := T h:x_at j
+  (e, u) := h:v_al (T, j + 2, tr:empty, 0, y)
+  (e, t h:g_raftAt h:r_ebuild (u, h, y))
+}
+
+## h:g_raftAt (t, u): the entry u under the top object of t.
+h:g_raftAt := { t u -> tr:g_raft (t, u, 1) }
+
+## h:a_fterEntry (T, r): the entries after one, its doc words spent.
+h:a_fterEntry := { T r ->
+  (e, t) := r
+  (T h:k_at e) m_ember? 0 5 ? h:e_ntries (T, e, t, "")
+  []P_ANIC "xtln: one entry to a statement; more follows at token " c_at f_ormat e
+}
+
+## l:r_ead s: the .xtln text s as a node table, its top an object of
+## the entries.
+l:r_ead := { s ->
+  T := h:t_okens (s, 1, 0, (0 r_eshape 0, 0 r_eshape e_nclose ""))
+  h:e_ntries (T, 1, tr:empty tr:a_dd (1, 0, "", ""), "")
+}

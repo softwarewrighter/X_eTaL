@@ -1,0 +1,127 @@
+## Tree: the node table the .xtln converters share (docs/xtln-convert.md).
+##
+##     "tr:" u_se< "Tree"
+##
+## A document is a table of nodes, one row each, in four columns: kind
+## (an Int: 1 object, 2 list, 3 string, 4 Int, 5 Float, 6 Bool, 7
+## null), parent (the row of the node holding it, 0 for the root; rows
+## count from 1), key (its name in an object, "" in a list) and text
+## (a scalar as written: the characters of a string, "true", "2.5").
+## A node's children are the rows whose parent it is, in row order.
+## Every format is read into this table and written from it, so the
+## table is where two documents are compared.
+
+## The table with no nodes.
+l:empty := (0 r_eshape 0, 0 r_eshape 0, 0 r_eshape e_nclose "", 0 r_eshape e_nclose "")
+
+## l:a_dd (t, n): the table t with the node n, a tuple (kind, parent,
+## key, text), added as its last row.
+l:a_dd := { t n ->
+  (k, p, y, x) := t
+  (a, b, c, d) := n
+  (k c_at a, p c_at b, y c_at e_nclose c, x c_at e_nclose d)
+}
+
+## l:s_ize t: how many nodes the table t has.
+l:s_ize := { t -> (k, _, _, _) := t; t_ally k }
+
+## l:k_ind (t, n): the kind of node n.
+l:k_ind := { t n -> (k, _, _, _) := t; n s_elect k }
+
+## l:k_ey (t, n): the key of node n.
+l:k_ey := { t n -> (_, _, y, _) := t; d_isclose n s_elect y }
+
+## l:t_ext (t, n): the text of node n.
+l:t_ext := { t n -> (_, _, _, x) := t; d_isclose n s_elect x }
+
+## l:k_ids (t, n): the rows of node n's children, in order.
+l:k_ids := { t n -> (_, p, _, _) := t; w_here p = n }
+
+## l:s_calar? k: 1 for the kinds that hold no nodes (string, Int,
+## Float, Bool, null).
+l:s_calar? := { k -> k > 2 }
+
+## l:j_oin (s, b): the texts in the boxes b with s between them.
+l:j_oin := { s b ->
+  0 = t_ally b ? ""
+  (t_ally s) d_rop e_nlist '{ x -> s c_at d_isclose x } m_ap b
+}
+
+## l:i_ndent d: d levels of two blanks.
+l:i_ndent := { d -> (2 * d) r_eshape " " }
+
+## l:e_scape s: the text s with a backslash before each quote and
+## backslash, and newlines and tabs written \n and \t, as JSON, TOML,
+## YAML and X_eTaL all read them.
+l:e_scape := { s ->
+  e_nlist '{ c ->
+    c = f_irst "\"" ? "\\\""
+    c = f_irst "\\" ? "\\\\"
+    c = f_irst "\n" ? "\\n"
+    c = f_irst "\t" ? "\\t"
+    "" c_at c
+  } m_ap s
+}
+
+## l:q_uote s: the text s as a double-quoted string.
+l:q_uote := { s -> "\"" c_at (l:e_scape s) c_at "\"" }
+
+## l:g_ather (t, r): the nodes in rows r of table t, with each parent
+## renumbered among them (0 where the parent is not among them).
+l:g_ather := { t r ->
+  (k, p, y, x) := t
+  q := r s_elect p
+  ((r s_elect k), (0 + q m_ember? r) * r i_ndexOf q, r s_elect y, r s_elect x)
+}
+
+## l:u_nder (t, n): the rows of node n and everything below it, in
+## order (a fixed point of adding the children of the rows found).
+l:u_nder := { t n ->
+  (k, _, _, _) := t
+  m := (r_ange t_ally k) = n
+  w_here t h:g_row m
+}
+
+## h:g_row (t, m): the mask m with every child of a marked row marked,
+## again until nothing changes.
+h:g_row := { t m ->
+  (_, p, _, _) := t
+  o := m + (0 + p m_ember? w_here m) * 1 - m
+  o m_atch m ? m
+  t h:g_row o
+}
+
+## l:w_ithoutNulls t: the table t without the null fields of objects
+## (.xtln has no null: a missing field is absent), the parents
+## renumbered.
+l:w_ithoutNulls := { t ->
+  (k, p, _, _) := t
+  d := (k = 7) * 1 = (1 + p) s_elect 0 c_at k
+  t l:g_ather w_here 1 - d
+}
+
+## l:r_ows t: the table t as lines of kind, parent, key and text.
+l:r_ows := { t ->
+  (k, p, y, x) := t
+  "\n" l:j_oin '{ i ->
+    (f_ormat i s_elect k) c_at " " c_at (f_ormat i s_elect p) c_at " " c_at (l:q_uote d_isclose i s_elect y) c_at " " c_at l:q_uote d_isclose i s_elect x
+  } m_ap r_ange t_ally k
+}
+
+## l:a_ddAll (t, n): the table t with the scalars n, a tuple (kind,
+## parent, texts as boxes), added as rows with empty keys.
+l:a_ddAll := { t n ->
+  (k, p, y, x) := t
+  (a, b, c) := n
+  m := t_ally c
+  (k c_at m r_eshape a, p c_at m r_eshape b, y c_at m r_eshape e_nclose "", x c_at c)
+}
+
+## l:g_raft (t, u, n): the table t with the table u added below node n
+## of t (u's top goes under n).
+l:g_raft := { (t, u, n) ->
+  (k, p, y, x) := t
+  (a, b, c, d) := u
+  o := t_ally k
+  (k c_at a, p c_at ((0 + b > 0) * b + o) + n * 0 + b = 0, y c_at c, x c_at d)
+}

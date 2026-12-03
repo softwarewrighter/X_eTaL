@@ -1,0 +1,8 @@
+# lists of one kind
+tags:
+  - alpha
+  - beta
+sizes: [1, 2, 3]
+one: [7]
+none: []
+flags: [true, false, true]

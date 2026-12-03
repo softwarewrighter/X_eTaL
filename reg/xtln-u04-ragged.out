@@ -1,0 +1,50 @@
+== demos/xtln/cases/u04-ragged.json
+{"r": [[1, 2, 3], [4, 5], []], "words": [["a", "b"], ["c"]]}
+== node table: kind parent key text
+1 0 "" ""
+2 1 "r" ""
+2 2 "" ""
+4 3 "" "1"
+4 3 "" "2"
+4 3 "" "3"
+2 2 "" ""
+4 7 "" "4"
+4 7 "" "5"
+2 2 "" ""
+2 1 "words" ""
+2 11 "" ""
+3 12 "" "a"
+3 12 "" "b"
+2 11 "" ""
+3 15 "" "c"
+== json
+{
+  "r": [
+    [1, 2, 3],
+    [4, 5],
+    []
+  ],
+  "words": [
+    ["a", "b"],
+    ["c"]
+  ]
+}
+== toml
+r = [[1, 2, 3], [4, 5], []]
+words = [["a", "b"], ["c"]]
+== yaml
+r:
+  - [1, 2, 3]
+  - [4, 5]
+  - []
+words:
+  - ["a", "b"]
+  - ["c"]
+== xtln
+r := (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
+words := (e_nclose "a" "b") c_at e_nclose 1 r_eshape e_nclose "c"
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

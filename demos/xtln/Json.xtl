@@ -1,0 +1,183 @@
+## Json: JSON read into the node table and written from it, and the
+## flow-value parser TOML and YAML share (docs/xtln-convert.md).
+##
+##     "js:" u_se< "Json"
+##
+## The parser reads JSON's values and a little more, so TOML's inline
+## values and YAML's flow values use it too: a key may be bare as well
+## as quoted, `=` may stand for `:`, a string may be single-quoted, and
+## a bare word is a number, true, false, null, ~ or else a string (a
+## TOML date, a YAML plain word). It reads the escapes \" \\ \/ \n \t;
+## not \u.
+
+"tr:" u_se< "Tree"
+
+## The blank characters between values: blank, tab, newline, return.
+blanks := " \t\n" c_at []U_CHAR 13
+
+## The characters a bare word is made of.
+wordChars := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-._/"
+
+## l:a_t (s, i): the character at i in s, or a NUL past its end.
+l:a_t := { s i -> i > t_ally s ? []U_CHAR 0; i s_elect s }
+
+## l:s_kip (s, i): the first position at or after i that is not a
+## blank, tab, return or newline.
+l:s_kip := { s i ->
+  (s l:a_t i) m_ember? blanks ? s l:s_kip i + 1
+  i
+}
+
+## h:w_end (s, i): the position after the bare word starting at i.
+h:w_end := { s i -> i + -1 + (0 + ((i - 1) d_rop s) m_ember? wordChars) i_ndexOf 0 }
+
+## h:u_n c: the character an escape \c stands for.
+h:u_n := { c ->
+  c = f_irst "n" ? f_irst "\n"
+  c = f_irst "t" ? f_irst "\t"
+  c
+}
+
+## h:s_tr (s, i, q, a): reading a string closed by the quote q from i,
+## with a read so far: the position after the quote, and the text.
+## Only a double-quoted string has escapes, as in TOML and YAML.
+h:s_tr := { (s, i, q, a) ->
+  i > t_ally s ? []P_ANIC "a string is not closed"
+  c := i s_elect s
+  c = q ? (i + 1, a)
+  (c = f_irst "\\") * q = f_irst "\"" ? h:s_tr (s, i + 2, q, a c_at h:u_n s l:a_t i + 1)
+  h:s_tr (s, i + 1, q, a c_at c)
+}
+
+## l:s_tring (s, i): the quoted string starting at i: the position
+## after it, and its text.
+l:s_tring := { s i -> h:s_tr (s, i + 1, i s_elect s, "") }
+
+## h:i_nt? w: 1 when the word w is an Int: digits, after one sign.
+h:i_nt? := { w ->
+  b := ((0 + (f_irst w) m_ember? "+-") * 1 < t_ally w) d_rop w
+  (0 < t_ally b) * '* r_/ 0 + b m_ember? "0123456789"
+}
+
+## h:f_loat? w: 1 when the word w is a Float: digits with a point or
+## an exponent, a sign only first or after the e.
+h:f_loat? := { w ->
+  n := '* r_/ 0 + w m_ember? "+-0123456789.eE"
+  d := '+ r_/ 0 + w m_ember? "0123456789"
+  e := '+ r_/ 0 + w m_ember? ".eE"
+  g := w_here w m_ember? "+-"
+  a := '* r_/ 0 + (g = 1) + (g s_elect " " c_at w) m_ember? "eE"
+  n * (d > 0) * (e > 0) * a
+}
+
+## l:c_lass w: the kind of the bare word w (Tree's kinds): an Int, a
+## Float, a Bool, a null, or else a string.
+l:c_lass := { w ->
+  (e_nclose w) m_ember? "true" "false" ? 6
+  (e_nclose w) m_ember? "null" "~" ? 7
+  0 < h:i_nt? w ? 4
+  0 < h:f_loat? w ? 5
+  3
+}
+
+## l:t_extOf (k, w): the text kept for the bare word w of kind k.
+l:t_extOf := { k w ->
+  k = 7 ? "null"
+  w
+}
+
+## l:v_alue (s, i, t, p, y): the value at or after i in s added to the
+## table t under parent p with key y: the position after it, and the
+## table.
+l:v_alue := { (s, i, t, p, y) ->
+  j := s l:s_kip i
+  c := s l:a_t j
+  n := 1 + tr:s_ize t
+  c = f_irst "{" ? h:o_bj (s, s l:s_kip j + 1, t tr:a_dd (1, p, y, ""), n)
+  c = f_irst "[" ? h:l_ist (s, s l:s_kip j + 1, t tr:a_dd (2, p, y, ""), n)
+  c m_ember? "\"'" ? h:s_val (s, j, t, p, y)
+  h:w_val (s, j, t, p, y)
+}
+
+## h:s_val (s, j, t, p, y): a quoted string at j, added.
+h:s_val := { (s, j, t, p, y) ->
+  (e, a) := s l:s_tring j
+  (e, t tr:a_dd (3, p, y, a))
+}
+
+## h:w_val (s, j, t, p, y): a bare word at j, added as its kind.
+h:w_val := { (s, j, t, p, y) ->
+  e := s h:w_end j
+  e = j ? []P_ANIC "no value at character " c_at f_ormat j
+  w := (e - j) t_ake (j - 1) d_rop s
+  k := l:c_lass w
+  (e, t tr:a_dd (k, p, y, k l:t_extOf w))
+}
+
+## h:k_ey (s, i): the key at i, quoted or bare: the position after it,
+## and its text.
+h:k_ey := { s i ->
+  (s l:a_t i) m_ember? "\"'" ? s l:s_tring i
+  e := s h:w_end i
+  e = i ? []P_ANIC "no key at character " c_at f_ormat i
+  (e, (e - i) t_ake (i - 1) d_rop s)
+}
+
+## h:o_bj (s, i, t, n): the fields of the object n from i to its }.
+h:o_bj := { (s, i, t, n) ->
+  (s l:a_t i) = f_irst "}" ? (i + 1, t)
+  (j, key) := s h:k_ey i
+  k := s l:s_kip j
+  (s l:a_t k) m_ember? ":=" ? h:o_rest (s, k + 1, t, n, key)
+  []P_ANIC "expected : or = at character " c_at f_ormat k
+}
+
+## h:o_rest (s, k, t, n, key): the value of the field key, then the
+## next field or the end of the object.
+h:o_rest := { (s, k, t, n, key) ->
+  (m, u) := l:v_alue (s, k, t, n, key)
+  e := s l:s_kip m
+  (s l:a_t e) = f_irst "," ? h:o_bj (s, s l:s_kip e + 1, u, n)
+  (s l:a_t e) = f_irst "}" ? (e + 1, u)
+  []P_ANIC "expected , or } at character " c_at f_ormat e
+}
+
+## h:l_ist (s, i, t, n): the items of the list n from i to its ].
+h:l_ist := { (s, i, t, n) ->
+  (s l:a_t i) = f_irst "]" ? (i + 1, t)
+  (m, u) := l:v_alue (s, i, t, n, "")
+  e := s l:s_kip m
+  (s l:a_t e) = f_irst "," ? h:l_ist (s, s l:s_kip e + 1, u, n)
+  (s l:a_t e) = f_irst "]" ? (e + 1, u)
+  []P_ANIC "expected , or ] at character " c_at f_ormat e
+}
+
+## l:r_ead s: the JSON text s as a node table.
+l:r_ead := { s ->
+  (e, t) := l:v_alue (s, 1, tr:empty, 0, "")
+  (s l:s_kip e) <= t_ally s ? []P_ANIC "JSON: text after the value at character " c_at f_ormat e
+  t
+}
+
+## h:o_r (c, a, b): a when c, else b.
+h:o_r := { (c, a, b) -> c ? a; b }
+
+## h:j_node (t, n, d): node n of table t as JSON at depth d. A list of
+## scalars stays on one line; other lists and objects take a line for
+## each item.
+h:j_node := { (t, n, d) ->
+  k := t tr:k_ind n
+  k = 3 ? tr:q_uote t tr:t_ext n
+  k > 3 ? t tr:t_ext n
+  c := t tr:k_ids n
+  o := k = 1
+  (0 = t_ally c) * o ? "{}"
+  0 = t_ally c ? "[]"
+  f := '{ i -> (h:o_r (o, (tr:q_uote t tr:k_ey i) c_at ": ", "")) c_at h:j_node (t, i, d + 1) } m_ap c
+  (1 - o) * (t_ally c) = '+ r_/ 0 + (t tr:k_ind c) > 2 ? "[" c_at (", " tr:j_oin f) c_at "]"
+  b := '{ x -> (tr:i_ndent d + 1) c_at d_isclose x } m_ap f
+  (h:o_r (o, "{", "[")) c_at "\n" c_at (",\n" tr:j_oin b) c_at "\n" c_at (tr:i_ndent d) c_at h:o_r (o, "}", "]")
+}
+
+## l:w_rite t: the node table t as JSON text, ending with a newline.
+l:w_rite := { t -> (h:j_node (t, 1, 0)) c_at "\n" }

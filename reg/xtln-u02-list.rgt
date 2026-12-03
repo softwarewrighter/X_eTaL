@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u02-list.yaml"
+exit_code = 0
+desc = "xtln round trip: U2 lists of one kind, from YAML block and flow sequences, written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

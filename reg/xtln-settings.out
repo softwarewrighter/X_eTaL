@@ -1,0 +1,170 @@
+== demos/xtln/cases/settings.xtln
+## The finder's settings and its idioms.
+
+## The title shown on the page.
+title := "Idioms"
+version := 3
+languages := "APL" "BQN" "J" "X_eTaL"
+grid := 2 3 r_eshape 1 2 3 4 5 6
+ready := 1 = 1
+initial := f_irst "X"
+
+## The database connection: an object, a tuple of name-value pairs.
+db := (("host", "x.local"), ("port", 5432), ("tls", 1 = 0))
+
+## One row per idiom: each field a column of one length.
+## table
+idiom := (
+  ("name", "Sum" "Rev"),
+  ("arity", 1 1),
+  ("source", "'+ r_/ x" "r_ev x")
+)
+
+## Greetings by language code: keys and values.
+## dictionary
+greeting := (("keys", "en" "fr" "de"), ("values", "Hello" "Bonjour" "Hallo"))
+
+## Lists of different lengths: boxes.
+ragged := (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
+== node table: kind parent key text
+1 0 "" ""
+3 1 "title" "Idioms"
+4 1 "version" "3"
+2 1 "languages" ""
+3 4 "" "APL"
+3 4 "" "BQN"
+3 4 "" "J"
+3 4 "" "X_eTaL"
+2 1 "grid" ""
+2 9 "" ""
+4 10 "" "1"
+4 10 "" "2"
+4 10 "" "3"
+2 9 "" ""
+4 14 "" "4"
+4 14 "" "5"
+4 14 "" "6"
+6 1 "ready" "true"
+3 1 "initial" "X"
+1 1 "db" ""
+3 20 "host" "x.local"
+4 20 "port" "5432"
+6 20 "tls" "false"
+2 1 "idiom" ""
+1 24 "" ""
+3 25 "name" "Sum"
+4 25 "arity" "1"
+3 25 "source" "'+ r_/ x"
+1 24 "" ""
+3 29 "name" "Rev"
+4 29 "arity" "1"
+3 29 "source" "r_ev x"
+1 1 "greeting" ""
+3 33 "en" "Hello"
+3 33 "fr" "Bonjour"
+3 33 "de" "Hallo"
+2 1 "ragged" ""
+2 37 "" ""
+4 38 "" "1"
+4 38 "" "2"
+4 38 "" "3"
+2 37 "" ""
+4 42 "" "4"
+4 42 "" "5"
+2 37 "" ""
+== json
+{
+  "title": "Idioms",
+  "version": 3,
+  "languages": ["APL", "BQN", "J", "X_eTaL"],
+  "grid": [
+    [1, 2, 3],
+    [4, 5, 6]
+  ],
+  "ready": true,
+  "initial": "X",
+  "db": {
+    "host": "x.local",
+    "port": 5432,
+    "tls": false
+  },
+  "idiom": [
+    {
+      "name": "Sum",
+      "arity": 1,
+      "source": "'+ r_/ x"
+    },
+    {
+      "name": "Rev",
+      "arity": 1,
+      "source": "r_ev x"
+    }
+  ],
+  "greeting": {
+    "en": "Hello",
+    "fr": "Bonjour",
+    "de": "Hallo"
+  },
+  "ragged": [
+    [1, 2, 3],
+    [4, 5],
+    []
+  ]
+}
+== toml
+title = "Idioms"
+version = 3
+languages = ["APL", "BQN", "J", "X_eTaL"]
+grid = [[1, 2, 3], [4, 5, 6]]
+ready = true
+initial = "X"
+db = { host = "x.local", port = 5432, tls = false }
+idiom = [{ name = "Sum", arity = 1, source = "'+ r_/ x" }, { name = "Rev", arity = 1, source = "r_ev x" }]
+greeting = { en = "Hello", fr = "Bonjour", de = "Hallo" }
+ragged = [[1, 2, 3], [4, 5], []]
+== yaml
+title: "Idioms"
+version: 3
+languages: ["APL", "BQN", "J", "X_eTaL"]
+grid:
+  - [1, 2, 3]
+  - [4, 5, 6]
+ready: true
+initial: "X"
+db:
+  host: "x.local"
+  port: 5432
+  tls: false
+idiom:
+  - name: "Sum"
+    arity: 1
+    source: "'+ r_/ x"
+  - name: "Rev"
+    arity: 1
+    source: "r_ev x"
+greeting:
+  en: "Hello"
+  fr: "Bonjour"
+  de: "Hallo"
+ragged:
+  - [1, 2, 3]
+  - [4, 5]
+  - []
+== xtln
+title := "Idioms"
+version := 3
+languages := "APL" "BQN" "J" "X_eTaL"
+grid := 2 3 r_eshape 1 2 3 4 5 6
+ready := 1 = 1
+initial := "X"
+db := (("host", "x.local"), ("port", 5432), ("tls", 1 = 0))
+## table
+idiom := (("name", "Sum" "Rev"), ("arity", 1 1), ("source", "'+ r_/ x" "r_ev x"))
+## dictionary
+greeting := (("keys", "en" "fr" "de"), ("values", "Hello" "Bonjour" "Hallo"))
+ragged := (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

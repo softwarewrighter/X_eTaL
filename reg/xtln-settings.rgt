@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/settings.xtln --dict greeting"
+exit_code = 0
+desc = "xtln round trip: a hand-written .xtln with comments, multi-line tuples and table and dictionary hints, written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

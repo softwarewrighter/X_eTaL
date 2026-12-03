@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u03-matrix.json"
+exit_code = 0
+desc = "xtln round trip: U3 a matrix as r_eshape, written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"

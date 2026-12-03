@@ -1,0 +1,69 @@
+#!/usr/bin/env xetal
+## roundtrip.xtl: read a JSON, TOML, YAML or .xtln file into the node
+## table, write it in all four formats, and read each back.
+##
+##     roundtrip.xtl FILE [--dict NAME]... [--tree NAME]...
+##
+## The format is the file's extension. --dict writes the entry NAME in
+## .xtln as a dictionary (keys and values), --tree as its node columns.
+## Each written form is read back and compared, as JSON, with the
+## table read from FILE; .xtln has no null, so null fields are dropped
+## first (docs/xtln-convert.md).
+
+"tr:" u_se< "Tree"
+"js:" u_se< "Json"
+"tm:" u_se< "Toml"
+"ym:" u_se< "Yaml"
+"xn:" u_se< "Xtln"
+
+## The formats, in the order they are written.
+formats := "json" "toml" "yaml" "xtln"
+
+## u:r_ead (f, s): the text s of format f as a node table.
+u:r_ead := { f s ->
+  "json" m_atch f ? js:r_ead s
+  "toml" m_atch f ? tm:r_ead s
+  "yaml" m_atch f ? ym:r_ead s
+  "xtln" m_atch f ? xn:r_ead s
+  []P_ANIC "roundtrip.xtl: the extension must be .json, .toml, .yaml or .xtln, not ." c_at f
+}
+
+## u:w_rite (f, t, o): the table t in format f, o the dictionary and
+## tree names for .xtln.
+u:w_rite := { (f, t, o) ->
+  (d, r) := o
+  "json" m_atch f ? js:w_rite t
+  "toml" m_atch f ? tm:w_rite t
+  "yaml" m_atch f ? ym:w_rite t
+  xn:w_riteWith (t, d, r)
+}
+
+## u:a_fter (a, o): the words of a after each --o.
+u:a_fter := { a o -> (1 + w_here (e_nclose o) = a) s_elect a c_at e_nclose "" }
+
+## u:c_heck (f, t, o): format f written and read back: "same", or
+## what came back.
+u:c_heck := { (f, t, o) ->
+  b := f u:r_ead u:w_rite (f, t, o)
+  (js:w_rite t) m_atch js:w_rite b ? f c_at ": same"
+  f c_at ": DIFFERENT, read back as\n" c_at js:w_rite b
+}
+
+## u:m_ain a: the round trips of the file named first in the words a.
+u:m_ain := { a ->
+  0 = t_ally a ? []P_ANIC "usage: roundtrip.xtl FILE [--dict NAME]... [--tree NAME]..."
+  p := d_isclose f_irst a
+  f := -4 t_ake p
+  s := []N_GET p
+  t0 := f u:r_ead s
+  t := tr:w_ithoutNulls t0
+  o := (a u:a_fter "--dict", a u:a_fter "--tree")
+  n := (tr:s_ize t0) - tr:s_ize t
+  w := '{ x -> "== " c_at (d_isclose x) c_at "\n" c_at u:w_rite (d_isclose x, t, o) } m_ap formats
+  c := '{ x -> u:c_heck (d_isclose x, t, o) } m_ap formats
+  e := "== " c_at p c_at "\n" c_at s c_at "== node table: kind parent key text\n" c_at (tr:r_ows t0) c_at "\n"
+  z := (n > 0) r_eplicate e_nclose "(" c_at (f_ormat n) c_at " null field(s) dropped: .xtln has no null)\n"
+  e c_at (e_nlist z) c_at (e_nlist w) c_at "== read back\n" c_at "\n" tr:j_oin c
+}
+
+u:m_ain []ARGS

@@ -1797,7 +1797,7 @@ stone reads its idioms this way: `("data.toml" "source") []T_ABLE
 .>--------------.
 | .>-. .O. .>-. |
 | |ax| | | |az| |
-| '--' '~' '--' |
+| '--' '-' '--' |
 'e--------------'
 ```
 

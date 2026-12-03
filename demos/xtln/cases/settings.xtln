@@ -1,0 +1,27 @@
+## The finder's settings and its idioms.
+
+## The title shown on the page.
+title := "Idioms"
+version := 3
+languages := "APL" "BQN" "J" "X_eTaL"
+grid := 2 3 r_eshape 1 2 3 4 5 6
+ready := 1 = 1
+initial := f_irst "X"
+
+## The database connection: an object, a tuple of name-value pairs.
+db := (("host", "x.local"), ("port", 5432), ("tls", 1 = 0))
+
+## One row per idiom: each field a column of one length.
+## table
+idiom := (
+  ("name", "Sum" "Rev"),
+  ("arity", 1 1),
+  ("source", "'+ r_/ x" "r_ev x")
+)
+
+## Greetings by language code: keys and values.
+## dictionary
+greeting := (("keys", "en" "fr" "de"), ("values", "Hello" "Bonjour" "Hallo"))
+
+## Lists of different lengths: boxes.
+ragged := (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0

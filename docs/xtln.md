@@ -21,14 +21,16 @@ ready := 1 = 1
 ## The database connection: an object, a tuple of name-value pairs.
 db := (("host", "x.local"), ("port", 5432), ("tls", 1 = 0))
 
-## One row per idiom: a table, each field a column of one length.
+## One row per idiom: each field a column of one length.
+## table
 idiom := (
   ("name", "Sum" "Rev"),
   ("arity", 1 1),
   ("source", "'+ r_/ x" "r_ev x")
 )
 
-## Greetings by language code: a dictionary, keys and values.
+## Greetings by language code: keys and values.
+## dictionary
 greeting := (("keys", "en" "fr" "de"), ("values", "Hello" "Bonjour" "Hallo"))
 
 ## Lists of different lengths: boxes.
@@ -37,6 +39,9 @@ ragged := (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
 
 That file is also an X_eTaL program: `xetal run` evaluates it, and
 the values it binds are exactly the values the `.xtln` reader gives.
+With one more entry (a Char, `f_irst "X"`) it is
+`demos/xtln/cases/settings.xtln`, which the converters read and write
+back (docs/xtln-convert.md).
 
 ## Principles
 
@@ -59,7 +64,13 @@ the values it binds are exactly the values the `.xtln` reader gives.
 4. **Doc comments add meaning, never values (XN4).** `##` documents
    the file or the entry below it, as in `.xtl`, and `xetal doc` shows
    a data file's entries. A doc comment never changes a value, so the
-   reader and `xetal run` can never disagree.
+   reader and `xetal run` can never disagree. A doc line that is just
+   `## table`, `## dictionary` or `## tree`, directly above an entry,
+   tells a converter how to read the entry back into JSON, TOML or YAML
+   (XN8, XN9, U10); the value is the same either way. A doc line that is just
+   `## table`, `## dictionary` or `## tree`, directly above an entry,
+   tells a converter how to read the entry back into JSON, TOML or
+   YAML (XN8, XN9, U10); the value is the same either way.
 5. **Easy to write and read back (XN5).** One canonical writer, so
    `read (write x)` is `x` for every value, and `xetal run (write x)`
    is `x` too.
@@ -76,9 +87,10 @@ the end of a line; `##` for documentation.
 | text, or strand of texts | Char vector; Box Char | `"ab"`, `"a" "b"`, `""` |
 | `1 = 1`, `1 = 0`, strand `= 1` | Bool; Bool vector | `1 0 1 = 1` |
 | `f_irst "c"` | one Char | `f_irst "x"` |
-| literal shape `r_eshape` literal items | an array of rank 2 or more | `2 3 r_eshape 1 2 3 4 5 6` |
+| literal shape `r_eshape` literal items | a one-item vector, or an array of rank 2 | `1 r_eshape 7`, `1 r_eshape e_nclose "a"`, `2 3 r_eshape 1 2 3 4 5 6` |
 | `0 r_eshape 0`, `""`, `0 r_eshape e_nclose ""` | an empty array of a kind | |
 | `e_nclose` values joined by `c_at` | boxes of arrays | `(e_nclose 1 2) c_at e_nclose 3` |
+| `1 r_eshape e_nclose` value | one box | `1 r_eshape e_nclose 1 2 3` |
 | `( , )` | a tuple, nested, across lines | `(1, "a", 2.5)` |
 
 The count of `r_eshape`'s items must be the product of its shape: the
@@ -218,8 +230,12 @@ What JSON, TOML or YAML can say that `.xtln` keeps only by convention:
   to fill it);
 - an empty object or an empty list with no element type (written as
   absent, or `0 r_eshape 0`);
-- a list mixing types (a tuple when short, U6; boxes of texts
-  otherwise).
+- a list mixing kinds, Ints with Floats included (a tuple, U6, so each
+  item keeps its kind);
+- a list of one item that is not a scalar, and a two-item list whose
+  first item is a text (it reads back as a one-field object, XN7);
+- a list of objects that is not a table, each with one field (it reads
+  back as one object).
 
 What `.xtln` keeps that they lose:
 
@@ -228,6 +244,43 @@ What `.xtln` keeps that they lose:
 - the kind of an empty array;
 - tuples;
 - Int against Float (`3` against `3.0`).
+
+## Security (XN13, XN14)
+
+A data file may come from anyone, so reading one must never run
+anything, as unpickling a Python pickle or loading some YAML can.
+`.xtln` is safe by construction rather than by a mode to switch on:
+
+- **The reader runs nothing (XN3).** It is its own parser of the
+  value forms of XN6. A function, a lambda, a quad (`[]N_PUT`), a
+  macro, `u_se<` or any name it does not know is an error naming the
+  line; there is no include, so a file cannot make the reader open
+  another. `d_ata<` puts values into a program as values, never as
+  source text parsed again (XN10). `demos/xtln/cases/hostile.xtln`
+  shows a quad refused.
+- **A data file is never run as a program (XN13).** Every `.xtln` is
+  valid X_eTaL (XN1), so `xetal run` would evaluate whatever a hostile
+  file holds. The CLI therefore treats a `.xtln` file as data: `xetal
+  run`, `u_se<` and `[]I_NCLUDE` on one go through the reader or
+  refuse, naming `d_ata<` and `[]X_GET`. Only the reader, `d_ata<` and
+  `[]X_GET` open a `.xtln` file. Data is code (XN1), but a data file
+  is never run as code.
+- **Limits (XN14).** `r_eshape` must be given every item its shape
+  holds and never repeats items (XN6), so a small file cannot declare a
+  huge array. The reader also refuses, naming the line, a file past a
+  size, nesting past a depth, more items than a count, and a string
+  past a length; the limits are generous by default, and a caller may
+  set them. Stack overflow and memory exhaustion become ordinary
+  errors.
+- **Types are checked at run time (XN12).** `[]X_GET` compares the
+  file with the example's type and field names, so a file cannot hand
+  a program a shape it did not expect.
+- **What a file shows is what it holds.** The reader warns about
+  control characters and bidirectional-override characters in strings
+  and comments (text that displays differently from what it is); the
+  writer writes only ASCII, with escapes for the rest.
+- **Fuzzed.** The reader in Rust is fuzzed: no panic on any input, the
+  limits hold, and `read (write x)` is `x` (XN5).
 
 ## Comparison and interoperation
 

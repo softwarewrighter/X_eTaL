@@ -1,0 +1,32 @@
+== demos/xtln/cases/u12-null.json
+{"x": null, "y": 1, "nested": {"z": null, "w": 2}}
+== node table: kind parent key text
+1 0 "" ""
+7 1 "x" "null"
+4 1 "y" "1"
+1 1 "nested" ""
+7 4 "z" "null"
+4 4 "w" "2"
+(2 null field(s) dropped: .xtln has no null)
+== json
+{
+  "y": 1,
+  "nested": {
+    "w": 2
+  }
+}
+== toml
+y = 1
+nested = { w = 2 }
+== yaml
+y: 1
+nested:
+  w: 2
+== xtln
+y := 1
+nested := ("w", 2)
+== read back
+json: same
+toml: same
+yaml: same
+xtln: same

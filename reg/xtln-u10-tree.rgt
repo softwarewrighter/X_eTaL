@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/xtln/roundtrip.xtl demos/xtln/cases/u10-tree.json --tree doc"
+exit_code = 0
+desc = "xtln round trip: U10 a tree as node columns (--tree), written as JSON, TOML, YAML and .xtln and each read back (demos/xtln)"
