@@ -1,0 +1,1 @@
+Converters in X_eTaL (demos/xtln: Tree, Json, Toml, Yaml, Xtln, roundtrip.xtl) between JSON, TOML, YAML and .xtln through a node table; goldens xtln-u01..u12, xtln-settings, xtln-hostile; docs/xtln-convert.md; XN4 and XN6 amended, XN13 and XN14 (security) proposed; D227.
