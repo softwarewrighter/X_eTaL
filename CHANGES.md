@@ -13,7 +13,6 @@ saga planning and reordering, `release` milestone release,
 ## 2026-12-03
 
 - 18:57 `chore` Step 257 (exit-status) closed.
-
 - 18:57 `feat` `[]E_XIT n`: a program stops with exit status n, 0 to 255 (Saga 37 step 7, ER5, D232; the user asked for statuses other than 0 and 1, as a function). An exit is not an error: it prints nothing of its own and `xetal` exits with n; the REPL and the live demo show `exit n`; it unwinds as an error does, so `[]E_NSURE` cleanups run, but no `[]T_RAP` handler sees it; a status outside 0 to 255 is error[bad-exit]; `[]S_IGNAL` refuses the reserved code `exit`. The spec format gains `== EXIT` (the status, nothing on stderr). Spec cases eval/exit, exit-ensure, exit-trap, exit-zero, reject-exit-status, reject-signal-exit; goldens run-exit and cli-greet-exit (`demos/cli/greet-exit.xtl`: usage on stderr, status 2); a live demo test; the reference entry; docs/try-catch.md.
 - 18:55 `refactor` sw-checklist clean again: the shell's word splitting is its own crate, `xetal-words`, and `Catalog` and `Flow` a module of their own (`host.rs`), so `shell.rs` has seven functions; the live demo's local storage store is its own crate, `xetal-webstore`, so `xetal-web` has seven modules; the terminal component's key handling is a `Session` method, so `tui` is under fifty lines. No behavior changed.
 - 18:30 `chore` Step 256 (xtln-table) closed.
