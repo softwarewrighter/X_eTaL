@@ -1,0 +1,5 @@
+error[bad-text]: reg/fixtures/encodings/latin1.txt is not UTF-8 (byte 4 is 0xE9): to read it as Latin-1, []N_GETE (file, "latin-1")
+ --> reg/fixtures/encodings/not-utf8.xtl:4:1
+  |
+4 | []N_GET "reg/fixtures/encodings/latin1.txt"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

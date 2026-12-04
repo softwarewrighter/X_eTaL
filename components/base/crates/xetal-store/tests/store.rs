@@ -77,7 +77,7 @@ fn a_drawing_store_writes_each_picture_as_a_numbered_file_and_reports_it() {
     static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
     let dir = std::env::temp_dir().join(format!("xetal-drawing-{}", std::process::id()));
     let notify = |p: &std::path::Path| SEEN.lock().unwrap().push(p.display().to_string());
-    let store = xetal_store::Drawing::new(&dir, "life", notify);
+    let store = xetal_store::Drawing::new(&dir, "life", notify, None);
     store.show("<svg>1</svg>").unwrap();
     store.show("<svg>2</svg>").unwrap();
     let (one, two) = (dir.join("life-1.svg"), dir.join("life-2.svg"));
@@ -115,8 +115,12 @@ fn the_pictures_shown_are_kept_until_taken() {
 #[test]
 fn a_scripted_queue_keeps_trailing_spaces_but_not_blank_lines_or_comments() {
     let dir = std::env::temp_dir().join(format!("xetal-scripted-{}", std::process::id()));
-    let store = xetal_store::Drawing::new(&dir, "keys", |_| {})
-        .scripted("# a comment\n\ntick 0.1\nkey  \n  key a\n");
+    let store = xetal_store::Drawing::new(
+        &dir,
+        "keys",
+        |_| {},
+        Some("# a comment\n\ntick 0.1\nkey  \n  key a\n"),
+    );
     assert_eq!(store.line().unwrap(), "tick 0.1");
     assert_eq!(store.line().unwrap(), "key  ");
     assert_eq!(store.line().unwrap(), "key a");

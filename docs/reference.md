@@ -1648,8 +1648,8 @@ The numbers in a text, as Floats.
 
 `Char -> Char -> Int`, two arguments.
 
-Write the text on the left to the file on the right (made, with its
-directories, if missing); how many characters it wrote.
+Write the text on the left to the file on the right as UTF-8 (made,
+with its directories, if missing); how many characters it wrote.
 
 ```
       "hello" []N_PUT "work/reference.txt"
@@ -1660,11 +1660,40 @@ directories, if missing); how many characters it wrote.
 
 `Char -> Char`, one argument.
 
-A file's text.
+A file's text, read as UTF-8: a byte-order mark at its start is dropped,
+line endings are kept as they are (`\r\n` is two characters), and a
+file that is not valid UTF-8 is an error, `bad-text`, naming the byte.
 
 ```
       []N_GET "work/reference.txt"
 hello
+```
+
+### `[]N_PUTE`
+
+`Char -> (Char, Char) -> Int`, two arguments.
+
+`[]N_PUT` in a named encoding: the text on the left written to the file
+and encoding on the right, `utf-8` or `latin-1` (Latin-1 is one byte a
+character, the code point's number). A character the encoding cannot
+hold is an error, `unencodable`, and nothing is written; another
+encoding name is `bad-encoding`.
+
+```
+      ("caf" c_at []U_CHAR 233) []N_PUTE ("work/reference-latin1.txt", "latin-1")
+4
+```
+
+### `[]N_GETE`
+
+`(Char, Char) -> Char`, one argument.
+
+`[]N_GET` in a named encoding: the text of the file in the encoding the
+tuple names, `utf-8` or `latin-1`.
+
+```
+      []N_GETE ("work/reference-latin1.txt", "latin-1")
+café
 ```
 
 ### `[]R_EAD`

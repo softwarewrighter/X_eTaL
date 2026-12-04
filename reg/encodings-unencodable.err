@@ -1,0 +1,5 @@
+error[unencodable]: latin-1 cannot hold U+20AC, character 8 of the text
+ --> reg/fixtures/encodings/unencodable.xtl:4:2
+  |
+4 | ("price: " c_at []U_CHAR 8364) []N_PUTE ("work/encodings/euro.txt", "latin-1")
+  |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

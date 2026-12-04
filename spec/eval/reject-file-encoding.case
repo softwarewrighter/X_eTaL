@@ -1,0 +1,10 @@
+# An encoding the language does not know is an error listing the ones
+# it does (ST7), before any file is read or written.
+== SOURCE
+[]N_GETE ("data.txt", "ebcdic")
+== ERROR
+error[bad-encoding]: no encoding "ebcdic": utf-8 or latin-1
+ --> -e:1:1
+  |
+1 | []N_GETE ("data.txt", "ebcdic")
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

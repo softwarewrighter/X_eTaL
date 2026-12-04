@@ -1,0 +1,4 @@
+## Latin-1 holds code points 0 to 255 only: writing the euro sign is an
+## error, never a substitution, and nothing is written.
+
+("price: " c_at []U_CHAR 8364) []N_PUTE ("work/encodings/euro.txt", "latin-1")

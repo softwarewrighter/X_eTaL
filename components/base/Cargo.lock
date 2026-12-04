@@ -459,6 +459,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-program-origin"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-replay"
 version = "0.1.0"
 
@@ -466,5 +470,6 @@ version = "0.1.0"
 name = "xetal-store"
 version = "0.1.0"
 dependencies = [
+ "xetal-program-origin",
  "xetal-replay",
 ]

@@ -1,0 +1,11 @@
+## Reading text files (ST7): UTF-8 by default, Latin-1 when named; a
+## UTF-8 byte-order mark is stripped; line endings are kept.
+
+## Latin-1: each byte is the code point of the same number.
+p_rint! []N_GETE ("reg/fixtures/encodings/latin1.txt", "latin-1")
+## UTF-8 named, the same as []N_GET.
+p_rint! []N_GETE ("reg/fixtures/encodings/utf8.txt", "utf-8")
+## The mark is not part of the text: "hello" and its newline.
+p_rint! t_ally []N_GET "reg/fixtures/encodings/bom.txt"
+## CRLF stays two characters, 13 and 10.
+[]U_CS []N_GET "reg/fixtures/encodings/crlf.txt"

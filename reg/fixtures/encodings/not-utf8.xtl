@@ -1,0 +1,4 @@
+## A Latin-1 file is not UTF-8: []N_GET refuses it, naming the byte,
+## and says how to read it.
+
+[]N_GET "reg/fixtures/encodings/latin1.txt"

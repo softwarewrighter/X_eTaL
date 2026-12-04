@@ -1,4 +1,4 @@
-//! Stores: what a store is, and the disk.
+//! What a store is.
 
 use std::io::BufRead;
 
@@ -7,6 +7,23 @@ use std::io::BufRead;
 pub trait Store: Send + Sync {
     fn get(&self, path: &str) -> Result<String, String>;
     fn put(&self, path: &str, text: &str) -> Result<(), String>;
+
+    /// The file's bytes, for a text in another encoding (ST7). A store
+    /// that keeps text gives its text's UTF-8.
+    fn get_bytes(&self, path: &str) -> Result<Vec<u8>, String> {
+        self.get(path).map(String::into_bytes)
+    }
+
+    /// Write bytes. A store that keeps text takes only bytes that are
+    /// UTF-8.
+    fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
+        match std::str::from_utf8(bytes) {
+            Ok(text) => self.put(path, text),
+            Err(_) => Err(format!(
+                "{path}: this store keeps text, so it holds only UTF-8"
+            )),
+        }
+    }
 
     /// A line typed at the keyboard, without its newline; standard
     /// input unless the store knows better (the browser asks).
@@ -29,22 +46,5 @@ pub trait Store: Send + Sync {
     /// that keeps none (files on disk) gives none.
     fn take_shown(&self) -> Vec<String> {
         Vec::new()
-    }
-}
-
-/// The file system; writing makes missing directories.
-pub struct Disk;
-
-impl Store for Disk {
-    fn get(&self, path: &str) -> Result<String, String> {
-        std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))
-    }
-
-    fn put(&self, path: &str, text: &str) -> Result<(), String> {
-        let dir = std::path::Path::new(path).parent();
-        if let Some(dir) = dir.filter(|d| !d.as_os_str().is_empty()) {
-            std::fs::create_dir_all(dir).map_err(|e| format!("{path}: {e}"))?;
-        }
-        std::fs::write(path, text).map_err(|e| format!("{path}: {e}"))
     }
 }

@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 147 | 0 | 0 |
+| Built-in functions | 149 | 0 | 0 |
 | Language decisions | 214 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 576 | 0 | 0 |
+| Spec cases | 579 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -108,7 +108,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]TS` | `Int` | works | 1 | 2 |
 | `[]D_L` | `Num a => a -> Float` | works | 2 | 2 |
 | `[]U_CS` | `Char -> Int` | works | 4 | 2 |
-| `[]U_CHAR` | `Int -> Char` | works | 5 | 4 |
+| `[]U_CHAR` | `Int -> Char` | works | 6 | 4 |
 
 ### QD10: the program's arguments, the words after its file
 
@@ -122,6 +122,8 @@ conventions (naming, layout) work without a spec case citing them.
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `[]N_PUT` | `Char -> Char -> Int` | works | 1 | 1 |
 | `[]N_GET` | `Char -> Char` | works | 1 | 1 |
+| `[]N_PUTE` | `Char -> (Char, Char) -> Int` | works | 1 | 1 |
+| `[]N_GETE` | `(Char, Char) -> Char` | works | 2 | 1 |
 | `[]R_EAD` | `Unit -> Char` | works | 0 | 1 |
 | `[]E_RR` | `Char -> Char` | works | 0 | 1 |
 | `[]P_ANIC` | `Char -> Never` | works | 2 | 1 |
@@ -198,7 +200,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
-| `c_at` | `a -> a -> a` | works | 24 | 5 |
+| `c_at` | `a -> a -> a` | works | 25 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
@@ -435,7 +437,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ST4 | Raw strings, Rust's rules: `r"..."` holds its text verbatim (no escapes; a backslash is a backslash) and (...) | works | 3 |
 | ST5 | Code strings: `c"..."` is a string whose inside is X_eTaL, declared by the writer as a token | works | 5 |
 | ST6 | Text has one model in the language: an array of characters, each a Unicode scalar value (ST2) | works | 0 |
-| ST7 | Text files are UTF-8 by default, read and written | works | 0 |
+| ST7 | Text files are UTF-8 by default, read and written | works | 3 |
 | ST8 | Glyphs (the user, 2026-11-29): `g_lyphs t` splits a text into its glyphs, Unicode's extended grapheme (...) | works | 1 |
 | QD1 | `[]` written touching a name is the system namespace, APL's quad: `[]A`, `[]D_L 0.5` | works | 2 |
 | QD2 | System values, read-only: `[]A` the alphabet `"ABCDEFGHIJKLMNOPQRSTUVWXYZ"`, `[]D` the digits (...) | works | 2 |

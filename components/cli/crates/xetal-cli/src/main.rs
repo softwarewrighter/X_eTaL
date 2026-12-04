@@ -143,14 +143,14 @@ fn install_drawing(draw: Option<String>, events: Option<String>, command: &Comma
             |s| s.to_string_lossy().into_owned(),
         );
     let notify = |path: &std::path::Path| eprintln!("drawn {}", path.display());
-    let store = xetal_store::Drawing::new(dir, &stem, notify);
-    let store = match events.map(std::fs::read_to_string) {
-        Some(Ok(lines)) => store.scripted(&lines),
+    let script = match events.map(std::fs::read_to_string) {
+        Some(Ok(lines)) => Some(lines),
         Some(Err(e)) => {
             eprintln!("error[io]: --events: {e}");
             std::process::exit(2);
         }
-        None => store,
+        None => None,
     };
+    let store = xetal_store::Drawing::new(dir, &stem, notify, script.as_deref());
     xetal_store::install(std::sync::Arc::new(store));
 }
