@@ -1,0 +1,12 @@
+# A mutable name holding a lambda is used at one type: its first use
+# settles it (D235).
+== SOURCE
+f! := '{ r_ev _r }
+_ := (f!)_ "abc"
+(f!)_ 1 2 3
+== ERROR
+error[type-mismatch]: expected Char, found a number
+ --> -e:3:1
+  |
+3 | (f!)_ 1 2 3
+  | ^^^^^^^^^^^

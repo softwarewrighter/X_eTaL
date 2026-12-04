@@ -1,5 +1,6 @@
-//! Closing a binding's type (T5): a lambda is generalized, a value
-//! stays monomorphic and, at the top level, has its numbers defaulted;
+//! Closing a binding's type (T5): a lambda bound to a name that does
+//! not change is generalized; a value, and anything bound to a `!` name
+//! (which may later hold another value, D235), stays monomorphic and, at the top level, has its numbers defaulted;
 //! a top-level condition stays a condition, bare or inside a tuple or a
 //! box, so it is an Int in arithmetic and a Bool in a guard, as written
 //! inline (T1).
@@ -13,15 +14,19 @@ use xetal_ty::{Scheme, Type, TypeVar};
 use crate::infer::{Global, Infer};
 
 impl Infer {
-    /// A lambda value is generalized; anything else stays monomorphic,
-    /// and at the top level its numbers default now (Int, Bool; T5).
+    /// A lambda value bound to a name that does not change (`name`
+    /// without `!`, or no name) is generalized; anything else stays
+    /// monomorphic, as a variable that changes must (D235), and at the
+    /// top level its numbers default now (Int, Bool; T5).
     pub(crate) fn close(
         &mut self,
         t: &Type,
         value: &Expr,
         top: bool,
+        name: Option<&str>,
     ) -> Result<Scheme, Diagnostic> {
-        if matches!(value.kind, Kind::Lam { .. }) {
+        let changes = name.is_some_and(|n| n.ends_with('!'));
+        if matches!(value.kind, Kind::Lam { .. }) && !changes {
             if top {
                 self.u.settle_result(t, value.span)?;
             }

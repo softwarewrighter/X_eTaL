@@ -91,7 +91,7 @@ impl Infer {
         let t = self.binding(name, rec, value)?;
         let why = (value.span, xetal_why::gives(value));
         self.rec.bound.insert(value.id, why);
-        let scheme = self.close(&t, value, false)?;
+        let scheme = self.close(&t, value, false, Some(name))?;
         self.env.push((name.to_string(), scheme, Some(value.id)));
         let body = self.expr(body);
         self.env.pop();
