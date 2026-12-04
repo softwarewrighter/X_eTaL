@@ -1,0 +1,2 @@
+command = '''for a in go -h --help '' 'go go' GO -x gone '"go "'; do printf '[%s] ' "$a"; eval ./target/debug/xetal run demos/cli/greet.xtl $a; echo " exit $?"; done'''
+desc = "docs/try-catch.md: go prints Hi, -h and --help print help, every other input prints usage; exit 0, nothing on stderr ([]T_RAP)"

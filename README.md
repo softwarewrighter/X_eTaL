@@ -397,6 +397,10 @@ Other fonts, checked against the font files:
 - [`docs/cli-example.md`](docs/cli-example.md) -- a command-line
   program (`demos/cli/head.xtl`): a shebang, its arguments as `[]ARGS`,
   a `-N` flag with a default, `-h` and `--help`, a usage message
+- [`docs/try-catch.md`](docs/try-catch.md) -- errors raised and caught:
+  `[]S_IGNAL`, `[]T_RAP` and its handler's answers, cleanup, the
+  `t_ry<` macros, and a program that answers bad input without failing
+  (`demos/cli/greet.xtl`)
 - [`docs/debugging.md`](docs/debugging.md) -- debugging a program from
   VS Code, Emacs or Neovim with `xetal dap`, or in the terminal with
   `xetal debug FILE`: breakpoints, the stack, variables, watches, the

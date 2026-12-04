@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-03
 
+- 16:44 `chore` Merged main (step 255) into the try-catch branch; CHANGES kept in time order.
+- 16:35 `docs` docs/try-catch.md: raising errors (`[]S_IGNAL`, `[]P_ANIC`, `[]W_ARN`), catching them with `[]T_RAP` and its answers, cleanup with `[]E_NSURE`, the `t_ry<` macros, and a worked example, `demos/cli/greet.xtl` (and `greet-try.xtl`, the same with the macros): `go` prints Hi, `-h`/`--help` help, any other input usage, never failing; goldens cli-greet, cli-greet-try. Linked from the README.
 - 16:17 `docs` CHANGES: step 255's lines in time order.
 - 16:16 `chore` Step 255 (xtln-macros) closed.
 - 16:15 `feat` `d_ata<`, `f_ield<` and the row macros (Saga 37 step 5, XN10 and XN11 amended, D230). `"d:" d_ata< "settings.xtln"` imports a data file as the library the canonical writer writes from what the reader read: each entry an export (`d:db`), each object field a camel-case leaf (`d:dbPort`, `d:idiomName`), exact types, nothing of the file run. `"port" f_ield< "d:db"` is the export holding a field, an unknown key listing the keys. `k_eepRows<`, `o_rderRows<` and `r_ow<` in System.xtlm apply `r_eplicate` or `s_elect` to each column of a written-out tuple, the left side evaluated once. New crate `xetal-xtln-lib`; spec cases, goldens xtln-macros-*.
