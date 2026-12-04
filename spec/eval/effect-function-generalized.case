@@ -1,0 +1,11 @@
+# A function whose name ends with ! (one with an effect, as p_rint! is)
+# is a definition, not a variable that changes, so it is generalized
+# like any other (D237): used at an Int and at a text.
+== SOURCE
+u:s_how! := { x -> p_rint! x }
+_ := u:s_how! 1 2 3
+u:s_how! "abc"
+== RESULT
+1 2 3
+abc
+abc
