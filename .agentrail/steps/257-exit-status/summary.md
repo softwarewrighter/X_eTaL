@@ -1,0 +1,1 @@
+[]E_XIT n (Int -> Never): exit status 0-255, cleanups run, traps skipped, xetal prints nothing; REPL and live demo show exit n; spec format EXIT section; greet-exit demo (usage on stderr, status 2); ER5, D232
