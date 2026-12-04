@@ -7,7 +7,10 @@ set positional-arguments
 # The recipes run the optimized build (programs run about ten times
 # faster than in the debug build); scripts/quick-build.sh rebuilds it
 # only when a source changed.
-xetal := "./target/release/xetal"
+# XETAL_JUST_BIN names another binary, which is then not built: the
+# goldens of these recipes run the debug binary the gate built, so
+# none of them starts a release build of its own (scripts/reg.sh).
+xetal := env_var_or_default("XETAL_JUST_BIN", "./target/release/xetal")
 
 # Pictures shown with []S_HOW land in work/draw (gitignored), named after
 # the program: demos/classics/life-drawn.xtl draws life-drawn-1.svg, ...

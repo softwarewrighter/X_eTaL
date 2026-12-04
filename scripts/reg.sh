@@ -9,10 +9,12 @@ cd "$root"
 export REG_RS_DATA_DIR="$root/reg"
 # Pictures a golden draws go to work/draw (gitignored), never the repo.
 export XETAL_DRAW="${XETAL_DRAW:-work/draw}"
+export XETAL_JUST_BIN="$root/target/debug/xetal"
 command -v reg-rs >/dev/null || { echo "reg-rs not found on PATH" >&2; exit 127; }
 # The gate builds first (GATE_BUILT) so no two cargos relink the
-# binary while a golden or the spec cases run it. Debug only: no golden
-# runs the release binary.
+# binary while a golden or the spec cases run it. Debug only: the
+# goldens of the just recipes run it too (XETAL_JUST_BIN), so none of
+# them starts a release build while the others run.
 [ "${GATE_BUILT:-}" = 1 ] || (cd components/cli && cargo build -q -p xetal-cli)
 if [ "${1:-}" = "run" ] && [ "$#" -eq 1 ]; then
     # In parallel: every golden writes only under its own path (CLAUDE.md).
