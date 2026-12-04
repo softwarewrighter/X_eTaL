@@ -1,0 +1,2 @@
+command = '''for a in go -h --help '' 'go go' GO -x gone '"go "'; do printf '[%s] ' "$a"; eval ./target/debug/xetal run demos/cli/greet-try.xtl $a; echo " exit $?"; done'''
+desc = "docs/try-catch.md: the same program with its trap written by t_ry< and c_atch<"

@@ -1,0 +1,23 @@
+#!/usr/bin/env xetal
+## greet: "go" prints Hi, -h or --help prints help, anything else
+## prints usage. Bad input is signaled where it is found and trapped
+## once, at the top: the program never stops with an error.
+
+## The one word given; any other count signals "usage".
+u:w_ord := { args ->
+  1 != t_ally args ? "usage" []S_IGNAL "expected exactly one word"
+  d_isclose f_irst args
+}
+
+## What the word asks for: "Hi" or "help"; anything else signals
+## "usage".
+u:a_nswer := { w ->
+  w m_atch "go" ? "Hi"
+  (w m_atch "-h") | w m_atch "--help" ? "help"
+  "usage" []S_IGNAL "unknown word"
+}
+
+## The answer, or "usage" when the input was bad. Only the "usage"
+## error is recovered; any other error (a bug) goes on as it was.
+out := '{ @ -> u:a_nswer u:w_ord []ARGS } []T_RAP '{ e -> ([]E_CODE e) m_atch "usage" ? []R_ECOVER "usage"; []H_ALT e }
+out

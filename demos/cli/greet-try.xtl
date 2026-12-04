@@ -1,0 +1,22 @@
+#!/usr/bin/env xetal
+## greet-try: greet.xtl with its trap written by the error macros:
+## "go" prints Hi, -h or --help prints help, anything else prints
+## usage, and the program never stops with an error.
+
+## The one word given; any other count signals "usage".
+u:w_ord := { args ->
+  1 != t_ally args ? "usage" []S_IGNAL "expected exactly one word"
+  d_isclose f_irst args
+}
+
+## What the word asks for: "Hi" or "help"; anything else signals
+## "usage".
+u:a_nswer := { w ->
+  w m_atch "go" ? "Hi"
+  (w m_atch "-h") | w m_atch "--help" ? "help"
+  "usage" []S_IGNAL "unknown word"
+}
+
+# t_ry< runs the body under a trap, the error named e in the handler;
+# c_atch< recovers the "usage" error and lets any other go on.
+c"u:a_nswer u:w_ord []ARGS" t_ry< c#""usage" c_atch< "@ r_ecover< \"\\\"usage\\\"\"""#
