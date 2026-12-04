@@ -1757,118 +1757,6 @@ v .>.     .>-----.   |
 'e-------------------'
 ```
 
-### `[]L_IST`
-
-`Char -> Char -> Box Char`, two arguments.
-
-A top-level list of strings in a TOML file, or an entry that is a
-vector of texts in a `.xtln` file (docs/xtln.md), as boxed texts:
-`"file" []L_IST "name"`. Strings only, and nothing in the file is run;
-a missing list, a value that is not a list of strings, or a file that
-does not read is error[bad-table], naming the file and the key. A relative
-path is found beside the file that names it (from the working
-directory for `-e` text, as here), so a program reads its data from
-anywhere.
-
-```
-      "reg/fixtures/table.toml" []L_IST "cols"
-.>------------.
-| .>. .>. .>. |
-| |x| |y| |z| |
-| '-' '-' '-' |
-'e------------'
-      "reg/fixtures/table.xtln" []L_IST "cols"
-.>------------.
-| .>. .>. .>. |
-| |x| |y| |z| |
-| '-' '-' '-' |
-'e------------'
-      "reg/fixtures/table.toml" []L_IST "count"
-error[bad-table]: reg/fixtures/table.toml: count: not a list
-```
-
-### `[]T_ABLE`
-
-`Box Char -> Box Char -> Box Char`, two arguments.
-
-A table of tables in a TOML file, or an object of objects of texts in
-a `.xtln` file, as a matrix of texts whose rows and columns follow two
-top-level lists: `("file" "name") []T_ABLE ("rows" "cols")`; a cell
-the file does not have is the empty text. The Rosetta stone reads its
-idioms this way: `("data.xtln" "source") []T_ABLE ("idioms"
-"languages")`.
-
-```
-      s_hape ("reg/fixtures/table.toml" "cells") []T_ABLE ("rows" "cols")
-2 3
-      1 s_elect ("reg/fixtures/table.toml" "cells") []T_ABLE ("rows" "cols")
-.>--------------.
-| .>-. .O. .>-. |
-| |ax| | | |az| |
-| '--' '-' '--' |
-'e--------------'
-      1 s_elect ("reg/fixtures/table.xtln" "cells") []T_ABLE ("rows" "cols")
-.>--------------.
-| .>-. .O. .>-. |
-| |ax| | | |az| |
-| '--' '-' '--' |
-'e--------------'
-```
-
-### `[]X_GET`
-
-`Any a => (Char, Char) -> a -> a`, two arguments.
-
-An entry of a `.xtln` data file (docs/xtln.md), read when the program
-runs: `("file.xtln", "entry") []X_GET example`. The value has the
-example's type, which must be fixed where the program is compiled: in a
-function that takes any type there it is an error, `xtln-type`. The
-entry must have that type, the example's shape (a scalar, or an array
-of the example's rank) and its field names, or it is an error naming
-the file, the entry and what differs; the example's values are not
-used. A relative file is found beside the program. Nothing in the file
-is run: a file holding anything but values is refused, naming its line.
-
-```
-      ("demos/xtln/cases/settings.xtln", "db") []X_GET (("host", ""), ("port", 0), ("tls", 1 = 1))
-((host, x.local), (port, 5432), (tls, 0))
-      ("demos/xtln/cases/settings.xtln", "grid") []X_GET 2 2 r_eshape 0
-1 2 3
-4 5 6
-      ("demos/xtln/cases/settings.xtln", "version") []X_GET 0.5
-error[xtln-type]: demos/xtln/cases/settings.xtln: entry `version`: the file has type Int, the program reads Float
-```
-
-### `[]X_PUT`
-
-`Any a => Char -> (Char, a) -> Int`, two arguments.
-
-Write an entry to a `.xtln` file in the canonical form:
-`"file.xtln" []X_PUT ("entry", value)` replaces the entry of that name,
-or comes after the others, and keeps the rest of the file; it gives the
-file's length in characters. The value's type, fixed where the program
-is compiled, says how an empty array is written (`0 r_eshape 0.0`).
-
-```
-      "work/reference-xput.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
-25
-```
-
-### `[]X_TEXT`
-
-`(Char, Char) -> Char`, one argument.
-
-An entry of a `.xtln` file as text, written as `.xtln` writes it,
-whatever its type: what to read further (`n_umbers`) where a program
-has no type to give.
-
-```
-      []X_TEXT ("work/reference-xput.xtln", "scores")
-0 r_eshape 0.0
-      []X_TEXT ("demos/xtln/cases/settings.xtln", "ragged")
-(e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
-```
-
 ### `[]E_VENT`
 
 `Unit -> Event`, one argument.
@@ -2078,6 +1966,132 @@ to 255 is error[bad-exit], an error a trap may catch.
 ```
       []E_XIT 256
 error[bad-exit]: an exit status is 0 to 255, got 256
+```
+
+## Data files
+
+A data file holds values, never code: a `.xtln` file (docs/xtln.md)
+is X_eTaL's own notation for values, a strict subset of a program, or
+a TOML file for tables of text. Nothing in either is run, and a file
+holding anything but values is refused, naming its line. A program
+reads one in three ways: `"d:" d_ata< "file.xtln"` imports it when the
+program is compiled, as the library of its entries (`d:db`, and a
+field as `"port" f_ield< "d:db"`); `[]X_GET` reads an entry when the
+program runs, with the type the program gives, and `[]X_PUT` writes
+one; `[]L_IST` and `[]T_ABLE` read lists and tables of text. From the
+command line, `xetal data FILE` shows a file's entries (`--types`,
+their types; `--json`, the file as JSON for another language's tools).
+
+### `[]L_IST`
+
+`Char -> Char -> Box Char`, two arguments.
+
+A top-level list of strings in a TOML file, or an entry that is a
+vector of texts in a `.xtln` file (docs/xtln.md), as boxed texts:
+`"file" []L_IST "name"`. Strings only, and nothing in the file is run;
+a missing list, a value that is not a list of strings, or a file that
+does not read is error[bad-table], naming the file and the key. A relative
+path is found beside the file that names it (from the working
+directory for `-e` text, as here), so a program reads its data from
+anywhere.
+
+```
+      "reg/fixtures/table.toml" []L_IST "cols"
+.>------------.
+| .>. .>. .>. |
+| |x| |y| |z| |
+| '-' '-' '-' |
+'e------------'
+      "reg/fixtures/table.xtln" []L_IST "cols"
+.>------------.
+| .>. .>. .>. |
+| |x| |y| |z| |
+| '-' '-' '-' |
+'e------------'
+      "reg/fixtures/table.toml" []L_IST "count"
+error[bad-table]: reg/fixtures/table.toml: count: not a list
+```
+
+### `[]T_ABLE`
+
+`Box Char -> Box Char -> Box Char`, two arguments.
+
+A table of tables in a TOML file, or an object of objects of texts in
+a `.xtln` file, as a matrix of texts whose rows and columns follow two
+top-level lists: `("file" "name") []T_ABLE ("rows" "cols")`; a cell
+the file does not have is the empty text. The Rosetta stone reads its
+idioms this way: `("data.xtln" "source") []T_ABLE ("idioms"
+"languages")`.
+
+```
+      s_hape ("reg/fixtures/table.toml" "cells") []T_ABLE ("rows" "cols")
+2 3
+      1 s_elect ("reg/fixtures/table.toml" "cells") []T_ABLE ("rows" "cols")
+.>--------------.
+| .>-. .O. .>-. |
+| |ax| | | |az| |
+| '--' '-' '--' |
+'e--------------'
+      1 s_elect ("reg/fixtures/table.xtln" "cells") []T_ABLE ("rows" "cols")
+.>--------------.
+| .>-. .O. .>-. |
+| |ax| | | |az| |
+| '--' '-' '--' |
+'e--------------'
+```
+
+### `[]X_GET`
+
+`Any a => (Char, Char) -> a -> a`, two arguments.
+
+An entry of a `.xtln` data file (docs/xtln.md), read when the program
+runs: `("file.xtln", "entry") []X_GET example`. The value has the
+example's type, which must be fixed where the program is compiled: in a
+function that takes any type there it is an error, `xtln-type`. The
+entry must have that type, the example's shape (a scalar, or an array
+of the example's rank) and its field names, or it is an error naming
+the file, the entry and what differs; the example's values are not
+used. A relative file is found beside the program. Nothing in the file
+is run: a file holding anything but values is refused, naming its line.
+
+```
+      ("demos/xtln/cases/settings.xtln", "db") []X_GET (("host", ""), ("port", 0), ("tls", 1 = 1))
+((host, x.local), (port, 5432), (tls, 0))
+      ("demos/xtln/cases/settings.xtln", "grid") []X_GET 2 2 r_eshape 0
+1 2 3
+4 5 6
+      ("demos/xtln/cases/settings.xtln", "version") []X_GET 0.5
+error[xtln-type]: demos/xtln/cases/settings.xtln: entry `version`: the file has type Int, the program reads Float
+```
+
+### `[]X_PUT`
+
+`Any a => Char -> (Char, a) -> Int`, two arguments.
+
+Write an entry to a `.xtln` file in the canonical form:
+`"file.xtln" []X_PUT ("entry", value)` replaces the entry of that name,
+or comes after the others, and keeps the rest of the file; it gives the
+file's length in characters. The value's type, fixed where the program
+is compiled, says how an empty array is written (`0 r_eshape 0.0`).
+
+```
+      "work/reference-xput.xtln" []X_PUT ("scores", 0 r_eshape 0.0)
+25
+```
+
+### `[]X_TEXT`
+
+`(Char, Char) -> Char`, one argument.
+
+An entry of a `.xtln` file as text, written as `.xtln` writes it,
+whatever its type: what to read further (`n_umbers`) where a program
+has no type to give.
+
+```
+      []X_TEXT ("work/reference-xput.xtln", "scores")
+0 r_eshape 0.0
+      []X_TEXT ("demos/xtln/cases/settings.xtln", "ragged")
+(e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
 ```
 
 ## Errors caught

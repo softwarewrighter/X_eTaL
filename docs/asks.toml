@@ -707,9 +707,10 @@ here = "not yet measured here (under the games' bench allowance); Saga 30's perf
 [[ask]]
 id = "G12"
 repo = "X_eTaL-games"
+golden = "xtln-io-read"
 ask = "numbers in data files: `[]L_IST` and `[]T_ABLE` give strings only"
-state = "planned"
-here = "Saga 37, xtln (step xtln-table: `[]T_ABLE` and a general reader over `.xtln`)"
+state = "landed"
+here = "2026-12-03 (Saga 37): a `.xtln` data file holds typed values, numbers included; `(\"file.xtln\", \"entry\") []X_GET example` reads one with the example's type and shape, `\"d:\" d_ata< \"file.xtln\"` imports the file when compiled, `[]X_PUT` writes; `[]L_IST` and `[]T_ABLE` read `.xtln` too, still text (docs/xtln.md, docs/literate/xtln.org)"
 
 [[ask]]
 id = "G13"
@@ -1096,9 +1097,10 @@ here = "Saga 18, transducers (step 2: the seeded left fold, after the research s
 [[ask]]
 id = "F6"
 repo = "X_eTaL-fpga"
+golden = "xtln-io-write"
 ask = "typed, shaped data files in and out"
-state = "planned"
-here = "Saga 37, xtln (a reader, a writer with `read (write x)` is `x`)"
+state = "landed"
+here = "2026-12-03 (Saga 37): `.xtln` files, read by `[]X_GET` (type, shape and field names checked) and `d_ata<`, written by `[]X_PUT` in a canonical form that reads back as the same value (`read (write x)` is `x`, property-tested); `xetal data FILE --json` for other tools (docs/xtln.md)"
 
 [[ask]]
 id = "F7"

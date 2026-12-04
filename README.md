@@ -468,6 +468,9 @@ Other fonts, checked against the font files:
   patterns: a state of several arrays as one value, an optimizer's
   state packed by position and then as a tuple taken apart by name,
   and the Rosetta stone's state before and after
+- [`docs/literate/xtln.org`](docs/literate/xtln.org) -- data files:
+  entries written with `[]X_PUT`, read back with their types by
+  `[]X_GET`, imported with `d_ata<`, and lists of text with `[]L_IST`
 - [`docs/literate/duck.org`](docs/literate/duck.org) -- swimming ducks by
   rotate, and joining frames along axis 2 two ways: a recursion, and
   `c_at_2`

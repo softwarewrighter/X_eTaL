@@ -30,6 +30,7 @@ Each notice's text is in `docs/asks.md`.
 
 ## Landed: drop the workaround
 
+- F6 (landed): typed, shaped data files in and out. Here: 2026-12-03 (Saga 37): `.xtln` files, read by `[]X_GET` (type, shape and field names checked) and `d_ata<`, written by `[]X_PUT` in a canonical form that reads back as the same value (`read (write x)` is `x`, property-tested); `xetal data FILE --json` for other tools (docs/xtln.md)
 - F11 (landed): X_eTaL commits its generated site (pages/) to main, growing the repository's history with every rebuild. Here: D164: pages/ is not tracked on main; `just publish` force-pushes it as the gh-pages branch
 - F15 (partly landed): Float sigmoid, tanh and GELU in the base or a pinned library. Here: t_anh and e_rf are built-ins (B20, step 169); sigmoid, SiLU and GELU are left to libraries as one-line definitions over e_xp, t_anh or e_rf
 
@@ -39,7 +40,6 @@ Each notice's text is in `docs/asks.md`.
 - F2 (new): Core to accelerator IR lowering (GPU2), a step function folded over inputs recognized as registers. Here: not yet planned; needs F1 and static widths and shapes (F3, declined)
 - F4 (new): a stable Core IR dump (GPU4). Here: not yet planned: `xetal core` is a debugging view today
 - F5 (planned): a seeded left fold, and a left scan of the states (a state machine's run). Here: Saga 18, transducers (step 2: the seeded left fold, after the research step); the left scan of the states not yet planned
-- F6 (planned): typed, shaped data files in and out. Here: Saga 37, xtln (a reader, a writer with `read (write x)` is `x`)
 - F7 (new): target selection at the command line (`xetal build --target verilog FILE`), a backend registered downstream. Here: not yet planned; needs F2
 - F8 (planned): `e_ncode` of a negative number is unspecified in `docs/reference.md`. Here: the asks audit's small fixes step (documented as it is: the two's complement residue; plan.md, after Saga 38)
 - F9 (new): a function of three arguments cannot be applied in one line. Here: filed after the asks audit; operand binding (`(1 u:f_ 2)_ 3`, F8/F9) works but a new form needs a language decision
