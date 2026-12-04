@@ -126,9 +126,12 @@ components/
                            XN14), xetal-xtln-value (a value as the
                            runtime value xetal run binds, XN1; what
                            xetal data prints), xetal-xtln-io
-                           ([]X_GET, []X_PUT, []X_TEXT, XN12); no
-                           evaluator in the first two, which build
-                           for wasm
+                           ([]X_GET, []X_PUT, []X_TEXT, XN12),
+                           xetal-xtln-lib (a file as the library
+                           d_ata< imports, its leaves, and f_ield<'s
+                           lookup, XN10, XN11); no evaluator in the
+                           first two or the last, which build for
+                           wasm
   view/                    xetal-view: the front-end-agnostic view
                            model (styled segments, classes, raw <->
                            rendered map, ANSI output); xetal-grid:

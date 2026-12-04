@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-macros-field && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-macros/field.xtl work/reg-xtln-macros-field/ && ./target/debug/xetal run work/reg-xtln-macros-field/field.xtl'''
+exit_code = 1
+desc = "xtln-macros: f_ield<: an unknown key lists the object's fields"

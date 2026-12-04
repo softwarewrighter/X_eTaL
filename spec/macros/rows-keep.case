@@ -1,0 +1,26 @@
+# k_eepRows< (docs/xtln.md, row helpers): the rows of a table a mask
+# keeps, each column written out at the call replicated by the mask,
+# which is evaluated once (a fresh name, MC30); the type is exact.
+== SOURCE
+name := "Sum" "Rev" "Max"
+arity := 1 1 2
+c"arity = 1" k_eepRows< c"(name, arity)"
+== EXPAND
+name := "Sum" "Rev" "Max"
+arity := 1 1 2
+{ @ ->
+  g1:rows := (arity = 1)
+  (g1:rows r_eplicate (name), g1:rows r_eplicate (arity))
+} @
+== TYPE
+name : Box Char
+arity : Int
+(Box Char, Int)
+== RESULT
+(1:
+ ┌→────────────┐
+ │ ┌→──┐ ┌→──┐ │
+ │ │Sum│ │Rev│ │
+ │ └───┘ └───┘ │
+ └∊────────────┘
+, 2: 1 1)

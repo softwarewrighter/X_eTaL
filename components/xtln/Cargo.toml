@@ -11,6 +11,7 @@ members = [
     "crates/xetal-xtln",
     "crates/xetal-xtln-value",
     "crates/xetal-xtln-io",
+    "crates/xetal-xtln-lib",
 ]
 
 [workspace.package]

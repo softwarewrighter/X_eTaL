@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-macros-library && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-macros/library.xtl work/reg-xtln-macros-library/ && ./target/debug/xetal run work/reg-xtln-macros-library/library.xtl'''
+exit_code = 1
+desc = "xtln-macros: d_ata< refuses what is not a .xtln data file"

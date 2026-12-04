@@ -1,0 +1,5 @@
+error[unknown-field]: d:db has no field "user"; its fields are "host", "port", "tls"
+ --> work/reg-xtln-macros-field/field.xtl:4:8
+  |
+4 | "user" f_ield< "d:db"
+  |        ^^^^^^^

@@ -1,0 +1,10 @@
+# f_ield< (XN11) finds a field of an object d_ata< imported: with no
+# data file imported under the alias, it is a compile error.
+== SOURCE
+"port" f_ield< "d:db"
+== ERROR
+error[unknown-field]: no data file is imported as d:; f_ield< finds fields of what d_ata< imports ("d:" d_ata< "file.xtln")
+ --> -e:1:8
+  |
+1 | "port" f_ield< "d:db"
+  |        ^^^^^^^

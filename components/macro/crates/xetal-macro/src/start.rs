@@ -60,6 +60,7 @@ fn loader(libs: &dyn Libraries, library: bool) -> Loader<'_> {
         library,
         expansion: None,
         system: None,
+        data: HashMap::new(),
     }
 }
 

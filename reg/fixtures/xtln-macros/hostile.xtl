@@ -1,0 +1,5 @@
+## A file the reader refuses is refused when the program is compiled;
+## nothing in it runs.
+
+"d:" d_ata< "hostile.xtln"
+d:title

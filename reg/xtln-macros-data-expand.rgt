@@ -1,0 +1,2 @@
+command = '''mkdir -p work/reg-xtln-macros-data-expand && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-macros/data.xtl work/reg-xtln-macros-data-expand/ && ./target/debug/xetal expand work/reg-xtln-macros-data-expand/data.xtl'''
+desc = "xtln-macros: d_ata<: the expansion, f_ield< as the leaf it names, the row macros written out"

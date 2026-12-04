@@ -22,6 +22,23 @@
 ## 2.0
 s:u_se< :: Char -> Char -> Unit
 
+## Import a data file (.xtln, XN10) under an alias, as u_se< imports a
+## library: the file, found beside the importing file, is read by the
+## .xtln reader, which runs nothing, and each entry becomes an export
+## written back by the canonical writer (d:title), so the values enter
+## the program as values, never as the file's text. Each field of an
+## object is an export too, in camel case after its object (the key
+## "max-wait" of db is d:dbMaxWait; a key with no letter or digit is
+## d:dbField and its place). Built into xetal, as u_se< is.
+s:d_ata< :: Char -> Char -> Unit
+
+## The field of an object imported with d_ata< whose key is on the left,
+## the object on the right as alias:name: "port" f_ield< "d:db" is the
+## export d:dbPort, found when the program is compiled, so its type is
+## exact (XN11). An unknown key is an error listing the object's keys.
+## Built into xetal: it reads the fields d_ata< found.
+s:f_ield< :: Char -> Char -> Unit
+
 ### Choosing and repeating
 
 ## The value of the first expression on the right when the condition
@@ -256,6 +273,56 @@ s:h_alt< := { @ @ -> "[]H_ALT e" }
 ## 10
 s:c_ontinue< := { @ @ -> "[]C_ONTINUE e" }
 
+### Tables
+
+## The rows of a table that the mask on the left keeps: each column of
+## the tuple written out on the right, replicated by the mask, which is
+## evaluated once. The columns are named at the call, so the type is
+## exact (docs/xtln.md, row helpers).
+## takes: code code
+## >> name := "Sum" "Rev" "Max"
+## >> arity := 1 1 2
+## >> c"arity = 1" k_eepRows< c"(name, arity)"
+## (1:
+##  ┌→────────────┐
+##  │ ┌→──┐ ┌→──┐ │
+##  │ │Sum│ │Rev│ │
+##  │ └───┘ └───┘ │
+##  └∊────────────┘
+## , 2: 1 1)
+s:k_eepRows< := { mask cols -> ("r_eplicate" h:b_y mask) h:r_ows cols }
+
+## The rows of a table in the order on the left, a vector of row
+## numbers (from g_rade, say): each column of the tuple written out on
+## the right, selected by it, which is evaluated once.
+## takes: code code
+## >> name := "Sum" "Rev" "Max"
+## >> arity := 2 1 1
+## >> c"g_rade arity" o_rderRows< c"(name, arity)"
+## (1:
+##  ┌→──────────────────┐
+##  │ ┌→──┐ ┌→──┐ ┌→──┐ │
+##  │ │Rev│ │Max│ │Sum│ │
+##  │ └───┘ └───┘ └───┘ │
+##  └∊──────────────────┘
+## , 2: 1 1 2)
+s:o_rderRows< := { order cols -> ("s_elect" h:b_y order) h:r_ows cols }
+
+## Row i of a table, the number on the left: the item at i of each
+## column of the tuple written out on the right.
+## takes: code code
+## >> name := "Sum" "Rev" "Max"
+## >> arity := 1 1 2
+## >> c"3" r_ow< c"(name, arity)"
+## (1:
+##  ┌───────┐
+##  │ ┌→──┐ │
+##  │ │Max│ │
+##  │ └───┘ │
+##  └∊──────┘
+## , 2: 2)
+s:r_ow< := { i cols -> ("s_elect" h:b_y i) h:r_ows cols }
+
 ### Private helpers
 
 catchCodes := "c_atch< needs error codes on its left: \"io\" c_atch< \"@ r_ecover< \\\"0\\\"\""
@@ -340,4 +407,42 @@ h:p_ieces := { t ->
   x := h:t_rim ((f_irst e) - 1) t_ake rest
   0 = t_ally x ? "bad-format right" []R_EJECT "an empty {} in a format text: write {expr}, or {{ for a brace"
   (h:l_it pre) h:c_j ("(f_ormat (" c_at x c_at "))") h:c_j h:p_ieces (f_irst e) d_rop rest
+}
+
+rowCols := "a row macro takes the table's columns on its right, written out as a tuple: c\"m\" k_eepRows< c\"(name, arity)\""
+
+# The verb v and its argument a, as two boxed texts: the binding of a
+# fresh name to a (so a is evaluated once), and the head of each
+# column's call.
+h:b_y := { v a ->
+  x := []G_ENSYM "rows"
+  (e_nclose x c_at " := (" c_at (h:t_rim a) c_at "); ") c_at e_nclose x c_at " " c_at v c_at " "
+}
+
+# The table's columns, the tuple c written out, each called with the
+# head made by h:b_y (bh): a tuple of the results.
+h:r_ows := { bh c ->
+  inner := h:u_nwrap h:t_rim c
+  cs := (n_ot h:c_ommas inner) p_artition inner
+  0 = t_ally cs ? "bad-macro-argument right" []R_EJECT rowCols
+  head := d_isclose 2 s_elect bh
+  parts := h:j_oin '{ x -> head c_at "(" c_at (h:t_rim d_isclose x) c_at "), " } m_ap cs
+  "{ @ -> " c_at (d_isclose 1 s_elect bh) c_at "(" c_at (-2 d_rop parts) c_at ") } @"
+}
+
+# t without the parentheses around it, if one pair encloses it all.
+h:u_nwrap := { t ->
+  i := -1 d_rop 1 d_rop t
+  d := '+ s_\ (0 + i m_ember? "([{") - 0 + i m_ember? ")]}"
+  o := ((f_irst t) = f_irst "(") & ((f_irst r_ev t) = f_irst ")") & 0 = '+ r_/ 0 + d < 0
+  o ? i
+  t
+}
+
+# Where t separates the parts of a tuple: a comma outside brackets and
+# strings.
+h:c_ommas := { t ->
+  q := ('+ s_\ 0 + t = f_irst "\"") m_od 2
+  d := '+ s_\ (0 + t m_ember? "([{") - 0 + t m_ember? ")]}"
+  (t = f_irst ",") & (0 = d) & 0 = q
 }

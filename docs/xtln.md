@@ -122,19 +122,31 @@ whether a program uses the convention or not.
 
 - **At build time, `d_ata<` (XN10):**
   - `"d:" d_ata< "settings.xtln"` binds each entry under the alias, as
-    `u_se<` binds a library's names: `d:title`, `d:db`. The macro
-    reads the file when the program is compiled, so every type is
-    exact.
-  - The values go into the program as values, never as source text
-    parsed again, so a string in the file cannot inject code.
-  - Fields of objects are also bound as leaves in camel case:
-    `d:dbHost`, or `d:userId` for the key `"user-id"`. A key that
-    cannot become a name is still reachable with `f_ield<`.
-- **A field by name, `f_ield<` (XN11):** `"port" f_ield< d:db` finds
-  the field while the program is compiled and expands to the
-  projection, so its type is exact (5432, an Int). It is a macro, not
-  a `[]` built-in, because the result's type depends on the name. An
-  unknown name is a compile error listing the fields.
+    `u_se<` binds a library's names: `d:title`, `d:db`. The file is
+    found beside the program and read when the program is compiled, so
+    every type is exact.
+  - It is an import: the reader reads the file, and the canonical
+    writer writes what it read as a library (`l:db := ...`). The values
+    go into the program as values, never as the file's own text, so a
+    string in the file cannot inject code, and a file the reader
+    refuses is a compile error naming its line. A doc line that would
+    run (`## >>`) is not copied.
+  - Each field of an object is also an export, a leaf named in camel
+    case after its object: `d:dbHost`, `d:dbPoolSize` for a nested
+    object, `d:dbMaxWait` for the key `"max-wait"`, and a table's
+    columns `d:idiomName`, `d:idiomArity`. A key with no letter or
+    digit is named by its place (`d:dbField2`); two exports of one name
+    are an error.
+  - A `.xtln` file is imported only with `d_ata<`, and `d_ata<` imports
+    only a `.xtln` file.
+- **A field by name, `f_ield<` (XN11):** `"port" f_ield< "d:db"` finds
+  the field while the program is compiled and expands to the export
+  that holds it, `d:dbPort`, so its type is exact (5432, an Int). It is
+  a macro, not a `[]` built-in, because the result's type depends on
+  the name. An unknown name is a compile error listing the fields. It
+  works on objects `d_ata<` imported, whose fields the compiler read;
+  any other object is taken apart with a tuple pattern
+  (`{ ((_, h), (_, p)) -> p }`).
 - **At run time, `[]X_GET`, `[]X_PUT` and `[]X_TEXT` (XN12, XN15):**
   - `("app.xtln", "db") []X_GET (("host", ""), ("port", 0))` reads the
     entry `db` of a file the program meets only when it runs. Its type
@@ -174,7 +186,7 @@ words. There are two ways to write one.
 | Value types | may differ per key | one type for all values |
 | Array operations (lookup by `i_ndexOf`, sort, filter, count) | none: a tuple has no array operations | all of them |
 | Type | grows with every key, ((Char, Char), (Char, Char), ...) | fixed: (Box Char, Box Char) |
-| Lookup | `"fr" f_ield< greeting`, checked when compiled | `(keys i_ndexOf e_nclose "fr") s_elect values`, checked at run time |
+| Lookup | `"fr" f_ield< "d:greeting"`, checked when compiled | `(keys i_ndexOf e_nclose "fr") s_elect values`, checked at run time |
 | JSON form | an object | an object (with the converter's `--dict`) |
 
 **Recommendation: two vectors.**
@@ -208,10 +220,16 @@ The possibilities:
 
 **Recommendation: (c) now, with (d) as the baseline.**
 
-- A few macros, `k_eepRows<`, `o_rderRows<` and `r_ow<`, expand a
-  written-out tuple of columns into per-column calls. They give exact
+- Three system macros expand a written-out tuple of columns into
+  per-column calls, evaluating their left side once. They give exact
   types with no change to the checker, and work for data read at build
-  time or at run time.
+  time or at run time:
+  - `c"m" k_eepRows< c"(name, arity)"` is `(m r_eplicate name, m
+    r_eplicate arity)`: the rows a mask keeps;
+  - `c"g_rade arity" o_rderRows< c"(name, arity)"` selects every
+    column by the order;
+  - `c"7" r_ow< c"(name, arity)"` is row 7, a tuple of one item from
+    each column.
 - Revisit (a) when checked `::` signatures (T4) exist, if row-wise
   work turns out common.
 

@@ -1,0 +1,11 @@
+# d_ata< (XN10) imports a .xtln data file, read by the reader, as the
+# library of its entries; a library is imported with u_se<. (Its uses
+# on a file are the goldens reg/xtln-macros-*.)
+== SOURCE
+"d:" d_ata< "Stats"
+== ERROR
+error[bad-import]: d_ata< imports a .xtln data file, not "Stats"; a library is imported with u_se<
+ --> -e:1:1
+  |
+1 | "d:" d_ata< "Stats"
+  | ^^^^^^^^^^^^^^^^^^^
