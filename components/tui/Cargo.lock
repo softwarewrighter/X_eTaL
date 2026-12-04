@@ -2242,6 +2242,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-encoding"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-store",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-eval"
 version = "0.1.0"
 dependencies = [
@@ -2520,6 +2529,7 @@ dependencies = [
  "xetal-array",
  "xetal-base",
  "xetal-catalog",
+ "xetal-encoding",
  "xetal-hof",
  "xetal-kernel",
  "xetal-quad",
@@ -2560,6 +2570,10 @@ dependencies = [
  "xetal-system",
  "xetal-types",
 ]
+
+[[package]]
+name = "xetal-program-origin"
+version = "0.1.0"
 
 [[package]]
 name = "xetal-progression"
@@ -2711,6 +2725,7 @@ dependencies = [
 name = "xetal-store"
 version = "0.1.0"
 dependencies = [
+ "xetal-program-origin",
  "xetal-replay",
 ]
 

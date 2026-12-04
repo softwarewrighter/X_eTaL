@@ -1,0 +1,5 @@
+## Writing text files (ST7): Latin-1 writes a byte for each character,
+## and reads back as the same text.
+
+_ := ("caf" c_at ([]U_CHAR 233) c_at "\n") []N_PUTE ("work/encodings/latin1.txt", "latin-1")
+p_rint! []N_GETE ("work/encodings/latin1.txt", "latin-1")

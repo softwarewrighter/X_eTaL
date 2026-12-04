@@ -1,0 +1,2 @@
+command = "./target/debug/xetal run reg/fixtures/encodings/read.xtl"
+desc = "ST7: Latin-1 read with []N_GETE, UTF-8 named or by default, a UTF-8 byte-order mark stripped, CRLF kept as 13 10"

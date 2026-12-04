@@ -81,7 +81,10 @@ components/
                            LANG_NAME), xetal-catalog (the built-in
                            catalog, generated from builtins.toml),
                            xetal-store (where files live: the disk,
-                           memory, or a store the host installs),
+                           memory, or a store the host installs; text
+                           and bytes), xetal-program-origin (where
+                           each part of the running program was
+                           written, its arguments),
                            xetal-clock (the clock []TS and []D_L read:
                            the system's, or one the host installs),
                            xetal-replay (a run run again: pictures
@@ -180,8 +183,10 @@ components/
                            colors, SVG elements, frames in turn),
                            xetal-draw (grids, large grids as images,
                            paths; no knowledge of the language)
-  system/                  xetal-system (files, the keyboard, numbers as
-                           text: []N_PUT, []N_GET, []R_EAD, f_ormat,
+  system/                  xetal-encoding (text files in an encoding:
+                           []N_GET, []N_PUT, []N_GETE, []N_PUTE),
+                           xetal-system (files, the keyboard, numbers as
+                           text: []R_EAD, f_ormat,
                            n_umbers; graphics: []G_RID, []S_HOW),
                            xetal-quad (system values, character codes
                            and the clock: []A, []D, []AV, []IO,

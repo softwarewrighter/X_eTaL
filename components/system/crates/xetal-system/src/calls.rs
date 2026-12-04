@@ -4,7 +4,7 @@ use xetal_base::{Diagnostic, Span};
 use xetal_value::Value;
 
 use crate::draw::{grid, path};
-use crate::files::{get, put, read, show};
+use crate::files::{read, show};
 use crate::text::{format, numbers};
 
 /// Call the system built-in `name` on its arguments, if it is one.
@@ -20,8 +20,6 @@ pub fn call<'a>(
     Some(match (name, args) {
         ("f_ormat", [v]) => Ok(format(v)),
         ("n_umbers", [t]) => numbers(t).map_err(at),
-        ("[]N_PUT", [t, path]) => put(t, path).map_err(at),
-        ("[]N_GET", [path]) => get(path).map_err(at),
         ("[]R_EAD", [_]) => read().map_err(at),
         ("[]P_ANIC", [t]) => crate::text::chars(t)
             .and_then(|message| Err(Diagnostic::new("panic", message)))

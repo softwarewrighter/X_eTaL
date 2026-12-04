@@ -1,0 +1,6 @@
+# A text file read in a named encoding (ST7): the file and the
+# encoding as a pair, as []N_GET takes the file; the text comes back.
+== SOURCE
+[]N_GETE ("data.txt", "latin-1")
+== TYPE
+Char

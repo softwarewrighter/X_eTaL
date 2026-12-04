@@ -1,0 +1,10 @@
+# Writing a character the encoding cannot hold is an error naming the
+# character and where it is, never a substitution (ST7).
+== SOURCE
+("a" c_at []U_CHAR 8364) []N_PUTE ("work/spec-unencodable.txt", "latin-1")
+== ERROR
+error[unencodable]: latin-1 cannot hold U+20AC, character 2 of the text
+ --> -e:1:2
+  |
+1 | ("a" c_at []U_CHAR 8364) []N_PUTE ("work/spec-unencodable.txt", "latin-1")
+  |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

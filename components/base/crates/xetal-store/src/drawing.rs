@@ -24,29 +24,33 @@ pub struct Drawing {
 
 impl Drawing {
     /// Pictures go to `dir/stem-N.svg`; `notify` hears each path written.
-    pub fn new(dir: impl Into<PathBuf>, stem: &str, notify: fn(&Path)) -> Drawing {
+    /// With `script`, lines typed come from it (a scripted queue of
+    /// events, RS1) instead of standard input; blank lines and `#`
+    /// comments are skipped, and after the last line input has ended. A
+    /// line keeps its trailing spaces: the space bar is `key` and two
+    /// spaces.
+    pub fn new(
+        dir: impl Into<PathBuf>,
+        stem: &str,
+        notify: fn(&Path),
+        script: Option<&str>,
+    ) -> Drawing {
+        let kept = script.map(|lines| {
+            let kept = lines
+                .lines()
+                .map(str::trim_start)
+                .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
+                .map(String::from)
+                .collect();
+            Mutex::new(kept)
+        });
         Drawing {
             dir: dir.into(),
             stem: stem.into(),
             shown: AtomicUsize::new(0),
             notify,
-            script: None,
+            script: kept,
         }
-    }
-
-    /// Lines typed come from `lines` (a scripted queue of events, RS1)
-    /// instead of standard input; blank lines and `#` comments are
-    /// skipped, and after the last line input has ended. A line keeps
-    /// its trailing spaces: the space bar is `key` and two spaces.
-    pub fn scripted(mut self, lines: &str) -> Drawing {
-        let kept = lines
-            .lines()
-            .map(str::trim_start)
-            .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
-            .map(String::from)
-            .collect();
-        self.script = Some(Mutex::new(kept));
-        self
     }
 }
 
@@ -57,6 +61,14 @@ impl Store for Drawing {
 
     fn put(&self, path: &str, text: &str) -> Result<(), String> {
         Disk.put(path, text)
+    }
+
+    fn get_bytes(&self, path: &str) -> Result<Vec<u8>, String> {
+        Disk.get_bytes(path)
+    }
+
+    fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
+        Disk.put_bytes(path, bytes)
     }
 
     fn line(&self) -> Result<String, String> {

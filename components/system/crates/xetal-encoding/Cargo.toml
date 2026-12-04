@@ -1,0 +1,16 @@
+[package]
+name = "xetal-encoding"
+description = "Text files in an encoding (ST7): []N_GET and []N_PUT in UTF-8, []N_GETE and []N_PUTE naming UTF-8 or Latin-1; a byte-order mark stripped, line endings kept, an unencodable character an error"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-base.workspace = true
+xetal-value.workspace = true
+xetal-store.workspace = true
+
+[dev-dependencies]
+xetal-store.workspace = true

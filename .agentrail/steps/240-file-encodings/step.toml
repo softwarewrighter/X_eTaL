@@ -1,8 +1,9 @@
 number = 240
 slug = "file-encodings"
-status = "pending"
+status = "completed"
 description = "Implement ST7 (D221) test-first: text files UTF-8 by default; reading and wri..."
 role = "production"
 context_files = []
 created_at = "2026-11-29T22:05:54"
-commits = []
+completed_at = "2026-12-04T20:46:55"
+commits = ["d8ad5387bdf205be5deb4be0851e998583ff15ba"]

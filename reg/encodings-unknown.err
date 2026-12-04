@@ -1,0 +1,5 @@
+error[bad-encoding]: no encoding "ebcdic": utf-8 or latin-1
+ --> reg/fixtures/encodings/unknown.xtl:4:1
+  |
+4 | []N_GETE ("reg/fixtures/encodings/utf8.txt", "ebcdic")
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

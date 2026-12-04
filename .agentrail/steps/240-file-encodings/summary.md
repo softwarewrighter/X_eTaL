@@ -1,0 +1,1 @@
+ST7 implemented: []N_GETE/[]N_PUTE tuple twins for utf-8 and latin-1, BOM stripped, CRLF kept, bad-text/unencodable/bad-encoding errors; store bytes; xetal-encoding and xetal-program-origin crates; spec cases, goldens, reference, docs (D234)

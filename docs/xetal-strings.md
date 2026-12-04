@@ -69,18 +69,21 @@ At the edges, text is UTF-8:
 
 - `[]N_GET` reads a file's bytes, decodes UTF-8 and gives a Char
   vector of its code points. A file that is not valid UTF-8 is
-  `error[io]` (nothing is guessed or replaced).
+  `error[bad-text]`, naming the byte (nothing is guessed or
+  replaced).
 - `[]N_PUT` encodes the characters as UTF-8 and writes them; it
   returns how many characters it wrote, not bytes.
 - Source files are UTF-8 too; outside string literals and comments
   they are ASCII (I1).
 
-What `[]N_GET` does not do today (probed at bcdd3530): it takes no
-encoding argument, so a file in Latin-1 or Windows-1252 (`caf` then the
-byte 0xE9) is refused, not misread; a UTF-8 byte-order mark is kept as
-the character `U+FEFF` at the start of the text; Windows line endings
-are kept, `\r\n` as two characters. `[]N_PUT` writes UTF-8 with no
-mark and the newlines it is given. The reference does not yet say so.
+Another encoding is named with the tuple twins, `[]N_GETE (file,
+enc)` and `t []N_PUTE (file, enc)`, where `enc` is `"utf-8"` or
+`"latin-1"` (ST7): a file in Latin-1 (`caf` then the byte 0xE9) reads
+as `cafe` with its accent, and writing a character Latin-1 cannot hold
+(the euro sign) is `error[unencodable]` and writes nothing. A UTF-8
+byte-order mark at the start of a file is dropped; Windows line
+endings are kept, `\r\n` as two characters. `[]N_PUT` writes UTF-8
+with no mark and the newlines it is given. UTF-16 is not offered yet.
 
 ## Why X_eTaL has no indexing problem
 
@@ -183,7 +186,7 @@ ligature such as fi is two glyphs.
 | How are characters ordered? | by code point (`s_ort`, `<`), not by a locale's collation |
 | `[]U_CS` | the code point of each character, any value (a grinning face is 128512) |
 | `[]U_CHAR` | any Unicode scalar value (QD7 amended, ask X16); a surrogate or a code past 1114111 is `error[domain]` |
-| Files | today UTF-8 only (`[]N_GET` refuses invalid UTF-8 with `error[io]`); decided: UTF-8 by default, an encoding may be named (ST7) |
+| Files | UTF-8 by default (`[]N_GET` refuses invalid UTF-8 with `error[bad-text]`, drops a byte-order mark, keeps `\r\n`); `[]N_GETE`/`[]N_PUTE` name `utf-8` or `latin-1` (ST7) |
 | Upper and lower case | X_eTaL-libraries' Strings, ASCII letters only (built on `[]U_CHAR`) |
 | Width on screen | `d_isplay` measures text by its terminal width, so frames line up around ideographs, emoji and combining accents (spec `display-width`); inside a character matrix the columns are not realigned, since a character matrix is also lines of text already laid out (`d_isplay`'s own result is one) |
 

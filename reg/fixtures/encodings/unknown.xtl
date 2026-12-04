@@ -1,0 +1,4 @@
+## An encoding the language does not know is an error listing those it
+## does.
+
+[]N_GETE ("reg/fixtures/encodings/utf8.txt", "ebcdic")

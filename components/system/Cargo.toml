@@ -2,7 +2,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-system", "crates/xetal-quad", "crates/xetal-table", "crates/xetal-source"]
+members = ["crates/xetal-system", "crates/xetal-quad", "crates/xetal-table", "crates/xetal-source", "crates/xetal-encoding"]
 
 [workspace.package]
 version = "0.1.0"

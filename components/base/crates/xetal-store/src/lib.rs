@@ -6,14 +6,16 @@
 
 mod current;
 mod drawing;
+mod files;
 mod memory;
 mod memory_store;
-mod origin;
 mod stores;
 
 pub use current::{install, read, read_line, show, take_shown, write};
 pub use drawing::Drawing;
+pub use files::Disk;
+pub use files::{read_bytes, write_bytes};
 pub use memory::Memory;
-pub use origin::{args, beside, set_args, set_origins};
-pub use stores::{Disk, Store};
+pub use stores::Store;
+pub use xetal_program_origin::{args, beside, set_args, set_origins};
 pub use xetal_replay::{Mark, forget_lines, mark, muted, replay, rewind, shown, written};

@@ -13,7 +13,7 @@ pub fn install(store: Arc<dyn Store>) {
     }
 }
 
-fn current() -> Arc<dyn Store> {
+pub(crate) fn current() -> Arc<dyn Store> {
     let installed = CURRENT.read().ok().and_then(|c| c.clone());
     installed.unwrap_or_else(|| Arc::new(Disk))
 }

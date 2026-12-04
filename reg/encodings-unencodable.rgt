@@ -1,0 +1,2 @@
+command = "bash -c 'mkdir -p work/encodings && ./target/debug/xetal run reg/fixtures/encodings/unencodable.xtl; echo \"exit $?\"; test -e work/encodings/euro.txt && echo written || echo \"nothing written\"'"
+desc = "ST7: a character Latin-1 cannot hold is an error naming it and where it is, never a substitution, and nothing is written"

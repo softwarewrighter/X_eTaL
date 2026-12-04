@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/encodings/not-utf8.xtl"
+exit_code = 1
+desc = "ST7: []N_GET reads UTF-8; a file that is not is an error naming the byte and how to read it in another encoding"

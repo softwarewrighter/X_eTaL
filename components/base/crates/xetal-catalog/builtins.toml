@@ -101,6 +101,8 @@ rule = "QD4: system functions (files, the keyboard) and numbers as text"
 entries = [
   ["[]N_PUT", 2, "Char -> Char -> Int"],
   ["[]N_GET", 1, "Char -> Char"],
+  ["[]N_PUTE", 2, "Char -> (Char, Char) -> Int"],
+  ["[]N_GETE", 1, "(Char, Char) -> Char"],
   ["[]R_EAD", 1, "Unit -> Char"],
   ["[]E_RR", 1, "Char -> Char"],
   ["[]P_ANIC", 1, "Char -> Never"],

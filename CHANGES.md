@@ -10,6 +10,11 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-04
+
+- 12:55 `chore` Step 240 (file-encodings) closed.
+- 12:50 `feat` File encodings (ST7, step 240, D234): `[]N_GETE (file, enc)` and `t []N_PUTE (file, enc)` read and write text in `utf-8` or `latin-1` (Latin-1: a byte a character); writing a character the encoding cannot hold is `error[unencodable]` and writes nothing; another name is `error[bad-encoding]`. `[]N_GET`/`[]N_PUT` stay UTF-8: reading drops a byte-order mark, keeps `\r\n`, and invalid UTF-8 is now `error[bad-text]` naming the byte and how to read it as Latin-1. The store gained bytes (defaulting to UTF-8 text for the browser's and the debuggers' stores); the file built-ins are a new crate, xetal-encoding, and the program's origins another, xetal-program-origin; `Drawing::new` takes its script. Spec cases, goldens encodings-*, the reference, lang-choices ST7, docs/xetal-strings.md and the architecture updated.
+
 ## 2026-12-03
 
 - 20:40 `fix` The just goldens (just-eval, just-eval-flags, just-pp, just-run-flags) no longer fail when the release binary is stale: each recipe built it through `_quiet-build`, four cargo builds at once beside the other goldens. The justfile's binary is overridable (`XETAL_JUST_BIN`, and then not built), and scripts/reg.sh sets it to the debug binary the gate already built, as every other golden runs.
