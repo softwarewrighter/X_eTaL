@@ -1,0 +1,10 @@
+# A name bound once to a lambda is generalized (T6): it can be used at
+# several types, as the built-in it wraps can. A name bound to the
+# built-in itself, f := r_ev, is not (D235).
+== SOURCE
+f := '{ r_ev _r }
+_ := p_rint! (f)_ "abc"
+(f)_ 1 2 3
+== RESULT
+cba
+3 2 1

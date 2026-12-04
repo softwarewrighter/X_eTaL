@@ -131,7 +131,7 @@ impl Infer {
                         (scheme, shown)
                     }
                     None => {
-                        let scheme = self.close(&t, value, true)?;
+                        let scheme = self.close(&t, value, true, Some(name))?;
                         (scheme.clone(), scheme)
                     }
                 };
@@ -144,7 +144,7 @@ impl Infer {
             }
             Item::Eval(e) => {
                 let t = self.expr(e)?;
-                (None, self.close(&t, e, true)?)
+                (None, self.close(&t, e, true, None)?)
             }
         };
         self.lines.push(line);
@@ -209,7 +209,7 @@ impl Infer {
         let mut group = group;
         group.sort_by_key(|(_, _, value, line)| (!matches!(value.kind, Kind::Lam { .. }), *line));
         for (name, ty, value, line) in group {
-            let scheme = self.close(&ty, &value, true)?;
+            let scheme = self.close(&ty, &value, true, Some(&name))?;
             self.lines[line].1 = scheme.clone();
             self.globals.insert(name, Global::Defined(scheme));
         }

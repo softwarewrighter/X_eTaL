@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 149 | 0 | 0 |
 | Language decisions | 214 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 579 | 0 | 0 |
+| Spec cases | 582 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -91,7 +91,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `p_rint!` | `Any a => a -> a` | works | 25 | 1 |
+| `p_rint!` | `Any a => a -> a` | works | 26 | 1 |
 | `r_oll!` | `Int -> Int` | works | 3 | 1 |
 | `i_d` | `Any a => a -> a` | works | 3 | 2 |
 | `l_eft` | `(Any a, Any b) => a -> b -> a` | works | 3 | 2 |
@@ -189,7 +189,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `s_hape` | `a -> Int` | works | 18 | 2 |
-| `t_ally` | `a -> Int` | works | 32 | 5 |
+| `t_ally` | `a -> Int` | works | 33 | 5 |
 | `r_ange` | `Int -> Int` | works | 53 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
@@ -265,7 +265,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 21 | 4 |
+| `r_ev` | `a -> a` | works | 23 | 4 |
 | `o_-` | `Int -> a -> a` | works | 6 | 6 |
 
 ### B17: transpose
@@ -339,7 +339,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T2 | `/` is true division and always returns a Float (`7 / 2` is `3.5`, `6 / 2` is `3.0`); integer quotient and (...) | works | 3 |
 | T3 | `=` is exact (IEEE) equality and transitive; `(0.1 + 0.2) = 0.3` is 0 | works | 2 |
 | T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 9 |
-| T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 6 |
+| T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 7 |
 | T7 | Array types are rank-erased, as in APL: every value is an array and a type names only the element type | works | 10 |
 | T8 | Comparisons: `=` and `!=` work on two values of any one scalar type (numbers compare exactly across Int (...) | works | 4 |
 | T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |
