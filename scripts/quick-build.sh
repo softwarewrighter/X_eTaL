@@ -4,6 +4,9 @@
 # the CLI (which builds the components it depends on), announced on
 # stderr so a long rebuild does not look like a hang.
 set -euo pipefail
+# A binary named by the caller (XETAL_JUST_BIN, the goldens) is theirs
+# to build.
+[ -z "${XETAL_JUST_BIN:-}" ] || exit 0
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 bin="$root/target/release/xetal"
 if [ -x "$bin" ] && [ -z "$(find "$root/components" "$root/lib" -newer "$bin" \
