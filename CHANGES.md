@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-03
 
+- 18:15 `plan` Saga 37: step 7 exit-status added (`[]E_XIT n`, exit with a status; the user, 2026-12-03); xtln-release becomes step 8.
 - 16:44 `chore` Merged main (step 255) into the try-catch branch; CHANGES kept in time order.
 - 16:35 `docs` docs/try-catch.md: raising errors (`[]S_IGNAL`, `[]P_ANIC`, `[]W_ARN`), catching them with `[]T_RAP` and its answers, cleanup with `[]E_NSURE`, the `t_ry<` macros, and a worked example, `demos/cli/greet.xtl` (and `greet-try.xtl`, the same with the macros): `go` prints Hi, `-h`/`--help` help, any other input usage, never failing; goldens cli-greet, cli-greet-try. Linked from the README.
 - 16:17 `docs` CHANGES: step 255's lines in time order.
