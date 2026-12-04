@@ -1,0 +1,13 @@
+[package]
+name = "xetal-webstore"
+description = "The browser's local storage as a program's files, and the output pane's pictures: the store the live demo installs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-store.workspace = true
+xetal-saved.workspace = true
+web-sys.workspace = true

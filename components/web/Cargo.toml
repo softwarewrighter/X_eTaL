@@ -2,7 +2,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-play", "crates/xetal-chrome", "crates/xetal-layout", "crates/xetal-runner", "crates/xetal-web", "crates/xetal-typing", "crates/xetal-webclock", "crates/xetal-suggest", "crates/xetal-webtui", "crates/xetal-collection", "crates/xetal-terminal"]
+members = ["crates/xetal-play", "crates/xetal-chrome", "crates/xetal-layout", "crates/xetal-runner", "crates/xetal-web", "crates/xetal-typing", "crates/xetal-webclock", "crates/xetal-webstore", "crates/xetal-suggest", "crates/xetal-webtui", "crates/xetal-collection", "crates/xetal-terminal"]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,6 +14,7 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 [workspace.dependencies]
 xetal-clock = { path = "../base/crates/xetal-clock" }
 xetal-webclock = { path = "crates/xetal-webclock" }
+xetal-webstore = { path = "crates/xetal-webstore" }
 xetal-tty = { path = "../console/crates/xetal-tty" }
 xetal-typing = { path = "crates/xetal-typing" }
 xetal-step = { path = "../step/crates/xetal-step" }

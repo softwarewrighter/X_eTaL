@@ -11,12 +11,13 @@
 
 mod ansi;
 mod exec;
+mod host;
 mod modes;
 mod screen;
 mod shell;
-mod words;
 
 pub use ansi::line;
+pub use host::{Catalog, Flow};
 pub use screen::{screen, text};
-pub use shell::{Catalog, Flow, Shell};
-pub use words::words;
+pub use shell::Shell;
+pub use xetal_words::words;

@@ -257,10 +257,13 @@ components/
                            from the installed store, then the standard
                            libraries); builds for wasm32;
                            xetal-webclock (the browser's clock, which
-                           the worker installs)
+                           the worker installs); xetal-webstore (local
+                           storage as the program's files, the store
+                           the page installs)
   cli/                     xetal-command (the command line as a
                            library), xetal-shell (the browser
-                           terminal's shell), xetal-cli (`xetal` binary +
+                           terminal's shell), xetal-words (a command
+                           line split into words as POSIX does), xetal-cli (`xetal` binary +
                            tests/spec.rs harness), xetal-spec (case files),
                            xetal-repl (interactive session)
 docs/emacs/                xetal-mode.el, ob-xetal.el (Org Babel), ERT tests

@@ -5,7 +5,8 @@ use xetal_base::Diagnostic;
 use xetal_command::{Command, Files, Host};
 
 use crate::ansi::red;
-use crate::shell::{Flow, Shell};
+use crate::host::Flow;
+use crate::shell::Shell;
 
 const HELP: &str = "\
 This is a shell for xetal, as at a terminal:
@@ -19,7 +20,7 @@ This is a shell for xetal, as at a terminal:
 
 /// Run the command line `text`.
 pub(crate) fn command(shell: &mut Shell, text: &str) -> Flow {
-    let words = match crate::words(text) {
+    let words = match xetal_words::words(text) {
         Ok(w) => w,
         Err(e) => {
             shell.print(&red(&format!("xetal-shell: {e}")));

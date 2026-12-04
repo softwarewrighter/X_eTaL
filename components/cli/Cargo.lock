@@ -2951,6 +2951,7 @@ dependencies = [
  "xetal-repl",
  "xetal-store",
  "xetal-system",
+ "xetal-words",
 ]
 
 [[package]]
@@ -3185,6 +3186,10 @@ dependencies = [
  "xetal-kernel",
  "xetal-value",
 ]
+
+[[package]]
+name = "xetal-words"
+version = "0.1.0"
 
 [[package]]
 name = "xetal-xtln"

@@ -6,8 +6,6 @@ use xetal_play::Run;
 use xetal_runner::{Mode, Request};
 use yew::prelude::*;
 
-use crate::storage;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Demo {
     pub name: &'static str,
@@ -223,7 +221,7 @@ pub(crate) fn saving(
         };
         if xetal_store::write(path.trim(), &text).is_ok() {
             name.set(path.trim().to_string());
-            files.set(storage::saved());
+            files.set(xetal_webstore::saved());
         }
     })
 }

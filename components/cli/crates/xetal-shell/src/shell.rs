@@ -8,19 +8,7 @@ use xetal_keys::Key;
 use xetal_line::{Line, Outcome};
 use xetal_repl::{Reply, Session};
 
-/// The host's files: the text of a path, and the paths to list.
-pub trait Catalog {
-    fn read(&self, path: &str) -> Option<String>;
-    fn list(&self) -> Vec<String>;
-}
-
-/// What a key did to the page.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Flow {
-    Continue,
-    /// `exit`, or Ctrl-D at an empty prompt: back to the host's page.
-    Exit,
-}
+use crate::host::{Catalog, Flow};
 
 pub(crate) enum Mode {
     Prompt,
@@ -56,7 +44,7 @@ impl Shell {
             seed: 0,
             current: name.to_string(),
         };
-        shell.submit(&format!("xetal edit {}", crate::words::quote(name)));
+        shell.submit(&format!("xetal edit {}", xetal_words::quote(name)));
         shell
     }
 
@@ -90,7 +78,7 @@ impl Shell {
         if matches!(self.mode, Mode::Edit(_)) {
             self.close();
         }
-        self.submit(&format!("xetal edit {}", crate::words::quote(name)));
+        self.submit(&format!("xetal edit {}", xetal_words::quote(name)));
     }
 
     /// The text of `name` as the shell has it: an open editor's, a
