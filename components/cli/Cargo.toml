@@ -2,7 +2,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-command", "crates/xetal-shell", "crates/xetal-cli", "crates/xetal-spec", "crates/xetal-repl"]
+members = ["crates/xetal-command", "crates/xetal-shell", "crates/xetal-words", "crates/xetal-cli", "crates/xetal-spec", "crates/xetal-repl"]
 
 [workspace.package]
 version = "0.1.0"
@@ -30,6 +30,7 @@ xetal-edit = { path = "../tui/crates/xetal-edit", default-features = false }
 xetal-keys = { path = "../tui/crates/xetal-keys", default-features = false }
 xetal-macro = { path = "../macro/crates/xetal-macro" }
 xetal-shell = { path = "crates/xetal-shell" }
+xetal-words = { path = "crates/xetal-words" }
 ratatui = { version = "0.30", default-features = false, features = ["all-widgets", "macros", "std", "layout-cache", "underline-color"] }
 xetal-line = { path = "../line/crates/xetal-line", default-features = false }
 xetal-program = { path = "../macro/crates/xetal-program" }

@@ -7,7 +7,7 @@ use yew::prelude::*;
 
 use crate::demos::{saving, use_follow};
 use crate::keys::keys;
-use crate::{DEMOS, choices, demos, open, panes, storage};
+use crate::{DEMOS, choices, demos, open, panes};
 use xetal_chrome as chrome;
 
 /// A pane of the editor, as in `xetal edit`.
@@ -32,7 +32,7 @@ impl Pane {
 pub fn app() -> Html {
     let text = use_state(|| DEMOS[0].text.to_string());
     let name = use_state(|| DEMOS[0].name.to_string());
-    let (files, current) = (use_state(storage::saved), use_state(|| Pane::Source));
+    let (files, current) = (use_state(xetal_webstore::saved), use_state(|| Pane::Source));
     let (zoom, help) = (use_state(|| false), use_state(|| false));
     let pages = crate::keys::use_pages();
     let (runs, lint) = (use_runs(), use_state(|| None::<Report>));
@@ -189,7 +189,7 @@ fn terminal_view(
     let on_exit = Callback::from(move |(file, edited): (String, String)| {
         n.set(file);
         t.set(edited);
-        f.set(storage::saved());
+        f.set(xetal_webstore::saved());
         tu.set(false);
     });
     let l = leave.clone();

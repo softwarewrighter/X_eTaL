@@ -11,7 +11,6 @@ mod demos;
 mod files;
 mod keys;
 mod panes;
-mod storage;
 
 pub use app::App;
 pub use demos::{DEMOS, Demo, choices, open, seed};
@@ -20,7 +19,7 @@ pub use keys::{Action, action};
 /// Start the app in the page's body.
 pub fn start() {
     console_error_panic_hook::set_once();
-    xetal_store::install(std::sync::Arc::new(storage::Local));
+    xetal_store::install(std::sync::Arc::new(xetal_webstore::Local));
     // The terminal page runs programs on the page itself: the browser's
     // clock, as the worker installs for its runs.
     xetal_clock::install(std::sync::Arc::new(xetal_webclock::Browser));

@@ -6,7 +6,7 @@
 
 use xetal_webtui::Files;
 
-use crate::{DEMOS, storage};
+use crate::DEMOS;
 
 /// The shell's files.
 pub(crate) const FILES: Files = Files { read, list };
@@ -42,7 +42,7 @@ fn list() -> Vec<String> {
     let collection = xetal_collection::LIBRARIES
         .iter()
         .chain(xetal_collection::DEMOS);
-    storage::saved()
+    xetal_webstore::saved()
         .into_iter()
         .chain(demos)
         .chain(libs)

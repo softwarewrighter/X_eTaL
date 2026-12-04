@@ -1,0 +1,8 @@
+[package]
+name = "xetal-words"
+description = "A command line split into words as a POSIX shell splits it, and a name quoted so it splits back to one word"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true

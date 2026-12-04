@@ -18,4 +18,5 @@ xetal-macro.workspace = true
 xetal-store.workspace = true
 xetal-grid.workspace = true
 xetal-system.workspace = true
+xetal-words.workspace = true
 ratatui.workspace = true

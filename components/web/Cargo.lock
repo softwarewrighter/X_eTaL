@@ -3743,6 +3743,7 @@ dependencies = [
  "xetal-repl",
  "xetal-store",
  "xetal-system",
+ "xetal-words",
 ]
 
 [[package]]
@@ -4011,6 +4012,7 @@ dependencies = [
  "xetal-webclock",
  "xetal-webdebug",
  "xetal-webexplore",
+ "xetal-webstore",
  "xetal-webtui",
  "yew",
 ]
@@ -4052,6 +4054,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-webstore"
+version = "0.1.0"
+dependencies = [
+ "web-sys",
+ "xetal-saved",
+ "xetal-store",
+]
+
+[[package]]
 name = "xetal-webtui"
 version = "0.1.0"
 dependencies = [
@@ -4084,6 +4095,10 @@ dependencies = [
  "xetal-kernel",
  "xetal-value",
 ]
+
+[[package]]
+name = "xetal-words"
+version = "0.1.0"
 
 [[package]]
 name = "xetal-xtln"

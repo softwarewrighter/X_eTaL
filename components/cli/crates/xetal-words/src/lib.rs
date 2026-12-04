@@ -51,7 +51,7 @@ fn quoted(chars: &mut std::str::Chars, quote: char) -> Result<String, String> {
 }
 
 /// A path as a word the shell splits back to itself.
-pub(crate) fn quote(name: &str) -> String {
+pub fn quote(name: &str) -> String {
     match name.contains([' ', '\'', '"', '\\']) {
         true => format!("'{}'", name.replace('\'', "'\\''")),
         false => name.to_string(),

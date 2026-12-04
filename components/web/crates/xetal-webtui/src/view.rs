@@ -5,6 +5,7 @@
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use web_sys::HtmlElement;
+use xetal_keys::Key;
 use xetal_shell::{Catalog, Flow, Shell};
 use yew::prelude::*;
 
@@ -71,6 +72,14 @@ impl Session {
         Session { shell, terminal }
     }
 
+    /// Handle a key, the next run seeded at random (a browser has no
+    /// clock to seed from).
+    pub(crate) fn press(&mut self, key: Key) -> Flow {
+        self.shell
+            .seed((js_sys::Math::random() * 4_294_967_296.0) as u64);
+        self.shell.handle(key)
+    }
+
     /// Draw the shell and give the rows, the cursor marked when shown.
     pub(crate) fn draw(&mut self) -> Vec<Vec<Run>> {
         let Session { shell, terminal } = self;
@@ -118,12 +127,7 @@ pub fn tui(props: &Props) -> Html {
             return;
         };
         e.prevent_default();
-        let seed = (js_sys::Math::random() * 4_294_967_296.0) as u64;
-        let flow = {
-            let mut session = s.borrow_mut();
-            session.shell.seed(seed);
-            session.shell.handle(key)
-        };
+        let flow = s.borrow_mut().press(key);
         match flow {
             Flow::Exit => exit.emit(s.borrow_mut().shell.leave()),
             Flow::Continue => redraw.force_update(),
