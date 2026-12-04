@@ -1,0 +1,21 @@
+# o_rderRows< (docs/xtln.md, row helpers): the rows of a table in an
+# order (row numbers, from g_rade), each column selected by it.
+== SOURCE
+name := "Sum" "Rev" "Max"
+arity := 2 1 1
+c"g_rade arity" o_rderRows< c"(name, arity)"
+== EXPAND
+name := "Sum" "Rev" "Max"
+arity := 2 1 1
+{ @ ->
+  g1:rows := (g_rade arity)
+  (g1:rows s_elect (name), g1:rows s_elect (arity))
+} @
+== RESULT
+(1:
+ ┌→──────────────────┐
+ │ ┌→──┐ ┌→──┐ ┌→──┐ │
+ │ │Rev│ │Max│ │Sum│ │
+ │ └───┘ └───┘ └───┘ │
+ └∊──────────────────┘
+, 2: 1 1 2)

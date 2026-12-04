@@ -1,0 +1,26 @@
+# r_ow< (docs/xtln.md, row helpers): one row of a table, a tuple of the
+# item at i of each column; one column written alone needs no tuple.
+== SOURCE
+name := "Sum" "Rev" "Max"
+arity := 1 1 2
+c"3" r_ow< c"(name, arity)"
+c"2" r_ow< c"arity"
+== EXPAND
+name := "Sum" "Rev" "Max"
+arity := 1 1 2
+{ @ -> g1:rows := (3); (g1:rows s_elect (name), g1:rows s_elect (arity)) } @
+{ @ -> g2:rows := (2); (g2:rows s_elect (arity)) } @
+== TYPE
+name : Box Char
+arity : Int
+(Box Char, Int)
+Int
+== RESULT
+(1:
+ ┌───────┐
+ │ ┌→──┐ │
+ │ │Max│ │
+ │ └───┘ │
+ └∊──────┘
+, 2: 2)
+1

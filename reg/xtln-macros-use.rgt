@@ -1,0 +1,3 @@
+command = '''mkdir -p work/reg-xtln-macros-use && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-macros/use.xtl work/reg-xtln-macros-use/ && ./target/debug/xetal run work/reg-xtln-macros-use/use.xtl'''
+exit_code = 1
+desc = "xtln-macros: u_se< refuses a data file: it is imported with d_ata<"

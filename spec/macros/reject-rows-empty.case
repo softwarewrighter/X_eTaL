@@ -1,0 +1,10 @@
+# A row macro needs the table's columns written out on its right: an
+# empty tuple is not code, so it is refused before the macro runs.
+== SOURCE
+c"1 0 = 1" k_eepRows< c"()"
+== ERROR
+error[missing-value]: expected an expression inside `( )`
+ --> -e:1:26
+  |
+1 | c"1 0 = 1" k_eepRows< c"()"
+  |                          ^

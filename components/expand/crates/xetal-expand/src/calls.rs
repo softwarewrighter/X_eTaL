@@ -23,7 +23,7 @@ pub struct Call {
     pub statement: bool,
 }
 
-/// The calls among `tokens`, in order (`u_se<` is left for the imports,
+/// The calls among `tokens`, in order (`u_se<` and `d_ata<` are left for the imports,
 /// and a macro being defined, `m:n_ame< := ...`, for the names phase).
 pub fn calls(tokens: &[Token]) -> Result<Vec<Call>, Diagnostic> {
     let (mut found, mut open) = (Vec::new(), Vec::new());
@@ -37,7 +37,7 @@ pub fn calls(tokens: &[Token]) -> Result<Vec<Call>, Diagnostic> {
                     None => f.spelled(),
                 };
                 let defines = matches!(tokens.get(i + 1).map(|t| &t.kind), Some(TokenKind::Assign));
-                if name != "u_se<" && !defines {
+                if name != "u_se<" && name != "d_ata<" && !defines {
                     let braced = matches!(open.last(), None | Some(TokenKind::LBrace));
                     found.push(call(tokens, i, name, braced)?);
                 }

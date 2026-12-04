@@ -9,8 +9,8 @@
 //! and the call's text cannot bind a macro's declared anaphora. A
 //! macro's contract (MC31, `xetal-contract`) is checked around each
 //! call: the shape it takes before it runs, and after, that a copying
-//! macro used every name and number of its arguments. `u_se<` is left
-//! for the imports.
+//! macro used every name and number of its arguments. `u_se<` and
+//! `d_ata<` are left for the imports.
 
 mod calls;
 mod code;

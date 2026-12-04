@@ -1,0 +1,2 @@
+command = '''mkdir -p work/reg-xtln-macros-data && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-macros/data.xtl work/reg-xtln-macros-data/ && ./target/debug/xetal run work/reg-xtln-macros-data/data.xtl'''
+desc = "xtln-macros: d_ata<: entries, camel-case leaves, f_ield< and row macros over settings.xtln"

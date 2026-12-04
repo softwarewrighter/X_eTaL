@@ -1,0 +1,5 @@
+error[bad-data-file]: work/reg-xtln-macros-hostile/hostile.xtln:4: `[]N_PUT` after the value: one value to an entry
+ --> work/reg-xtln-macros-hostile/hostile.xtl:4:1
+  |
+4 | "d:" d_ata< "hostile.xtln"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^
