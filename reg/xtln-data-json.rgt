@@ -1,0 +1,3 @@
+command = "target/debug/xetal data --json demos/xtln/cases/settings.xtln"
+exit_code = 0
+desc = "Saga 37 step 6: xetal data --json gives a .xtln file as JSON for a tool in another language (objects as JSON objects, texts as strings, tuples as arrays)"

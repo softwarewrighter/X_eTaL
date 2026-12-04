@@ -657,4 +657,5 @@ dependencies = [
  "xetal-value",
  "xetal-xtln",
  "xetal-xtln-data",
+ "xetal-xtln-lib",
 ]

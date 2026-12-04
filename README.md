@@ -319,7 +319,7 @@ a definition drawn, with its doc comment and type:
 ```
 u:f_ := { a b -> a + (10 * b) }
 )fns                     # u:f_ : Num a => a -> a -> a
-)def u:f_                # ᵘf̲ ← { a b → a + (10 × b) }, then its type
+)def u:f_                # the definition drawn decorated, then its type
 ```
 
 `just run` and `just eval` pass flags through to `xetal`

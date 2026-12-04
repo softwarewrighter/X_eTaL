@@ -103,7 +103,7 @@ it so, and the acceptance test of the whole design:
      []S_HOW each frame            the browser shows it; the CLI writes it
           ^
           |
-     data.toml  ->  Rust loader  ->  aligned arrays  ->  []T_ABLE
+     data.xtln  ->  .xtln reader  ->  aligned arrays  ->  []T_ABLE
 ```
 
 Three things stay in Rust because only the host has them: events
@@ -175,41 +175,40 @@ pretending to be records: they are variables over shared, named
 dimensions, and whether X_eTaL wants to name those dimensions is the
 question Saga 36 asks.
 
-### The authoring format: TOML now, `.xtln` later
+### The authoring format: `.xtln`
 
-`demos/rosetta/data.toml` is the one database. It is TOML because it
-is content that humans edit, that Rust already reads, that other tools
-and the sibling repositories can consume, and because a code snippet
-in it is a string that is never evaluated. The schema is the data
-model, not a list of records, so the loader is a lookup, not a
-normalization:
+`demos/rosetta/data.xtln` is the one database, in X_eTaL's own data
+notation (docs/xtln.md). It is content that humans edit, a code
+snippet in it is a string that the reader reads and never evaluates,
+and other tools read it as JSON through the same reader (`xetal data
+--json`). The schema is the data model, not a list of records, so the
+loader is a lookup, not a normalization: two lists of keys (the axes),
+their display names in the same order, and tables of tables keyed
+idiom then language (objects of objects of texts):
 
-```toml
-idioms = ["reverse", "rotate", "shape", "sum"]
-languages = ["apl2", "dyalog", "j", "bqn", "k", "uiua", "xetal"]
-
-[names]
-reverse = "Reverse"
-rotate = "Rotate left by one"
-xetal = "X_eTaL"
-k = "K"
-
-[input]
-reverse = '"ABCDE"'
-
-[source.reverse]
-xetal = 'r_ev "ABCDE"'
-k = "|v"
-j = "|. v"
-
-[output.reverse]
-xetal = '"EDCBA"'
-
-[notes.compose]
-apl2 = "not directly expressible"
+```
+idioms := "reverse" "rotate" "shape" "sum"
+idiomNames := "Reverse" "Rotate" "Shape" "Sum"
+languages := "apl2" "j" "k" "xetal"
+languageNames := "GNU APL" "J" "ngn/k" "X_eTaL"
+source := (
+  ("reverse", (("j", "|. v"), ("k", "|v"), ("xetal", "r_ev v"))),
+  ("sum", (("j", "+/ v"), ("xetal", "'+ r_/ v")))
+)
+notes := ("compose", ("apl2", "not directly expressible"))
 ```
 
-(`demos/rosetta/data.toml` begins with this schema, RS3.)
+(`demos/rosetta/data.xtln` begins with this schema, RS3; its glyphs,
+APL's and BQN's, are written as themselves, and the canonical writer
+lays a long table out a row per line.)
+
+The program reads it through `[]L_IST` and `[]T_ABLE`, which read a
+`.xtln` file with the `.xtln` reader and any other file as TOML, so
+the stone did not change when the file did (it was `data.toml` until
+the `.xtln` reader existed). The scripts that check and render the
+data (`scripts/rosetta_data.py`) read it as JSON from `xetal data
+--json` and write recorded outputs back through `[]X_PUT`, so there is
+one reader and one writer, both X_eTaL's.
 
 The same file generates the array table of `docs/idioms.md` (one
 database, not two): `scripts/idioms.py` (`just idioms`) copies the
@@ -443,9 +442,9 @@ construction: the reader has no node for a call, a definition, a
 macro, an import, a quad or a binding, so a `.xtln` file is no more
 executable than JSON (the pickle problem, avoided at the grammar).
 Round trip tests (`read (write x)` is `x` for every value kind), fuzz
-tests on malformed and hostile input, `[]T_ABLE` and a general
-`[]R_EAD_XTLN` (name to be decided) over it, `xetal` writing it from
-the REPL, and Rosetta's `data.toml` converted as the first user. The
+tests on malformed and hostile input, `[]T_ABLE` and `[]L_IST` over
+it, `[]X_GET` and `[]X_PUT` for any value, and Rosetta's `data.toml`
+converted as the first user (`demos/rosetta/data.xtln`). The
 syntax is designed then, from the value model, not from the shape of
 TOML or JSON; `docs/research5.txt` records the reasons.
 
@@ -457,5 +456,5 @@ TOML or JSON; `docs/research5.txt` records the reasons.
 | A frame is too slow in the worker | the profiling step; the interpreter is what gets faster |
 | The nested-data ergonomics are poor for the database | the data step records the frictions in `docs/dogfooding.md`; Saga 36 follows from them |
 | Features leak into the Rust shell | the CLI acceptance test (frames from a scripted queue) runs in the gate |
-| Two comparison databases drift | `docs/idioms.md` generated from `data.toml`, checked by the gate |
+| Two comparison databases drift | `docs/idioms.md` generated from `data.xtln`, checked by the gate |
 | The host boundary is Rosetta-shaped | `[]E_VENT` and `[]T_ABLE` are general and documented in the reference like any built-in |

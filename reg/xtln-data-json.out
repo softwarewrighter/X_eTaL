@@ -1,0 +1,12 @@
+{
+  "title": "Idioms",
+  "version": 3,
+  "languages": ["APL", "BQN", "J", "X_eTaL"],
+  "grid": [[1, 2, 3], [4, 5, 6]],
+  "ready": true,
+  "initial": "X",
+  "db": {"host": "x.local", "port": 5432, "tls": false},
+  "idiom": {"name": ["Sum", "Rev"], "arity": [1, 1], "source": ["'+ r_/ x", "r_ev x"]},
+  "greeting": {"keys": ["en", "fr", "de"], "values": ["Hello", "Bonjour", "Hallo"]},
+  "ragged": [[1, 2, 3], [4, 5], []]
+}

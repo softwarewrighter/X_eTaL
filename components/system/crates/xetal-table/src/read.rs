@@ -1,9 +1,13 @@
-//! Reading the file and taking the lists and tables out of it.
+//! The arguments read, the file's kind chosen by its extension (`.xtln`
+//! by the `.xtln` reader, anything else as TOML), and the result made.
 
 use std::rc::Rc;
 
 use xetal_base::Diagnostic;
 use xetal_value::{Value, as_array};
+
+/// A table's cells row by row, with its numbers of rows and columns.
+pub(crate) type Cells = Result<(Vec<String>, usize, usize), Diagnostic>;
 
 /// The characters of a text value, or a domain error.
 fn text(v: &Value<'_>) -> Result<String, Diagnostic> {
@@ -37,34 +41,6 @@ fn pair(v: &Value<'_>, what: &str) -> Result<(String, String), Diagnostic> {
     }
 }
 
-/// The file parsed as TOML, or an error naming it; a relative path is
-/// found beside the file that names it, at offset `at` (QD9).
-fn parsed(file: &str, at: usize) -> Result<toml::Table, Diagnostic> {
-    let source = xetal_store::read(&xetal_store::beside(file, at))
-        .map_err(|e| Diagnostic::new("io", format!("[]T_ABLE: {e}")))?;
-    source
-        .parse::<toml::Table>()
-        .map_err(|e| Diagnostic::new("bad-table", format!("{file}: {}", e.message())))
-}
-
-/// A top-level array of strings, as texts.
-fn strings(doc: &toml::Table, file: &str, key: &str) -> Result<Vec<String>, Diagnostic> {
-    let bad = |why: &str| Diagnostic::new("bad-table", format!("{file}: {key}: {why}"));
-    let items = doc
-        .get(key)
-        .ok_or_else(|| bad("no such list at the top level"))?
-        .as_array()
-        .ok_or_else(|| bad("not a list"))?;
-    items
-        .iter()
-        .map(|v| {
-            v.as_str()
-                .map(String::from)
-                .ok_or_else(|| bad("an item is not a string"))
-        })
-        .collect()
-}
-
 /// Boxed texts as a vector value.
 fn boxed<'a>(texts: impl Iterator<Item = String>) -> Vec<Value<'a>> {
     texts
@@ -79,7 +55,10 @@ pub(crate) fn list<'a>(
     at: usize,
 ) -> Result<Value<'a>, Diagnostic> {
     let (file, key) = (text(file)?, text(key)?);
-    let items = strings(&parsed(&file, at)?, &file, &key)?;
+    let items = match file.ends_with(".xtln") {
+        true => crate::xtln::list(&file, &key, at)?,
+        false => crate::toml::list(&file, &key, at)?,
+    };
     Ok(xetal_value::to_value(xetal_array::Array::vector(boxed(
         items.into_iter(),
     ))))
@@ -93,35 +72,12 @@ pub(crate) fn table<'a>(
 ) -> Result<Value<'a>, Diagnostic> {
     let (file, name) = pair(what, "[]T_ABLE's left")?;
     let (rows, cols) = pair(axes, "[]T_ABLE's right")?;
-    let doc = parsed(&file, at)?;
-    let (rows, cols) = (strings(&doc, &file, &rows)?, strings(&doc, &file, &cols)?);
-    let bad = |why: String| Diagnostic::new("bad-table", format!("{file}: {name}: {why}"));
-    let table = doc
-        .get(&name)
-        .ok_or_else(|| bad("no such table at the top level".into()))?
-        .as_table()
-        .ok_or_else(|| bad("not a table".into()))?;
-    let mut cells = Vec::with_capacity(rows.len() * cols.len());
-    for r in &rows {
-        let row = match table.get(r) {
-            None => None,
-            Some(v) => Some(
-                v.as_table()
-                    .ok_or_else(|| bad(format!("{r}: not a table")))?,
-            ),
-        };
-        for c in &cols {
-            cells.push(match row.and_then(|t| t.get(c)) {
-                None => String::new(),
-                Some(v) => v
-                    .as_str()
-                    .map(String::from)
-                    .ok_or_else(|| bad(format!("{r}.{c}: not a string")))?,
-            });
-        }
-    }
-    let shape = vec![rows.len(), cols.len()];
-    let matrix = xetal_array::Array::new(shape, boxed(cells.into_iter()))
+    let axes = (rows.as_str(), cols.as_str());
+    let (cells, rows, cols) = match file.ends_with(".xtln") {
+        true => crate::xtln::table(&file, &name, axes, at)?,
+        false => crate::toml::table(&file, &name, axes, at)?,
+    };
+    let matrix = xetal_array::Array::new(vec![rows, cols], boxed(cells.into_iter()))
         .map_err(|e| Diagnostic::new("internal", format!("{e:?}")))?;
     Ok(xetal_value::to_value(matrix))
 }

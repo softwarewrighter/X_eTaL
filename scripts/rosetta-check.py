@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run --no-project python
-"""Check the Rosetta stone's data (demos/rosetta/data.toml, RS3): the
+"""Check the Rosetta stone's data (demos/rosetta/data.xtln, RS3): the
 name lists match the axes, each axis is in alphabetical order of its
 display names (the page's lists show that order; case aside), every
 table is keyed by known idioms and languages, and every X_eTaL cell
@@ -10,12 +10,11 @@ Exit status: the number of problems."""
 import os
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
+from rosetta_data import XETAL, load
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "demos/rosetta/data.toml"
-XETAL = ROOT / "target/debug/xetal"
 
 
 def out_of_order(axis, names):
@@ -38,11 +37,10 @@ def self_test():
 def main():
     if "--self-test" in sys.argv:
         return self_test()
-    with DATA.open("rb") as f:
-        d = tomllib.load(f)
+    d = load()
     idioms, languages = d["idioms"], d["languages"]
     problems = []
-    for axis, names in (("idioms", "idiom_names"), ("languages", "language_names")):
+    for axis, names in (("idioms", "idiomNames"), ("languages", "languageNames")):
         if len(d.get(names, [])) != len(d[axis]):
             problems.append(f"{names}: {len(d.get(names, []))} names for {len(d[axis])} {axis}")
         problems += out_of_order(names, d.get(names, []))

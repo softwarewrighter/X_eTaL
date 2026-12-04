@@ -173,6 +173,18 @@ whether a program uses the convention or not.
     type to give, which reads the text further itself (`n_umbers`).
   - A relative file is found beside the program, as `[]T_ABLE` finds
     its file (QD9).
+  - `"f.xtln" []L_IST "rows"` and `("f.xtln" "cells") []T_ABLE ("rows"
+    "cols")` read a `.xtln` file as they read a TOML one: a list is an
+    entry that is a vector of texts, and a table an entry that is an
+    object of objects of texts, a missing cell the empty text. Any
+    other file is read as TOML.
+  - `xetal data --json FILE` gives the file as JSON, for a tool in
+    another language: an object becomes a JSON object, a text a
+    string, a Char matrix its rows as strings, any other array nested
+    arrays, a tuple an array.
+  - The canonical writer lays out a tuple on one line when it fits in
+    72 columns, and otherwise a part per line, indented two more; a
+    pair whose first part is a key keeps the key on the opening line.
 
 ## Dictionaries: pairs or two vectors (Q13)
 
@@ -318,9 +330,10 @@ anything, as unpickling a Python pickle or loading some YAML can.
   characters (other than tab and line ends) and the characters that
   change the direction text is shown in (bidirectional overrides,
   isolates and marks), anywhere in the file, so text cannot display
-  other than it is. The canonical writer writes only ASCII, with
-  escapes for a quote, a backslash, a newline and a tab, and refuses a
-  character it has no escape for.
+  other than it is. The canonical writer writes every other
+  character as itself (a glyph such as APL's iota stays readable),
+  with escapes for a quote, a backslash, a newline and a tab, and
+  refuses the characters the reader refuses, and a carriage return.
 - **Tested against hostile input.** Property tests give the reader
   arbitrary text and good files with bytes changed: it never panics,
   and the limits hold; `read (write x)` is `x` for generated values of

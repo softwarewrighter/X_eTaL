@@ -1,0 +1,8 @@
+## A small table for the []L_IST and []T_ABLE goldens, as table.toml
+## holds it: two lists, and objects of objects of texts.
+
+rows := "a" "b"
+cols := "x" "y" "z"
+count := 3
+cells := (("a", (("x", "ax"), ("z", "az"))), ("b", ("y", "by")))
+bad := ("a", ("x", 1))

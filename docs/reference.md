@@ -1761,16 +1761,23 @@ v .>.     .>-----.   |
 
 `Char -> Char -> Box Char`, two arguments.
 
-A top-level list of strings in a TOML file, as boxed texts: `"file"
-[]L_IST "name"`. Strings only, and nothing in the file is run; a
-missing list, a value that is not a list of strings, or a file that is
-not TOML is error[bad-table], naming the file and the key. A relative
+A top-level list of strings in a TOML file, or an entry that is a
+vector of texts in a `.xtln` file (docs/xtln.md), as boxed texts:
+`"file" []L_IST "name"`. Strings only, and nothing in the file is run;
+a missing list, a value that is not a list of strings, or a file that
+does not read is error[bad-table], naming the file and the key. A relative
 path is found beside the file that names it (from the working
 directory for `-e` text, as here), so a program reads its data from
 anywhere.
 
 ```
       "reg/fixtures/table.toml" []L_IST "cols"
+.>------------.
+| .>. .>. .>. |
+| |x| |y| |z| |
+| '-' '-' '-' |
+'e------------'
+      "reg/fixtures/table.xtln" []L_IST "cols"
 .>------------.
 | .>. .>. .>. |
 | |x| |y| |z| |
@@ -1784,16 +1791,23 @@ error[bad-table]: reg/fixtures/table.toml: count: not a list
 
 `Box Char -> Box Char -> Box Char`, two arguments.
 
-A table of tables in a TOML file as a matrix of texts whose rows and
-columns follow two top-level lists: `("file" "name") []T_ABLE ("rows"
-"cols")`; a cell the file does not have is the empty text. The Rosetta
-stone reads its idioms this way: `("data.toml" "source") []T_ABLE
-("idioms" "languages")`.
+A table of tables in a TOML file, or an object of objects of texts in
+a `.xtln` file, as a matrix of texts whose rows and columns follow two
+top-level lists: `("file" "name") []T_ABLE ("rows" "cols")`; a cell
+the file does not have is the empty text. The Rosetta stone reads its
+idioms this way: `("data.xtln" "source") []T_ABLE ("idioms"
+"languages")`.
 
 ```
       s_hape ("reg/fixtures/table.toml" "cells") []T_ABLE ("rows" "cols")
 2 3
       1 s_elect ("reg/fixtures/table.toml" "cells") []T_ABLE ("rows" "cols")
+.>--------------.
+| .>-. .O. .>-. |
+| |ax| | | |az| |
+| '--' '-' '--' |
+'e--------------'
+      1 s_elect ("reg/fixtures/table.xtln" "cells") []T_ABLE ("rows" "cols")
 .>--------------.
 | .>-. .O. .>-. |
 | |ax| | | |az| |

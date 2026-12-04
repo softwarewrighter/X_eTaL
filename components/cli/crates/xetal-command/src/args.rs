@@ -230,6 +230,10 @@ pub struct DataArgs {
     /// Print each entry's type (`name : type`) instead of its value.
     #[arg(long)]
     pub types: bool,
+    /// Print the file as JSON, an object of its entries (objects as JSON
+    /// objects, texts as strings), for tools in other languages.
+    #[arg(long, conflicts_with = "types")]
+    pub json: bool,
 }
 
 #[derive(Subcommand)]

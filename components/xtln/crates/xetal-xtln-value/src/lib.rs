@@ -61,3 +61,10 @@ pub fn listing(src: &str, types: bool) -> Result<String, Diagnostic> {
     };
     Ok(doc.entries.iter().map(line).collect::<Vec<_>>().join("\n"))
 }
+
+/// The data file `src` as JSON (`xetal data --json`): an object of its
+/// entries, objects as JSON objects, texts as strings.
+pub fn json(src: &str) -> Result<String, Diagnostic> {
+    let doc = xetal_xtln::read(src)?;
+    Ok(xetal_xtln_lib::json(&doc).trim_end().to_string())
+}

@@ -1,6 +1,6 @@
 [package]
 name = "xetal-table"
-description = "Tabular data from TOML files, strings only (RS2): \"file\" []L_IST \"name\" and (\"file\" \"name\") []T_ABLE (\"rows\" \"cols\")"
+description = "Tabular data from TOML and .xtln files, strings only (RS2): \"file\" []L_IST \"name\" and (\"file\" \"name\") []T_ABLE (\"rows\" \"cols\")"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -13,3 +13,5 @@ xetal-array.workspace = true
 xetal-store.workspace = true
 xetal-value.workspace = true
 toml.workspace = true
+xetal-xtln.workspace = true
+xetal-xtln-lib.workspace = true

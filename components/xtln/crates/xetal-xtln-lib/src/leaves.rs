@@ -16,7 +16,7 @@ pub(crate) struct Leaf<'d> {
 
 /// The fields of `d` when it is an object: a tuple of two or more
 /// `("name", value)` pairs with distinct names, or one such pair.
-pub(crate) fn fields(d: &Data) -> Option<Vec<(String, &Data)>> {
+pub fn fields(d: &Data) -> Option<Vec<(String, &Data)>> {
     let Data::Tuple(ps) = d else { return None };
     if let Some(one) = pair(d) {
         return Some(vec![one]);
@@ -37,7 +37,7 @@ fn pair(d: &Data) -> Option<(String, &Data)> {
 }
 
 /// The text `d` is, if it is one: a Char vector.
-fn text(d: &Data) -> Option<String> {
+pub fn text(d: &Data) -> Option<String> {
     match d {
         Data::Array(a) if a.ty == Ty::Char && a.shape.len() == 1 => a
             .items

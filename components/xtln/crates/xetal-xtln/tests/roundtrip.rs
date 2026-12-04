@@ -10,8 +10,17 @@ fn scalar_items(ty: Ty, n: usize) -> BoxedStrategy<Vec<Atom>> {
         Ty::Int => prop::collection::vec((i64::MIN + 1..=i64::MAX).prop_map(Atom::Int), n).boxed(),
         Ty::Float => prop::collection::vec((-1e12f64..1e12).prop_map(Atom::Float), n).boxed(),
         Ty::Bool => prop::collection::vec(any::<bool>().prop_map(Atom::Bool), n).boxed(),
-        _ => prop::collection::vec(prop::char::range(' ', '~').prop_map(Atom::Char), n).boxed(),
+        _ => prop::collection::vec(character().prop_map(Atom::Char), n).boxed(),
     }
+}
+
+/// A character the writer writes: printable ASCII mostly, the escaped
+/// ones, and glyphs written as themselves.
+fn character() -> impl Strategy<Value = char> {
+    prop_oneof![
+        8 => prop::char::range(' ', '~'),
+        1 => prop::sample::select(vec!['\t', '\n', '\u{2373}', '\u{2190}', '\u{203F}', '\u{e9}', '\u{1F600}']),
+    ]
 }
 
 fn scalar_ty() -> impl Strategy<Value = Ty> {

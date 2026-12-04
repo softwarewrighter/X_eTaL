@@ -11,6 +11,6 @@ mod vector;
 mod write;
 
 pub use data::{Array, Atom, Data, Document, Entry};
-pub use form::form;
+pub use form::{form, hidden};
 pub use ty::Ty;
 pub use write::{WriteError, write};

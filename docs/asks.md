@@ -72,7 +72,7 @@ own folder (`"world.toml"`); `-e` text and absolute paths are as
 before, and `[]N_GET` and `[]N_PUT` stay relative to the working
 directory. A page that puts a data file in xetal-store's memory store
 names it as the program does (the live demo's Rosetta stone now gives
-`data.toml`).
+`data.xtln`).
 
 ## Notice: a function returning a comparison's number is Int (T10)
 

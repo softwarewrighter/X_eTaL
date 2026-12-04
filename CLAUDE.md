@@ -534,7 +534,7 @@ By night:
   when it fails) and before a release.
 - A merge pushed after the sample gate that the nightly then faults:
   fix forward, or `git revert -m 1 <merge>` and tell the lane.
-- A change to data or documents only (demos/rosetta/data.toml,
+- A change to data or documents only (demos/rosetta/data.xtln,
   docs/*.md, a label, README text): push, then `just pages` and
   `just publish` if a part is stale; no gate.
 - Nothing else may be building in this repository while a gate or
