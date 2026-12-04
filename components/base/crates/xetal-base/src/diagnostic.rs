@@ -79,6 +79,9 @@ impl Diagnostic {
 
 impl fmt::Display for Diagnostic {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some(status) = crate::exit_status(self) {
+            return write!(f, "exit {status}");
+        }
         let level = match self.severity {
             Severity::Error => "error",
             Severity::Warning => "warning",

@@ -1,0 +1,6 @@
+# An exit unwinds as an error does, so a cleanup still runs (ER5):
+# []E_NSURE's cleanup prints, then the program ends with the status.
+== SOURCE
+'{ @ -> p_rint! 1; []E_XIT 2 } []E_NSURE '{ @ -> p_rint! "cleaned" }
+== EXIT
+2

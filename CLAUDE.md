@@ -412,7 +412,7 @@ in output is intended, and say so in the commit message.
 
 `spec/<area>/<name>.case` files with `== SOURCE`, `== TOKENS`, `== RENDER`,
 `== SURFACE`, `== CANONICAL`, `== CORE`, `== TYPE`, `== RESULT`,
-`== ERROR`, `== STATUS` sections (see docs/architecture.md). A
+`== ERROR`, `== EXIT`, `== STATUS` sections (see docs/architecture.md). A
 `STATUS pending` case must fail; if it starts passing the harness
 fails until the case is flipped to active in a deliberate commit.
 

@@ -351,6 +351,8 @@ Four layers, all run by `cargo test` in each component (or
    49
    == ERROR
    (expected diagnostic code + message, instead of RESULT)
+   == EXIT
+   (the exit status `[]E_XIT` ended the run with; nothing on stderr)
    == STATUS
    pending   (acceptance test not yet expected to pass)
    ```

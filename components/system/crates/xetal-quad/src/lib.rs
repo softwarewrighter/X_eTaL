@@ -4,7 +4,7 @@
 //! `[]U_CHAR` (codes to characters), one static type each; the
 //! clock: `[]TS` (the local time stamp) and `[]D_L` (a delay), read
 //! from the host's clock (`xetal-clock`); `[]S_IGNAL`, an error of
-//! one's own (ER1); events from the host (RS1); and `[]ARGS`, the
+//! one's own (ER1); `[]E_XIT`, an exit with a status (ER5); events from the host (RS1); and `[]ARGS`, the
 //! program's arguments (QD10).
 
 mod clock;
@@ -34,6 +34,7 @@ pub fn call<'a>(
         ("[]U_CS", [t]) => codes::codes(t),
         ("[]U_CHAR", [n]) => codes::chars(n),
         ("[]S_IGNAL", [code, message]) => signal::signal(code, message),
+        ("[]E_XIT", [n]) => signal::exit(n),
         ("[]W_ARN", [_, what]) => signal::warn(what),
         ("[]E_VENT", [_]) => event::next(),
         ("[]E_KIND" | "[]E_AT" | "[]E_KEY", [e]) => event::read(name, e),

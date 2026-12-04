@@ -157,6 +157,49 @@ recovered is a string inside two macro arguments, its quotes are
 escaped twice; when a handler gives back a string, the plain
 `[]T_RAP` form is the easier one to read.
 
+## Exiting with a status: `[]E_XIT`
+
+A command-line tool usually reports bad usage on standard error and
+exits with a status of its own (2, by the shell's convention), so a
+script can tell it from success (0) and from failure (1). `[]E_XIT n`
+stops the program with status n, 0 to 255.
+
+An exit is not an error:
+
+- It prints nothing of its own; `xetal` exits with n. The REPL and the
+  live demo show `exit n`.
+- No `[]T_RAP` handler sees it, so a trap cannot recover from it.
+- It unwinds as an error does, so `[]E_NSURE` (and `f_inally<`)
+  cleanups still run.
+- A status outside 0 to 255 is `error[bad-exit]`.
+
+`demos/cli/greet-exit.xtl` is greet as such a tool. Its functions are
+greet's; only the handler differs, writing the usage with `[]E_RR` and
+exiting with status 2:
+
+```
+## Usage on standard error, then exit status 2: never a value.
+u:u_sage := { @ ->
+  _ := []E_RR "usage: greet go | -h | --help"
+  []E_XIT 2
+}
+
+## The answer; on bad input ("usage"), the usage and status 2. Any
+## other error (a bug) goes on as it was.
+out := '{ @ -> u:a_nswer u:w_ord []ARGS } []T_RAP '{ e -> ([]E_CODE e) m_atch "usage" ? u:u_sage @; []H_ALT e }
+out
+```
+
+`[]E_XIT` never gives a value (its type ends in Never), so it stands
+where the handler's outcome is expected. The runs
+(`reg/cli-greet-exit.out` and `.err`):
+
+| Input | Standard output | Standard error | Exit status |
+| ----- | --------------- | -------------- | ----------- |
+| `go` | `Hi` | | 0 |
+| `-h`, `--help` | `help` | | 0 |
+| no word, `go go`, `GO`, `-x` | | `usage: greet go \| -h \| --help` | 2 |
+
 ## Guidelines
 
 - Raise a signal with a code of its own for each kind of expected
@@ -166,15 +209,18 @@ escaped twice; when a handler gives back a string, the plain
 - Recover only the codes the handler knows; `[]H_ALT e` for the rest,
   so bugs are not hidden.
 - Keep `[]P_ANIC` for bugs. A user's input is never a reason to panic.
-- A tool that should exit with status 1 on bad usage leaves the signal
-  uncaught: the program then stops with `error[usage]: ...` on
-  standard error and status 1, which a shell script can test.
+- A tool that should exit with status 1 on bad usage can leave the
+  signal uncaught: the program then stops with `error[usage]: ...` on
+  standard error and status 1, which a shell script can test. For
+  another status, catch it and `[]E_XIT` (above).
+- `[]E_XIT` is for the end of a program, not for errors: a function
+  that may fail signals, and the top decides whether to exit.
 
 ## See also
 
 - `docs/reference.md`, "Errors caught": every built-in here, with its
   type.
-- `docs/lang-choices.md` ER1 to ER4: the decisions behind signals,
-  traps, warnings and the macros.
+- `docs/lang-choices.md` ER1 to ER5: the decisions behind signals,
+  traps, warnings, the macros and exits.
 - `docs/cli-example.md`: a command-line program with flags and a
   usage message, `demos/cli/head.xtl`.

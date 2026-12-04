@@ -11,7 +11,7 @@ mod span;
 
 pub use diagnostic::{Diagnostic, Located, Severity};
 pub use fix::Fix;
-pub use lang::LANG_NAME;
+pub use lang::{EXIT, LANG_NAME, exit, exit_status};
 pub use place::CALLED_FROM;
 pub use place::{Label, Place};
 pub use span::{NodeId, Span};

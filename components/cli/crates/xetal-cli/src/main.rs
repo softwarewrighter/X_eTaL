@@ -39,6 +39,8 @@ fn main() -> ExitCode {
             }
             ExitCode::SUCCESS
         }
+        // An exit (`[]E_XIT n`, ER5) prints nothing: the status is n.
+        Err(diag) if let Some(status) = xetal_base::exit_status(&diag) => ExitCode::from(status),
         Err(diag) => {
             eprintln!("{}", placed(diag, &command, &host));
             ExitCode::FAILURE

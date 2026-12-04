@@ -260,3 +260,12 @@ fn lint_reports_findings_and_the_fixed_text_with_libraries_from_the_store() {
     assert_eq!(clean.lines.len(), 1, "{:?}", clean.lines);
     assert_eq!(clean.fixed, None);
 }
+
+#[test]
+fn an_exit_stops_the_run_and_shows_its_status() {
+    store();
+    let r = run("p_rint! 1\n[]E_XIT 3\np_rint! 2", 1);
+    // p_rint! prints 1 and gives it, shown as the line's value; 2 never runs.
+    assert_eq!(r.out, "1\n1\n");
+    assert_eq!(r.err, "exit 3\n");
+}

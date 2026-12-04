@@ -2063,6 +2063,23 @@ error[too-wide]: the grid is at most 9 wide
 error[bad-code]: an error code is lowercase letters, digits and hyphens, got "Bad Code"
 ```
 
+### `[]E_XIT`
+
+`Int -> Never`, one argument.
+
+Stop the program with an exit status, 0 to 255: `[]E_XIT 2`. An exit
+is not an error. It prints nothing of its own, and `xetal` exits with
+the status; the REPL and the live demo show `exit 2`. It unwinds as
+an error does, so the cleanups of `[]E_NSURE` (and `f_inally<`) run,
+but no `[]T_RAP` handler sees it. Its result is Never, as
+`[]S_IGNAL`'s is, so it stands where any value may. A status outside 0
+to 255 is error[bad-exit], an error a trap may catch.
+
+```
+      []E_XIT 256
+error[bad-exit]: an exit status is 0 to 255, got 256
+```
+
 ## Errors caught
 
 A trap runs a protected body and, when it stops with an error, a

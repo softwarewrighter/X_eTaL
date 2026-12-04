@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 146 | 0 | 0 |
-| Language decisions | 213 | 0 | 3 |
+| Built-in functions | 147 | 0 | 0 |
+| Language decisions | 214 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 570 | 0 | 0 |
+| Spec cases | 576 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,7 +35,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 121 | 3 |
+| `+` | `Num a => a -> a -> a` | works | 122 | 3 |
 | `-` | `Num a => a -> a -> a` | works | 30 | 2 |
 | `*` | `Num a => a -> a -> a` | works | 57 | 2 |
 | `^` | `Num a => a -> a -> a` | works | 12 | 2 |
@@ -91,7 +91,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `p_rint!` | `Any a => a -> a` | works | 24 | 1 |
+| `p_rint!` | `Any a => a -> a` | works | 25 | 1 |
 | `r_oll!` | `Int -> Int` | works | 3 | 1 |
 | `i_d` | `Any a => a -> a` | works | 3 | 2 |
 | `l_eft` | `(Any a, Any b) => a -> b -> a` | works | 3 | 2 |
@@ -125,11 +125,12 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]R_EAD` | `Unit -> Char` | works | 0 | 1 |
 | `[]E_RR` | `Char -> Char` | works | 0 | 1 |
 | `[]P_ANIC` | `Char -> Never` | works | 2 | 1 |
-| `[]S_IGNAL` | `Char -> Char -> Never` | works | 13 | 2 |
+| `[]S_IGNAL` | `Char -> Char -> Never` | works | 14 | 2 |
+| `[]E_XIT` | `Int -> Never` | works | 5 | 1 |
 | `[]W_ARN` | `Any a => a -> Box Char -> a` | works | 8 | 3 |
-| `[]T_RAP` | `Any a => (Unit -> a) -> (Error -> Outcome a) -> a` | works | 11 | 3 |
-| `[]E_NSURE` | `(Any a, Any b) => (Unit -> a) -> (Unit -> b) -> a` | works | 4 | 2 |
-| `[]R_ECOVER` | `Any a => a -> Outcome a` | works | 6 | 1 |
+| `[]T_RAP` | `Any a => (Unit -> a) -> (Error -> Outcome a) -> a` | works | 12 | 3 |
+| `[]E_NSURE` | `(Any a, Any b) => (Unit -> a) -> (Unit -> b) -> a` | works | 5 | 2 |
+| `[]R_ECOVER` | `Any a => a -> Outcome a` | works | 7 | 1 |
 | `[]R_ETRY` | `Any a => Error -> Outcome a` | works | 1 | 2 |
 | `[]H_ALT` | `Any a => Error -> Outcome a` | works | 3 | 1 |
 | `[]C_ONTINUE` | `Any a => Error -> Outcome a` | works | 4 | 2 |
@@ -357,6 +358,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ER2 | Errors are caught by a typed built-in, not by a macro: it runs a protected body (a lambda of `@`) and, on (...) | works | 3 |
 | ER3 | A typed continue: the handler's value replaces the failing expression and the program goes on from there | works | 2 |
 | ER4 | The syntax is system macros in System.xtlm (MC18): `t_ry<`, `c_atch<`, `f_inally<`, and in a handler (...) | works | 4 |
+| ER5 | A program stops with an exit status by a typed system function: `[]E_XIT n : Int -> Never`, n from 0 to (...) | works | 6 |
 | RS1 | Events from the host are one typed built-in, `[]E_VENT @ : Unit -> Event`, a nominal type as `Key` is (...) | works | 0 |
 | RS2 | Tabular data from a TOML file is read by two typed built-ins, strings only, data only: `"file" []L_IST (...) | works | 0 |
 | RS3 | The Rosetta data file, `demos/rosetta/data.xtln` (converted from `data.toml` in Saga 37 step 6, the one (...) | works | 0 |

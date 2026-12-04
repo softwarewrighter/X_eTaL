@@ -5,7 +5,9 @@
 //! on; an ensure runs its cleanup, then the body's result goes on as
 //! it was. A warning (`[]W_ARN`) unwinds nothing: the nearest trap's
 //! handler runs above the stack as it stands, and `[]C_ONTINUE` goes
-//! on from the warning with its default.
+//! on from the warning with its default. An exit (`[]E_XIT`, ER5)
+//! unwinds past every trap, its handler not run, and through every
+//! ensure, whose cleanup runs.
 
 use std::rc::Rc;
 
@@ -100,6 +102,8 @@ impl<'a> Machine<'a, '_> {
                     self.state.record(&slot);
                     *slot.borrow_mut() = Slot::Thunk(expr, env);
                 }
+                // An exit is not an error: no handler sees it (ER5).
+                Kont::Trap { .. } if xetal_base::exit_status(&e).is_some() => {}
                 Kont::Trap {
                     body,
                     handler,
