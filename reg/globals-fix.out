@@ -1,0 +1,14 @@
+fixed 1 finding(s) in work/globals-fix/same.xtl
+warning[global-mutable]: `h:m!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at work/globals-fix/same.xtl:5:1
+  note: `global-mutable` is in group `style`; xetal lint --explain global-mutable
+1 warning(s), 0 error(s)
+## Two functions, a u: and an h:, each meaning to change the global m!
+## and each making a local instead: xetal lint reports both, the
+## rename to h:m! offered with the first.
+
+h:m! := 0
+u:g_u := { x -> h:m! := h:m! + x }
+h:g_h := { x -> h:m! := h:m! + 10 * x }
+_ := u:g_u 1
+_ := h:g_h 1
+h:m!

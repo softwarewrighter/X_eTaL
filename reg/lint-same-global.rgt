@@ -1,0 +1,3 @@
+command = "./target/debug/xetal lint reg/fixtures/lint-same-global.xtl"
+exit_code = 0
+desc = "global-assigned-in-function: every function that rebinds the same plain global is reported, a u: function and an h: one alike (the global's name matters, not the function's prefix); the rename is offered with the first"

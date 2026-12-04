@@ -1,0 +1,5 @@
+## No global at all: the state goes in and comes out, so nothing is
+## hidden and nothing changes behind a caller's back.
+
+u:b_ump := { n x -> n + x }
+(0 u:b_ump 5) u:b_ump 2

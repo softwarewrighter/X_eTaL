@@ -1,0 +1,7 @@
+## A plain global that a function means to change: the binding in the
+## function makes a local, so the global stays 0.
+
+n! := 0
+u:s_et := { x -> n! := x }
+_ := p_rint! u:s_et 5
+n!

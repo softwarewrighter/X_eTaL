@@ -400,7 +400,10 @@ Other fonts, checked against the font files:
 - [`docs/try-catch.md`](docs/try-catch.md) -- errors raised and caught:
   `[]S_IGNAL`, `[]T_RAP` and its handler's answers, cleanup, the
   `t_ry<` macros, and a program that answers bad input without failing
-  (`demos/cli/greet.xtl`)
+  (`demos/cli/greet.xtl`), and exiting with a status (`[]E_XIT`)
+- [`docs/functions-mutating-globals.md`](docs/functions-mutating-globals.md)
+  -- how a function changes a global (`h:n!`, not `n!`), the error and
+  the lints that catch the wrong way, and passing state instead
 - [`docs/debugging.md`](docs/debugging.md) -- debugging a program from
   VS Code, Emacs or Neovim with `xetal dap`, or in the terminal with
   `xetal debug FILE`: breakpoints, the stack, variables, watches, the

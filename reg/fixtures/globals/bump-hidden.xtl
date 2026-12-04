@@ -1,0 +1,9 @@
+## The counter with its global named h:n!: each call adds to it, and
+## the global is the point, so global-mutable is allowed here.
+
+# lint: allow global-mutable
+h:n! := 0
+u:b_ump := { x -> h:n! := h:n! + x }
+_ := u:b_ump 5
+_ := u:b_ump 2
+h:n!

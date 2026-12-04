@@ -1,0 +1,2 @@
+command = '''for f in plain hidden mixed bump bump-hidden state; do echo "== $f"; ./target/debug/xetal run reg/fixtures/globals/$f.xtl 2>&1; echo "exit $?"; done'''
+desc = "docs/functions-mutating-globals.md: a function changes a global only through an h: name (plain n! makes a local; h:n! changes the global; h:n! needs h:n! at the top; state passed in and out needs no global)"

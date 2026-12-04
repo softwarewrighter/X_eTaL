@@ -1,0 +1,2 @@
+command = "bash -c 'mkdir -p work/globals-fix && cp reg/fixtures/lint-same-global.xtl work/globals-fix/same.xtl && ./target/debug/xetal lint --fix --allow-dirty work/globals-fix/same.xtl 2>&1; cat work/globals-fix/same.xtl'"
+desc = "docs/functions-mutating-globals.md: xetal lint --fix renames the global h:m! everywhere, once, though two functions were reported"

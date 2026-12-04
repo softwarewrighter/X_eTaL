@@ -1,0 +1,2 @@
+command = '''for f in plain hidden bump bump-hidden state; do echo "== $f"; ./target/debug/xetal lint reg/fixtures/globals/$f.xtl 2>&1; echo "exit $?"; done'''
+desc = "docs/functions-mutating-globals.md: the lints on each example (shadowed-global, global-assigned-in-function, global-mutable, silenced by # lint: allow)"

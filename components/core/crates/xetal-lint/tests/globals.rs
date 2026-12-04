@@ -103,3 +103,33 @@ fn a_fresh_local_beside_a_global_is_shadowed_global_alone() {
     let src = "n! := 1\nu:f_ := { x -> n! := x\nn! }\nu:f_ 3\nn!";
     assert_eq!(codes(src), ["shadowed-global"]);
 }
+
+#[test]
+fn every_function_that_rebinds_the_same_global_is_found() {
+    // A u: and an h: function with the same mistake on one global: each
+    // is reported, at its own binding (the function's prefix does not
+    // matter, only the global's name).
+    let src = "m! := 0\nu:g_u := { x -> m! := m! + x }\nh:g_h := { x -> m! := m! + 10 * x }\n_ := u:g_u 1\n_ := h:g_h 1\nm!";
+    assert_eq!(
+        codes(src),
+        ["global-assigned-in-function", "global-assigned-in-function"]
+    );
+}
+
+#[test]
+fn the_rename_is_offered_once_for_a_global() {
+    // The fix renames the global everywhere, so only the first finding
+    // carries it: applying both would rename it twice.
+    let src = "m! := 0\nu:g_u := { x -> m! := m! + x }\nh:g_h := { x -> m! := m! + 10 * x }\n_ := u:g_u 1\n_ := h:g_h 1\nm!";
+    let program = xetal_core::lower(src).expect("lowers");
+    let fixes: Vec<usize> = xetal_lint::lints(&program)
+        .iter()
+        .filter(|d| d.code == "global-assigned-in-function")
+        .map(|d| d.fix().len())
+        .collect();
+    assert!(fixes[0] > 0 && fixes[1] == 0, "{fixes:?}");
+    assert_eq!(
+        fixed(src),
+        "h:m! := 0\nu:g_u := { x -> h:m! := h:m! + x }\nh:g_h := { x -> h:m! := h:m! + 10 * x }\n_ := u:g_u 1\n_ := h:g_h 1\nh:m!"
+    );
+}

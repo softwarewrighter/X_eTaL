@@ -1,0 +1,6 @@
+## h:n! and n! are different names: a function may change h:n! only
+## when the top level binds h:n!, not a plain n!.
+
+n! := 0
+u:s_et := { x -> h:n! := x }
+u:s_et 5
