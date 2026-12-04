@@ -1,0 +1,10 @@
+## Two functions, a u: and an h:, each meaning to change the global m!
+## and each making a local instead: xetal lint reports both, the
+## rename to h:m! offered with the first.
+
+m! := 0
+u:g_u := { x -> m! := m! + x }
+h:g_h := { x -> m! := m! + 10 * x }
+_ := u:g_u 1
+_ := h:g_h 1
+m!

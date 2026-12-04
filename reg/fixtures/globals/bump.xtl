@@ -1,0 +1,7 @@
+## A counter written for the old meaning: n! := n! + x in a function
+## reads the global and makes a local from it; the global stays 0.
+
+n! := 0
+u:b_ump := { x -> n! := n! + x }
+_ := p_rint! u:b_ump 5
+n!

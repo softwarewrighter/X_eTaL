@@ -1,0 +1,23 @@
+== plain
+warning[global-mutable]: `n!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at reg/fixtures/globals/plain.xtl:4:1
+  note: `global-mutable` is in group `style`; xetal lint --explain global-mutable
+warning[shadowed-global]: `n!` here hides the global `n!`: name one of them differently at reg/fixtures/globals/plain.xtl:5:18
+  note: `shadowed-global` is in group `style`; xetal lint --explain shadowed-global
+2 warning(s), 0 error(s)
+exit 0
+== hidden
+warning[global-mutable]: `h:n!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at reg/fixtures/globals/hidden.xtl:4:1
+  note: `global-mutable` is in group `style`; xetal lint --explain global-mutable
+1 warning(s), 0 error(s)
+exit 0
+== bump
+warning[global-mutable]: `n!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at reg/fixtures/globals/bump.xtl:4:1
+  note: `global-mutable` is in group `style`; xetal lint --explain global-mutable
+warning[global-assigned-in-function]: `n!` here is a new local made from the global `n!`, which stays unchanged (a name bound in a function is its own, M6): to change the global, write `h:n!` at reg/fixtures/globals/bump.xtl:5:19
+  note: `global-assigned-in-function` is in group `correctness`; xetal lint --explain global-assigned-in-function
+2 warning(s), 0 error(s)
+exit 0
+== bump-hidden
+exit 0
+== state
+exit 0

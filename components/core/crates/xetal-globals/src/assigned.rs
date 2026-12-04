@@ -11,8 +11,10 @@ use std::collections::BTreeSet;
 use xetal_base::Diagnostic;
 use xetal_ir::{Expr, Item, Kind, Param, Program};
 
-/// Each plain global a function rebinds from its own value, once, at
-/// the first such binding.
+/// Each binding in a function of a plain global from its own value,
+/// whichever function (`u:` or `h:`) it is in. The fix renames the
+/// global everywhere, so it goes with the first finding for that
+/// global only.
 pub fn assigned(program: &Program) -> Vec<Diagnostic> {
     let globals: BTreeSet<String> = program
         .items
@@ -33,10 +35,12 @@ pub fn assigned(program: &Program) -> Vec<Diagnostic> {
         walk(value, &mut Vec::new(), (false, &globals), &mut found);
     }
     let mut named = BTreeSet::new();
-    found.retain(|(name, _)| named.insert(name.clone()));
     found
         .into_iter()
-        .map(|(name, at)| finding(program, &name, at))
+        .map(|(name, at)| {
+            let first = named.insert(name.clone());
+            finding(program, &name, at, first)
+        })
         .collect()
 }
 
@@ -91,13 +95,17 @@ fn scoped(locals: &mut Vec<String>, bound: Option<String>, f: impl FnOnce(&mut V
     }
 }
 
-/// The finding for `name`, at the binding whose value is `value`.
-fn finding(program: &Program, name: &str, value: Expr) -> Diagnostic {
+/// The finding for `name`, at the binding whose value is `value`; with
+/// the rename when it is the `first` for that global.
+fn finding(program: &Program, name: &str, value: Expr, first: bool) -> Diagnostic {
     let hidden = format!("h:{name}");
     let message = format!(
         "`{name}` here is a new local made from the global `{name}`, which stays unchanged (a name bound in a function is its own, M6): to change the global, write `{hidden}`"
     );
     let at = program.name_span(value.id).unwrap_or(value.span);
     let found = Diagnostic::warning("global-assigned-in-function", message).with_span(at);
-    found.with_fixes(program.renamed(name, &hidden).unwrap_or_default())
+    match first {
+        true => found.with_fixes(program.renamed(name, &hidden).unwrap_or_default()),
+        false => found,
+    }
 }

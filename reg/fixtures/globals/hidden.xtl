@@ -1,0 +1,7 @@
+## The same with the global named h:n!, at the top and in the function:
+## the function changes the global.
+
+h:n! := 0
+u:s_et := { x -> h:n! := x }
+_ := p_rint! u:s_et 5
+h:n!

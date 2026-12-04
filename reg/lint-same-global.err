@@ -1,0 +1,6 @@
+warning[global-mutable]: `m!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at reg/fixtures/lint-same-global.xtl:5:1
+  note: `global-mutable` is in group `style`; xetal lint --explain global-mutable
+warning[global-assigned-in-function]: `m!` here is a new local made from the global `m!`, which stays unchanged (a name bound in a function is its own, M6): to change the global, write `h:m!` at reg/fixtures/lint-same-global.xtl:6:17
+  note: `global-assigned-in-function` is in group `correctness`; xetal lint --explain global-assigned-in-function
+warning[global-assigned-in-function]: `m!` here is a new local made from the global `m!`, which stays unchanged (a name bound in a function is its own, M6): to change the global, write `h:m!` at reg/fixtures/lint-same-global.xtl:7:17
+3 warning(s), 0 error(s)
