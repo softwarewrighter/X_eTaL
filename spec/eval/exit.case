@@ -1,0 +1,10 @@
+# []E_XIT n stops the program with exit status n (ER5). It is not an
+# error: it is shown as its status, and `xetal` exits with n, printing
+# nothing of its own. Like []S_IGNAL it never gives a value, so it
+# stands where any value may.
+== SOURCE
+[]E_XIT 3
+== TYPE
+Never
+== EXIT
+3

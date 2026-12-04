@@ -1,0 +1,6 @@
+## An exit with a cleanup to run: prints 1, the cleanup prints
+## "cleaned", then the program ends with status 3 and nothing on
+## standard error; the trap's handler never runs (ER5).
+
+_ := '{ @ -> '{ @ -> p_rint! 1; []E_XIT 3 } []E_NSURE '{ @ -> p_rint! "cleaned" } } []T_RAP '{ e -> []R_ECOVER 0 }
+p_rint! "not reached"

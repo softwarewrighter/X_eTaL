@@ -9,6 +9,8 @@ pub struct StageOutput {
     pub success: bool,
     pub stdout: String,
     pub stderr: String,
+    /// The process's exit status, when it ended with one.
+    pub status: Option<i32>,
 }
 
 /// Result of checking one section.
@@ -52,6 +54,9 @@ fn outcome(section: Section, expected: &str, out: &StageOutput) -> Outcome {
     if out.stderr.starts_with("error[unsupported]") {
         return Outcome::Unsupported;
     }
+    if section == Section::Exit {
+        return exited(expected, out);
+    }
     let want_error = section == Section::Error;
     let right_kind = out.success != want_error;
     let text = if want_error { &out.stderr } else { &out.stdout };
@@ -68,6 +73,19 @@ fn outcome(section: Section, expected: &str, out: &StageOutput) -> Outcome {
             actual: format!("{}{}", out.stdout.trim_end(), out.stderr.trim_end()),
             blessable: false,
         }
+    }
+}
+
+/// An `EXIT` section: the status the run ended with, and nothing on
+/// standard error (an exit prints nothing of its own).
+fn exited(expected: &str, out: &StageOutput) -> Outcome {
+    let actual = out.status.map(|s| s.to_string()).unwrap_or_default();
+    match (actual == expected, out.stderr.trim_end().is_empty()) {
+        (true, true) => Outcome::Pass,
+        (_, clean) => Outcome::Mismatch {
+            actual: format!("{actual}{}", out.stderr.trim_end()),
+            blessable: clean,
+        },
     }
 }
 

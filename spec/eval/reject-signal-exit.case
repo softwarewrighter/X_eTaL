@@ -1,0 +1,10 @@
+# `exit` is the code an exit travels under, not an error's (ER5):
+# []S_IGNAL refuses it, so no signal can pass for an exit.
+== SOURCE
+"exit" []S_IGNAL "3"
+== ERROR
+error[bad-code]: "exit" is the code of []E_XIT, which is not an error
+ --> -e:1:1
+  |
+1 | "exit" []S_IGNAL "3"
+  | ^^^^^^^^^^^^^^^^^^^^

@@ -13,11 +13,13 @@ pub enum Section {
     Type,
     Result,
     Error,
+    /// The exit status `[]E_XIT` gave (ER5).
+    Exit,
     Status,
 }
 
 impl Section {
-    pub const ALL: [Section; 11] = [
+    pub const ALL: [Section; 12] = [
         Section::Source,
         Section::Expand,
         Section::Tokens,
@@ -28,6 +30,7 @@ impl Section {
         Section::Type,
         Section::Result,
         Section::Error,
+        Section::Exit,
         Section::Status,
     ];
 
@@ -43,6 +46,7 @@ impl Section {
             Section::Type => "TYPE",
             Section::Result => "RESULT",
             Section::Error => "ERROR",
+            Section::Exit => "EXIT",
             Section::Status => "STATUS",
         }
     }
@@ -66,7 +70,7 @@ impl Section {
             Section::Canonical => Some("fmt"),
             Section::Core => Some("core"),
             Section::Type => Some("type"),
-            Section::Result | Section::Error => Some("eval"),
+            Section::Result | Section::Error | Section::Exit => Some("eval"),
             Section::Source | Section::Status => None,
         }
     }

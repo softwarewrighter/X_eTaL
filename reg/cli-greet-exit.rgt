@@ -1,0 +1,2 @@
+command = '''for a in go -h --help '' 'go go' GO -x; do printf '[%s] ' "$a"; eval ./target/debug/xetal run demos/cli/greet-exit.xtl $a; echo " exit $?"; done'''
+desc = "docs/try-catch.md: greet as a command-line tool, []E_XIT: go prints Hi, -h and --help help (exit 0); any other input writes usage on stderr and exits with status 2"

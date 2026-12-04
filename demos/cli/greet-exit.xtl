@@ -1,0 +1,29 @@
+#!/usr/bin/env xetal
+## greet-exit: "go" prints Hi, -h or --help prints help; anything else
+## writes usage on standard error and exits with status 2, as a
+## command-line tool reports a usage error. The functions are greet's.
+
+## The one word given; any other count signals "usage".
+u:w_ord := { args ->
+  1 != t_ally args ? "usage" []S_IGNAL "expected exactly one word"
+  d_isclose f_irst args
+}
+
+## What the word asks for: "Hi" or "help"; anything else signals
+## "usage".
+u:a_nswer := { w ->
+  w m_atch "go" ? "Hi"
+  (w m_atch "-h") | w m_atch "--help" ? "help"
+  "usage" []S_IGNAL "unknown word"
+}
+
+## Usage on standard error, then exit status 2: never a value.
+u:u_sage := { @ ->
+  _ := []E_RR "usage: greet go | -h | --help"
+  []E_XIT 2
+}
+
+## The answer; on bad input ("usage"), the usage and status 2. Any
+## other error (a bug) goes on as it was.
+out := '{ @ -> u:a_nswer u:w_ord []ARGS } []T_RAP '{ e -> ([]E_CODE e) m_atch "usage" ? u:u_sage @; []H_ALT e }
+out

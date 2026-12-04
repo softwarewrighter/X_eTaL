@@ -1,8 +1,9 @@
 number = 257
 slug = "exit-status"
-status = "pending"
+status = "completed"
 description = "Saga 37 step 7: []E_XIT n (Int -> Never), decided with the user 2026-12-03: s..."
 role = "production"
 context_files = []
 created_at = "2026-12-04T02:14:51"
-commits = []
+completed_at = "2026-12-04T02:57:38"
+commits = ["6315ff8d9ff7747a3f453bad91ebbec7165fe480"]

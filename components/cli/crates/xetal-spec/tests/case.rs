@@ -15,6 +15,7 @@ fn out(success: bool, stdout: &str, stderr: &str) -> StageOutput {
         success,
         stdout: stdout.into(),
         stderr: stderr.into(),
+        status: Some(i32::from(!success)),
     }
 }
 
@@ -255,4 +256,33 @@ fn render_section_sorts_after_tokens() {
             Section::Type
         ]
     );
+}
+
+#[test]
+fn an_exit_section_checks_the_status_and_a_quiet_stderr() {
+    let case = CaseFile::parse("== SOURCE\n[]E_XIT 3\n== EXIT\n3\n").expect("parses");
+    let exited = |status, stderr: &str| StageOutput {
+        success: status == 0,
+        stdout: String::new(),
+        stderr: stderr.into(),
+        status: Some(status),
+    };
+    let checks = check_case(&case, |_, _| exited(3, ""));
+    assert_eq!(checks[0].outcome, Outcome::Pass);
+    let checks = check_case(&case, |_, _| exited(2, ""));
+    assert!(matches!(
+        checks[0].outcome,
+        Outcome::Mismatch {
+            blessable: true,
+            ..
+        }
+    ));
+    let checks = check_case(&case, |_, _| exited(3, "error[x]: y"));
+    assert!(matches!(
+        checks[0].outcome,
+        Outcome::Mismatch {
+            blessable: false,
+            ..
+        }
+    ));
 }

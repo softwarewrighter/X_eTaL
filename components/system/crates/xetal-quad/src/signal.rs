@@ -1,4 +1,5 @@
-//! An error of one's own (ER1): `"code" []S_IGNAL "message"`.
+//! An error of one's own (ER1): `"code" []S_IGNAL "message"`; and
+//! an exit with a status (ER5): `[]E_XIT n`.
 
 use xetal_base::Diagnostic;
 use xetal_value::{Value, as_array};
@@ -28,11 +29,32 @@ fn well_formed(code: &str) -> bool {
 /// `"code" []S_IGNAL "message"`: always an error, `error[code]: message`.
 pub(crate) fn signal<'a>(code: &Value<'a>, message: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
     let (code, message) = (text(code)?, text(message)?);
+    if code == xetal_base::EXIT {
+        let what = format!("{code:?} is the code of []E_XIT, which is not an error");
+        return Err(Diagnostic::new("bad-code", what));
+    }
     if !well_formed(&code) {
         let what = format!("an error code is lowercase letters, digits and hyphens, got {code:?}");
         return Err(Diagnostic::new("bad-code", what));
     }
     Err(Diagnostic::new(code, message))
+}
+
+/// `[]E_XIT n`: always an exit with status n, 0 to 255 (else an error).
+pub(crate) fn exit<'a>(n: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
+    match n {
+        Value::Int(n) => match u8::try_from(*n) {
+            Ok(status) => Err(xetal_base::exit(status)),
+            Err(_) => Err(Diagnostic::new(
+                "bad-exit",
+                format!("an exit status is 0 to 255, got {n}"),
+            )),
+        },
+        other => Err(Diagnostic::new(
+            "domain",
+            format!("an exit status is an Int, got {other}"),
+        )),
+    }
 }
 
 /// `default []W_ARN ("code"; "message")` (ER3): the error of the pair (a 2-item `Box Char`, a strand of two strings),

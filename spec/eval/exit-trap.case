@@ -1,0 +1,6 @@
+# No trap's handler sees an exit (ER5): it is not an error to recover
+# from. The handler here would recover with 0; the program exits with 4.
+== SOURCE
+'{ @ -> []E_XIT 4 } []T_RAP '{ e -> []R_ECOVER 0 }
+== EXIT
+4

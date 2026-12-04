@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/exit.xtl"
+exit_code = 3
+desc = "ER5: []E_XIT 3 inside a trap and an ensure: the cleanup runs, the handler does not, the rest of the program does not, and xetal exits with 3, printing nothing of its own"
