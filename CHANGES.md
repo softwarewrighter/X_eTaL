@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-03
 
+- 16:16 `chore` Step 255 (xtln-macros) closed.
 - 16:20 `feat` `d_ata<`, `f_ield<` and the row macros (Saga 37 step 5, XN10 and XN11 amended, D230). `"d:" d_ata< "settings.xtln"` imports a data file as the library the canonical writer writes from what the reader read: each entry an export (`d:db`), each object field a camel-case leaf (`d:dbPort`, `d:idiomName`), exact types, nothing of the file run. `"port" f_ield< "d:db"` is the export holding a field, an unknown key listing the keys. `k_eepRows<`, `o_rderRows<` and `r_ow<` in System.xtlm apply `r_eplicate` or `s_elect` to each column of a written-out tuple, the left side evaluated once. New crate `xetal-xtln-lib`; spec cases, goldens xtln-macros-*.
 - 14:06 `chore` Step 254 (xtln-io) closed.
 - 14:06 `fix` The reference's `[]X_PUT` example writes only its own file, so the reference gives the same each run; the spec cases of step 254 cite XN15; docs/status.md regenerated.
