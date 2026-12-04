@@ -1,0 +1,1 @@
+DS3/AL1 landed (D236): a_mend and c_at change an array nothing else holds in place; x! := x! a_mend/c_at updates the slot; a Core last-use analysis (xetal-own) moves locals' values; 32,000 pushes 9.4s->0.11s, writes 13.3s->0.08s; property, cost and timing tests; DS4 left as step 259
