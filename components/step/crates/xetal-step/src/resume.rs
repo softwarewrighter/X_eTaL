@@ -28,8 +28,17 @@ impl<'a> Machine<'a, '_> {
                 Control::Return(Value::Unit)
             }
             Kont::Show { span } => self.show(&v, span)?,
+            Kont::Assign {
+                slot,
+                env,
+                body,
+                update,
+            } => {
+                self.state.record(&slot);
+                xetal_own::assign(&slot, update, v, self.out, &mut self.state.rng)?;
+                self.then(body, env)
+            }
             k @ (Kont::Bind { .. }
-            | Kont::Assign { .. }
             | Kont::Choose { .. }
             | Kont::Array { .. }
             | Kont::Part { .. }) => self.resume_local(k, v)?,
@@ -66,11 +75,6 @@ impl<'a> Machine<'a, '_> {
                 };
                 self.then(body, bound)
             }
-            Kont::Assign { slot, env, body } => {
-                self.state.record(&slot);
-                *slot.borrow_mut() = Slot::Value(v);
-                self.then(body, env)
-            }
             Kont::Choose {
                 then,
                 other,
@@ -88,7 +92,9 @@ impl<'a> Machine<'a, '_> {
                 env,
             } => self.array((items, tuple), left, done, env, v)?,
             Kont::Part { index, span } => match v {
-                Value::Tuple(parts) if index < parts.len() => Control::Return(parts[index].clone()),
+                Value::Tuple(parts) if index < parts.len() => {
+                    Control::Return(xetal_own::part(parts, index))
+                }
                 _ => return Err(err("internal", span, "a pattern's value is not a tuple")),
             },
             _ => return Err(Diagnostic::new("internal", "a frame out of place")),

@@ -61,7 +61,7 @@ pub struct Closure<'a> {
 }
 
 /// A built-in, possibly partially applied.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Prim<'a> {
     pub name: &'static str,
     pub arity: usize,

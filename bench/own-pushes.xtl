@@ -1,0 +1,4 @@
+## 32,000 pushes by c_at on a recursive parameter (X_eTaL-data-structures'
+## ask DS3): each push extends the array in place (D236).
+u:f_ill := { (s, k) -> k = 0 ? s; u:f_ill (s c_at k, k - 1) }
+t_ally u:f_ill (0 t_ake 0, 32000)

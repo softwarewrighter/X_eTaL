@@ -42,6 +42,9 @@ pub struct Machine<'a, 'o> {
     pub(crate) keep: Option<&'o mut dyn FnMut(&Value<'a>)>,
     /// Called with each top-level item's span just before it runs.
     pub(crate) before: Option<&'o mut (dyn FnMut(Span) + Send)>,
+    /// The uses of locals that are their last (`xetal_own::last_uses`):
+    /// evaluating one moves the value out of its variable (DS3, X1).
+    pub(crate) last_uses: std::collections::HashSet<usize>,
 }
 
 impl<'a, 'o> Machine<'a, 'o> {
@@ -62,6 +65,7 @@ impl<'a, 'o> Machine<'a, 'o> {
             out,
             keep: None,
             before: None,
+            last_uses: xetal_own::last_uses(program),
         }
     }
 

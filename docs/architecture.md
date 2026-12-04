@@ -169,7 +169,11 @@ components/
                            xetal-prim (the first-order built-ins
                            called on values), xetal-range (the
                            built-ins that keep a range a progression,
-                           and where one is made into its items)
+                           and where one is made into its items),
+                           xetal-own (arrays with one owner changed in
+                           place: a `!` variable updated from itself,
+                           and each local's last use, found in Core,
+                           moving its value; D236)
   hof/                     xetal-hof (higher-order built-ins: reduce,
                            scan, power, rank, dispatch; each a kernel whose
                            operand calls the evaluator makes), xetal-map

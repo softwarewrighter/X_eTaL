@@ -1,0 +1,2 @@
+command = "bash -c 'for f in a3-amend writes pushes updates; do echo \"== $f\"; timeout 60 ./target/debug/xetal run reg/fixtures/own/$f.xtl 2>&1; echo \"exit $?\"; done'"
+desc = "D236 (DS3, X1): the siblings' repros at full size, 128,000 writes by a_mend (a recursive parameter and a ! variable) and 32,000 c_at pushes, each within a minute of the debug build; copying the array each time takes minutes"

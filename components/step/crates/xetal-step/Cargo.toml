@@ -19,5 +19,8 @@ xetal-prim.workspace = true
 xetal-range.workspace = true
 xetal-kernel.workspace = true
 xetal-frame.workspace = true
+xetal-assemble.workspace = true
+xetal-own.workspace = true
 
 [dev-dependencies]
+proptest.workspace = true

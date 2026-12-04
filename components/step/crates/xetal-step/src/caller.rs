@@ -42,29 +42,38 @@ impl<'a> Machine<'a, '_> {
     /// A built-in given one more argument: waiting for the rest, or called.
     pub(crate) fn prim(
         &mut self,
-        p: &Rc<Prim<'a>>,
+        p: Rc<Prim<'a>>,
         v: Value<'a>,
         span: Span,
     ) -> Result<Control<'a>, Diagnostic> {
-        let mut args = p.args.clone();
+        // The arguments taken, not copied, when nothing else holds the
+        // partial application, so an array argument can be unique (DS3).
+        let Prim {
+            name,
+            arity,
+            mut args,
+        } = Rc::unwrap_or_clone(p);
         args.push(v);
-        if args.len() < p.arity {
+        if args.len() < arity {
             return Ok(Control::Return(Value::Prim(Rc::new(Prim {
-                name: p.name,
-                arity: p.arity,
+                name,
+                arity,
                 args,
             }))));
         }
-        if let Some(v) = xetal_range::call(p.name, &args) {
+        if let Some(v) = xetal_range::call(name, &args) {
             return Ok(Control::Return(v));
         }
-        let args = xetal_range::dense_args(args, span)?;
-        if let Some(wants) = Wants::of(p.name)
-            && let Some(control) = self.typed_line(p, &args, span, wants)
+        let mut args = xetal_range::dense_args(args, span)?;
+        if let Some(wants) = Wants::of(name)
+            && let Some(control) = self.typed_line((name, arity), &args, span, wants)
         {
             return control;
         }
-        if let Some(control) = self.trapping(p.name, &args, span) {
+        if let Some(done) = xetal_assemble::in_place(name, &mut args, span) {
+            return done.map(Control::Return);
+        }
+        if let Some(control) = self.trapping(name, &args, span) {
             return control;
         }
         let mut now = xetal_prim::Now {
@@ -72,9 +81,9 @@ impl<'a> Machine<'a, '_> {
             rng: &mut self.state.rng,
             span,
         };
-        match xetal_hof::call(p.name, &args, span, &mut now) {
+        match xetal_hof::call(name, &args, span, &mut now) {
             Some(kernel) => self.drive(kernel?, None, span),
-            None => xetal_prim::call(p.name, &args, span, self.out, &mut self.state.rng)
+            None => xetal_prim::call(name, &args, span, self.out, &mut self.state.rng)
                 .map(Control::Return),
         }
     }
@@ -85,7 +94,7 @@ impl<'a> Machine<'a, '_> {
     /// without a queue (standard input, the terminal).
     fn typed_line(
         &mut self,
-        p: &Rc<Prim<'a>>,
+        (name, arity): (&'static str, usize),
         args: &[Value<'a>],
         span: Span,
         wants: Wants,
@@ -93,8 +102,14 @@ impl<'a> Machine<'a, '_> {
         match self.state.inbox.next(wants)? {
             Some(value) => Some(value.map(Control::Return).map_err(|d| d.with_span(span))),
             None => {
-                self.state.stack.push(Kont::PrimArg { p: p.clone(), span });
-                args.last().cloned().map(Control::Return).map(Ok)
+                let (last, earlier) = args.split_last()?;
+                let p = Rc::new(Prim {
+                    name,
+                    arity,
+                    args: earlier.to_vec(),
+                });
+                self.state.stack.push(Kont::PrimArg { p, span });
+                Some(Ok(Control::Return(last.clone())))
             }
         }
     }

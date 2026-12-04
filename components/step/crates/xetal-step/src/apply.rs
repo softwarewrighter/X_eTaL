@@ -47,7 +47,7 @@ impl<'a> Machine<'a, '_> {
                 *slot.borrow_mut() = Slot::Value(v.clone());
                 Ok(Control::Return(v))
             }
-            Kont::PrimArg { p, span } => self.prim(&p, v, span),
+            Kont::PrimArg { p, span } => self.prim(p, v, span),
             Kont::UnitBody { body, env, span } => self.unit_body(v, body, env, span),
             Kont::Called { .. } => Ok(Control::Return(v)),
             Kont::Kernel { kernel, span } => {
@@ -107,7 +107,7 @@ impl<'a> Machine<'a, '_> {
                 )),
             },
             Value::Prim(p) => match arg {
-                Slot::Value(v) => self.prim(&p, v, span),
+                Slot::Value(v) => self.prim(p, v, span),
                 Slot::Thunk(e, env) => Ok(self.push(Kont::PrimArg { p, span }, e, env)),
                 _ => Err(err(
                     "internal",

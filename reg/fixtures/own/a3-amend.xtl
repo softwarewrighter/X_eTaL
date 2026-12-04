@@ -1,0 +1,23 @@
+#!/usr/bin/env xetal
+# Copied from X_eTaL-algorithms (audit/a3-amend.xtl, MIT, same
+# author), this note added: its repro of ask X1, here AL1 (D236).
+# A3: a_mend is the textbook algorithm's in-place write: a new array
+# with items replaced, the old one unchanged. It works in a loop by
+# recursion and on a ! variable, but every write copies the whole
+# array (docs/audit.md A3 times it: n writes cost O(n^2); ask X1).
+v := 5 3 1 4 2
+v a_mend (1 2, 3 5)
+v
+## u:s_wap (v, i, j): v with items i and j exchanged.
+u:s_wap := { (v, i, j) -> v a_mend (i c_at j, (j s_elect v) c_at i s_elect v) }
+u:s_wap (v, 1, 5)
+## u:p_ass (v, i): one bubble pass from i, by recursion.
+u:p_ass := { (v, i) ->
+  i >= t_ally v ? v
+  (i s_elect v) > (i + 1) s_elect v ? u:p_ass (u:s_wap (v, i, i + 1), i + 1)
+  u:p_ass (v, i + 1)
+}
+u:p_ass (v, 1)
+w! := 5 r_eshape 0
+w! := w! a_mend (3, 9)
+w!

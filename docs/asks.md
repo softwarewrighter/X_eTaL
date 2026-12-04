@@ -22,9 +22,9 @@ build already does what the ask wants.
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
 | X_eTaL-gpu | 1 | 0 | 3 | 1 | 9 |
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
-| X_eTaL-data-structures | 1 | 0 | 1 | 1 | 1 |
-| X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
-| All | 74 | 11 | 21 | 10 | 28 |
+| X_eTaL-data-structures | 2 | 0 | 0 | 1 | 1 |
+| X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
+| All | 76 | 11 | 19 | 10 | 28 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -428,13 +428,13 @@ late, 2026-11-29.
 | - | --- | ----- | ---- | ----- |
 | DS1 | recursive types, for a SICP list of nested pairs | declined | TU13 (the user, 2026-11-28): the types stay scalars, arrays and tuples; a list is an index-linked tuple of arrays or a vector, as the repository now builds it (dropped there the same day) | - |
 | DS2 | a functional amend: an array with the items at given positions replaced | landed | bee71d5 (`a_mend`, G3) | - |
-| DS3 | `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically | planned | step 225 (unique-amend), with AL1 (their X1) | - |
-| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | new | not yet planned; still so at f5146333 (see E11); related to DS3 (storage reuse) | - |
+| DS3 | `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically | landed | step 225 (unique-amend, D236), with AL1: 32,000 pushes by c_at 9.4 s to 0.11 s; the reads of DS4 remain | - |
+| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | new | not yet planned; the cause found in step 225: a read converts the whole array (xetal-value's as_array copies its items), so s_elect and f_irst cost its length; DS3 landed without it | - |
 
 ## X_eTaL-algorithms
 
 | # | Ask | State | Here | Repro |
 | - | --- | ----- | ---- | ----- |
-| AL1 | an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s) | planned | step 225 (unique-amend), with DS3 (their X1) | - |
+| AL1 | an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s) | landed | step 225 (unique-amend, D236), with DS3: 32,000 writes 13.3 s to 0.08 s, on a recursive parameter or a ! variable; 128,000 in 0.3 s | - |
 | AL2 | a call in tail position in constant stack, so a recursive loop runs past two million calls | planned | step 226 (tail-calls) (their X2) | - |
 | AL3 | a tuple pattern rebinds an immutable name: `a := 1` then `(a, c) := (3, 4)` binds a again with no error (its X3) | new | not yet planned; still so at f5146333 (a is 3); expected error[rebind] at the pattern, as for a plain binding | - |
