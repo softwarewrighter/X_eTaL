@@ -128,8 +128,9 @@ components/
                            xetal data prints), xetal-xtln-io
                            ([]X_GET, []X_PUT, []X_TEXT, XN12),
                            xetal-xtln-lib (a file as the library
-                           d_ata< imports, its leaves, and f_ield<'s
-                           lookup, XN10, XN11); no evaluator in the
+                           d_ata< imports, its leaves, f_ield<'s
+                           lookup, XN10, XN11, and a file as JSON
+                           for xetal data --json); no evaluator in the
                            first two or the last, which build for
                            wasm
   view/                    xetal-view: the front-end-agnostic view
@@ -188,8 +189,8 @@ components/
                            one's own: []S_IGNAL, the Error readers
                            and the Outcome constructors; events:
                            []E_VENT and its readers), xetal-table
-                           (tables from TOML files, strings only:
-                           []L_IST, []T_ABLE), xetal-source (source
+                           (tables from TOML and .xtln files,
+                           strings only: []L_IST, []T_ABLE), xetal-source (source
                            text as data: []V_IEW)
   rosetta/                 xetal-rosetta (the Rosetta stone's page: a
                            Yew host around demos/rosetta/rosetta.xtl,

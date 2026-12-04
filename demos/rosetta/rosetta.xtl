@@ -3,7 +3,7 @@
 # idiom, on an impossible object. The whole stone rolls through the
 # idioms; its top half turns through the languages; its bottom half
 # turns, on its own, through the languages compared with. The data is
-# demos/rosetta/data.toml, read as aligned arrays over the two axes;
+# demos/rosetta/data.xtln, read as aligned arrays over the two axes;
 # the state machine is Comparison.xtl, the geometry Stone.xtl. The
 # program runs on events ([]E_VENT): each tick eases the axes and
 # shows a frame; keys turn the axes (Up/Down the idioms, Left/Right
@@ -13,11 +13,11 @@
 "st:" u_se< "Stone"
 "v:" u_se< "Svg"
 
-data := "data.toml"
+data := "data.xtln"
 idioms := data []L_IST "idioms"
-idiomNames := data []L_IST "idiom_names"
+idiomNames := data []L_IST "idiomNames"
 languages := data []L_IST "languages"
-languageNames := data []L_IST "language_names"
+languageNames := data []L_IST "languageNames"
 u:t_able := { name -> ((e_nclose data) c_at e_nclose name) []T_ABLE "idioms" "languages" }
 source := u:t_able "source"
 output := u:t_able "output"
@@ -26,7 +26,7 @@ spans := u:t_able "spans"
 
 # The colors of code on a face, by class: X_eTaL's classes as []V_IEW
 # names them, and the same names for the spans other languages' cells
-# may carry in data.toml.
+# may carry in data.xtln.
 u:c_olor := { class ->
   class m_atch "builtin" ? "#1d4ed8"
   class m_atch "userfunc" ? "#7c3aed"
@@ -63,7 +63,7 @@ u:g_uess := { src ->
   o_\ (2 c_at t_ally runs) r_eshape runs c_at classes
 }
 
-# A cell's spans from data.toml, "class text|class text|...", as the
+# A cell's spans from data.xtln, "class text|class text|...", as the
 # same n x 2 matrix; a cell without spans has its classes guessed.
 u:s_pans := { src spans ->
   0 = t_ally spans ? u:g_uess src

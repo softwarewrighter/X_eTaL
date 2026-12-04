@@ -326,7 +326,7 @@ shown, 186 dwells later.
 (a tick, a key, the pointer, a choice from the page's lists), the state
 after it through ~cm:u_pdate~, and on each tick a frame: the two
 halves from ~st:r_ing~ at the state's angles, a face for each side
-from the data (~demos/rosetta/data.toml~, read as aligned arrays with
+from the data (~demos/rosetta/data.xtln~, read as aligned arrays with
 ~[]L_IST~ and ~[]T_ABLE~), X_eTaL cells colored by the language's own
 view model (~[]V_IEW~) and the other languages by their spans or a
 guess from their characters, the lid and the floor naming the idioms

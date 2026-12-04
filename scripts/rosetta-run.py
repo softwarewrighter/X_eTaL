@@ -1,6 +1,6 @@
 #!/usr/bin/env -S uv run --no-project python
 """Run the Rosetta stone's cells in their own languages. For every
-idiom that has an input for the language (demos/rosetta/data.toml,
+idiom that has an input for the language (demos/rosetta/data.xtln,
 `input.IDIOM.LANG`, the bindings the cell runs with), the input and
 the source are run by that language's interpreter and the output is
 compared with `output.IDIOM.LANG`, so a cell on the stone is a claim
@@ -22,11 +22,11 @@ import re
 import subprocess
 import sys
 import tempfile
-import tomllib
 from pathlib import Path
 
+from rosetta_data import load, put_table
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "demos/rosetta/data.toml"
 TOOLS = ROOT / "tools/bin"
 
 
@@ -84,34 +84,19 @@ def check(d, lang, bless):
     return recorded, failures
 
 
-def bless_into(text, lang, recorded):
-    """The data file's text with the outputs recorded (a line per cell,
-    added to or replaced in the idiom's [output.IDIOM] table)."""
+def bless_into(outputs, lang, recorded):
+    """The output table with a language's recorded outputs added to it
+    or replacing what it held (a new idiom's row is added at the end)."""
     for idiom, got in recorded.items():
-        value = '"' + got.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
-        head = f"[output.{idiom}]\n"
-        if head not in text:
-            text = text.rstrip("\n") + f"\n\n{head}{lang} = {value}\n"
-            continue
-        start = text.index(head) + len(head)
-        end = text.find("\n[", start)
-        end = len(text) if end < 0 else end
-        block = text[start:end]
-        line = f"{lang} = {value}\n"
-        if re.search(rf"^{lang} = ", block, re.M):
-            block = re.sub(rf"^{lang} = .*$", line.rstrip("\n").replace("\\", "\\\\"), block, count=1, flags=re.M)
-        else:
-            block = block.rstrip("\n") + "\n" + line
-        text = text[:start] + block + text[end:]
-    return text
+        outputs.setdefault(idiom, {})[lang] = got
+    return outputs
 
 
 def main():
     bless = "--bless" in sys.argv
     langs = [a for a in sys.argv[1:] if a != "--bless"] or list(RUNNERS)
-    with DATA.open("rb") as f:
-        d = tomllib.load(f)
-    text = DATA.read_text()
+    d = load()
+    outputs = d.get("output", {})
     failures, ran = [], 0
     for lang in langs:
         if lang not in RUNNERS:
@@ -123,9 +108,9 @@ def main():
         ran += sum(1 for _ in cells(d, lang))
         failures += failed
         if bless:
-            text = bless_into(text, lang, recorded)
+            outputs = bless_into(outputs, lang, recorded)
     if bless:
-        DATA.write_text(text)
+        put_table("output", outputs)
     for f in failures:
         print(f)
     print(f"rosetta-run: {ran} cells run, {len(failures)} problems" + (" (outputs recorded)" if bless else ""))

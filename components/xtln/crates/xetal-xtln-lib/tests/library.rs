@@ -106,3 +106,13 @@ fn field_finds_a_key() {
     );
     assert!(f("x", "db").unwrap_err().contains("alias:name"));
 }
+
+#[test]
+fn a_file_as_json() {
+    let doc = xetal_xtln::read(
+        "title := \"Idioms\"\ndb := ((\"host\", \"x\"), (\"port\", 5432), (\"tls\", 1 = 0))\nlangs := \"apl\" \"\u{2373}\"\ngrid := 2 2 r_eshape 1 2 3 4\npair := (1, 2.5)\nq := \"a\\\"b\"",
+    )
+    .unwrap();
+    let want = "{\n  \"title\": \"Idioms\",\n  \"db\": {\"host\": \"x\", \"port\": 5432, \"tls\": false},\n  \"langs\": [\"apl\", \"\u{2373}\"],\n  \"grid\": [[1, 2], [3, 4]],\n  \"pair\": [1, 2.5],\n  \"q\": \"a\\\"b\"\n}\n";
+    assert_eq!(xetal_xtln_lib::json(&doc), want);
+}

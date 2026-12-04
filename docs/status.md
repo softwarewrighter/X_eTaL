@@ -141,8 +141,8 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]K_CHAR` | `Key -> Char` | works | 1 | 1 |
 | `[]K_NAMED` | `Int -> Key` | works | 0 | 1 |
 | `[]V_IEW` | `Char -> Box Char` | works | 0 | 1 |
-| `[]L_IST` | `Char -> Char -> Box Char` | works | 0 | 2 |
-| `[]T_ABLE` | `Box Char -> Box Char -> Box Char` | works | 0 | 2 |
+| `[]L_IST` | `Char -> Char -> Box Char` | works | 0 | 3 |
+| `[]T_ABLE` | `Box Char -> Box Char -> Box Char` | works | 0 | 3 |
 | `[]X_GET` | `Any a => (Char, Char) -> a -> a` | works | 3 | 3 |
 | `[]X_PUT` | `Any a => Char -> (Char, a) -> Int` | works | 2 | 1 |
 | `[]X_TEXT` | `(Char, Char) -> Char` | works | 1 | 2 |
@@ -359,7 +359,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ER4 | The syntax is system macros in System.xtlm (MC18): `t_ry<`, `c_atch<`, `f_inally<`, and in a handler (...) | works | 4 |
 | RS1 | Events from the host are one typed built-in, `[]E_VENT @ : Unit -> Event`, a nominal type as `Key` is (...) | works | 0 |
 | RS2 | Tabular data from a TOML file is read by two typed built-ins, strings only, data only: `"file" []L_IST (...) | works | 0 |
-| RS3 | The Rosetta data file, `demos/rosetta/data.toml`, holds the two axes as lists (`idioms`, `languages`, each (...) | works | 0 |
+| RS3 | The Rosetta data file, `demos/rosetta/data.xtln` (converted from `data.toml` in Saga 37 step 6, the one (...) | works | 0 |
 | RS5 | Source text is data a program can color: `[]V_IEW "src" : Char -> Box Char` gives xetal-view's segments (...) | works | 0 |
 | RS4 | The Rosetta stone is an X_eTaL program whose host is Rust: the state machine, projection and SVG scene are (...) | works | 0 |
 | TU1 | A tuple is written in parentheses with commas: `(w, m, v, k)` | works | 6 |

@@ -31,4 +31,5 @@ xetal-store = { path = "../base/crates/xetal-store" }
 xetal-xtln-data = { path = "crates/xetal-xtln-data" }
 xetal-xtln = { path = "crates/xetal-xtln" }
 xetal-xtln-value = { path = "crates/xetal-xtln-value" }
+xetal-xtln-lib = { path = "crates/xetal-xtln-lib" }
 proptest = "1"

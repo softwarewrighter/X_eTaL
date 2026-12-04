@@ -1146,6 +1146,8 @@ dependencies = [
  "xetal-base",
  "xetal-store",
  "xetal-value",
+ "xetal-xtln",
+ "xetal-xtln-lib",
 ]
 
 [[package]]
@@ -1290,6 +1292,7 @@ dependencies = [
  "xetal-value",
  "xetal-xtln",
  "xetal-xtln-data",
+ "xetal-xtln-lib",
 ]
 
 [[package]]

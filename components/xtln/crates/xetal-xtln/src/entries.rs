@@ -2,7 +2,7 @@
 
 use xetal_base::Span;
 use xetal_token::{Token, TokenKind};
-use xetal_xtln_data::{Document, Entry};
+use xetal_xtln_data::{Document, Entry, hidden};
 
 use crate::cursor::Parser;
 use crate::refuse::Budget;
@@ -52,24 +52,6 @@ fn precheck(src: &str, limits: &Limits) -> Result<(), ReadError> {
             Span::new(at, at + c.len_utf8()),
         )),
         None => Ok(()),
-    }
-}
-
-/// What `c` is when a file may not hold it: a control character (tab
-/// and line ends aside), or one that changes the direction text is
-/// shown in, so that a file would display other than it is.
-fn hidden(c: char) -> Option<&'static str> {
-    match c {
-        '\t' | '\n' | '\r' => None,
-        c if c.is_control() => Some("a control character"),
-        '\u{061C}'
-        | '\u{200E}'
-        | '\u{200F}'
-        | '\u{202A}'..='\u{202E}'
-        | '\u{2066}'..='\u{2069}' => {
-            Some("a character that changes the direction text is shown in")
-        }
-        _ => None,
     }
 }
 

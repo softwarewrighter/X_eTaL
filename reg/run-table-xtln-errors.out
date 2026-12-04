@@ -1,0 +1,25 @@
+error[bad-table]: reg/fixtures/table.xtln: nope: no such entry
+ --> -e:1:1
+  |
+1 | "reg/fixtures/table.xtln" []L_IST "nope"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+error[bad-table]: reg/fixtures/table.xtln: count: not a list of texts
+ --> -e:1:1
+  |
+1 | "reg/fixtures/table.xtln" []L_IST "count"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+error[bad-table]: reg/fixtures/table.xtln: bad: a.x: not a text
+ --> -e:1:1
+  |
+1 | ("reg/fixtures/table.xtln" "bad") []T_ABLE ("rows" "cols")
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+error[bad-table]: reg/fixtures/table.xtln: count: not an object
+ --> -e:1:1
+  |
+1 | ("reg/fixtures/table.xtln" "count") []T_ABLE ("rows" "cols")
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+error[bad-table]: demos/xtln/cases/hostile.xtln:4: `[]N_PUT` after the value: one value to an entry
+ --> -e:1:1
+  |
+1 | "demos/xtln/cases/hostile.xtln" []L_IST "title"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

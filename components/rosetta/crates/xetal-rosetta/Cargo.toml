@@ -9,6 +9,8 @@ repository.workspace = true
 
 [dependencies]
 xetal-runner.workspace = true
+xetal-xtln.workspace = true
+xetal-xtln-lib.workspace = true
 xetal-typing.workspace = true
 xetal-chrome.workspace = true
 xetal-lineedit.workspace = true

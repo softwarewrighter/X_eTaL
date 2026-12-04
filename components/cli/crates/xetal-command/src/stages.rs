@@ -55,6 +55,7 @@ fn whole(command: &Command, source: &str, host: &mut Host) -> Option<Result<Stri
         Command::Render(args) => render(args, source),
         Command::Diagram(_) => xetal_diagram::diagram(source),
         Command::Expand(input) => xetal_program::expanded(&named(input), source),
+        Command::Data(args) if args.json => xetal_xtln_value::json(source),
         Command::Data(args) => xetal_xtln_value::listing(source, args.types),
         Command::Migrate(_) => xetal_names::migrate(source).map(|s| s.trim_end().to_string()),
         Command::Doc(args) if args.test => xetal_doctest::test(&named(&args.input), source),

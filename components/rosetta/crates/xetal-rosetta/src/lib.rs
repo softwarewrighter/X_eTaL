@@ -13,6 +13,7 @@ mod program;
 mod zoom;
 
 pub use app::App;
+pub use program::lists;
 
 /// Start the page in the body.
 pub fn start() {

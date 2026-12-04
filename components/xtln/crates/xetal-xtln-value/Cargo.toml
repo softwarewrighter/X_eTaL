@@ -13,4 +13,5 @@ xetal-base.workspace = true
 xetal-xtln.workspace = true
 xetal-value.workspace = true
 xetal-xtln-data.workspace = true
+xetal-xtln-lib.workspace = true
 

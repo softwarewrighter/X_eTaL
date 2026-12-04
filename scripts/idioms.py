@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run --no-project python
-"""docs/idioms.md from demos/rosetta/data.toml: the prose lives in
+"""docs/idioms.md from demos/rosetta/data.xtln: the prose lives in
 docs/idioms.template.md, the array-language table is generated from the
 Rosetta stone's data, so the document and the stone can never disagree.
 
@@ -18,11 +18,11 @@ the template until those languages join the data (Saga 35).
 """
 
 import sys
-import tomllib
 from pathlib import Path
 
+from rosetta_data import DATA, load
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "demos" / "rosetta" / "data.toml"
 TEMPLATE = ROOT / "docs" / "idioms.template.md"
 DOC = ROOT / "docs" / "idioms.md"
 MARKER = "<!-- table: array -->"
@@ -64,7 +64,7 @@ ORDER = ["xetal", "uiua", "bqn", "k", "j", "apl2"]
 
 def columns(data):
     """The data's languages and their names, in ORDER."""
-    pairs = list(zip(data["languages"], data["language_names"]))
+    pairs = list(zip(data["languages"], data["languageNames"]))
     rank = {lang: i for i, lang in enumerate(ORDER)}
     pairs.sort(key=lambda p: rank.get(p[0], len(ORDER)))
     return [p[0] for p in pairs], [p[1] for p in pairs]
@@ -74,7 +74,7 @@ def table(data):
     """The array-language table's lines, from the data's axes and tables."""
     langs, names = columns(data)
     lines = ["| Idiom | " + " | ".join(names) + " |", "| ----- | " + " | ".join("-" * max(3, len(n)) for n in names) + " |"]
-    for idiom, name in zip(data["idioms"], data["idiom_names"]):
+    for idiom, name in zip(data["idioms"], data["idiomNames"]):
         src, note = data["source"].get(idiom, {}), data["notes"].get(idiom, {})
         lines.append(f"| {name} | " + " | ".join(cell(src.get(l), note.get(l)) for l in langs) + " |")
     return lines
@@ -96,7 +96,7 @@ def self_test():
     assert cell("⍉a", "a matrix") == "<code>&#9033;a</code> (a matrix)"
     assert cell(None, "the function's name") == "the function's name"
     assert cell(None, None) == "none"
-    data = {"languages": ["j"], "language_names": ["J"], "idioms": ["sum"], "idiom_names": ["Sum"], "source": {"sum": {"j": "+/ v"}}, "notes": {}}
+    data = {"languages": ["j"], "languageNames": ["J"], "idioms": ["sum"], "idiomNames": ["Sum"], "source": {"sum": {"j": "+/ v"}}, "notes": {}}
     assert render(f"x\n{MARKER}\ny\n", data) == "x\n| Idiom | J |\n| ----- | --- |\n| Sum | <code>+/ v</code> |\ny\n"
     print("idioms: self-test ok")
 
@@ -104,7 +104,7 @@ def self_test():
 def main():
     if "--self-test" in sys.argv:
         return self_test()
-    data = tomllib.loads(DATA.read_text())
+    data = load()
     text = render(TEMPLATE.read_text(), data)
     if "--check" in sys.argv:
         if DOC.read_text() != text:

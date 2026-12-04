@@ -1,0 +1,1 @@
+[]T_ABLE and []L_IST read .xtln (TOML kept for other files); Rosetta data.toml converted to data.xtln, the one database, read by the stone, the Rust page and the scripts through the new xetal data --json; canonical writer writes glyphs as themselves and lays out long tuples; D231

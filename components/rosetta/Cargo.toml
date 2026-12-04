@@ -15,6 +15,8 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 
 [workspace.dependencies]
 xetal-runner = { path = "../web/crates/xetal-runner" }
+xetal-xtln = { path = "../xtln/crates/xetal-xtln" }
+xetal-xtln-lib = { path = "../xtln/crates/xetal-xtln-lib" }
 xetal-typing = { path = "../web/crates/xetal-typing" }
 xetal-chrome = { path = "../web/crates/xetal-chrome" }
 xetal-lineedit = { path = "../console/crates/xetal-lineedit" }
