@@ -1,8 +1,9 @@
 number = 256
 slug = "xtln-table"
-status = "pending"
+status = "completed"
 description = "Saga 37 step 6: []T_ABLE and []L_IST over .xtln; Rosetta's data.toml converte..."
 role = "production"
 context_files = []
 created_at = "2026-12-03T19:30:09"
-commits = []
+completed_at = "2026-12-04T02:30:11"
+commits = ["f08478c6b26d6aec818401f6959f1edb4685fe86"]
