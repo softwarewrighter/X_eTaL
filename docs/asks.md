@@ -15,16 +15,16 @@ build already does what the ask wants.
 | ---------- | ------ | ------------- | ------- | -------- | --- |
 | X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
-| X_eTaL-games | 15 | 3 | 3 | 1 | 1 |
+| X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
 | X_eTaL-libraries | 18 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 7 | 1 | 2 | 0 | 4 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
 | X_eTaL-gpu | 1 | 0 | 3 | 1 | 9 |
-| X_eTaL-fpga | 1 | 1 | 4 | 1 | 8 |
+| X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
 | X_eTaL-data-structures | 1 | 0 | 1 | 1 | 1 |
 | X_eTaL-algorithms | 0 | 0 | 2 | 0 | 1 |
-| All | 72 | 11 | 23 | 10 | 28 |
+| All | 74 | 11 | 21 | 10 | 28 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -307,7 +307,7 @@ late, 2026-11-29.
 | G9 | reading numbers out of long text is slow: `n_umbers` on 3000 lines, `@ i_nclude<` of a 228 KB file | partly landed | `n_umbers` on 3000 lines (47 KB) now takes under 0.01 s; `@ i_nclude<` of a 218 KB file still takes about 3.5 minutes (2026-10-07), not yet planned | - |
 | G10 | `m_ember?` of a long vector against a long vector (207360 against 20000: 13 s) | landed | 2026-11-17 (step 195): `m_ember?` hashes when both sides hold only numbers and characters, keeping `=`'s exact equality (other items, NaN, and Floats beside Ints beyond 2^53 compare as before); 207360 against 20000 takes 0.09 s, from 8.4 s (xetal-search tests/member.rs) | - |
 | G11 | Star Trek's scripted game went from 15 ms to 42 ms since f823212 | new | not yet measured here (under the games' bench allowance); Saga 30's performance gates do not cover it | - |
-| G12 | numbers in data files: `[]L_IST` and `[]T_ABLE` give strings only | planned | Saga 37, xtln (step xtln-table: `[]T_ABLE` and a general reader over `.xtln`) | - |
+| G12 | numbers in data files: `[]L_IST` and `[]T_ABLE` give strings only | landed | 2026-12-03 (Saga 37): a `.xtln` data file holds typed values, numbers included; `("file.xtln", "entry") []X_GET example` reads one with the example's type and shape, `"d:" d_ata< "file.xtln"` imports the file when compiled, `[]X_PUT` writes; `[]L_IST` and `[]T_ABLE` read `.xtln` too, still text (docs/xtln.md, docs/literate/xtln.org) | golden `xtln-io-read` |
 | G13 | `[]T_ABLE` and `[]L_IST` read a path relative to the working directory, `i_nclude<` relative to the file | landed | 2026-11-19 (QD9, step 196): `[]T_ABLE` and `[]L_IST` find a relative path beside the file that names it, as `i_nclude<` does (`-e` text from the working directory); a breaking change (golden data-path-beside) | golden `data-path-beside` |
 | G14 | a clearer message for a half-written library: also say "or define an `l:` name to make this file a library" | partly landed | PN3, PN4 (D121): run on its own the file says `write u:h_elp (the program's) or h:h_elp (a helper)`; imported, `library Half exports nothing; mark its exports with l:` | - |
 | G15 | fast paths for array idioms: raze, hashed membership, mix, linear number parsing, a matrix-product kernel | partly landed | linear number parsing landed (`n_umbers`, ask G9); mix landed (A9, `m_ix`, step 147); hashed membership landed (G10); the matrix-product kernel in Saga 22 (G8); raze landed as `e_nlist` (B23, step 205, D218) | - |
@@ -411,7 +411,7 @@ late, 2026-11-29.
 | F3 | sized integer types and static shapes (`i8[16]`) | declined | T7: array types are rank-erased; T4: no annotations in v0; D-10: one 64-bit Int type, overflow an error (as M12) | - |
 | F4 | a stable Core IR dump (GPU4) | new | not yet planned: `xetal core` is a debugging view today | - |
 | F5 | a seeded left fold, and a left scan of the states (a state machine's run) | planned | Saga 18, transducers (step 2: the seeded left fold, after the research step); the left scan of the states not yet planned | - |
-| F6 | typed, shaped data files in and out | planned | Saga 37, xtln (a reader, a writer with `read (write x)` is `x`) | - |
+| F6 | typed, shaped data files in and out | landed | 2026-12-03 (Saga 37): `.xtln` files, read by `[]X_GET` (type, shape and field names checked) and `d_ata<`, written by `[]X_PUT` in a canonical form that reads back as the same value (`read (write x)` is `x`, property-tested); `xetal data FILE --json` for other tools (docs/xtln.md) | golden `xtln-io-write` |
 | F7 | target selection at the command line (`xetal build --target verilog FILE`), a backend registered downstream | new | not yet planned; needs F2 | - |
 | F8 | `e_ncode` of a negative number is unspecified in `docs/reference.md` | planned | the asks audit's small fixes step (documented as it is: the two's complement residue; plan.md, after Saga 38) | - |
 | F9 | a function of three arguments cannot be applied in one line | new | filed after the asks audit; operand binding (`(1 u:f_ 2)_ 3`, F8/F9) works but a new form needs a language decision | - |
