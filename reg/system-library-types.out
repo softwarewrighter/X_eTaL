@@ -20,3 +20,6 @@ s:r_ecover< : Unit -> Char -> Char
 s:r_etry< : Unit -> Unit -> Char
 s:h_alt< : Unit -> Unit -> Char
 s:c_ontinue< : Unit -> Unit -> Char
+s:k_eepRows< : Char -> Char -> Char
+s:o_rderRows< : Char -> Char -> Char
+s:r_ow< : Char -> Char -> Char

@@ -1,0 +1,20 @@
+## d_ata< (XN10): settings.xtln as a library of its entries, each object
+## field a camel-case leaf; f_ield< (XN11) by key; a row macro over the
+## table's columns.
+
+"d:" d_ata< "settings.xtln"
+d:title
+d:version + 1
+d:dbHost
+d:dbPort + 1
+d:dbTls
+{ @ ->
+  g1:rows := (d:idiomArity = 1)
+  (g1:rows r_eplicate (d:idiomName), g1:rows r_eplicate (d:idiomSource))
+} @
+{ @ ->
+  g2:rows := (2)
+  (g2:rows s_elect (d:idiomName), g2:rows s_elect (d:idiomArity))
+} @
+d:greetingValues
+

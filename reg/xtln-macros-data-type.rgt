@@ -1,0 +1,2 @@
+command = '''mkdir -p work/reg-xtln-macros-data-type && cp demos/xtln/cases/settings.xtln demos/xtln/cases/hostile.xtln reg/fixtures/xtln-macros/data.xtl work/reg-xtln-macros-data-type/ && ./target/debug/xetal type work/reg-xtln-macros-data-type/data.xtl'''
+desc = "xtln-macros: d_ata<: every entry and leaf with its exact type"

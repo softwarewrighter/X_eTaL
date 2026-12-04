@@ -2321,6 +2321,7 @@ dependencies = [
  "xetal-names",
  "xetal-sigs",
  "xetal-sources",
+ "xetal-xtln-lib",
 ]
 
 [[package]]
@@ -2726,6 +2727,13 @@ dependencies = [
  "xetal-value",
  "xetal-xtln",
  "xetal-xtln-value",
+]
+
+[[package]]
+name = "xetal-xtln-lib"
+version = "0.1.0"
+dependencies = [
+ "xetal-xtln",
 ]
 
 [[package]]

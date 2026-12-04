@@ -2,6 +2,8 @@
 <div class="item" id="s.u_se-3c"
 <pre class="example">
 <pre class="example">
+<div class="item" id="s.d_ata-3c"
+<div class="item" id="s.f_ield-3c"
 <h2 class="section" id="section-2">Choosing and repeating</h2>
 <div class="item" id="s.i_f-3c"
 <pre class="example">
@@ -53,7 +55,20 @@
 <pre class="example">
 <div class="item" id="s.c_ontinue-3c"
 <pre class="example">
-<h2 class="section" id="section-7">Private helpers</h2>
+<h2 class="section" id="section-7">Tables</h2>
+<div class="item" id="s.k_eepRows-3c"
+<pre class="example">
+<pre class="example">
+<pre class="example">
+<div class="item" id="s.o_rderRows-3c"
+<pre class="example">
+<pre class="example">
+<pre class="example">
+<div class="item" id="s.r_ow-3c"
+<pre class="example">
+<pre class="example">
+<pre class="example">
+<h2 class="section" id="section-8">Private helpers</h2>
 <div class="item" id="catchCodes"
 <div class="item" id="h.m_atchCode"
 <div class="item" id="ifArgs"
@@ -71,3 +86,8 @@
 <div class="item" id="h.l_it"
 <div class="item" id="h.c_j"
 <div class="item" id="h.p_ieces"
+<div class="item" id="rowCols"
+<div class="item" id="h.b_y"
+<div class="item" id="h.r_ows"
+<div class="item" id="h.u_nwrap"
+<div class="item" id="h.c_ommas"

@@ -1,0 +1,8 @@
+Char
+Int
+Char
+Int
+Bool
+(Box Char, Box Char)
+(Box Char, Int)
+Box Char

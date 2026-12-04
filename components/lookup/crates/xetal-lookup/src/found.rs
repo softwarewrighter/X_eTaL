@@ -67,7 +67,8 @@ pub struct MacroRun {
 pub(crate) enum Spec {
     /// A name: `Name.xtl` and `Name.xtlm`, looked for together.
     Name,
-    /// A path to a library, or to a macro library: that file only.
+    /// A path to a library (or a data file, `.xtln`), or to a macro
+    /// library: that file only.
     Library,
     Macros,
 }
@@ -75,7 +76,7 @@ pub(crate) enum Spec {
 pub(crate) fn spec(spec: &str) -> Spec {
     if spec.ends_with(".xtlm") {
         Spec::Macros
-    } else if spec.contains('/') || spec.ends_with(".xtl") {
+    } else if spec.contains('/') || spec.ends_with(".xtl") || spec.ends_with(".xtln") {
         Spec::Library
     } else {
         Spec::Name

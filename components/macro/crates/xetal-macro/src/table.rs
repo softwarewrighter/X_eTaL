@@ -11,11 +11,14 @@ use xetal_expand::{MacroCall, Macros};
 use xetal_lookup::{Libraries, MacroRun};
 use xetal_sources::Site;
 
+use crate::expand::DataAliases;
 use crate::macros::{MacroAliases, MacroLib};
 
 pub(crate) struct Table<'a> {
     pub macros: &'a MacroAliases,
     pub system: Option<&'a MacroLib>,
+    /// The objects of the data files the file imports (`f_ield<`).
+    pub data: &'a DataAliases,
     pub libs: &'a dyn Libraries,
     /// The file the calls are written in: its name and text.
     pub file: (&'a str, &'a str),
@@ -26,6 +29,12 @@ pub(crate) struct Table<'a> {
 
 impl Macros for Table<'_> {
     fn run(&self, call: &MacroCall) -> Result<String, Diagnostic> {
+        // f_ield< (XN11) is built in: it reads the fields d_ata< found.
+        if let (None, "f_ield<") = (call.ns, call.name) {
+            let (key, object) = (call.left.unwrap_or("@"), call.right.unwrap_or("@"));
+            return xetal_xtln_lib::field(self.data, key, object)
+                .map_err(|why| Diagnostic::new("unknown-field", why));
+        }
         let lib = self.library(call)?;
         let side = |t: Option<&str>| t.map_or("@".to_string(), quoted);
         let hidden = format!("{}:{}", lib.own, call.name);
@@ -51,11 +60,18 @@ impl Macros for Table<'_> {
     }
 
     fn contract(&self, call: &MacroCall) -> Contract {
-        let contract = self
-            .library(call)
-            .ok()
-            .and_then(|lib| lib.contracts.get(call.name).cloned())
-            .unwrap_or_default();
+        let contract = match (call.ns, call.name) {
+            // f_ield< reads its texts as a key and a name, never copies them.
+            (None, "f_ield<") => Contract {
+                uses: Uses::Parsed,
+                ..Contract::default()
+            },
+            _ => self
+                .library(call)
+                .ok()
+                .and_then(|lib| lib.contracts.get(call.name).cloned())
+                .unwrap_or_default(),
+        };
         self.sites.borrow_mut().push(Site {
             file: 0,
             span: call.at..call.end,
@@ -123,7 +139,7 @@ impl Table<'_> {
 
 /// An unprefixed macro that is not a system macro.
 fn unknown_system(name: &str, system: Option<&MacroLib>) -> Diagnostic {
-    let mut names = vec!["u_se<".to_string()];
+    let mut names = vec!["u_se<".to_string(), "d_ata<".into(), "f_ield<".into()];
     names.extend(system.iter().flat_map(|s| s.exports.iter().cloned()));
     let last = names.pop().unwrap_or_default();
     let list = match names.is_empty() {

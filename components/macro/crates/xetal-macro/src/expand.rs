@@ -10,11 +10,15 @@ use xetal_lookup::{Found, Libraries};
 use xetal_mapped::Mapped;
 use xetal_names::{Context, Import, imports, rewrite};
 use xetal_sources::Sources;
+use xetal_xtln_lib::Objects;
 
 use crate::MacroError;
 use crate::emit::{emit, hidden};
 use crate::macros::{MacroAliases, MacroLib, SYSTEM_KEY};
 use crate::table::Table;
+
+/// Per alias letters: the objects of the data file imported (XN11).
+pub(crate) type DataAliases = HashMap<String, Rc<Objects>>;
 
 /// Per alias letters: the named library's hidden namespace and exports.
 pub(crate) type Aliases = HashMap<String, (String, Vec<String>)>;
@@ -37,6 +41,8 @@ pub(crate) struct Loader<'l> {
     pub(crate) expansion: Option<Option<String>>,
     /// The system macros (MC19), once loaded.
     pub(crate) system: Option<Rc<MacroLib>>,
+    /// The objects of each data file loaded (`d_ata<`), by key.
+    pub(crate) data: HashMap<String, Rc<Objects>>,
 }
 
 impl Loader<'_> {
@@ -76,11 +82,12 @@ impl Loader<'_> {
         let index = self.sources.add(&file.name, &file.text);
         self.chain.push((file.key.clone(), file.name.clone()));
         let first = imports(&file.text).map_err(error)?;
-        let (aliases, macros) = self.link(file, &first, &error)?;
+        let (aliases, macros, data) = self.link(file, &first, &error)?;
         self.chain.pop();
         let table = Table {
             macros: &macros,
             system: self.system.as_deref(),
+            data: &data,
             libs: self.libs,
             file: (&file.name, &file.text),
             sites: Default::default(),
@@ -149,12 +156,20 @@ impl Loader<'_> {
         file: &Found,
         found: &[Import],
         error: &Raise,
-    ) -> Result<(Aliases, MacroAliases), Box<MacroError>> {
+    ) -> Result<(Aliases, MacroAliases, DataAliases), Box<MacroError>> {
         let (mut aliases, mut macros) = (Aliases::new(), MacroAliases::new());
+        let mut data = DataAliases::new();
         let mut keys: HashMap<String, String> = HashMap::new();
         for import in found {
             let (lib, xtlm) = self.resolve(import, file).map_err(error)?;
             let letters = import.alias.trim_end_matches(':').to_string();
+            let lib = match (lib, import.data) {
+                (Some(found), true) => Some(self.data_library(found, import).map_err(error)?),
+                (lib, _) => lib,
+            };
+            if let Some(objects) = lib.as_ref().and_then(|l| self.data.get(&l.key)) {
+                data.insert(letters.clone(), objects.clone());
+            }
             let key = lib.iter().chain(&xtlm).map(|f| f.key.clone()).collect();
             crate::emit::once(&mut keys, letters.clone(), key, import).map_err(error)?;
             if let Some(lib) = lib {
@@ -178,7 +193,7 @@ impl Loader<'_> {
                 macros.insert(letters, lib);
             }
         }
-        Ok((aliases, macros))
+        Ok((aliases, macros, data))
     }
 }
 

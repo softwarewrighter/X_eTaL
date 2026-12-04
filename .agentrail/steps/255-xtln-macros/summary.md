@@ -1,0 +1,1 @@
+d_ata< (XN10, writer text: an import whose library xetal-xtln-lib writes from the reader-checked file, camel-case leaves), f_ield< (XN11, d_ata< objects, built into the macro table), row macros k_eepRows<, o_rderRows<, r_ow< in System.xtlm; spec cases, goldens xtln-macros-*, D230. Branch pr/xtln-macros.

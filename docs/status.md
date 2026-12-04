@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 146 | 0 | 0 |
 | Language decisions | 213 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 564 | 0 | 0 |
+| Spec cases | 570 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -76,7 +76,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 41 | 2 |
+| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 43 | 2 |
 | `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 6 | 1 |
 | `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 21 | 1 |
 | `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
@@ -236,7 +236,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `u_nique` | `Eq a => a -> a` | works | 3 | 1 |
 | `w_ithout` | `Eq a => a -> a -> a` | works | 2 | 3 |
 | `s_ort` | `Ord a => a -> a` | works | 5 | 3 |
-| `g_rade` | `Ord a => a -> Int` | works | 2 | 2 |
+| `g_rade` | `Ord a => a -> Int` | works | 3 | 2 |
 | `w_here` | `Truthy a => a -> Int` | works | 5 | 2 |
 
 ### A7, B14: nested arrays (Box a)
@@ -384,8 +384,8 @@ conventions (naming, layout) work without a spec case citing them.
 | XN7 | An object is a tuple of two or more `("name", value)` pairs with distinct names; the names travel with the (...) | works | 0 |
 | XN8 | A table is an object whose values are vectors of one length (columns, struct-of-arrays) | works | 0 |
 | XN9 | A dictionary is an object with exactly the fields `keys` and `values`, vectors of one length: keys that (...) | works | 0 |
-| XN10 | `"d:" d_ata< "file.xtln"` reads a file when the program is compiled and binds each entry under the alias (...) | works | 0 |
-| XN11 | `"name" f_ield< obj` is a macro: it finds the field when the program is compiled and expands to its (...) | works | 0 |
+| XN10 | `"d:" d_ata< "file.xtln"` reads a file when the program is compiled and binds each entry under the alias (...) | works | 1 |
+| XN11 | `"name" f_ield< "d:obj"` finds a field of an object `d_ata<` imported when the program is compiled and (...) | works | 1 |
 | XN12 | At run time, `("file.xtln", "entry") []X_GET example` reads an entry whose type and field names are those (...) | works | 4 |
 | XN13 | A `.xtln` file is data, not a program: `xetal data FILE` shows its values through the reader and runs nothing | works | 0 |
 | XN14 | The reader has limits, each refused with the line: file size, nesting depth, item count and string length, (...) | works | 0 |
@@ -474,7 +474,7 @@ conventions (naming, layout) work without a spec case citing them.
 | MC35 | `@ u_nreachable< @` (Rust's `unreachable!()`; the user, 2026-11-19): a system macro for a branch that (...) | works | 3 |
 | MC28 | `@ f_ormat< "x = {x}"` (Rust's `format!`) interpolates: each `{expr}` holds any expression (it ends at the (...) | works | 0 |
 | MC29 | `@ p_anic< "bad grid size {n}"` stops the program with `error[panic]`, the message formatted as by (...) | planned | 0 |
-| MC30 | Hygiene is by choice, as in Common Lisp, not automatic as in Scheme (changed with the user, 2026-10-12; (...) | works | 8 |
+| MC30 | Hygiene is by choice, as in Common Lisp, not automatic as in Scheme (changed with the user, 2026-10-12; (...) | works | 9 |
 | MC31 | A macro declares a contract in the `##` doc block directly above its definition, three lines the macro (...) | works | 1 |
 | MC32 | A side of a macro call may be declared a notation: `## takes: text notation` (a side's kinds are `text`, (...) | works | 0 |
 | MC33 | A macro naming its own library by the importer's alias (X_eTaL-ML's ask M11, X_eTaL-libraries' X14): where (...) | works | 0 |

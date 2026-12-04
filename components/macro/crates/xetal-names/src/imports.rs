@@ -1,5 +1,6 @@
 //! Finding the imports of one file: a top-level statement of exactly
-//! `"alias:" u_se< "Library"` (MC3); any other use of `u_se<` is an
+//! `"alias:" u_se< "Library"` (MC3), or `"alias:" d_ata< "file.xtln"`
+//! for a data file (XN10); any other use of `u_se<` is an
 //! error from the table (MC8 rows 3, 4, 5, 13, 15). Other macros are
 //! expanded before (xetal-expand).
 
@@ -13,6 +14,8 @@ use crate::errors::{MISPLACED, MISSING, STRINGS, fail, valid_alias};
 pub struct Import {
     pub alias: String,
     pub spec: String,
+    /// A data file (`d_ata<`), imported as a library of its entries.
+    pub data: bool,
     /// The whole statement, removed from the program text.
     pub span: Span,
 }
@@ -29,14 +32,17 @@ pub fn imports(text: &str) -> Result<Vec<Import>, Diagnostic> {
             if let TokenKind::Func(f) = &t.kind
                 && f.is_macro()
                 && f.ns.is_none()
-                && f.spelled() == "u_se<"
+                && IMPORTS.contains(&f.spelled().as_str())
             {
-                found.push(import(statement, i, t)?);
+                found.push(import(statement, i, t, f.spelled() == "d_ata<")?);
             }
         }
     }
     Ok(found)
 }
+
+/// The macros that import: a library, or a data file.
+const IMPORTS: [&str; 2] = ["u_se<", "d_ata<"];
 
 /// Top-level statements: tokens between newlines and `;` outside
 /// brackets. A macro inside brackets makes the whole bracket part of
@@ -59,22 +65,28 @@ pub(crate) fn statements(tokens: &[Token]) -> Vec<&[Token]> {
 }
 
 /// The import in `statement`, whose token `at` is the macro `name`.
-fn import(statement: &[Token], at: usize, token: &Token) -> Result<Import, Diagnostic> {
+fn import(statement: &[Token], at: usize, token: &Token, data: bool) -> Result<Import, Diagnostic> {
     let (first, last) = (&statement[0], &statement[statement.len() - 1]);
-    shape(
-        statement,
-        at,
-        token.span,
-        Span::new(first.span.start, last.span.end),
-    )
+    let whole = Span::new(first.span.start, last.span.end);
+    let named = |m: &str| match data {
+        true => m
+            .replace("u_se<", "d_ata<")
+            .replace("\"Library\"", "\"file.xtln\""),
+        false => m.to_string(),
+    };
+    shape(statement, at, (token.span, whole))
+        .map(|i| Import { data, ..i })
+        .map_err(|mut d| {
+            d.message = named(&d.message);
+            d
+        })
 }
 
 /// A `u_se<` statement must be exactly `"alias:" u_se< "Library"`.
 fn shape(
     statement: &[Token],
     at: usize,
-    macro_span: Span,
-    whole: Span,
+    (macro_span, whole): (Span, Span),
 ) -> Result<Import, Diagnostic> {
     let ends = (
         statement.first().map(|t| &t.kind),
@@ -88,6 +100,7 @@ fn shape(
             Ok(Import {
                 alias,
                 spec,
+                data: false,
                 span: whole,
             })
         }

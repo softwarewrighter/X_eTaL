@@ -49,6 +49,7 @@ impl Loader<'_> {
             library: true,
             expansion: None,
             system: self.system.clone(),
+            data: HashMap::new(),
         };
         inner.load(found, false)?;
         for d in bare_helpers(found)
@@ -105,9 +106,42 @@ impl Loader<'_> {
         }
     }
 
+    /// The data file `found`, imported with `d_ata<` as `import`, as the
+    /// library of its entries and fields (XN10): read by the reader,
+    /// written back by the canonical writer, its objects kept for
+    /// `f_ield<`. A file imports data only with `d_ata<`, and `d_ata<`
+    /// only a `.xtln` file.
+    pub(crate) fn data_library(
+        &mut self,
+        found: Found,
+        import: &Import,
+    ) -> Result<Found, Diagnostic> {
+        let lib = xetal_xtln_lib::library(&found.text, &found.name)
+            .map_err(|why| Diagnostic::new("bad-data-file", why).with_span(import.span))?;
+        self.data.insert(found.key.clone(), Rc::new(lib.objects));
+        Ok(Found {
+            text: lib.text,
+            ..found
+        })
+    }
+
     /// The library and macro library an import names, if either exists
     /// and neither is being loaded.
     pub(crate) fn resolve(&self, import: &Import, file: &Found) -> Result<Pair, Diagnostic> {
+        let data = import.spec.ends_with(".xtln");
+        if data != import.data {
+            let message = match data {
+                true => format!(
+                    "{:?} is a data file: import it with d_ata< (\"{}\" d_ata< {:?})",
+                    import.spec, import.alias, import.spec
+                ),
+                false => format!(
+                    "d_ata< imports a .xtln data file, not {:?}; a library is imported with u_se<",
+                    import.spec
+                ),
+            };
+            return Err(Diagnostic::new("bad-import", message).with_span(import.span));
+        }
         let pair = self.libs.find_both(&import.spec, &file.name);
         if pair.0.is_none() && pair.1.is_none() {
             return Err(not_found(import, file));
@@ -130,7 +164,9 @@ fn not_found(import: &Import, file: &Found) -> Diagnostic {
         name => format!("beside {name}"),
     };
     let spec = &import.spec;
-    let message = match spec.contains('/') || spec.ends_with(".xtl") || spec.ends_with(".xtlm") {
+    let message = match spec.contains('/')
+        || [".xtl", ".xtlm", ".xtln"].iter().any(|e| spec.ends_with(e))
+    {
         true => format!("no library {spec:?} (looked {place})"),
         false => format!(
             "no library {spec:?} (looked for {spec}.xtl and {spec}.xtlm {place}, in userlibs/, in XETAL_PATH and among the standard libraries)"
