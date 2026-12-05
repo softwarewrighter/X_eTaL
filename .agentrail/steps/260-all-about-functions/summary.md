@@ -1,0 +1,1 @@
+docs/all-about-functions.md: arguments, grouping, how the checker knows, symbols vs names, currying and partial application, lambda forms, named functions vs variables, preferred and rare forms, errors; demos/functions.xtl and goldens run-functions, functions-errors, functions-shapes

@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/functions.xtl && ./target/debug/xetal type demos/functions.xtl"
+exit_code = 0
+desc = "every runnable example of docs/all-about-functions.md, then the types of its definitions (xetal type)"

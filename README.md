@@ -388,6 +388,12 @@ Other fonts, checked against the font files:
 - [`docs/learn-xetal.md`](docs/learn-xetal.md) -- Learn X_eTaL in five
   minutes: one short runnable program, read top to bottom (functions
   and currying, partial application, tuples and their limits)
+- [`docs/all-about-functions.md`](docs/all-about-functions.md) -- how
+  functions take their arguments: one or two (a right one, sometimes a
+  left one), `@` for none, a tuple for three or more; how a line is
+  grouped, currying and partial application, lambdas (`_r`, `_l`,
+  `_u`, named parameters), named functions and functions in variables,
+  which form to prefer, the rare forms and the errors
 - [`docs/several-arguments.md`](docs/several-arguments.md) -- calling a
   function of several arguments three ways: written out, a macro of
   your own (`userlibs/Apply.xtlm`), and a tuple, the idiom

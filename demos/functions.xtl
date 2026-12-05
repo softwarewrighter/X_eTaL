@@ -1,0 +1,131 @@
+#!/usr/bin/env xetal
+## All about functions (docs/all-about-functions.md): every example of
+## that document that runs, in its order. Arguments, application,
+## currying, partial application, lambdas and their parameters, named
+## functions and functions held in variables.
+##
+## Run it with ./demos/functions.xtl or "xetal run demos/functions.xtl";
+## "xetal type demos/functions.xtl" shows every definition's type. The
+## golden run-functions pins both; functions-errors pins the refusals
+## and functions-shapes what the parser and the type checker make of a
+## line.
+
+### 1. Symbols and named built-ins
+
+3 - 2
+10 - 3 - 2
+2 * 3 + 4
+(2 * 3) + 4
+n_eg 5
+r_ev 1 2 3
+t_ally 1 2 3
+2 3 r_eshape r_ange 6
+(r_eshape 2 3)_ r_ange 6
+1 o_- 1 2 3
+'+ r_/ 1 2 3
+(r_/ '+)_ 1 2 3
+(('-)_ 10)_ 3
+p_i @
+
+### 2. Lambdas, from no argument to many
+
+{ @ -> 42 } @
+{ _u -> 42 } 7
+{ _r * 2 } 5
+{ x -> x * 2 } 5
+10 { _l - _r } 3
+10 { a b -> a - b } 3
+(1 { a b c -> a + b + c } 2)_ 3
+{ (a, b, c) -> a + b * c } (1, 2, 3)
+(1, 2) { (a, b) c -> a + b * c } 3
+@ { @ r -> r * 2 } 5
+5 { x _u -> x + 1 } 0
+1 2 3 a_mend (2, 9)
+
+### 3. Named functions
+
+## u:a_nswer @: a function of no argument (it takes @).
+u:a_nswer := { @ -> 42 }
+
+## u:d_ouble x: twice x.
+u:d_ouble := { x -> x * 2 }
+
+## a u:m_inus b: a minus b.
+u:m_inus := { a b -> a - b }
+
+## a u:s_um3 b, then c: three curried arguments.
+u:s_um3 := { a b c -> a + b + c }
+
+## u:t_ri (a, b, c): three arguments as one tuple.
+u:t_ri := { (a, b, c) -> a + b * c }
+
+## 'f u:t_wice x: f applied twice; f is a function parameter.
+u:t_wice := { f_ x -> f_ f_ x }
+
+## u:f_act n: n factorial, recursive by its name.
+u:f_act := { n -> n < 2 ? 1; n * u:f_act n - 1 }
+
+u:a_nswer @
+u:d_ouble 5
+10 u:m_inus 3
+(1 u:s_um3 2)_ 3
+u:t_ri (1, 2, 3)
+'u:d_ouble u:t_wice 5
+'u:d_ouble e_ach 1 2 3
+u:f_act 5
+
+### 4. Partial application
+
+## from10: the function u:m_inus waiting for its right argument.
+from10 := u:m_inus 10
+(from10)_ 3
+
+## ten: the function - with 10 on its left.
+ten := ('-)_ 10
+(ten)_ 4
+
+# A lambda reads better than a quoted symbol: "10 minus" and "minus 10".
+{ 10 - _r } 4
+{ _r - 10 } 15
+(('r_eshape)_ 2 3)_ r_ange 6
+
+# Negative three: the literal, or n_eg (a bare - 3 is refused).
+-3
+n_eg 3
+
+### 5. Functions held in variables
+
+## f: a lambda held in a variable; called with (f)_ x.
+f := { x -> x * 2 }
+(f)_ 5
+(f)_ 2.5
+f e_ach 1 2 3
+
+## g: the same function; a quote on the right of := changes nothing.
+g := '{ x -> x * 2 }
+(g)_ 5
+
+## h: a built-in held in a variable.
+h := r_ev
+(h)_ 1 2 3
+
+## v: a named function copied into a variable.
+v := u:d_ouble
+(v)_ 4
+
+## u:t_wiceOf: a variable's function given a function name.
+u:t_wiceOf := f
+u:t_wiceOf 4
+
+## k: recursion through a variable.
+k := { n -> n < 2 ? 1; n * (k)_ n - 1 }
+(k)_ 5
+
+### 6. A variable that changes holds one type
+
+# lint: allow global-mutable
+## c!: a function that is replaced later.
+c! := { x -> x * 2 }
+(c!)_ 5
+c! := { x -> x + 1 }
+(c!)_ 5

@@ -1,0 +1,32 @@
+== - 3
+error[symbol-needs-left]: a symbol function needs a left argument (to negate use n_eg; for a partial application use a lambda)
+== +/ 1 2 3
+error[symbol-needs-left]: a symbol function needs a left argument (to negate use n_eg; for a partial application use a lambda)
+== 2 -
+error[missing-argument]: this function needs an argument on its right (to pass it as a value, quote it)
+== 2 n_eg
+error[missing-argument]: this function needs an argument on its right (to pass it as a value, quote it)
+== 3 n_eg 5
+error[type-mismatch]: expected a number, found a -> b
+== p_i 5
+error[type-mismatch]: expected Unit, found a number
+== { @ -> 42 } 7
+error[type-mismatch]: expected Unit, found a number
+== 3 { _r * 2 } 5
+error[type-mismatch]: expected a number, found a -> b
+== { _l }
+error[bad-lambda]: a lambda using _l must also use _r; otherwise name the parameters
+== { _u + 1 }
+error[bad-lambda-arg]: `_u` marks a parameter the lambda never uses (`{ x _u -> x }`); name it to use it, and write `_r` or `_l` in a shorthand lambda
+== d_ouble := { x -> x * 2 }
+error[bad-binding]: a top-level function is the program's or a helper: write u:d_ouble (the program's) or h:d_ouble (a helper)
+== u:d := 5
+error[bad-binding]: a plain variable takes no namespace prefix; libraries export with l:
+== f := { x -> x * 2 } ; f 5
+error[adjacent-values]: two values side by side (only literals of one kind form strands: numbers, or strings)
+== f := { x -> x * 2 } ; 'f e_ach 1 2 3
+error[bad-quote]: only functions can be quoted; a variable is already a value
+== u:d_ouble := { x -> x * 2 } ; u:d_ouble := { x -> x + 1 }
+error[duplicate-definition]: u:d_ouble is already defined in this file
+== c! := { x -> x * 2 } ; (c!)_ 5 ; (c!)_ 2.5
+error[type-mismatch]: expected Int, found Float
