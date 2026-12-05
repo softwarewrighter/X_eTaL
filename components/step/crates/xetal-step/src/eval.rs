@@ -5,7 +5,7 @@
 use std::rc::Rc;
 
 use xetal_array::Array;
-use xetal_base::{Diagnostic, Span};
+use xetal_base::Diagnostic;
 use xetal_core::{Expr, Kind};
 use xetal_lex::Number;
 use xetal_value::{Closure, Env, Prim, Slot, Value, extend, lookup};
@@ -24,7 +24,7 @@ impl<'a> Machine<'a, '_> {
                 body,
             } => self.bind(name, *rec, value, env, Some(body)),
             Kind::Set { name, value, body } => self.assign(name, value, env, Some(body))?,
-            Kind::Var(name) => self.var(name, e.span, env)?,
+            Kind::Var(name) => self.var(name, e, env)?,
             Kind::App(..) | Kind::App2 { .. } | Kind::If { .. } | Kind::Axes { .. } => {
                 self.compound(e, env)
             }
@@ -147,10 +147,20 @@ impl<'a> Machine<'a, '_> {
         })
     }
 
-    /// A variable's value, forcing a lazy argument on first use (E1).
-    fn var(&mut self, name: &str, span: Span, env: &Env<'a>) -> Result<Control<'a>, Diagnostic> {
+    /// A variable's value, forcing a lazy argument on first use (E1);
+    /// at a local's last use the value moves out (DS3, X1).
+    fn var(&mut self, name: &str, e: &Expr, env: &Env<'a>) -> Result<Control<'a>, Diagnostic> {
+        let span = e.span;
         let slot = lookup(env, name)
             .ok_or_else(|| err("undefined-name", span, format!("{name} is not defined")))?;
+        // Not while a debugger keeps a journal: it shows locals later.
+        let moves = self.state.journal.is_none() && self.last_uses.contains(&xetal_own::at(e));
+        if moves && matches!(*slot.borrow(), Slot::Value(_)) {
+            self.state.record(&slot);
+            if let Slot::Value(v) = slot.replace(Slot::Empty) {
+                return Ok(Control::Return(v));
+            }
+        }
         let (expr, thunk_env) = match &*slot.borrow() {
             Slot::Value(v) => return Ok(Control::Return(v.clone())),
             Slot::Thunk(expr, thunk_env) => (*expr, thunk_env.clone()),
@@ -214,11 +224,24 @@ impl<'a> Machine<'a, '_> {
                 format!("{name} is not defined"),
             )
         })?;
+        // `x! := x! f y`, f a_mend or c_at, x! holding a value: y is
+        // evaluated and x! updated from itself (DS3, X1).
+        let update = match &value.kind {
+            Kind::App2 { f, left, right } => match (&f.kind, &left.kind) {
+                (Kind::Prim(f), Kind::Var(x)) if x == name => xetal_own::updates(f)
+                    .filter(|_| matches!(*slot.borrow(), Slot::Value(_)))
+                    .map(|f| ((f, value.span), &**right)),
+                _ => None,
+            },
+            _ => None,
+        };
         self.state.stack.push(Kont::Assign {
             slot,
             env: env.clone(),
             body,
+            update: update.map(|(how, _)| how),
         });
-        Ok(Control::Eval(value, env.clone()))
+        let next = update.map_or(value, |(_, right)| right);
+        Ok(Control::Eval(next, env.clone()))
     }
 }

@@ -75,10 +75,16 @@ fn copy<'a>(k: &Kont<'a>) -> Option<Kont<'a>> {
             inner: inner.clone(),
             body: *body,
         },
-        K::Assign { slot, env, body } => K::Assign {
+        K::Assign {
+            slot,
+            env,
+            body,
+            update,
+        } => K::Assign {
             slot: slot.clone(),
             env: env.clone(),
             body: *body,
+            update: *update,
         },
         K::Choose {
             then,

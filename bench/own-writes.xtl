@@ -1,0 +1,4 @@
+## 128,000 writes by a_mend on a recursive parameter (X_eTaL-algorithms'
+## audit A3, ask X1): each write changes the array in place (D236).
+u:w_rite := { (s, k) -> k = 0 ? s; u:w_rite (s a_mend (k, k), k - 1) }
+'+ r_/ u:w_rite (128000 r_eshape 0, 128000)

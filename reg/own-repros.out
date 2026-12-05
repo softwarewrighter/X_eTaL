@@ -1,0 +1,16 @@
+== a3-amend
+3 5 1 4 2
+5 3 1 4 2
+2 3 1 4 5
+3 1 4 2 5
+0 0 9 0 0
+exit 0
+== writes
+8192064000
+exit 0
+== pushes
+32000
+exit 0
+== updates
+896000
+exit 0

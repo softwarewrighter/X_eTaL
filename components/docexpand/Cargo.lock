@@ -879,6 +879,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-own"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-assemble",
+ "xetal-base",
+ "xetal-core",
+ "xetal-prim",
+ "xetal-range",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-prim"
 version = "0.1.0"
 dependencies = [
@@ -1049,12 +1062,14 @@ version = "0.1.0"
 dependencies = [
  "xetal-arith",
  "xetal-array",
+ "xetal-assemble",
  "xetal-base",
  "xetal-core",
  "xetal-frame",
  "xetal-hof",
  "xetal-kernel",
  "xetal-lex",
+ "xetal-own",
  "xetal-prim",
  "xetal-range",
  "xetal-value",

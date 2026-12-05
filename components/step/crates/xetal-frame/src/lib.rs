@@ -49,11 +49,15 @@ pub enum Kont<'a> {
         inner: Option<Env<'a>>,
         body: Option<&'a Expr>,
     },
-    /// A `!` variable's new value; then `body`, or the next item.
+    /// A `!` variable's new value; then `body`, or the next item. With
+    /// `update`, the value is the right argument of that built-in, whose
+    /// left one is the variable itself (`x! := x! a_mend (p, v)`), so
+    /// the variable's array can change in place (DS3, X1).
     Assign {
         slot: Rc<RefCell<Slot<'a>>>,
         env: Env<'a>,
         body: Option<&'a Expr>,
+        update: Option<(&'static str, Span)>,
     },
     /// A guard's condition; then one branch.
     Choose {

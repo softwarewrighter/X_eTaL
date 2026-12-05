@@ -2,7 +2,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-prim", "crates/xetal-step", "crates/xetal-kernel", "crates/xetal-frame", "crates/xetal-range"]
+members = ["crates/xetal-prim", "crates/xetal-step", "crates/xetal-kernel", "crates/xetal-frame", "crates/xetal-range", "crates/xetal-own"]
 
 [workspace.package]
 version = "0.1.0"
@@ -25,6 +25,8 @@ xetal-progression = { path = "../eval/crates/xetal-progression" }
 xetal-value = { path = "../eval/crates/xetal-value" }
 xetal-arith = { path = "../eval/crates/xetal-arith" }
 xetal-struct = { path = "../eval/crates/xetal-struct" }
+xetal-assemble = { path = "../eval/crates/xetal-assemble" }
+xetal-own = { path = "crates/xetal-own" }
 xetal-hof = { path = "../hof/crates/xetal-hof" }
 xetal-search = { path = "../search/crates/xetal-search" }
 xetal-radix = { path = "../radix/crates/xetal-radix" }

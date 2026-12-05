@@ -7,6 +7,7 @@ mod error;
 mod kind;
 mod layout;
 mod ops;
+mod owned;
 
 pub use array::Array;
 pub use error::{ArrayError, MAX_ITEMS, size};

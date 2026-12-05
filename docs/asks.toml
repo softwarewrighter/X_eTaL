@@ -1148,15 +1148,15 @@ here = "bee71d5 (`a_mend`, G3)"
 id = "DS3"
 repo = "X_eTaL-data-structures"
 ask = "`a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically"
-state = "planned"
-here = "step 225 (unique-amend), with AL1 (their X1)"
+state = "landed"
+here = "step 225 (unique-amend, D236), with AL1: 32,000 pushes by c_at 9.4 s to 0.11 s; the reads of DS4 remain"
 
 [[ask]]
 id = "AL1"
 repo = "X_eTaL-algorithms"
 ask = "an array with one owner amended in place, a `!` variable's rebinding too (128,000 writes take 128 s)"
-state = "planned"
-here = "step 225 (unique-amend), with DS3 (their X1)"
+state = "landed"
+here = "step 225 (unique-amend, D236), with DS3: 32,000 writes 13.3 s to 0.08 s, on a recursive parameter or a ! variable; 128,000 in 0.3 s"
 
 [[ask]]
 id = "AL2"
@@ -1383,7 +1383,7 @@ id = "DS4"
 repo = "X_eTaL-data-structures"
 ask = "reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length"
 state = "new"
-here = "not yet planned; still so at f5146333 (see E11); related to DS3 (storage reuse)"
+here = "not yet planned; the cause found in step 225: a read converts the whole array (xetal-value's as_array copies its items), so s_elect and f_irst cost its length; DS3 landed without it"
 
 [[ask]]
 id = "AL3"

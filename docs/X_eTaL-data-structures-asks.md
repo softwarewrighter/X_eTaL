@@ -31,11 +31,11 @@ Each notice's text is in `docs/asks.md`.
 ## Landed: drop the workaround
 
 - DS2 (landed): a functional amend: an array with the items at given positions replaced. Here: bee71d5 (`a_mend`, G3)
+- DS3 (landed): `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically. Here: step 225 (unique-amend, D236), with AL1: 32,000 pushes by c_at 9.4 s to 0.11 s; the reads of DS4 remain
 
 ## Waiting here
 
-- DS3 (planned): `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically. Here: step 225 (unique-amend), with AL1 (their X1)
-- DS4 (new): reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length. Here: not yet planned; still so at f5146333 (see E11); related to DS3 (storage reuse)
+- DS4 (new): reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length. Here: not yet planned; the cause found in step 225: a read converts the whole array (xetal-value's as_array copies its items), so s_elect and f_irst cost its length; DS3 landed without it
 
 ## Declined
 

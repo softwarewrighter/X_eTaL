@@ -1,0 +1,8 @@
+## 128,000 writes to a ! variable from itself, h:w! := h:w! a_mend (k, 7)
+## (audit A3's second case): each changes the variable's array in place.
+# lint: allow global-mutable
+h:w! := 128000 r_eshape 0
+u:s_et := { k -> h:w! := h:w! a_mend (k, 7) }
+u:l_oop := { k -> k = 0 ? 0; _ := u:s_et k; u:l_oop k - 1 }
+_ := u:l_oop 128000
+'+ r_/ h:w!

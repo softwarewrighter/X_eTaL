@@ -114,9 +114,57 @@ Profiled with `perf record -g` on the release build:
   operation.
 - **Copies of whole arrays**: `Vec::clone` leads the Life and TTTML
   profiles (19.6% and 15.1%): arrays are copied where they could be
-  shared or moved.
+  shared or moved (`a_mend` and `c_at` no longer copy an array nothing
+  else holds; see below).
 - **Axis moves**: `move_axis` (9.6% of Life) copies the array for
   every subscripted function.
+
+## Arrays with one owner, changed in place
+
+A value never changes, so `v a_mend (i, x)` and `s c_at x` give new
+arrays and leave the old ones as they were. Until X_eTaL-data-structures'
+DS3 and X_eTaL-algorithms' X1 (here AL1, D236), each also copied the
+whole array, even when nothing else could see the old one, so n writes
+or pushes cost O(n^2). The array is now changed in place when nothing
+else holds it:
+
+- `x! := x! a_mend (p, v)` and `x! := x! c_at y` change the
+  variable's array where it lies (a `!` variable anywhere: a local, a
+  top-level one, an `h:` global changed in a function).
+- At a local's last use (a function's parameter or a name bound in its
+  body, which no nested lambda or lazy argument mentions; found in Core
+  before the run) the value moves out of the variable instead of being
+  shared, so `u:f (s c_at k, k - 1)` hands `c_at` an array it alone
+  holds. A built-in takes its arguments, not copies of them.
+- Appends grow the storage geometrically, so n pushes are O(n).
+
+Aliases, old versions, a pattern's other parts and a debugger's journal
+all hold the array too, so then it is copied as before; while a
+debugger keeps a journal nothing moves (it shows locals later). A
+top-level variable never moves, so a session's later lines still see
+it. A failed write leaves the variable as it was.
+
+The repros, release build, best of 3 (this container):
+
+| Program | Before | After |
+| ------- | ------ | ----- |
+| 32,000 pushes by `c_at` on a recursive parameter (DS3) | 9.4 s | 0.11 s |
+| 32,000 writes by `a_mend` on a recursive parameter (A3) | 13.3 s | 0.08 s |
+| 32,000 writes to an `h:w!` global from a function (A3) | 13.1 s | 0.08 s |
+| 128,000 writes by `a_mend` on a recursive parameter | minutes | 0.3 s |
+
+They are `bench/own-*.xtl`; `reg/own-repros` runs them at full size in
+the gate with a time limit, and
+`components/step/crates/xetal-step/tests/own.rs` keeps the
+deterministic guard: the bytes a write or a push allocates stay the
+same as the array grows (about 1.3 to 2 KB, the machine's frames; a copy
+at 4000 items is over 100 KB), and random programs that write and push
+from any earlier version print what a model of copying gives, with and
+without a journal.
+
+Reading one item is still O(n) (DS4): `i s_elect v` and `f_irst v`
+convert the whole array first, so a loop that reads as it writes (a
+heap's sift, a bubble pass) stays quadratic until that is fixed.
 
 ## The higher-order regression, fixed
 
