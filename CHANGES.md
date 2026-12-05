@@ -12,8 +12,9 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-05
 
+- 09:17 `docs` CHANGES: the step 259 lines in time order.
 - 09:17 `chore` Step 259 (read-one-item) closed.
-- 09:20 `fix` Reading one item of a stored array costs one item (DS4, E11, step 259): xetal-value's `as_array` and `as_vector` share the array (an `Rc`) instead of copying every item, so `i s_elect v`, `f_irst v` and the other reads no longer cost the length of `v`; a built-in that changes the array takes its own copy, so values are unchanged. DS4's loop (20,000 reads of a 64,000-item vector) 5.41 s to 0.08 s after `a_mend`, 4.91 s to 0.08 s after `g_rade`, 6.45 s to 0.08 s after `m_od` (`r_ange`'s 0.07 s); E11's 3,000 selections from 100,001 items 0.02 s. New test tests/reads.rs (bytes per read flat from 1,000 to 16,000 items); docs/speed.md, D238. Also moved xetal-system's stale file round-trip test to xetal-encoding, where `[]N_GET` and `[]N_PUT` have been since step 240 (it had failed since).
+- 09:15 `fix` Reading one item of a stored array costs one item (DS4, E11, step 259): xetal-value's `as_array` and `as_vector` share the array (an `Rc`) instead of copying every item, so `i s_elect v`, `f_irst v` and the other reads no longer cost the length of `v`; a built-in that changes the array takes its own copy, so values are unchanged. DS4's loop (20,000 reads of a 64,000-item vector) 5.41 s to 0.08 s after `a_mend`, 4.91 s to 0.08 s after `g_rade`, 6.45 s to 0.08 s after `m_od` (`r_ange`'s 0.07 s); E11's 3,000 selections from 100,001 items 0.02 s. New test tests/reads.rs (bytes per read flat from 1,000 to 16,000 items); docs/speed.md, D238. Also moved xetal-system's stale file round-trip test to xetal-encoding, where `[]N_GET` and `[]N_PUT` have been since step 240 (it had failed since).
 
 ## 2026-12-04
 
