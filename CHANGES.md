@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-05
 
+- 13:03 `chore` Step 260 (all-about-functions) closed.
 - 13:03 `docs` docs/all-about-functions.md: how X_eTaL functions take their arguments (one or two in what you write, one in the types; `@` for none, a tuple for three or more), how a line is grouped and how the parser and the type checker know where arguments go, symbols versus named functions, currying and partial application, every lambda form (`@`, `_u`, `_r`, `_l _r`, named parameters, tuple patterns, function parameters), named functions versus functions held in variables, which form to prefer and when, the rare forms, and the errors. Every example runs: demo demos/functions.xtl and goldens run-functions, functions-errors and functions-shapes. Linked from the README and docs/several-arguments.md.
 - 09:17 `docs` CHANGES: the step 259 lines in time order.
 - 09:17 `chore` Step 259 (read-one-item) closed.
