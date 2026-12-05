@@ -32,10 +32,11 @@ Each notice's text is in `docs/asks.md`.
 
 - DS2 (landed): a functional amend: an array with the items at given positions replaced. Here: bee71d5 (`a_mend`, G3)
 - DS3 (landed): `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically. Here: step 225 (unique-amend, D236), with AL1: 32,000 pushes by c_at 9.4 s to 0.11 s; the reads of DS4 remain
+- DS4 (landed): reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length. Here: step 259 (read-one-item): xetal-value's as_array and as_vector share the stored array instead of copying it; DS4's loop (20000 reads of a 64000-item vector made by a_mend, g_rade or m_od) 4.9-6.5 s to 0.08 s, r_ange's 0.07 s; a read through d_rop still builds the dropped array
 
 ## Waiting here
 
-- DS4 (new): reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length. Here: not yet planned; the cause found in step 225: a read converts the whole array (xetal-value's as_array copies its items), so s_elect and f_irst cost its length; DS3 landed without it
+None.
 
 ## Declined
 

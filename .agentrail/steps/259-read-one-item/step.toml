@@ -1,8 +1,9 @@
 number = 259
 slug = "read-one-item"
-status = "pending"
+status = "completed"
 description = "X_eTaL-data-structures' DS4 and X_eTaL-extensions' E11: reading one item cost..."
 role = "production"
 context_files = []
 created_at = "2026-12-04T22:19:14"
-commits = []
+completed_at = "2026-12-05T17:17:06"
+commits = ["883345788761cf2a22b2a22db64dd07d0d797995"]
