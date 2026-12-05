@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 149 | 0 | 0 |
 | Language decisions | 214 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 582 | 0 | 0 |
+| Spec cases | 583 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -91,7 +91,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `p_rint!` | `Any a => a -> a` | works | 26 | 1 |
+| `p_rint!` | `Any a => a -> a` | works | 27 | 1 |
 | `r_oll!` | `Int -> Int` | works | 3 | 1 |
 | `i_d` | `Any a => a -> a` | works | 3 | 2 |
 | `l_eft` | `(Any a, Any b) => a -> b -> a` | works | 3 | 2 |

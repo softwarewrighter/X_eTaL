@@ -14,8 +14,9 @@ use xetal_ty::{Scheme, Type, TypeVar};
 use crate::infer::{Global, Infer};
 
 impl Infer {
-    /// A lambda value bound to a name that does not change (`name`
-    /// without `!`, or no name) is generalized; anything else stays
+    /// A lambda value bound to a name that does not change (no name,
+    /// a name without `!`, or a function's name, which has an underline,
+    /// `u:s_how!`) is generalized; anything else stays
     /// monomorphic, as a variable that changes must (D235), and at the
     /// top level its numbers default now (Int, Bool; T5).
     pub(crate) fn close(
@@ -25,7 +26,9 @@ impl Infer {
         top: bool,
         name: Option<&str>,
     ) -> Result<Scheme, Diagnostic> {
-        let changes = name.is_some_and(|n| n.ends_with('!'));
+        // A variable that changes is a `!` name without an underline;
+        // `l:s_how!` is a function marked as having an effect (M2, D237).
+        let changes = name.is_some_and(|n| n.ends_with('!') && !n.contains('_'));
         if matches!(value.kind, Kind::Lam { .. }) && !changes {
             if top {
                 self.u.settle_result(t, value.span)?;
