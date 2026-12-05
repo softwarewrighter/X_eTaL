@@ -1,0 +1,8 @@
+number = 262
+slug = "missing-left"
+status = "pending"
+description = "A lint, missing-left (suspicious, warn): a built-in that takes functions, giv..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T23:10:37"
+commits = []

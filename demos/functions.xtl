@@ -33,8 +33,10 @@ p_i @
 { _u -> 42 } 7
 { _r * 2 } 5
 { x -> x * 2 } 5
-10 { _l - _r } 3
-10 { a b -> a - b } 3
+# Shown on purpose: these lambdas only pass their arguments to - and +
+# (redundant-lambda), to show the forms beside the quoted symbol.
+10 { _l - _r } 3  # lint: allow redundant-lambda
+10 { a b -> a - b } 3  # lint: allow redundant-lambda
 (1 { a b c -> a + b + c } 2)_ 3
 { (a, b, c) -> a + b * c } (1, 2, 3)
 (1, 2) { (a, b) c -> a + b * c } 3
@@ -137,7 +139,7 @@ c! := { x -> x + 1 }
 'n_eg e_ach 1 3 2
 '{ _r * 2 } e_ach 1 2 3
 1 2 3 '+ e_ach 10 20 30
-1 2 3 '{ _l + _r } e_ach 10 20 30
+1 2 3 '{ _l + _r } e_ach 10 20 30  # lint: allow redundant-lambda
 1 2 3 '* t_able 1 2
 1 2 '+ '* i_nner 3 4
 3 '{ _r * 2 } p_ower 1

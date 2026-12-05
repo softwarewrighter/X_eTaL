@@ -7,7 +7,8 @@ use xetal_base::Diagnostic;
 use xetal_ir::Program;
 use xetal_types::{Type, guard_types};
 
-/// The typed lints' findings for `program`; none when it does not
+/// The typed lints' findings for `program` (`int-condition`, then
+/// `missing-left`); none when it does not
 /// type-check (the type error is reported where the program is run).
 pub fn typed(program: &Program) -> Vec<Diagnostic> {
     let Ok(guards) = guard_types(program) else {
@@ -15,9 +16,11 @@ pub fn typed(program: &Program) -> Vec<Diagnostic> {
     };
     let message = "this guard's condition is an Int, which fails at run time unless it is 1 or 0: \
                    write the comparison meant, as `0 < n` or `0 != n`";
-    guards
+    let mut out: Vec<Diagnostic> = guards
         .into_iter()
         .filter(|(_, ty)| *ty == Type::Int)
         .map(|(span, _)| Diagnostic::warning("int-condition", message).with_span(span))
-        .collect()
+        .collect();
+    out.extend(crate::left::missing_left(program));
+    out
 }

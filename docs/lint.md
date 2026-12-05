@@ -121,6 +121,7 @@ unsaved until Save.
 | `needless-bang` | pedantic | allow | a `!` function that could not have an effect |
 | `function-name-case` | pedantic | allow | a function named UpperCamel (`u:N_extGen`); a capital start is for combinators |
 | `int-condition` | suspicious | warn | a guard whose condition type-checks as an Int (`t_ally v ? ...`), which fails at run time unless it is 1 or 0; runs after type checking |
+| `missing-left` | suspicious | warn | a built-in that takes functions given only a right argument where its type expects a left next: `'f p_ower x` (x becomes the count), `'* t_able v` and `'+ '* i_nner v` (one side), `'+ e_ach v` (a two-argument function, no left); the result is a function, not a value. Not reported when applied at once (`('f p_ower 3)_ x`), bound to a name, or another built-in's operand; runs after type checking |
 | `upper-case-name` | pedantic | allow | a variable of two or more letters, all capitals (`MAXSIZE`) |
 | `macro-capture` | suspicious | warn | the text of a macro call reads a name the macro wrote and bound itself, neither from `[]G_ENSYM` nor declared in `## binds:` (section 8) |
 | `unused-anaphor` | pedantic | allow | a call's text never reads a name the macro declares it binds for it (`## binds: it`) |
@@ -257,8 +258,10 @@ these rules testable one by one.
                    its own: xetal-lint is at seven modules)
   components/core: xetal-complexity  (redundant-lambda; the home of
                    the complexity group)
-  components/lint: xetal-typed  (int-condition: lints after type
-                   checking, over xetal_types::guard_types)
+  components/lint: xetal-typed  (int-condition, over
+                   xetal_types::guard_types, and missing-left, over
+                   Core and the catalog's types: lints run only after
+                   a successful type check)
   components/lint: xetal-origin  (macro-capture, unused-anaphor,
                    macro-internals: where Core came from, over the
                    source map and the macro calls it records)
@@ -310,7 +313,10 @@ typed lints (`int-condition`) need what inference gives:
 `xetal_types::guard_types` infers the program (without elaborating
 it) and returns each guard condition's span and type. They run only
 when the program type-checks; otherwise they find nothing, and the
-type error is reported where the program is run. They live in their
+type error is reported where the program is run. `missing-left`
+reads only Core and the catalog's types, but runs with them: a
+partial application the checker already rejects (used as a number)
+is reported once, by the checker. They live in their
 own crate, `xetal-typed` in the lint component, because the checker
 depends on Core and xetal-lint must not depend on the checker; their
 catalog entries are in xetal-lint with the rest.
