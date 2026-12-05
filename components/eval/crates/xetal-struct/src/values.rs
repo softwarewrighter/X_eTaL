@@ -1,5 +1,6 @@
 //! Value helpers for the structural built-ins: integers and fills.
 
+use std::rc::Rc;
 use xetal_array::{Array, Kind};
 use xetal_base::Diagnostic;
 use xetal_value::Value;
@@ -101,9 +102,9 @@ pub(crate) fn boxes<'a>(pieces: Vec<Array<Value<'a>>>) -> Value<'a> {
 
 /// `a`, or its fill as the one item to reuse when `a` is empty and has
 /// one (B10: `r_eshape` of an empty text gives spaces).
-pub(crate) fn or_fill<'a>(a: Array<Value<'a>>) -> Array<Value<'a>> {
+pub(crate) fn or_fill<'a>(a: Rc<Array<Value<'a>>>) -> Rc<Array<Value<'a>>> {
     match fill(&a) {
-        Some(f) if a.data().is_empty() => Array::vector(vec![f]).with_kind(a.kind()),
+        Some(f) if a.data().is_empty() => Rc::new(Array::vector(vec![f]).with_kind(a.kind())),
         _ => a,
     }
 }

@@ -42,8 +42,8 @@ pub fn inner<'a>(
         args: vec![f.clone()],
     }));
     let state = Cells {
-        a,
-        b,
+        a: Rc::unwrap_or_clone(a),
+        b: Rc::unwrap_or_clone(b),
         n,
         cols,
         c: 0,

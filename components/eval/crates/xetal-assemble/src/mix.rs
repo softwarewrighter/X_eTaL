@@ -14,7 +14,7 @@ use xetal_value::{as_array, to_value};
 /// Mix the boxes of `x`.
 pub fn mix<'a>(x: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
     let outer = as_array(x);
-    let items: Vec<Array<Value<'a>>> = outer
+    let items: Vec<Rc<Array<Value<'a>>>> = outer
         .data()
         .iter()
         .map(|v| match v {

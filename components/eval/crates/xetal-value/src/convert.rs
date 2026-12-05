@@ -6,12 +6,15 @@ use xetal_array::{Array, Kind};
 
 use crate::Value;
 
-/// A value as an array: a scalar is rank 0 (one item).
-pub fn as_array<'a>(v: &Value<'a>) -> Array<Value<'a>> {
+/// A value as an array: a scalar is rank 0 (one item). A stored
+/// array is shared, not copied (DS4): reading one item of it costs
+/// one item, whatever its length; a caller that changes the array
+/// takes its own copy (`Rc::unwrap_or_clone`).
+pub fn as_array<'a>(v: &Value<'a>) -> Rc<Array<Value<'a>>> {
     match v {
-        Value::Array(a) => (**a).clone(),
-        Value::Range(p) => crate::range_array(p).unwrap_or_else(|_| Array::vector(Vec::new())),
-        s => Array::scalar(s.clone()).with_kind(kind_of(s)),
+        Value::Array(a) => Rc::clone(a),
+        Value::Range(p) => Rc::new(range_array(p).unwrap_or_else(|_| Array::vector(Vec::new()))),
+        s => Rc::new(Array::scalar(s.clone()).with_kind(kind_of(s))),
     }
 }
 
@@ -25,11 +28,12 @@ pub fn kind_of(v: &Value<'_>) -> Kind {
 }
 
 /// A value as something with a leading axis: a scalar is a 1-vector.
-pub fn as_vector<'a>(v: &Value<'a>) -> Array<Value<'a>> {
+/// Shared, not copied, as `as_array`.
+pub fn as_vector<'a>(v: &Value<'a>) -> Rc<Array<Value<'a>>> {
     match v {
-        Value::Array(a) => (**a).clone(),
-        Value::Range(p) => crate::range_array(p).unwrap_or_else(|_| Array::vector(Vec::new())),
-        s => Array::vector(vec![s.clone()]).with_kind(kind_of(s)),
+        Value::Array(a) => Rc::clone(a),
+        Value::Range(p) => Rc::new(range_array(p).unwrap_or_else(|_| Array::vector(Vec::new()))),
+        s => Rc::new(Array::vector(vec![s.clone()]).with_kind(kind_of(s))),
     }
 }
 

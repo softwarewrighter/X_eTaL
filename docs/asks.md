@@ -17,14 +17,14 @@ build already does what the ask wants.
 | X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
 | X_eTaL-libraries | 18 | 2 | 0 | 3 | 0 |
-| X_eTaL-extensions | 7 | 1 | 2 | 0 | 4 |
+| X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
 | X_eTaL-gpu | 1 | 0 | 3 | 1 | 9 |
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
-| X_eTaL-data-structures | 2 | 0 | 0 | 1 | 1 |
+| X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
-| All | 76 | 11 | 19 | 10 | 28 |
+| All | 78 | 11 | 19 | 10 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -362,7 +362,7 @@ late, 2026-11-29.
 | E8 | a program `quakes.xtl` importing `Quakes` on a case-insensitive file system reports `import-cycle` on itself | new | a name finds a file only when its directory entry matches exactly (design.md), but when the program's own entry is `Quakes.xtl` it still finds itself: `import cycle: ./Quakes.xtl -> ./Quakes.xtl` (2026-10-07); not yet planned | - |
 | E9 | `xetal type` (and `xetal doc`) inferred different types for the same file from run to run (integer literals settled in a varying order) | landed | re-checked by X_eTaL-extensions at 8c49bd8 (10 identical runs); not traced to a commit | - |
 | E10 | `xetal doc` listed the hidden value a top-level tuple pattern binds (`%1`) | landed | re-checked by X_eTaL-extensions at 8c49bd8: `xetal doc --json` of `(a, b) := pair` lists no `%1` | - |
-| E11 | selecting one item copies the whole array, so a clock-by-clock replay is quadratic in its length (the same as X_eTaL-data-structures' DS4) | new | not yet planned; still so at f5146333 (3000 selections from a 100001-item vector take 3.6 s in a debug build); see DS4 and AL1/DS3 (storage reuse) | - |
+| E11 | selecting one item copies the whole array, so a clock-by-clock replay is quadratic in its length (the same as X_eTaL-data-structures' DS4) | landed | step 259 (read-one-item): a built-in shares the array it reads instead of copying it; 3000 selections from a 100001-item vector take 0.02 s (release) | - |
 | E12 | array kernels on the browser's GPU: an element-wise program lowered through XIR to WGSL, kept on the device between frames | new | not yet planned; depends on the accelerator IR (GPU1, GPU2) | - |
 | E13 | a fix for `rebind` (bound once, M1): lint --fix or migrate rewriting the sure cases (an unread effect result to `_ :=`, a value grown line by line to one expression) | new | not yet planned | - |
 | E14 | a notice when the evaluator's public Rust types change (Value::Range broke an exhaustive match) | landed | the [[notice]] for Value::Range (step 202) added 2026-11-29; changes to xetal_value::Value are announced as notices from now on | - |
@@ -429,7 +429,7 @@ late, 2026-11-29.
 | DS1 | recursive types, for a SICP list of nested pairs | declined | TU13 (the user, 2026-11-28): the types stay scalars, arrays and tuples; a list is an index-linked tuple of arrays or a vector, as the repository now builds it (dropped there the same day) | - |
 | DS2 | a functional amend: an array with the items at given positions replaced | landed | bee71d5 (`a_mend`, G3) | - |
 | DS3 | `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically | landed | step 225 (unique-amend, D236), with AL1: 32,000 pushes by c_at 9.4 s to 0.11 s; the reads of DS4 remain | - |
-| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | new | not yet planned; the cause found in step 225: a read converts the whole array (xetal-value's as_array copies its items), so s_elect and f_irst cost its length; DS3 landed without it | - |
+| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | landed | step 259 (read-one-item): xetal-value's as_array and as_vector share the stored array instead of copying it; DS4's loop (20000 reads of a 64000-item vector made by a_mend, g_rade or m_od) 4.9-6.5 s to 0.08 s, r_ange's 0.07 s; a read through d_rop still builds the dropped array | - |
 
 ## X_eTaL-algorithms
 

@@ -162,9 +162,39 @@ at 4000 items is over 100 KB), and random programs that write and push
 from any earlier version print what a model of copying gives, with and
 without a journal.
 
-Reading one item is still O(n) (DS4): `i s_elect v` and `f_irst v`
-convert the whole array first, so a loop that reads as it writes (a
-heap's sift, a bubble pass) stays quadratic until that is fixed.
+## Reading one item of a stored array
+
+Until X_eTaL-data-structures' DS4 and X_eTaL-extensions' E11 (step
+259), a built-in that read an array (`s_elect`, `f_irst`, `t_ake`
+and most others) first copied every item of a stored one, so
+`i s_elect v` cost the length of `v`: a loop that reads as it walks
+(a heap's sift, a union-find path, a binary search, a replay) was
+quadratic. Only a vector still held as a range read quickly. The
+built-ins now share the array they read (xetal-value's `as_array` and
+`as_vector` give the stored array itself); one that changes it takes
+its own copy, so values are unchanged.
+
+DS4's loop (20,000 reads of one item of a vector of 64,000, release
+build, this container):
+
+| The vector | Before | After |
+| ---------- | ------ | ----- |
+| `r_ange n` | 0.09 s | 0.07 s |
+| `(r_ange n) a_mend (1, 5)`, read by `s_elect` | 5.41 s | 0.08 s |
+| the same, read by `f_irst p` | | 0.07 s |
+| `g_rade r_ange n` | 4.91 s | 0.08 s |
+| `(1 + 7 * r_ange n) m_od n` | 6.45 s | 0.08 s |
+
+E11's case, 3,000 selections from a vector of 100,001, takes 0.02 s.
+`components/step/crates/xetal-step/tests/reads.rs` keeps the
+deterministic guard: the bytes a read allocates (one item, the first,
+or two by `s_elect`, of vectors made by `a_mend`, `g_rade` and `m_od`)
+stay the same from 1,000 items to 16,000 (a copy at 16,000 was over
+500 KB a read).
+
+A read through a computed view is not a read of one item: `f_irst
+(k + 100) d_rop p` still builds the dropped array first (9.0 s for
+DS4's loop), so read by position (`(k + 101) s_elect p`) instead.
 
 ## The higher-order regression, fixed
 
