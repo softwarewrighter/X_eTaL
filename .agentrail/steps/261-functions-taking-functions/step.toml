@@ -1,0 +1,8 @@
+number = 261
+slug = "functions-taking-functions"
+status = "pending"
+description = "docs/all-about-functions.md section 10: how the built-ins that take functions..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T21:57:35"
+commits = []

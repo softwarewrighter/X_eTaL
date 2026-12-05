@@ -30,3 +30,11 @@ error[bad-quote]: only functions can be quoted; a variable is already a value
 error[duplicate-definition]: u:d_ouble is already defined in this file
 == c! := { x -> x * 2 } ; (c!)_ 5 ; (c!)_ 2.5
 error[type-mismatch]: expected Int, found Float
+== 3 '{ _r * 2 } p_ower
+error[missing-argument]: this function needs an argument on its right (to pass it as a value, quote it)
+== 1 2 3 '+ e_ach
+error[missing-argument]: this function needs an argument on its right (to pass it as a value, quote it)
+== p_ower 3
+error[type-mismatch]: expected a -> a, found a number
+== 3 p_ower 1
+error[type-mismatch]: expected a -> a, found a number

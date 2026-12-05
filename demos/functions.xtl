@@ -129,3 +129,27 @@ c! := { x -> x * 2 }
 (c!)_ 5
 c! := { x -> x + 1 }
 (c!)_ 5
+
+### 7. Functions that take functions
+
+'+ r_/ 1 2 3
+'+ s_\ 1 2 3
+'n_eg e_ach 1 3 2
+'{ _r * 2 } e_ach 1 2 3
+1 2 3 '+ e_ach 10 20 30
+1 2 3 '{ _l + _r } e_ach 10 20 30
+1 2 3 '* t_able 1 2
+1 2 '+ '* i_nner 3 4
+3 '{ _r * 2 } p_ower 1
+3 'n_eg p_ower 5
+0 '{ _r + 1 } p_ower 5
+('{ _r * 2 } p_ower 1)_ 5
+('{ _r * 2 } p_ower 3)_ 1
+n_eg^3 5
+u:d_ouble^3 1
+(r_/ '+)_ 1 2 3
+(e_ach '{ _r * 2 })_ 1 2 3
+
+## s: the pair "sum" held in a variable.
+s := '+ r_/
+(s)_ 1 2 3

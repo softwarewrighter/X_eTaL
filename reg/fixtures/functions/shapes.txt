@@ -26,3 +26,22 @@ type '{ (a, b) c -> a + b * c }
 type '{ @ r -> r * 2 }
 type '{ x _u -> x + 1 }
 type '{ f_ x -> f_ f_ x }
+type 'r_/
+type 's_\
+type 'e_ach
+type 't_able
+type 'i_nner
+type 'p_ower
+type '+ r_/
+type '+ e_ach
+type '* t_able
+type '+ '* i_nner
+type '{ _r * 2 } p_ower
+type '{ _r * 2 } p_ower 1
+core '{ _r * 2 } e_ach 1 2 3
+core 1 2 3 '+ e_ach 10 20 30
+core 1 2 3 '* t_able 1 2
+core 1 2 '+ '* i_nner 3 4
+core 3 '{ _r * 2 } p_ower 1
+eval '+ e_ach 1 2 3
+eval '* t_able 1 2

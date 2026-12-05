@@ -14,3 +14,7 @@ f := { x -> x * 2 } ; f 5
 f := { x -> x * 2 } ; 'f e_ach 1 2 3
 u:d_ouble := { x -> x * 2 } ; u:d_ouble := { x -> x + 1 }
 c! := { x -> x * 2 } ; (c!)_ 5 ; (c!)_ 2.5
+3 '{ _r * 2 } p_ower
+1 2 3 '+ e_ach
+p_ower 3
+3 p_ower 1
