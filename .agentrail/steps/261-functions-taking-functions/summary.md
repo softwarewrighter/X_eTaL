@@ -1,0 +1,1 @@
+docs/all-about-functions.md section 10: reduce, scan, each, table, inner, power and how each takes its arguments; examples and goldens

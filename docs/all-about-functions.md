@@ -21,11 +21,12 @@ Contents:
 7. Named functions
 8. Functions held in variables
 9. Partial application
-10. Three or more arguments
-11. Which form to use
-12. Rare forms
-13. Errors and what they mean
-14. Seeing it for yourself
+10. Functions that take functions: reduce, scan, each, table, inner, power
+11. Three or more arguments
+12. Which form to use
+13. Rare forms
+14. Errors and what they mean
+15. Seeing it for yourself
 
 ## 1. The short version
 
@@ -152,10 +153,10 @@ means both (it is "ambivalent"); X_eTaL gives each meaning one name
 (F1). Negative three is the literal `-3` or `n_eg 3`.
 
 The higher-order functions (reduce `r_/`, each `e_ach`, table
-`t_able`) are ordinary two-argument functions, not a separate class
-(F7). They take the function first, on the left, and the data last
-(F6): `'+ r_/ 1 2 3` is 6, and `1 o_- 1 2 3` (rotate by 1) is
-`2 3 1`.
+`t_able`) are ordinary curried functions, not a separate class (F7).
+They take the function first, on the left, and the data last (F6):
+`'+ r_/ 1 2 3` is 6, and `1 o_- 1 2 3` (rotate by 1) is `2 3 1`.
+Section 10 shows how each of them takes its arguments.
 
 ## 6. Lambdas, from no argument to many
 
@@ -311,7 +312,89 @@ symbol cannot be partially applied by writing it with one side
 (`- 10`, `2 -`): quote it and apply it, `('-)_ 10`, or write a lambda
 (`{ _r - 10 }` is "minus 10").
 
-## 10. Three or more arguments
+## 10. Functions that take functions: reduce, scan, each, table, inner, power
+
+Every built-in that takes a function takes it first (F6), and a quoted
+function written directly left of its name binds to it before anything
+else (F8): `'+ r_/` is one function, "sum". What that pair still needs
+is what is left of the built-in's type after its first arrow, and that
+is what decides the call, including what the left side means:
+
+| Built-in | Type | Arguments | Usual call | Value | The left side is |
+| -------- | ---- | --------- | ---------- | ----- | ---------------- |
+| reduce `r_/` | `(a -> a -> a) -> a -> a` | 2: function, data | `'+ r_/ 1 2 3` | 6 | nothing |
+| scan `s_\` | `(a -> a -> a) -> a -> a` | 2: function, data | `'+ s_\ 1 2 3` | 1 3 6 | nothing |
+| each `e_ach` | `(a -> b) -> a -> b` | 2: function, data; one more if the function takes two | `'n_eg e_ach 1 3 2`; `1 2 3 '+ e_ach 10 20 30` | -1 -3 -2; 11 22 33 | nothing, or a second array of data |
+| table `t_able` | `(a -> b -> c) -> a -> b -> c` | 3: function, left data, right data | `1 2 3 '* t_able 1 2` | the 3 by 2 table 1 2 / 2 4 / 3 6 | data, and required |
+| inner `i_nner` | `(a -> b -> c) -> (c -> c -> c) -> a -> b -> c` | 4: two functions, left data, right data | `1 2 '+ '* i_nner 3 4` | 11 (1 * 3 + 2 * 4) | data, and required |
+| power `p_ower` | `(a -> a) -> Int -> a -> a` | 3: function, count, data | `3 '{ _r * 2 } p_ower 1` | 8 (1 doubled 3 times) | the count, not data |
+
+The pair's own type shows what is left to give:
+
+```
+'+ r_/            : Int -> Int              one more: the data
+'+ e_ach          : Int -> Int -> Int       two more: each with a two-argument function pairs items
+'* t_able         : Int -> Int -> Int       two more: left and right data
+'+ '* i_nner      : Int -> Int -> Int       two more: left and right data
+'{ _r * 2 } p_ower : Int -> Int -> Int      two more: the count, then the data
+```
+
+Drawn as boxes, each and power, the two that are most often confused:
+
+```
+ +-------------------------+  +-------+
+ | '{ _r * 2 }   e_ach     |  | 1 2 3 |          2 4 6
+ +-------------------------+  +-------+
+   the operand binds first      right: the data
+   = "double each"
+
+ +-------+  +--------------+  +----------+
+ | 1 2 3 |  | '+   e_ach   |  | 10 20 30 |       11 22 33
+ +-------+  +--------------+  +----------+
+   left: data   "add each"      right: data
+
+ +---+  +------------------------+  +---+
+ | 3 |  | '{ _r * 2 }   p_ower   |  | 1 |        8
+ +---+  +------------------------+  +---+
+ left:    the operand binds first      right: the data
+ count    = "double, repeated"
+```
+
+Each's own type has two arguments (the catalog says so; "dyadic each
+by currying"), but the function it makes takes as many arguments as
+the function given to it: one for `'n_eg`, two for `'+`, since `b` in
+its type may itself be a function. Power always takes three, and its
+left argument is how many times, an Int.
+
+With two operands (inner), the one nearest the name binds first (F9):
+in `'+ '* i_nner`, `'*` combines the pairs and `'+` sums them, read
+in APL's order at the use site (APL's `+.x`). The Core shows the
+order: `(app2 (app (app #i_nner #*) #+) (array 1 2) (array 3 4))`.
+
+Things to watch:
+
+- **Power with nothing on its left fills the count, not the data**
+  (with nothing on the left, the right value fills the next
+  parameter): `'{ _r * 2 } p_ower 1` is a function, "double once",
+  still waiting for the data; `('{ _r * 2 } p_ower 1)_ 5` is 10. Write
+  the count on the left.
+- **Leaving off the data is an error, not a partial application:**
+  `3 '{ _r * 2 } p_ower` and `1 2 3 '+ e_ach` are `missing-argument`.
+  To hold one ready, leave out the left instead:
+  `('{ _r * 2 } p_ower 3)_ 1` is 8.
+- **Count the arguments of each's function.** `'+ e_ach 1 2 3` has no
+  left, so it is a function, not a sum; a sum is `'+ r_/ 1 2 3`.
+- **Table and inner need both sides.** `'* t_able 1 2` is a function
+  still waiting.
+
+Shorter forms: power with a literal count is a superscript on a named
+function, `n_eg^3 5` (-5) or `u:d_ouble^3 1` (8). Rarer forms: the
+built-in written first as an ordinary function, `r_/ '+` or
+`e_ach '{ _r * 2 }`, applied later with `_`
+(`(r_/ '+)_ 1 2 3` is 6, `(e_ach '{ _r * 2 })_ 1 2 3` is 2 4 6); and a
+pair held in a variable, `s := '+ r_/` then `(s)_ 1 2 3`.
+
+## 11. Three or more arguments
 
 A call has two places for arguments, so a third needs another
 application. Three ways, in order of preference (more in
@@ -323,7 +406,7 @@ application. Three ways, in order of preference (more in
 | A tuple on one side | `{ (a, b) c -> ... }`, like `a_mend` | `(1, 2) f 3`, `v a_mend (2, 9)` | when one argument is the main data and the rest describe what to do to it |
 | Curried | `{ a b c -> ... }` | `(1 u:s_um3 2)_ 3` | when you want partial application of the first ones; it nests one level per extra argument |
 
-## 11. Which form to use
+## 12. Which form to use
 
 The forms below are all correct; the choice is between terse and
 explicit, and between the common and the rare. A rough guide:
@@ -338,6 +421,8 @@ explicit, and between the common and the rare. A rough guide:
 | three or more arguments | a tuple, `{ (a, b, c) -> ... }` | one call, no nesting, the parts named | curried `{ a b c -> ... }` |
 | negation | `n_eg x`, or the literal `-3` | `-` always needs a left | - |
 | a function passed to another | quoted: `'+ r_/ v`, `'u:d_ouble e_ach v` | the quote says "the function, not its result" | a variable holding it, passed as it is |
+| to map a function over an array | `'f e_ach v` | the each pair reads "f each" | `(e_ach f)_ v` |
+| to repeat a function | `n 'f p_ower x`, or `f_^3 x` with a literal count and a named function | the count is on the left, plainly | a loop by recursion |
 | a function chosen at run time, or kept half applied | a variable, `from10 := u:m_inus 10` | a variable is the way to hold a value | - |
 | readability of a long line | parentheses where the right-to-left reading is not obvious | explicit beats clever | `xetal fmt` to check the reading |
 
@@ -351,7 +436,7 @@ Terse versus explicit, in general:
   reader must stop to work out, anything called from several places,
   and anything in a library.
 
-## 12. Rare forms
+## 13. Rare forms
 
 Correct, tested, and seldom needed. Reach for them when the common
 form does not fit.
@@ -367,18 +452,22 @@ form does not fit.
 | a changing variable holding a function | `c! := { ... }` then `c! := { ... }` | swapping behavior; one type only |
 | `@` among named parameters | `{ @ r -> r * 2 }`, called `@ f 5` | a two-argument function whose left side takes nothing: how a macro's empty side is written (L6) |
 | `_u` among parameters | `{ x _u -> x + 1 }` | a signature needs a second argument the body ignores (the K combinator) |
+| a higher-order built-in written first | `r_/ '+`, `e_ach '{ _r * 2 }` | the same function as the quoted-operand form, built where it reads better as a call |
+| power partly applied | `('f p_ower 3)_ x` | a repeat held ready for its data |
 | recursion through a variable | `k := { n -> ... (k)_ n - 1 }` | when the function must be a value; a named function reads better |
 
 Macros (`u_se<`, `t_ry<`, names ending in `<`) are not covered here:
 they run when the program is compiled, take source text (strings) on
 both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 
-## 13. Errors and what they mean
+## 14. Errors and what they mean
 
 | Source | Error | Meaning |
 | ------ | ----- | ------- |
 | `- 3`, `+/ 1 2 3` | `symbol-needs-left` | a symbol with nothing on its left; negate with `n_eg`, reduce with `'+ r_/` |
 | `2 -`, `2 n_eg` | `missing-argument` | a function with nothing on its right; to pass it as a value, quote it |
+| `3 '{ _r * 2 } p_ower`, `1 2 3 '+ e_ach` | `missing-argument` | the data on the right is missing; leave out the left instead to hold a partial application |
+| `p_ower 3`, `3 p_ower 1` | `type-mismatch`: expected `a -> a` | power takes its function first, quoted, directly left of its name |
 | `3 n_eg 5` | `type-mismatch`: expected a number, found `a -> b` | a one-argument function given a left argument |
 | `p_i 5`, `{ @ -> 42 } 7` | `type-mismatch`: expected Unit | a function of no argument takes only `@` |
 | `3 { _r * 2 } 5` | `type-mismatch` | a one-argument lambda given a left argument |
@@ -391,7 +480,7 @@ both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 | a function name defined twice | `duplicate-definition` | function names are defined once |
 | `(c!)_ 5` then `(c!)_ 2.5` | `type-mismatch`: expected Int, found Float | a changing variable has one type |
 
-## 14. Seeing it for yourself
+## 15. Seeing it for yourself
 
 | Command | Shows | Example output |
 | ------- | ----- | -------------- |

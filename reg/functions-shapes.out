@@ -58,3 +58,41 @@ Num a => Unit -> a -> a
 (Num a, Any b) => a -> b -> a
 == xetal type -e "'{ f_ x -> f_ f_ x }"
 Any a => (a -> a) -> a -> a
+== xetal type -e "'r_/"
+Any a => (a -> a -> a) -> a -> a
+== xetal type -e "'s_\"
+Any a => (a -> a -> a) -> a -> a
+== xetal type -e "'e_ach"
+(Any a, Any b) => (a -> b) -> a -> b
+== xetal type -e "'t_able"
+(Any a, Any b, Any c) => (a -> b -> c) -> a -> b -> c
+== xetal type -e "'i_nner"
+(Any a, Any b, Any c) => (a -> b -> c) -> (c -> c -> c) -> a -> b -> c
+== xetal type -e "'p_ower"
+Any a => (a -> a) -> Int -> a -> a
+== xetal type -e "'+ r_/"
+Int -> Int
+== xetal type -e "'+ e_ach"
+Int -> Int -> Int
+== xetal type -e "'* t_able"
+Int -> Int -> Int
+== xetal type -e "'+ '* i_nner"
+Int -> Int -> Int
+== xetal type -e "'{ _r * 2 } p_ower"
+Int -> Int -> Int
+== xetal type -e "'{ _r * 2 } p_ower 1"
+Int -> Int
+== xetal core -e "'{ _r * 2 } e_ach 1 2 3"
+(eval (app (app #e_ach (lam _r (app2 #* _r 2))) (array 1 2 3)))
+== xetal core -e "1 2 3 '+ e_ach 10 20 30"
+(eval (app2 (app #e_ach #+) (array 1 2 3) (array 10 20 30)))
+== xetal core -e "1 2 3 '* t_able 1 2"
+(eval (app2 (app #t_able #*) (array 1 2 3) (array 1 2)))
+== xetal core -e "1 2 '+ '* i_nner 3 4"
+(eval (app2 (app (app #i_nner #*) #+) (array 1 2) (array 3 4)))
+== xetal core -e "3 '{ _r * 2 } p_ower 1"
+(eval (app2 (app #p_ower (lam _r (app2 #* _r 2))) 3 1))
+== xetal eval -e "'+ e_ach 1 2 3"
+<function>
+== xetal eval -e "'* t_able 1 2"
+<function>
