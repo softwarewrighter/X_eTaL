@@ -1,5 +1,8 @@
 # Calling a function of several arguments
 
+(For arguments, application and currying in general, and which form
+to prefer, see `docs/all-about-functions.md`.)
+
 Every X_eTaL function takes one argument. Two-argument use is currying,
 `x f y` is `(f x) y`, so a function of more arguments is called one
 argument at a time, each further argument passed to the function the

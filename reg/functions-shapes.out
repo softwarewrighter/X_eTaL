@@ -1,0 +1,60 @@
+== xetal lex -e "2 3 r_eshape r_ange 6"
+0..1 Num(2)
+2..3 Num(3)
+4..12 Func(r_eshape)
+13..19 Func(r_ange)
+20..21 Num(6)
+== xetal fmt -e "2 3 r_eshape r_ange 6 c_at 7"
+(2 3 r_eshape (r_ange (6 c_at 7)))
+== xetal fmt -e "10 - 3 - 2"
+(10 - (3 - 2))
+== xetal fmt -e "'+ r_/ 2 * r_ange 4"
+('+ r_/ (2 * (r_ange 4)))
+== xetal parse -e "3 n_eg 5"
+(n_eg 3 5)
+== xetal core -e "3 - 2"
+(eval (app2 #- 3 2))
+== xetal core -e "n_eg 5"
+(eval (app #n_eg 5))
+== xetal core -e "r_eshape 2 3"
+(eval (app #r_eshape (array 2 3)))
+== xetal core -e "'+ r_/ 1 2 3"
+(eval (app (app #r_/ #+) (array 1 2 3)))
+== xetal core -e "f := { x -> x * 2 }"
+(letrec f (lam x (app2 #* x 2)))
+== xetal core -e "g := '{ x -> x * 2 }"
+(letrec g (lam x (app2 #* x 2)))
+== xetal core -e "{ a b c -> a + b + c }"
+(eval (lam a (lam b (lam c (app2 #+ a (app2 #+ b c))))))
+== xetal type -e "'-"
+Int -> Int -> Int
+== xetal type -e "'n_eg"
+Int -> Int
+== xetal type -e "'p_i"
+Unit -> Float
+== xetal type -e "'r_eshape"
+Any a => Int -> a -> a
+== xetal type -e "'a_mend"
+Any a => a -> (Int, a) -> a
+== xetal type -e "r_eshape 2 3"
+Any a => a -> a
+== xetal type -e "'{ @ -> 42 }"
+Num a => Unit -> a
+== xetal type -e "'{ _u -> 42 }"
+(Any a, Num b) => a -> b
+== xetal type -e "'{ _r * 2 }"
+Num a => a -> a
+== xetal type -e "'{ _l - _r }"
+Num a => a -> a -> a
+== xetal type -e "'{ a b c -> a + b + c }"
+Num a => a -> a -> a -> a
+== xetal type -e "'{ (a, b, c) -> a + b * c }"
+Num a => (a, a, a) -> a
+== xetal type -e "'{ (a, b) c -> a + b * c }"
+Num a => (a, a) -> a -> a
+== xetal type -e "'{ @ r -> r * 2 }"
+Num a => Unit -> a -> a
+== xetal type -e "'{ x _u -> x + 1 }"
+(Num a, Any b) => a -> b -> a
+== xetal type -e "'{ f_ x -> f_ f_ x }"
+Any a => (a -> a) -> a -> a

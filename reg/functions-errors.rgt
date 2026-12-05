@@ -1,0 +1,3 @@
+command = "bash reg/fixtures/functions/errors.sh"
+exit_code = 0
+desc = "the refusals docs/all-about-functions.md shows: symbols without a left, missing right arguments, arity and Unit mismatches, lambda and binding errors, a changing variable at two types"

@@ -1,0 +1,28 @@
+lex 2 3 r_eshape r_ange 6
+fmt 2 3 r_eshape r_ange 6 c_at 7
+fmt 10 - 3 - 2
+fmt '+ r_/ 2 * r_ange 4
+parse 3 n_eg 5
+core 3 - 2
+core n_eg 5
+core r_eshape 2 3
+core '+ r_/ 1 2 3
+core f := { x -> x * 2 }
+core g := '{ x -> x * 2 }
+core { a b c -> a + b + c }
+type '-
+type 'n_eg
+type 'p_i
+type 'r_eshape
+type 'a_mend
+type r_eshape 2 3
+type '{ @ -> 42 }
+type '{ _u -> 42 }
+type '{ _r * 2 }
+type '{ _l - _r }
+type '{ a b c -> a + b + c }
+type '{ (a, b, c) -> a + b * c }
+type '{ (a, b) c -> a + b * c }
+type '{ @ r -> r * 2 }
+type '{ x _u -> x + 1 }
+type '{ f_ x -> f_ f_ x }

@@ -1,0 +1,408 @@
+# All about functions
+
+How X_eTaL functions take their arguments, how a line is grouped into
+applications, what currying and partial application mean here, how
+lambdas and named functions are written, and which form to prefer.
+Every example runs: `demos/functions.xtl` holds the ones that give a
+value, and three goldens pin them (`run-functions`, the output and the
+types; `functions-errors`, the refusals; `functions-shapes`, what the
+parser and the type checker make of a line). The rules are the
+language's own, cited by their numbers in `docs/lang-choices.md` (F
+functions, L lambdas, SC symbols, M bindings, T types).
+
+Contents:
+
+1. The short version
+2. One argument or two? Both, in two different senses
+3. Where the arguments go: how a line is read
+4. How the checker knows: tokens first, types second
+5. Symbols and named functions
+6. Lambdas, from no argument to many
+7. Named functions
+8. Functions held in variables
+9. Partial application
+10. Three or more arguments
+11. Which form to use
+12. Rare forms
+13. Errors and what they mean
+14. Seeing it for yourself
+
+## 1. The short version
+
+> An X_eTaL function takes one or two arguments: a right one, and
+> sometimes a left one. A function that needs nothing takes `@`. Three
+> or more values go together in one tuple. A two-argument function is
+> curried: given its left argument alone it gives back a function
+> waiting for the right one. Symbols such as `-` always take both
+> sides, so negation is the named function `n_eg`. Lines are read from
+> the right, with no precedence.
+
+## 2. One argument or two? Both, in two different senses
+
+X_eTaL's documents say "every function takes one argument" (F1). That
+is true of the types and of what a call means, and it is misleading
+about what a call looks like.
+
+| Sense | What is true | Example |
+| ----- | ------------ | ------- |
+| Types and meaning | Every function takes exactly one argument. A two-argument function takes its left argument and returns a function that takes the right one. | `'-` is `Int -> Int -> Int`, read `Int -> (Int -> Int)` |
+| What you write | A call has two places for an argument, left and right. Each function has a fixed arity, one or two. | `n_eg 5` (one), `3 - 2` (two) |
+| No argument | Still one argument: the unit value `@` | `p_i @` |
+| Three or more | Still one argument: a tuple, or more curried calls | `u:t_ri (1, 2, 3)` |
+
+So explain it to newcomers with the second row first ("one or two
+arguments, a right one and sometimes a left one") and keep "every
+function takes one argument" for the types.
+
+## 3. Where the arguments go: how a line is read
+
+One sentence covers it:
+
+> Find a function word. Everything to its right is its right argument,
+> to the end of the line or the closing parenthesis. The one value
+> directly to its left, if there is one, is its left argument.
+
+Applied from the right, it groups every line. `xetal fmt` prints the
+grouping with every parenthesis written out:
+
+```
+xetal fmt -e "2 3 r_eshape r_ange 6 c_at 7"     (2 3 r_eshape (r_ange (6 c_at 7)))
+xetal fmt -e "10 - 3 - 2"                       (10 - (3 - 2))
+xetal fmt -e "'+ r_/ 2 * r_ange 4"              ('+ r_/ (2 * (r_ange 4)))
+```
+
+Drawn as boxes, the first:
+
+```
+ 2 3  r_eshape  r_ange  6  c_at  7
+                               +--+    c_at:     left 6,    right 7
+                         +---------+
+                +------------------+   r_ange:   no left,   right (6 c_at 7)
++----------------------------------+   r_eshape: left 2 3,  right (r_ange ...)
+```
+
+There is no precedence: `2 * 3 + 4` is `2 * (3 + 4)`, 14, and
+`(2 * 3) + 4` is 10. `10 - 3 - 2` is 9.
+
+A two-argument call is two applications, the left argument first:
+
+```
+ 10 - 3
+
+ step 1   +----------+
+          | 10   -   |        - takes its left, 10: a function "10 minus ..."
+          +----------+
+ step 2   +------------------+
+          | +------+         |
+          | | 10 - |    3    |  that function takes 3: 7
+          | +------+         |
+          +------------------+
+```
+
+`X f Y` is `App(App(f, X), Y)` (F1). The machine evaluates `f`, then
+`Y`, then `X` (right to left), but the left argument is the first one
+the function receives.
+
+## 4. How the checker knows: tokens first, types second
+
+The parser never knows how many arguments a function takes. It groups
+a line by how its tokens look, and only then does the type checker see
+whether the count fits. Four stages:
+
+| Stage | Decides | Uses | Example |
+| ----- | ------- | ---- | ------- |
+| Lexer | what each word is | its spelling and decoration only | `r_eshape` is a function (an underlined letter), `x` a value |
+| Parser | the grouping: who is whose argument | the token classes and their positions, never a definition or a type | `3 n_eg 5` parses as `(n_eg 3 5)` |
+| Desugaring (Core) | one application or two | whether a value stood on the left | `n_eg 5` is `(app #n_eg 5)`, `3 - 2` is `(app2 #- 3 2)` |
+| Type checker | whether the count and kinds fit | each function's type (built-ins from the catalog, the rest inferred) | `3 n_eg 5`: `n_eg 3` is a number, which cannot take 5 |
+
+What the lexer sees (rule 4 of the language: grammatical class comes
+from tokens only):
+
+| Looks like | Is |
+| ---------- | -- |
+| a name with an underlined letter: `r_ev`, `u:f_act` | a function word |
+| a symbol: `+ - * / = <` | a function word, always two arguments |
+| a plain name: `x`, `from10` | a value |
+| numbers side by side, or strings side by side: `1 2 3` | one array (a strand) |
+| `'r_ev`, `'+`, `'{ ... }` | a function as a value (quoted, F4) |
+| `( ... )`, `@`, `(a, b)` | a value: a group, unit, a tuple |
+
+Why it is built this way: an ambiguous line is never resolved by
+guessing (language rule 3). Grouping depends only on how the tokens
+look, so a person, an editor and the parser read a line the same way
+without knowing any definition; only "is it the right number of
+arguments?" needs the definitions, and that is a type error at a
+place, never a different reading.
+
+## 5. Symbols and named functions
+
+| | Symbol (`+ - * / = <` ...) | Named function (`r_ev`, `r_eshape`, `a_mend` ...) |
+| - | ---------------------------- | ---------------------------------------------- |
+| Arity | always two | fixed per name: one or two |
+| `x f y` | `3 - 2` is 1 | `2 3 r_eshape r_ange 6` |
+| `f y`, nothing on the left | refused: `symbol-needs-left` (SC1) | one argument: applied (`n_eg 5` is -5); two arguments: a partial application that fills the left |
+| A one-argument meaning | none; it has its own name (`n_eg`, not `- 5`) | the name itself |
+| Passed as a value | quoted: `'-` | quoted: `'r_eshape` |
+| Partial application | `('-)_ 10` | `r_eshape 2 3`, or `('r_eshape)_ 2 3` |
+
+Why `- 3` is refused: under currying it would fill the left side and
+mean "3 minus ...", while every reader sees negative three. APL's `-`
+means both (it is "ambivalent"); X_eTaL gives each meaning one name
+(F1). Negative three is the literal `-3` or `n_eg 3`.
+
+The higher-order functions (reduce `r_/`, each `e_ach`, table
+`t_able`) are ordinary two-argument functions, not a separate class
+(F7). They take the function first, on the left, and the data last
+(F6): `'+ r_/ 1 2 3` is 6, and `1 o_- 1 2 3` (rotate by 1) is
+`2 3 1`.
+
+## 6. Lambdas, from no argument to many
+
+A lambda's parameter list is shorthand for nested one-argument lambdas
+(L4): `{ a b c -> body }` is `{ a -> { b -> { c -> body } } }`, of
+type `a -> b -> c -> result`. The number of parameters is the number
+of arrows in the type, and arguments fill the parameters first to
+last. A call supplies them:
+
+| Call | Fills |
+| ---- | ----- |
+| `f y` (nothing on the left) | `y`: the first parameter |
+| `x f y` | `x`: the first parameter, then `y`: the second |
+| `(...)_ z` | the next parameter, one at a time |
+
+With nothing on the left, the right value fills the first parameter.
+That is the rule people get wrong most often.
+
+Each form, with its type and a call (all run in `demos/functions.xtl`):
+
+| Lambda | Type | Call | Value |
+| ------ | ---- | ---- | ----- |
+| `{ @ -> 42 }` | `Unit -> a` | `{ @ -> 42 } @` | 42 |
+| `{ _u -> 42 }` | `a -> b` | `{ _u -> 42 } 7` | 42 |
+| `{ _r * 2 }` | `a -> a` | `{ _r * 2 } 5` | 10 |
+| `{ x -> x * 2 }` | `a -> a` | `{ x -> x * 2 } 5` | 10 |
+| `{ _l - _r }` | `a -> a -> a` | `10 { _l - _r } 3` | 7 |
+| `{ a b -> a - b }` | `a -> a -> a` | `10 { a b -> a - b } 3` | 7 |
+| `{ a b c -> a + b + c }` | `a -> a -> a -> a` | `(1 { a b c -> a + b + c } 2)_ 3` | 6 |
+| `{ (a, b, c) -> a + b * c }` | `(a, a, a) -> a` | `{ (a, b, c) -> a + b * c } (1, 2, 3)` | 7 |
+| `{ (a, b) c -> a + b * c }` | `(a, a) -> a -> a` | `(1, 2) { (a, b) c -> a + b * c } 3` | 7 |
+| `{ x _u -> x + 1 }` | `a -> b -> a` | `5 { x _u -> x + 1 } 0` | 6 |
+| `{ @ r -> r * 2 }` | `Unit -> a -> a` | `@ { @ r -> r * 2 } 5` | 10 |
+| `{ f_ x -> f_ f_ x }` | `(a -> a) -> a -> a` | `'u:d_ouble u:t_wice 5` (named in section 7) | 20 |
+
+The pieces:
+
+- **`@`, no argument (L6).** A function that needs nothing takes the
+  unit value. Its type starts `Unit ->`, and anything but `@` is
+  refused: `{ @ -> 42 } 7` is `expected Unit, found a number`.
+- **`_u`, an argument it ignores (L8).** Not the same as `@`: `_u`
+  takes any value and never reads it (`a -> b`). Use it where a
+  signature needs a parameter the body does not, as in
+  `{ x _u -> x + 1 }`. `_u` in a body is an error (`bad-lambda-arg`,
+  "name it to use it").
+- **`_r` alone, one argument (L1).** Named for where the argument is
+  written in a call, on the right. In a one-argument lambda it is the
+  only parameter.
+- **`_l` and `_r`, two arguments (L1).** `_l` is the first parameter
+  (the left argument), `_r` the second. `_l` without `_r` is an error:
+  a function with only a left argument could never be called, since
+  a call always needs its right.
+- **Named parameters (L4).** `{ a b -> ... }` is the same function as
+  `{ _l - _r }` with readable names. Shorthand and named parameters do
+  not mix in one lambda (L5).
+- **A tuple pattern (TU3).** `{ (a, b, c) -> ... }` is one parameter,
+  taken apart; `{ (a, b) c -> ... }` is a two-argument function whose
+  left argument is a pair.
+- **A function parameter (L4).** A parameter with an underline,
+  `f_`, holds a function and is called directly, `f_ x`.
+
+## 7. Named functions
+
+A named function is a lambda given a function name:
+
+```
+u:a_nswer := { @ -> 42 }                     Unit -> a
+u:d_ouble := { x -> x * 2 }                  a -> a
+u:m_inus  := { a b -> a - b }                a -> a -> a
+u:s_um3   := { a b c -> a + b + c }          a -> a -> a -> a
+u:t_ri    := { (a, b, c) -> a + b * c }      (a, a, a) -> a
+u:t_wice  := { f_ x -> f_ f_ x }             (a -> a) -> a -> a
+u:f_act   := { n -> n < 2 ? 1; n * u:f_act n - 1 }
+```
+
+| Call | Value |
+| ---- | ----- |
+| `u:a_nswer @` | 42 |
+| `u:d_ouble 5` | 10 |
+| `10 u:m_inus 3` | 7 |
+| `(1 u:s_um3 2)_ 3` | 6 |
+| `u:t_ri (1, 2, 3)` | 7 |
+| `'u:d_ouble u:t_wice 5` | 20 |
+| `'u:d_ouble e_ach 1 2 3` | 2 4 6 |
+| `u:f_act 5` | 120 |
+
+The rules of the name:
+
+- A top-level function has a namespace: `u:` (the program's), `h:` (a
+  helper, private), or in a library `l:` (exported). A bare
+  `d_ouble := ...` is refused (`bad-binding`).
+- It is defined once (`duplicate-definition` otherwise).
+- A `!` at the end marks an effect (`u:n_ow!`, as `p_rint!` is), not a
+  name that changes (D237).
+- It is generalized: `u:d_ouble` works on Int and Float alike.
+
+Calling it is the same as calling a built-in: with nothing on its left
+it takes its right argument, with a value on its left it is a
+two-argument call, and it is quoted to be passed (`'u:d_ouble`).
+
+## 8. Functions held in variables
+
+A function is a value and can be held in a plain variable. The value
+is the same as a named function's: `f := { x -> x * 2 }` and
+`g := '{ x -> x * 2 }` both become `(letrec f (lam x ...))`; on the
+right of `:=` a lambda is already a value, so the quote changes
+nothing. What differs is the name, and so how it is written:
+
+| | Function name `u:d_ouble` | Variable `f` |
+| - | ------------------------- | ------------ |
+| Looks like | a function word (underlined) | a value (plain) |
+| Call it | `u:d_ouble 5` | `(f)_ 5` (F5) |
+| `f 5` | - | refused: `adjacent-values` (two values side by side) |
+| Pass it | `'u:d_ouble e_ach 1 2 3` (quoted) | `f e_ach 1 2 3` (as it is; `'f` is `bad-quote`) |
+| Namespace | required (`u:`, `h:`, `l:`) | none allowed (`u:d := 5` is refused) |
+| Exported by a library | yes, as `l:` | no |
+| Defined | once | once, or changing if it ends in `!` |
+| Recursion | `n * u:f_act n - 1` | `n * (k)_ n - 1` |
+| Types | generalized | generalized when bound to a lambda literal and not changing |
+
+Each can be copied to the other: `v := u:d_ouble` then `(v)_ 4` is 8;
+`u:t_wiceOf := f` then `u:t_wiceOf 4` is 8.
+
+**Types of copies.** A variable bound to a lambda literal is
+generalized (`f : Num a => a -> a`; `(f)_ 5` is 10 and `(f)_ 2.5` is
+5.0). A variable bound to an existing function, `h := r_ev` or
+`v := u:d_ouble`, is a value and is used at one type (`h : Int ->
+Int`), as in ML (T6, D235).
+
+**A variable that changes.** `c! := { x -> x * 2 }` may be bound again
+(`c! := { x -> x + 1 }`; then `(c!)_ 5` is 6), and so it has one
+type: `(c!)_ 5` then `(c!)_ 2.5` is `expected Int, found Float`
+(D235). Without that rule, replacing the function could change its
+type behind a use.
+
+## 9. Partial application
+
+Giving a function fewer arguments than its type has arrows gives back
+the rest, as a function. Nothing special is needed:
+
+| Expression | Is | Then |
+| ---------- | -- | ---- |
+| `r_eshape 2 3` | reshape to shape 2 3, waiting for the data | `(r_eshape 2 3)_ r_ange 6` is the 2 by 3 matrix 1 2 3 / 4 5 6 |
+| `u:m_inus 10` | "10 minus ...", waiting for the right | `from10 := u:m_inus 10`, `(from10)_ 3` is 7 |
+| `('-)_ 10` | "10 minus ..." from the symbol | `ten := ('-)_ 10`, `(ten)_ 4` is 6 |
+| `r_/ '+` | sum, waiting for the data | `(r_/ '+)_ 1 2 3` is 6 |
+| `1 u:s_um3 2` | waiting for the third argument | `(1 u:s_um3 2)_ 3` is 6 |
+| `{ _l - _r } 10` | a lambda's partial application | a function |
+
+Two things to remember. With nothing on the left, the value fills the
+first parameter: `u:m_inus 10` is "10 minus", not "minus 10". And a
+symbol cannot be partially applied by writing it with one side
+(`- 10`, `2 -`): quote it and apply it, `('-)_ 10`, or write a lambda
+(`{ _r - 10 }` is "minus 10").
+
+## 10. Three or more arguments
+
+A call has two places for arguments, so a third needs another
+application. Three ways, in order of preference (more in
+`docs/several-arguments.md`):
+
+| Way | Definition | Call | When |
+| --- | ---------- | ---- | ---- |
+| One tuple | `{ (a, b, c) -> ... }` | `u:t_ri (1, 2, 3)` | the normal way: the style guide passes three or more arguments as a tuple |
+| A tuple on one side | `{ (a, b) c -> ... }`, like `a_mend` | `(1, 2) f 3`, `v a_mend (2, 9)` | when one argument is the main data and the rest describe what to do to it |
+| Curried | `{ a b c -> ... }` | `(1 u:s_um3 2)_ 3` | when you want partial application of the first ones; it nests one level per extra argument |
+
+## 11. Which form to use
+
+The forms below are all correct; the choice is between terse and
+explicit, and between the common and the rare. A rough guide:
+
+| You want | Prefer | Why | Also correct, used less |
+| -------- | ------ | --- | ----------------------- |
+| a one-off function of one argument, short body | `{ _r * 2 }` | terse, and `_r` says where the argument comes from | `{ x -> x * 2 }` when the body is longer or the name helps |
+| a one-off function of two arguments | `{ _l - _r }` | terse; reads like the infix call it replaces | `{ a b -> a - b }` when the names carry meaning |
+| a function you call more than once | a named function, `u:d_ouble := { x -> x * 2 }` | a name documents it (with a `##` comment), it is called like a built-in, and a library can export it | a variable `f := { ... }` |
+| a function of no argument | `{ @ -> ... }`, called `u:f! @` | `@` is a contract: nothing goes in | - |
+| a parameter you do not use | `_u` | says so, and the unused-binding lint stays quiet | a named parameter you never read (the lint reports it) |
+| three or more arguments | a tuple, `{ (a, b, c) -> ... }` | one call, no nesting, the parts named | curried `{ a b c -> ... }` |
+| negation | `n_eg x`, or the literal `-3` | `-` always needs a left | - |
+| a function passed to another | quoted: `'+ r_/ v`, `'u:d_ouble e_ach v` | the quote says "the function, not its result" | a variable holding it, passed as it is |
+| a function chosen at run time, or kept half applied | a variable, `from10 := u:m_inus 10` | a variable is the way to hold a value | - |
+| readability of a long line | parentheses where the right-to-left reading is not obvious | explicit beats clever | `xetal fmt` to check the reading |
+
+Terse versus explicit, in general:
+
+- **Terse** (`_r`, `_l`, symbols, curried calls, no parentheses) suits
+  short expressions that read at a glance, the array style the
+  language is built for.
+- **Explicit** (named parameters, a named function with a `##`
+  comment, a tuple of named parts, parentheses) suits anything a
+  reader must stop to work out, anything called from several places,
+  and anything in a library.
+
+## 12. Rare forms
+
+Correct, tested, and seldom needed. Reach for them when the common
+form does not fit.
+
+| Form | Example | What it is for |
+| ---- | ------- | -------------- |
+| a quoted symbol applied | `('-)_ 10` | a partial application of a symbol (a lambda reads better: `{ 10 - _r }`) |
+| a quoted function applied | `('r_eshape)_ 2 3` | the same as `r_eshape 2 3`; useful only when the function is chosen as a value |
+| curried calls past two arguments | `(1 u:s_um3 2)_ 3` | partial application of a three-argument function; prefer a tuple |
+| a quote on the right of `:=` | `g := '{ x -> x * 2 }` | the same as without the quote |
+| a variable given a function name | `u:t_wiceOf := f` | to call a held function by juxtaposition; note it is used at one type |
+| a built-in held in a variable | `h := r_ev` | choosing a built-in at run time |
+| a changing variable holding a function | `c! := { ... }` then `c! := { ... }` | swapping behavior; one type only |
+| `@` among named parameters | `{ @ r -> r * 2 }`, called `@ f 5` | a two-argument function whose left side takes nothing: how a macro's empty side is written (L6) |
+| `_u` among parameters | `{ x _u -> x + 1 }` | a signature needs a second argument the body ignores (the K combinator) |
+| recursion through a variable | `k := { n -> ... (k)_ n - 1 }` | when the function must be a value; a named function reads better |
+
+Macros (`u_se<`, `t_ry<`, names ending in `<`) are not covered here:
+they run when the program is compiled, take source text (strings) on
+both sides, and expand into ordinary code (`docs/user-macro-design.md`).
+
+## 13. Errors and what they mean
+
+| Source | Error | Meaning |
+| ------ | ----- | ------- |
+| `- 3`, `+/ 1 2 3` | `symbol-needs-left` | a symbol with nothing on its left; negate with `n_eg`, reduce with `'+ r_/` |
+| `2 -`, `2 n_eg` | `missing-argument` | a function with nothing on its right; to pass it as a value, quote it |
+| `3 n_eg 5` | `type-mismatch`: expected a number, found `a -> b` | a one-argument function given a left argument |
+| `p_i 5`, `{ @ -> 42 } 7` | `type-mismatch`: expected Unit | a function of no argument takes only `@` |
+| `3 { _r * 2 } 5` | `type-mismatch` | a one-argument lambda given a left argument |
+| `{ _l }` | `bad-lambda` | `_l` needs `_r`; or name the parameters |
+| `{ _u + 1 }` | `bad-lambda-arg` | `_u` is never read; name the parameter to use it |
+| `d_ouble := ...` | `bad-binding` | a top-level function needs `u:` or `h:` |
+| `u:d := 5` | `bad-binding` | a plain variable takes no namespace |
+| `f 5`, with `f` a variable | `adjacent-values` | two values side by side; call it `(f)_ 5` |
+| `'f`, with `f` a variable | `bad-quote` | a variable is already a value; pass `f` as it is |
+| a function name defined twice | `duplicate-definition` | function names are defined once |
+| `(c!)_ 5` then `(c!)_ 2.5` | `type-mismatch`: expected Int, found Float | a changing variable has one type |
+
+## 14. Seeing it for yourself
+
+| Command | Shows | Example output |
+| ------- | ----- | -------------- |
+| `xetal lex -e "2 3 r_eshape r_ange 6"` | what each word is | `Num(2) Num(3) Func(r_eshape) Func(r_ange) Num(6)` |
+| `xetal fmt -e "10 - 3 - 2"` | the grouping, every parenthesis written | `(10 - (3 - 2))` |
+| `xetal parse -e "3 n_eg 5"` | the parse, before any type | `(n_eg 3 5)` |
+| `xetal core -e "3 - 2"` | one application or two | `(eval (app2 #- 3 2))` |
+| `xetal core -e "{ a b c -> a + b + c }"` | parameters as nested lambdas | `(lam a (lam b (lam c ...)))` |
+| `xetal type -e "'r_eshape"` | how many arguments: count the arrows | `Any a => Int -> a -> a` |
+| `xetal type -e "r_eshape 2 3"` | what a partial application leaves | `Any a => a -> a` |
+| `xetal type demos/functions.xtl` | every definition's type | `u:m_inus : Num a => a -> a -> a` |
+
+To read a line you are unsure of: `xetal fmt` for the grouping, then
+`xetal type` for whether the arguments fit.
