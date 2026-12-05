@@ -1,8 +1,9 @@
 number = 262
 slug = "missing-left"
-status = "pending"
+status = "completed"
 description = "A lint, missing-left (suspicious, warn): a built-in that takes functions, giv..."
 role = "production"
 context_files = []
 created_at = "2026-12-05T23:10:37"
-commits = []
+completed_at = "2026-12-05T23:20:20"
+commits = ["123a1be932c8c27ea0f3526bf039945d36ef1eca"]

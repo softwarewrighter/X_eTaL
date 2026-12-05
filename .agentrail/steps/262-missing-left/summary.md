@@ -1,0 +1,1 @@
+Lint missing-left (suspicious, warn): power without a count, table/inner with one side, each with a two-argument function and no left; deliberate partials exempt; xetal-typed left.rs/operands.rs; tests/left.rs 11 cases; docs/lint.md; no false findings in 226+ type-checking files
