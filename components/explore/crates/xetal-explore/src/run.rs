@@ -2,7 +2,6 @@
 //! returned once the stack is back at the depth it was evaluated at.
 
 use std::collections::HashMap;
-use std::rc::Rc;
 
 use xetal_arith::Rng;
 use xetal_base::{Diagnostic, NodeId};
@@ -109,9 +108,7 @@ fn record(node: &mut Node, v: &Value) {
         return;
     }
     let shown = match v {
-        Value::Range(p) if p.count() <= SHOWN_RANGE => {
-            Value::Array(Rc::new(xetal_value::as_array(v)))
-        }
+        Value::Range(p) if p.count() <= SHOWN_RANGE => Value::Array(xetal_value::as_array(v)),
         other => other.clone(),
     };
     node.value = Some(xetal_inspect::summary(&shown));

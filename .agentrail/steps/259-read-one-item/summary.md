@@ -1,0 +1,1 @@
+Reads share the stored array (xetal-value as_array/as_vector return Rc<Array>), DS4 and E11 landed: 20,000 reads of a 64,000-item vector 4.9-6.5 s to 0.08 s; tests/reads.rs bytes per read flat; D238; stale xetal-system file test moved to xetal-encoding

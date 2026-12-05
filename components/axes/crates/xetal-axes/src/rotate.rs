@@ -40,7 +40,7 @@ pub(crate) fn rotate_on<'a>(
         let turned = axes
             .iter()
             .zip(combo)
-            .fold(xs.clone(), |a, (k, n)| along(&a, *k, *n));
+            .fold(Array::clone(&xs), |a, (k, n)| along(&a, *k, *n));
         data.extend_from_slice(turned.data());
     }
     let lead = match counts.rank() {

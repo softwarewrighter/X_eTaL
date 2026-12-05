@@ -13,7 +13,7 @@ use xetal_value::{as_array, as_vector, kind_of, to_value};
 
 /// Amend `s` by the tuple `pv` of positions and values.
 pub fn amend<'a>(s: &Value<'a>, pv: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
-    let mut a = as_vector(s);
+    let mut a = Rc::unwrap_or_clone(as_vector(s));
     amend_array(&mut a, pv)?;
     Ok(to_value(a))
 }

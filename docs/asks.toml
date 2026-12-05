@@ -1282,8 +1282,8 @@ here = "re-checked by X_eTaL-extensions at 8c49bd8: `xetal doc --json` of `(a, b
 id = "E11"
 repo = "X_eTaL-extensions"
 ask = "selecting one item copies the whole array, so a clock-by-clock replay is quadratic in its length (the same as X_eTaL-data-structures' DS4)"
-state = "new"
-here = "not yet planned; still so at f5146333 (3000 selections from a 100001-item vector take 3.6 s in a debug build); see DS4 and AL1/DS3 (storage reuse)"
+state = "landed"
+here = "step 259 (read-one-item): a built-in shares the array it reads instead of copying it; 3000 selections from a 100001-item vector take 0.02 s (release)"
 
 [[ask]]
 id = "E12"
@@ -1382,8 +1382,8 @@ works = "0.0"
 id = "DS4"
 repo = "X_eTaL-data-structures"
 ask = "reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length"
-state = "new"
-here = "not yet planned; the cause found in step 225: a read converts the whole array (xetal-value's as_array copies its items), so s_elect and f_irst cost its length; DS3 landed without it"
+state = "landed"
+here = "step 259 (read-one-item): xetal-value's as_array and as_vector share the stored array instead of copying it; DS4's loop (20000 reads of a 64000-item vector made by a_mend, g_rade or m_od) 4.9-6.5 s to 0.08 s, r_ange's 0.07 s; a read through d_rop still builds the dropped array"
 
 [[ask]]
 id = "AL3"
