@@ -192,9 +192,27 @@ or two by `s_elect`, of vectors made by `a_mend`, `g_rade` and `m_od`)
 stay the same from 1,000 items to 16,000 (a copy at 16,000 was over
 500 KB a read).
 
-A read through a computed view is not a read of one item: `f_irst
-(k + 100) d_rop p` still builds the dropped array first (9.0 s for
-DS4's loop), so read by position (`(k + 101) s_elect p`) instead.
+### Through a drop or a take
+
+`n d_rop v` and `n t_ake v` of a stored vector give a window on it,
+not a copy (step 265): the vector, a start and a count, which `f_irst`,
+`s_elect` of one position, `t_ally`, `s_hape`, and a further `d_rop`
+or `t_ake` read directly. Every other built-in is given the window's
+items, as it is a range's, so values never change. A window keeps at
+least half its vector: a smaller part is copied, so a little of a
+large array never keeps the whole alive, and a loop that drops one
+item at a time copies only when half is gone (one item a drop,
+amortized).
+
+| The loop (release build, this container) | Before | After |
+| ---------------------------------------- | ------ | ----- |
+| DS4's 20,000 reads, `f_irst (k + 100) d_rop p`, of a vector of 64,000 | 9.05 s | 0.06 s |
+| a queue of 64,000 popped one by one, `u:p_op (1 d_rop q, t + f_irst q)` | 16.0 s | 0.16 s |
+
+tests/reads.rs guards it too (reads through `K d_rop p`, `K s_elect K
+d_rop p`, `(n_eg K) t_ake K d_rop p` and `K t_ake p`), and
+xetal-range's tests/agree.rs checks every read of a window against the
+built-in on its items, on random vectors of numbers and of characters.
 
 ## The higher-order regression, fixed
 

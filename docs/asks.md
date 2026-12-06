@@ -429,7 +429,7 @@ late, 2026-11-29.
 | DS1 | recursive types, for a SICP list of nested pairs | declined | TU13 (the user, 2026-11-28): the types stay scalars, arrays and tuples; a list is an index-linked tuple of arrays or a vector, as the repository now builds it (dropped there the same day) | - |
 | DS2 | a functional amend: an array with the items at given positions replaced | landed | bee71d5 (`a_mend`, G3) | - |
 | DS3 | `a_mend` and appending with `c_at` in place when nothing else holds the array, appends growing geometrically | landed | step 225 (unique-amend, D236), with AL1: 32,000 pushes by c_at 9.4 s to 0.11 s; the reads of DS4 remain | - |
-| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | landed | step 259 (read-one-item): xetal-value's as_array and as_vector share the stored array instead of copying it; DS4's loop (20000 reads of a 64000-item vector made by a_mend, g_rade or m_od) 4.9-6.5 s to 0.08 s, r_ange's 0.07 s; a read through d_rop still builds the dropped array | - |
+| DS4 | reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by a_mend or c_at take time proportional to its length | landed | step 259 (read-one-item): xetal-value's as_array and as_vector share the stored array instead of copying it; DS4's loop (20000 reads of a 64000-item vector made by a_mend, g_rade or m_od) 4.9-6.5 s to 0.08 s, r_ange's 0.07 s; step 265 (drop-read-cost): d_rop and t_ake of a stored vector give a window on it, so a read through d_rop costs one item too (9.0 s to 0.06 s), and popping a 64000-item queue one d_rop at a time 16.0 s to 0.16 s | - |
 
 ## X_eTaL-algorithms
 

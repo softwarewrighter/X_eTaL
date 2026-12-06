@@ -14,6 +14,7 @@ pub fn as_array<'a>(v: &Value<'a>) -> Rc<Array<Value<'a>>> {
     match v {
         Value::Array(a) => Rc::clone(a),
         Value::Range(p) => Rc::new(range_array(p).unwrap_or_else(|_| Array::vector(Vec::new()))),
+        Value::View(v) => Rc::new(v.items()),
         s => Rc::new(Array::scalar(s.clone()).with_kind(kind_of(s))),
     }
 }
@@ -22,7 +23,7 @@ pub fn as_array<'a>(v: &Value<'a>) -> Rc<Array<Value<'a>>> {
 pub fn kind_of(v: &Value<'_>) -> Kind {
     match v {
         Value::Char(_) => Kind::Char,
-        Value::Boxed(_) | Value::Array(_) | Value::Range(_) => Kind::Box,
+        Value::Boxed(_) | Value::Array(_) | Value::Range(_) | Value::View(_) => Kind::Box,
         _ => Kind::Number,
     }
 }
@@ -33,6 +34,7 @@ pub fn as_vector<'a>(v: &Value<'a>) -> Rc<Array<Value<'a>>> {
     match v {
         Value::Array(a) => Rc::clone(a),
         Value::Range(p) => Rc::new(range_array(p).unwrap_or_else(|_| Array::vector(Vec::new()))),
+        Value::View(v) => Rc::new(v.items()),
         s => Rc::new(Array::vector(vec![s.clone()]).with_kind(kind_of(s))),
     }
 }

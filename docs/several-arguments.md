@@ -3,10 +3,13 @@
 (For arguments, application and currying in general, and which form
 to prefer, see `docs/all-about-functions.md`.)
 
-Every X_eTaL function takes one argument. Two-argument use is currying,
-`x f y` is `(f x) y`, so a function of more arguments is called one
-argument at a time, each further argument passed to the function the
-call so far gives. There are three ways to write such a call;
+An X_eTaL function is built of one-argument functions: two-argument
+use is currying, `x f y` is `(f x) y`. A call is written with at most
+one argument on a function's left and exactly one on its right, and
+values side by side on one side are one array, never several arguments
+(`u:f_ 1 2 3 4` gives `u:f_` one argument, the array `1 2 3 4`). So a
+function of more arguments is called one argument at a time, each
+further argument passed to the function the call so far gives. There are three ways to write such a call;
 `demos/apply.xtl` runs all three (each prints 4321), and the golden
 `run-apply` pins its output and its expansion. The function used here:
 

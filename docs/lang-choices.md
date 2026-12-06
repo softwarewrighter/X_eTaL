@@ -39,7 +39,7 @@ This document supersedes `docs/syntax-proposal.md`.
 
 | #  | Decision |
 | -- | -------- |
-| F1 | Every function takes one argument. There is no ambivalence: each function has exactly one arity, and dyadic use is currying (`X f Y` is `App(App(f, X), Y)`). Monadic meanings get their own names (negate `n_eg`, reverse `r_ev`). |
+| F1 | Every function takes one argument: a function of several is curried, built of one-argument functions. In a call, at most one argument is written on a function's left and exactly one on its right; values side by side on one side are one array (a strand), never several arguments, so `f 2 10` passes `2 10` (docs/all-about-functions.md, section 3). There is no ambivalence: each function has exactly one arity, and dyadic use is currying (`X f Y` is `App(App(f, X), Y)`). Monadic meanings get their own names (negate `n_eg`, reverse `r_ev`). |
 | F2 | The underline is part of a function *name*. A name with an underlined letter is a function name; a name without one is a variable. The two are separate namespaces: `o\|` (if it were legal) and `o_\|` are unrelated. |
 | F3 | Juxtaposition applies: `f_ x`, `x f_ y`. |
 | F4 | A quote passes a function without applying it: a function name (`'r_/`, `'+`, `'u:s_quare`), a lambda literal (`'{ x -> x * 2 }`) or a train (`'['+ r_/ / t_ally]`). Quoting a variable is an error (a variable is already a value). |

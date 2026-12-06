@@ -48,8 +48,8 @@ fn child<'a>(v: &Value<'a>, i: usize) -> Option<Value<'a>> {
                 .ok()
                 .map(|c| Value::Array(Rc::new(c)))
         }
-        Value::Tuple(parts) => parts.get(i).cloned(),
-        Value::Boxed(inner) => Some((**inner).clone()),
+        Value::Tuple(parts) => parts.get(i).map(xetal_value::settled),
+        Value::Boxed(inner) => Some(xetal_value::settled(inner)),
         _ => None,
     }
 }

@@ -1,0 +1,1 @@
+Four stale tests fixed (xetal-dap server, xetal-debug travel x2 via h:total! after M6; xetal-types user_functions type after D216); language unchanged

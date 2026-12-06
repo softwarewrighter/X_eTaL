@@ -7,7 +7,9 @@ use xetal_dap::{Framing, Server};
 
 fn program() -> String {
     let path = std::env::temp_dir().join(format!("xetal-dap-{}.xtl", std::process::id()));
-    let text = "total! := 0\nu:a_dd := { n ->\n  total! := total! + n\n  total!\n}\nu:a_dd 1\nx := u:a_dd 2\nx * 10\n";
+    // h:total!: the global itself (a plain total! in the function would
+    // be a new local, M6).
+    let text = "h:total! := 0\nu:a_dd := { n ->\n  h:total! := h:total! + n\n  h:total!\n}\nu:a_dd 1\nx := u:a_dd 2\nx * 10\n";
     std::fs::write(&path, text).unwrap();
     path.display().to_string()
 }

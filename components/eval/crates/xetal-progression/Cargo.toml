@@ -1,6 +1,6 @@
 [package]
 name = "xetal-progression"
-description = "An arithmetic progression kept as start, step and count: what a range is until its items are needed (step 202)"
+description = "Vectors kept without their items: an arithmetic progression (a range, step 202) and a window on a stored vector (a d_rop or t_ake, step 265)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

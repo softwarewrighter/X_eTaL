@@ -22,6 +22,10 @@ pub enum Value<'a> {
     /// same value as its items, which an operation that needs them
     /// makes (`dense`); invisible to the language.
     Range(xetal_progression::Progression),
+    /// A window on a stored vector, as `d_rop` and `t_ake` give it
+    /// (step 265): the same value as its items, which an operation that
+    /// needs them makes (`dense`); invisible to the language.
+    View(xetal_progression::View<Value<'a>>),
     /// An enclosed item of a nested array (A7, B14): a scalar holding a
     /// value, which may itself be an array.
     Boxed(Rc<Value<'a>>),

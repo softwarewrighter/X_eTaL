@@ -18,9 +18,11 @@ Four things to know when reading the X_eTaL column:
 - A name with an underlined letter is a function (`r_ev`, typed `r_`
   then the rest); a quote passes a function as a value, the operand
   of the function to its right (`'+ r_/ xs` sums).
-- Every function takes one argument, where APL's are niladic, monadic
-  or dyadic (and often ambivalent, both monadic and dyadic): `x f y` is
-  `(f x) y` (currying), so `u:p_ow 2` is a function
+- Every function is built of one-argument functions, where APL's are
+  niladic, monadic or dyadic (and often ambivalent, both monadic and
+  dyadic): `x f y` is `(f x) y` (currying), a call takes at most one
+  argument on the left and one on the right (`f 2 10` passes the one
+  array `2 10`), so `u:p_ow 2` is a function
   still waiting for its right argument (partial application), and a
   function of no arguments takes the unit value `@` (`p_i @`).
 

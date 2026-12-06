@@ -1,0 +1,1 @@
+d_rop/t_ake of a stored vector give a window (Value::View, xetal-progression View<T>, half rule); reads through them cost one item: DS4 loop 9.05s->0.06s, queue pop 16.0s->0.16s; D239

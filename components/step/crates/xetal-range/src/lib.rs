@@ -1,14 +1,16 @@
-//! Built-ins on a range that keep it a progression (step 202, D211):
-//! `r_ange` and `o_ffsets` make one, and the operations here give a
-//! progression or a scalar without its items. `None` declines: the
-//! caller then makes every range an array (`xetal_value::dense_all`)
-//! and calls the built-in as usual, so results never differ.
+//! Built-ins that skip the items: on a range, kept a progression (step
+//! 202, D211; `r_ange` and `o_ffsets` make one), and on a window of a
+//! stored vector (`view`, step 265; `d_rop` and `t_ake` make one). The
+//! operations here give a progression, a window or a scalar without the
+//! items. `None` declines: the caller then gives the built-in the items
+//! (`dense_args`) and calls it as usual, so results never differ.
 
 mod arith;
 mod dense;
 mod make;
 mod search;
 mod shape;
+mod view;
 
 pub use dense::{dense, dense_args, dense_one, guard};
 
@@ -21,4 +23,5 @@ pub fn call<'a>(name: &str, args: &[Value<'a>]) -> Option<Value<'a>> {
         .or_else(|| shape::call(name, args))
         .or_else(|| arith::call(name, args))
         .or_else(|| search::call(name, args))
+        .or_else(|| view::call(name, args))
 }

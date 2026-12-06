@@ -1,4 +1,4 @@
-//! Where a range must be its items (step 202): a built-in that cannot
+//! Where a range or a view must be its items (steps 202, 265): a built-in that cannot
 //! keep it, an array's items, a guard, a kernel's operand result and a
 //! printed value; `too-large` there for a range past MAX_ITEMS.
 
@@ -13,6 +13,7 @@ use xetal_value::{Value, range_array};
 pub fn dense<'v, 'a>(v: &'v Value<'a>) -> Result<Cow<'v, Value<'a>>, Diagnostic> {
     Ok(match v {
         Value::Range(p) => Cow::Owned(Value::Array(Rc::new(range_array(p)?))),
+        Value::View(v) => Cow::Owned(Value::Array(Rc::new(v.items()))),
         Value::Tuple(parts) if parts.iter().any(lazy) => {
             let parts: Result<Vec<_>, Diagnostic> =
                 parts.iter().map(|p| Ok(dense(p)?.into_owned())).collect();
@@ -45,7 +46,7 @@ pub fn dense_one<'a>(v: Value<'a>, span: Span) -> Result<Value<'a>, Diagnostic> 
 /// Whether `v` holds a range where `dense` would make it items.
 fn lazy(v: &Value<'_>) -> bool {
     match v {
-        Value::Range(_) => true,
+        Value::Range(_) | Value::View(_) => true,
         Value::Tuple(parts) => parts.iter().any(lazy),
         _ => false,
     }
