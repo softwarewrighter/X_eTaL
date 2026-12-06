@@ -1,0 +1,8 @@
+number = 268
+slug = "operand-on-right-lint"
+status = "pending"
+description = "A lint, operand-on-right (suspicious, warn): a built-in whose first two param..."
+role = "production"
+context_files = []
+created_at = "2026-12-06T18:57:24"
+commits = []
