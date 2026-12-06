@@ -1,0 +1,1 @@
+operand-on-right lint (suspicious, warn): c_ompose/i_nner given a function on its right; span-based in Core after type check; explain shows the same-meaning operand form; allow comment and -A
