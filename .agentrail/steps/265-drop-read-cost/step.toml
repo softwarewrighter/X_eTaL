@@ -1,8 +1,9 @@
 number = 265
 slug = "drop-read-cost"
-status = "pending"
+status = "completed"
 description = "DS4 follow-up to step 259: reading after d_rop (and t_ake, and other views) s..."
 role = "production"
 context_files = []
 created_at = "2026-12-06T02:47:37"
-commits = []
+completed_at = "2026-12-06T03:09:35"
+commits = ["f6a6e53165a3c17ad972db664ff629cf49a12253"]
