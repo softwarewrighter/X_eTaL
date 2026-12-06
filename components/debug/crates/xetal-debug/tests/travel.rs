@@ -17,29 +17,31 @@ fn session<T>(src: &str, drive: impl FnOnce(&mut Debugger) -> T) -> (T, String) 
     (got, String::from_utf8_lossy(&out).into_owned())
 }
 
-/// What a stop looks like: the step, the line, and `total!` there.
+/// What a stop looks like: the step, the line, and `h:total!` there.
 fn state(d: &mut Debugger, s: &Stop) -> (usize, Option<usize>, String) {
     let total = d
         .scopes()
         .into_iter()
         .flat_map(|s| s.vars)
-        .find(|v| v.name == "total!")
+        .find(|v| v.name == "h:total!")
         .map(|v| v.value)
         .unwrap_or_default();
     (d.now(), s.place.as_ref().map(|p| p.line), total)
 }
 
-const PROGRAM: &str = "total! := 0
+// h:total!: the global itself (a plain total! in u:a_dd would be a
+// new local, M6).
+const PROGRAM: &str = "h:total! := 0
 u:a_dd := { n ->
-  total! := total! + n
-  p_rint! total!
-  total!
+  h:total! := h:total! + n
+  p_rint! h:total!
+  h:total!
 }
 u:a_dd 1
 u:a_dd 2
 x := u:a_dd 3
-total! := total! * 10
-total!";
+h:total! := h:total! * 10
+h:total!";
 
 #[test]
 fn back_then_forward_reaches_the_same_states() {
@@ -114,14 +116,14 @@ fn run_to_a_step_goes_back_or_forward() {
     assert_eq!(there.1, marks[3]);
 }
 
-const LONG: &str = "total! := 0
+const LONG: &str = "h:total! := 0
 u:c_ount := { n ->
-  total! := total! + 1
-  n = 0 ? total!
+  h:total! := h:total! + 1
+  n = 0 ? h:total!
   u:c_ount n - 1
 }
 u:c_ount 300
-total!";
+h:total!";
 
 #[test]
 fn checkpoints_stay_few_on_a_long_run() {

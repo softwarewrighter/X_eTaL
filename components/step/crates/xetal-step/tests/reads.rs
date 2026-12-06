@@ -2,7 +2,8 @@
 //! built-ins share the array they read instead of copying it, so the
 //! bytes allocated per read stay flat as the array grows, whatever made
 //! it (`a_mend`, `g_rade`, arithmetic) and whichever read (`s_elect`,
-//! `f_irst`, a few items at once).
+//! `f_irst`, a few items at once), through a `d_rop` or `t_ake` view
+//! too (step 265).
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -69,7 +70,15 @@ fn a_read_costs_the_same_however_long_the_array() {
         "g_rade r_ange N",
         "(1 + 7 * r_ange N) m_od N",
     ];
-    let reads = ["K s_elect p", "p", "(K c_at 1 + K) s_elect p"];
+    let reads = [
+        "K s_elect p",
+        "p",
+        "(K c_at 1 + K) s_elect p",
+        "K d_rop p",
+        "K s_elect K d_rop p",
+        "(n_eg K) t_ake K d_rop p",
+        "K t_ake p",
+    ];
     for make in makes {
         for read in reads {
             let (small, large) = (per_read(make, read, 1000), per_read(make, read, 16000));

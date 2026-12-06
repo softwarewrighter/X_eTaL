@@ -1,0 +1,1 @@
+Fix the two tests failing before today's work: xetal-dap a_session_steps_forward_and_back and xetal-types user_functions. Find why each fails (test or code wrong), fix forward, never skip.

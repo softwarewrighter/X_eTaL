@@ -43,9 +43,11 @@ fn user_functions() {
         types("u:s_ub := { _l - _r }; 10 u:s_ub 3"),
         "u:s_ub : Num a => a -> a -> a\nInt"
     );
+    // A decimal exponent makes its base a Float first (D216), so the
+    // legs may be Int or Float.
     assert_eq!(
         types("u:h_yp := { a b -> (a^2 + b^2)^0.5 }"),
-        "u:h_yp : Float -> Float -> Float"
+        "u:h_yp : Num a => a -> a -> Float"
     );
     assert_eq!(types("{ x -> x }"), "Any a => a -> a");
     assert_eq!(

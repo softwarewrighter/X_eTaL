@@ -125,13 +125,16 @@ u:s_ub := { _l - _r }            # `_l` is the left argument (APL's alpha)
 u:h_yp := { a b -> ((a * a) + b * b) ^ 0.5 }   # named arguments before ->
 3 u:h_yp 4                       # 5.0
 
-### Every function takes one argument
+### Where arguments go
 # APL functions are niladic, monadic or dyadic, and many are both
-# monadic and dyadic (ambivalent). Here a function takes exactly one
-# argument: no-argument use passes the unit value @ (below), and
-# two-argument use is currying: `x f y` is `(f x) y`, f applied to x
-# giving a function that is then applied to y: u:p_ow below has type
-# Num a => a -> a -> a.
+# monadic and dyadic (ambivalent). Here a function is built of
+# one-argument functions: no-argument use passes the unit value @
+# (below), and two-argument use is currying: `x f y` is `(f x) y`, f
+# applied to x giving a function that is then applied to y: u:p_ow
+# below has type Num a => a -> a -> a. A call is written with at most
+# one argument on the function's left and exactly one on its right;
+# values side by side are one array, so u:p_ow 2 10 is one argument
+# (the bases 2 and 10), not two.
 ## b u:p_ow e: b to the power e.
 u:p_ow := { b e -> b ^ e }
 2 u:p_ow 10              # 1024: dyadic use

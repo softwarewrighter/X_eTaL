@@ -15,7 +15,7 @@ pub fn from_value(v: &Value<'_>, ty: &Ty) -> Result<Data, String> {
             .collect::<Result<_, _>>()
             .map(Data::Tuple),
         (Ty::Tuple(_), _) => Err(format!("a value that is not a tuple of type {ty}")),
-        (_, Value::Array(_) | Value::Range(_)) => {
+        (_, Value::Array(_) | Value::Range(_) | Value::View(_)) => {
             let a = as_array(v);
             let items = a
                 .data()

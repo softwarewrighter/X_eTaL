@@ -279,7 +279,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Rule | Decision | State | Spec cases |
 | ---- | -------- | ----- | ---------- |
-| F1 | Every function takes one argument | works | 1 |
+| F1 | Every function takes one argument: a function of several is curried, built of one-argument functions | works | 1 |
 | F2 | The underline is part of a function *name*. A name with an underlined letter is a function name; a name (...) | works | 0 |
 | F3 | Juxtaposition applies: `f_ x`, `x f_ y` | works | 1 |
 | F4 | A quote passes a function without applying it: a function name (`'r_/`, `'+`, `'u:s_quare`), a lambda (...) | works | 4 |

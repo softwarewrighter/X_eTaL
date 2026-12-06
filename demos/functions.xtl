@@ -55,6 +55,9 @@ u:d_ouble := { x -> x * 2 }
 ## a u:m_inus b: a minus b.
 u:m_inus := { a b -> a - b }
 
+## b u:p_ow e: b to the power e.
+u:p_ow := { b e -> b ^ e }
+
 ## a u:s_um3 b, then c: three curried arguments.
 u:s_um3 := { a b c -> a + b + c }
 
@@ -94,6 +97,34 @@ ten := ('-)_ 10
 # Negative three: the literal, or n_eg (a bare - 3 is refused).
 -3
 n_eg 3
+
+### 4a. Two arguments are written around a function
+
+2 u:p_ow 10
+(u:p_ow 2)_ 10
+u:p_ow 2 10
+(u:p_ow 2 10)_ 3
+c_at 2 10
+2 c_at 10
+
+## x: u:p_ow itself, nothing given.
+x := u:p_ow
+## y: u:p_ow with base 2.
+y := u:p_ow 2
+## z: u:p_ow with two bases, the array 2 10.
+z := u:p_ow 2 10
+## a: the number.
+a := 2 u:p_ow 10
+x
+y
+z
+a
+2 (x)_ 10
+((x)_ 2)_ 10
+(y)_ 10
+(y)_ 3
+(z)_ 3
+a + 1
 
 ### 5. Functions held in variables
 

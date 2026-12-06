@@ -74,3 +74,57 @@ fn a_range_past_max_items_keeps_its_end() {
         "999999999 1000000000"
     );
 }
+
+/// A stored vector of `items` (Ints, or Chars when `text`).
+fn stored(items: &[i64], text: bool) -> Value<'static> {
+    let data = items
+        .iter()
+        .map(|&i| match text {
+            true => Value::Char(char::from(b'a' + i.rem_euclid(26) as u8)),
+            false => Value::Int(i),
+        })
+        .collect();
+    let kind = if text {
+        xetal_array::Kind::Char
+    } else {
+        xetal_array::Kind::Number
+    };
+    Value::Array(std::rc::Rc::new(
+        xetal_array::Array::vector(data).with_kind(kind),
+    ))
+}
+
+/// `name` applied to `n` and `v`, kept when the view lets it be;
+/// `None` when the built-in refuses (an overtake of an empty array).
+fn kept_or_items(name: &str, n: i64, v: Value<'static>) -> Option<Value<'static>> {
+    let args = [Value::Int(n), v];
+    if let Some(kept) = xetal_range::call(name, &args) {
+        return Some(kept);
+    }
+    let args = dense_args(args.to_vec(), Span::default()).expect("small");
+    let mut out = Vec::new();
+    xetal_prim::call(name, &args, Span::default(), &mut out, &mut Rng::seeded(1)).ok()
+}
+
+proptest! {
+    /// A drop or take of a stored vector, and every read of the view it
+    /// may give, are what the built-ins give on the items (step 265).
+    #[test]
+    fn views_agree(items in prop::collection::vec(-9i64..10, 0..12), text: bool, n in -14i64..15, m in -14i64..15) {
+        let v = stored(&items, text);
+        for name in ["t_ake", "d_rop"] {
+            agree(name, &[Value::Int(n), v.clone()]);
+            let Some(view) = kept_or_items(name, n, v.clone()) else {
+                continue;
+            };
+            for second in ["t_ake", "d_rop", "s_elect"] {
+                agree(second, &[Value::Int(m), view.clone()]);
+            }
+            for read in ["t_ally", "s_hape", "f_irst", "r_ev"] {
+                agree(read, std::slice::from_ref(&view));
+            }
+            agree("+", &[Value::Int(m), view.clone()]);
+            agree("c_at", &[view.clone(), view.clone()]);
+        }
+    }
+}
