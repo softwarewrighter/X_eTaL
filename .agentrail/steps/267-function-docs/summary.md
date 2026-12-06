@@ -1,0 +1,1 @@
+research9.pdf (review + corrections); all-about-functions revised (model, terms, orders, composition section); new function-design.md guide + demo + golden; several-arguments settings-and-data; combinators doc order note
