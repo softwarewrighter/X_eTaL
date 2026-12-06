@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data files</title>
+<meta name="author" content="Michael A Wright" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css" crossorigin="anonymous"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { if (typeof katex === 'undefined') return; document.querySelectorAll('.c-notation').forEach(function (el) { var tex = el.textContent; if (!tex) return; try { katex.render(tex, el, { throwOnError: false }); } catch (e) { el.textContent = tex; } }); });</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Data files
+<br />
+<span class="subtitle">values in X_eTaL's own notation, written and read back with their types, never run</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org401ad9f">Writing entries</a></li>
+<li><a href="#org7caa279">Reading an entry with its type</a></li>
+<li><a href="#org727a081">Importing a file when the program is compiled</a></li>
+<li><a href="#orgc6fa2a0">Lists and tables of text</a></li>
+<li><a href="#org8ff7267">From the command line</a></li>
+</ul>
+</div>
+</div>
+<p>
+A program's data often lives in a file: settings, a table of idioms, a
+grid to start from. JSON and TOML lose what X_eTaL knows about a value:
+the type of its items, its shape, the kind of an empty array. A
+<code>.xtln</code> file (<code>docs/xtln.md</code>) keeps it, because it is written in
+X_eTaL's own notation, a strict subset of a program: each entry is a
+name bound to a value. Nothing in it is ever run. Its reader knows
+values and nothing else, so a file holding a function, a call or an
+import is refused, naming its line.
+</p>
+
+<p>
+This document writes a small file, <code>xtln-settings.xtln</code>, and reads it
+back four ways. A relative path is found beside the program that names
+it; each block here runs as a program in the temporary directory, so
+that is where the file is written.
+</p>
+
+<div id="outline-container-org401ad9f" class="outline-2">
+<h2 id="org401ad9f">Writing entries</h2>
+<div class="outline-text-2" id="text-org401ad9f">
+<p>
+<code>[]X_PUT</code> writes one entry, replacing the entry of that name or adding
+it after the others, and keeps the rest of the file. A connection's
+settings are an object: a tuple of name-value pairs. A grid is a
+matrix, and an empty Float vector stays a Float vector.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-xetal">_ ← <span class="c-string">&quot;xtln-settings.xtln&quot;</span> <span class="c-builtin">⎕X̲PUT</span> <span class="c-depth0">(</span><span class="c-string">&quot;db&quot;</span>, <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-string">&quot;host&quot;</span>, <span class="c-string">&quot;x.local&quot;</span><span class="c-depth2">)</span>, <span class="c-depth2">(</span><span class="c-string">&quot;port&quot;</span>, <span class="c-number">5432</span><span class="c-depth2">)</span>, <span class="c-depth2">(</span><span class="c-string">&quot;tls&quot;</span>, <span class="c-number">1</span> <span class="c-symbol">=</span> <span class="c-number">0</span><span class="c-depth2">)</span><span class="c-depth1">)</span><span class="c-depth0">)</span>
+_ ← <span class="c-string">&quot;xtln-settings.xtln&quot;</span> <span class="c-builtin">⎕X̲PUT</span> <span class="c-depth0">(</span><span class="c-string">&quot;grid&quot;</span>, <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-builtin">r̲eshape</span> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span> <span class="c-number">5</span> <span class="c-number">6</span><span class="c-depth0">)</span>
+_ ← <span class="c-string">&quot;xtln-settings.xtln&quot;</span> <span class="c-builtin">⎕X̲PUT</span> <span class="c-depth0">(</span><span class="c-string">&quot;scores&quot;</span>, <span class="c-number">0</span> <span class="c-builtin">r̲eshape</span> <span class="c-number">0.0</span><span class="c-depth0">)</span>
+_ ← <span class="c-string">&quot;xtln-settings.xtln&quot;</span> <span class="c-builtin">⎕X̲PUT</span> <span class="c-depth0">(</span><span class="c-string">&quot;names&quot;</span>, <span class="c-string">&quot;Sum&quot;</span> <span class="c-string">&quot;Rev&quot;</span> <span class="c-string">&quot;Iota&quot;</span><span class="c-depth0">)</span>
+
+<span class="c-comment typed">⍝ typed:</span>
+<span class="c-comment typed">⍝   _ := "xtln-settings.xtln" []X_PUT ("db", (("host", "x.local"), ("port", 5432), ("tls", 1 = 0)))</span>
+<span class="c-comment typed">⍝   _ := "xtln-settings.xtln" []X_PUT ("grid", 2 3 r_eshape 1 2 3 4 5 6)</span>
+<span class="c-comment typed">⍝   _ := "xtln-settings.xtln" []X_PUT ("scores", 0 r_eshape 0.0)</span>
+<span class="c-comment typed">⍝   _ := "xtln-settings.xtln" []X_PUT ("names", "Sum" "Rev" "Iota")</span></pre>
+</div>
+
+<p>
+<code>[]X_TEXT</code> gives an entry as the file holds it: the canonical form the
+writer chose, which reads back as the same value.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-xetal"><span class="c-builtin">⎕X̲TEXT</span> <span class="c-depth0">(</span><span class="c-string">&quot;xtln-settings.xtln&quot;</span>, <span class="c-string">&quot;db&quot;</span><span class="c-depth0">)</span>
+<span class="c-builtin">⎕X̲TEXT</span> <span class="c-depth0">(</span><span class="c-string">&quot;xtln-settings.xtln&quot;</span>, <span class="c-string">&quot;grid&quot;</span><span class="c-depth0">)</span>
+<span class="c-builtin">⎕X̲TEXT</span> <span class="c-depth0">(</span><span class="c-string">&quot;xtln-settings.xtln&quot;</span>, <span class="c-string">&quot;scores&quot;</span><span class="c-depth0">)</span>
+
+<span class="c-comment typed">⍝ typed:</span>
+<span class="c-comment typed">⍝   []X_TEXT ("xtln-settings.xtln", "db")</span>
+<span class="c-comment typed">⍝   []X_TEXT ("xtln-settings.xtln", "grid")</span>
+<span class="c-comment typed">⍝   []X_TEXT ("xtln-settings.xtln", "scores")</span></pre>
+</div>
+
+<pre class="example">
+(("host", "x.local"), ("port", 5432), ("tls", 1 = 0))
+2 3 r_eshape 1 2 3 4 5 6
+0 r_eshape 0.0
+</pre>
+</div>
+</div>
+
+<div id="outline-container-org7caa279" class="outline-2">
+<h2 id="org7caa279">Reading an entry with its type</h2>
+<div class="outline-text-2" id="text-org7caa279">
+<p>
+<code>[]X_GET</code> reads an entry when the program runs. The program says what it
+expects with an example of the type and shape; only the example's type,
+shape and field names are used, never its values.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-xetal"><span class="c-depth0">(</span><span class="c-string">&quot;xtln-settings.xtln&quot;</span>, <span class="c-string">&quot;grid&quot;</span><span class="c-depth0">)</span> <span class="c-builtin">⎕X̲GET</span> <span class="c-number">2</span> <span class="c-number">2</span> <span class="c-builtin">r̲eshape</span> <span class="c-number">0</span>
+<span class="c-depth0">(</span><span class="c-string">&quot;xtln-settings.xtln&quot;</span>, <span class="c-string">&quot;db&quot;</span><span class="c-depth0">)</span> <span class="c-builtin">⎕X̲GET</span> <span class="c-depth0">(</span><span class="c-depth1">(</span><span class="c-string">&quot;host&quot;</span>, <span class="c-string">&quot;&quot;</span><span class="c-depth1">)</span>, <span class="c-depth1">(</span><span class="c-string">&quot;port&quot;</span>, <span class="c-number">0</span><span class="c-depth1">)</span>, <span class="c-depth1">(</span><span class="c-string">&quot;tls&quot;</span>, <span class="c-number">1</span> <span class="c-symbol">=</span> <span class="c-number">1</span><span class="c-depth1">)</span><span class="c-depth0">)</span>
+
+<span class="c-comment typed">⍝ typed:</span>
+<span class="c-comment typed">⍝   ("xtln-settings.xtln", "grid") []X_GET 2 2 r_eshape 0</span>
+<span class="c-comment typed">⍝   ("xtln-settings.xtln", "db") []X_GET (("host", ""), ("port", 0), ("tls", 1 = 1))</span></pre>
+</div>
+
+<pre class="example">
+1 2 3
+4 5 6
+((host, x.local), (port, 5432), (tls, 0))
+</pre>
+
+
+<p>
+A file that does not hold what the program expects (another type or
+shape, a missing field) is an error naming the file, the entry and what
+differs, before the value is used; the reference shows one.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org727a081" class="outline-2">
+<h2 id="org727a081">Importing a file when the program is compiled</h2>
+<div class="outline-text-2" id="text-org727a081">
+<p>
+<code>d_ata&lt;</code> imports a data file as a library: each entry becomes a name
+under the prefix the program chooses, and each field of an object a
+name of its own, in camel case. The types are the file's, checked
+before the program runs.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-xetal"><span class="c-string">&quot;d:&quot;</span> <span class="c-macro">d̲ata&lt;</span> <span class="c-string">&quot;xtln-settings.xtln&quot;</span>
+ᵈdbPort <span class="c-symbol">+</span> <span class="c-number">1</span>
+<span class="c-string">&quot;host&quot;</span> <span class="c-macro">f̲ield&lt;</span> <span class="c-string">&quot;d:db&quot;</span>
+
+<span class="c-comment typed">⍝ typed:</span>
+<span class="c-comment typed">⍝   "d:" d_ata&lt; "xtln-settings.xtln"</span>
+<span class="c-comment typed">⍝   d:dbPort + 1</span>
+<span class="c-comment typed">⍝   "host" f_ield&lt; "d:db"</span></pre>
+</div>
+
+<pre class="example">
+5433
+x.local
+</pre>
+</div>
+</div>
+
+<div id="outline-container-orgc6fa2a0" class="outline-2">
+<h2 id="orgc6fa2a0">Lists and tables of text</h2>
+<div class="outline-text-2" id="text-orgc6fa2a0">
+<p>
+<code>[]L_IST</code> reads an entry that is a vector of texts as boxed texts, as
+it reads a list from a TOML file. <code>[]T_ABLE</code> reads an object of objects
+of texts as a matrix whose rows and columns follow two such lists; the
+Rosetta stone reads its idioms from <code>demos/rosetta/data.xtln</code> this
+way.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-xetal"><span class="c-string">&quot;xtln-settings.xtln&quot;</span> <span class="c-builtin">⎕L̲IST</span> <span class="c-string">&quot;names&quot;</span>
+
+<span class="c-comment typed">⍝ typed:</span>
+<span class="c-comment typed">⍝   "xtln-settings.xtln" []L_IST "names"</span></pre>
+</div>
+
+<pre class="example">
+┌→───────────────────┐
+│ ┌→──┐ ┌→──┐ ┌→───┐ │
+│ │Sum│ │Rev│ │Iota│ │
+│ └───┘ └───┘ └────┘ │
+└∊───────────────────┘
+</pre>
+</div>
+</div>
+
+<div id="outline-container-org8ff7267" class="outline-2">
+<h2 id="org8ff7267">From the command line</h2>
+<div class="outline-text-2" id="text-org8ff7267">
+<p>
+<code>xetal data FILE</code> shows a file's entries through the same reader,
+<code>--types</code> their types, and <code>--json</code> the file as JSON for a tool written
+in another language. None of them runs anything in the file.
+</p>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p><a href="index.html">Literate documents</a> &middot; <a href="../">Live demo</a> &middot; <a href="https://github.com/softwarewrighter/X_eTaL">Repository</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/functions.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/</h3>
+<ul>
+<li><a href="demos-apply.xtl.html">apply.xtl</a></li>
+<li><a href="demos-arrays.xtl.html">arrays.xtl</a></li>
+<li><a href="demos-combinators.xtl.html">combinators.xtl</a></li>
+<li><a href="demos-dyadic.xtl.html">dyadic.xtl</a></li>
+<li><a href="demos-factorial.xtl.html">factorial.xtl</a></li>
+<li><a href="demos-functions.xtl.html">functions.xtl</a></li>
+<li><a href="demos-hello-library.xtl.html">hello-library.xtl</a></li>
+<li><a href="demos-higher-order.xtl.html">higher-order.xtl</a></li>
+<li><a href="demos-keys.xtl.html">keys.xtl</a></li>
+<li><a href="demos-life.xtl.html">life.xtl</a></li>
+<li><a href="demos-macros.xtl.html">macros.xtl</a></li>
+<li><a href="demos-magmas.xtl.html">magmas.xtl</a></li>
+<li><a href="demos-monads.xtl.html">monads.xtl</a></li>
+<li><a href="demos-rotate.xtl.html">rotate.xtl</a></li>
+<li><a href="demos-square.xtl.html">square.xtl</a></li>
+<li><a href="demos-stats.xtl.html">stats.xtl</a></li>
+<li><a href="demos-tour.xtl.html">tour.xtl</a></li>
+<li><a href="demos-tttml-play.xtl.html">tttml-play.xtl</a></li>
+<li><a href="demos-tttml-train.xtl.html">tttml-train.xtl</a></li>
+<li><a href="demos-tttml.xtl.html">tttml.xtl</a></li>
+<li><a href="demos-unit.xtl.html">unit.xtl</a></li>
+<li><a href="demos-user-macros.xtl.html">user-macros.xtl</a></li>
+</ul>
+<h3>demos/rosetta/</h3>
+<ul>
+<li><a href="demos-rosetta-Comparison.xtl.html">Comparison.xtl</a></li>
+<li><a href="demos-rosetta-cube.xtl.html">cube.xtl</a></li>
+<li><a href="demos-rosetta-rosetta.xtl.html">rosetta.xtl</a></li>
+<li><a href="demos-rosetta-Stone.xtl.html">Stone.xtl</a></li>
+</ul>
+<h3>lib/</h3>
+<ul>
+<li><a href="lib-Combinators.xtl.html">Combinators.xtl</a></li>
+<li><a href="lib-Combinators.xtlm.html">Combinators.xtlm</a></li>
+<li><a href="lib-Geometry3D.xtl.html">Geometry3D.xtl</a></li>
+<li><a href="lib-Macros.xtlm.html">Macros.xtlm</a></li>
+<li><a href="lib-Maybe.xtl.html">Maybe.xtl</a></li>
+<li><a href="lib-Stats.xtl.html">Stats.xtl</a></li>
+<li><a href="lib-Svg.xtl.html">Svg.xtl</a></li>
+<li><a href="lib-Terminal.xtl.html">Terminal.xtl</a></li>
+<li><a href="lib-TTTML.xtl.html">TTTML.xtl</a></li>
+<li><a href="lib-Turtle.xtl.html">Turtle.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>userlibs/</h3>
+<ul>
+<li><a href="userlibs-Apply.xtlm.html">Apply.xtlm</a></li>
+<li><a href="userlibs-Greetings.xtl.html">Greetings.xtl</a></li>
+<li><a href="userlibs-Hello.xtl.html">Hello.xtl</a></li>
+<li><a href="userlibs-Repeat.xtlm.html">Repeat.xtlm</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li><a href="#section-1">3. Named functions</a></li>
+<li class="item"><a href="#u.a_nswer"><span class="c-userfunc">ᵘa̲nswer</span></a></li>
+<li class="item"><a href="#u.d_ouble"><span class="c-userfunc">ᵘd̲ouble</span></a></li>
+<li class="item"><a href="#u.m_inus"><span class="c-userfunc">ᵘm̲inus</span></a></li>
+<li class="item"><a href="#u.p_ow"><span class="c-userfunc">ᵘp̲ow</span></a></li>
+<li class="item"><a href="#u.s_um3"><span class="c-userfunc">ᵘs̲um3</span></a></li>
+<li class="item"><a href="#u.t_ri"><span class="c-userfunc">ᵘt̲ri</span></a></li>
+<li class="item"><a href="#u.t_wice"><span class="c-userfunc">ᵘt̲wice</span></a></li>
+<li class="item"><a href="#u.f_act"><span class="c-userfunc">ᵘf̲act</span></a></li>
+<li><a href="#section-2">4. Partial application</a></li>
+<li class="item"><a href="#from10">from10</a></li>
+<li class="item"><a href="#ten">ten</a></li>
+<li><a href="#section-3">4a. Two arguments are written around a function</a></li>
+<li class="item"><a href="#x">x</a></li>
+<li class="item"><a href="#y">y</a></li>
+<li class="item"><a href="#z">z</a></li>
+<li class="item"><a href="#a">a</a></li>
+<li><a href="#section-4">5. Functions held in variables</a></li>
+<li class="item"><a href="#f">f</a></li>
+<li class="item"><a href="#g">g</a></li>
+<li class="item"><a href="#h">h</a></li>
+<li class="item"><a href="#v">v</a></li>
+<li class="item"><a href="#u.t_wiceOf"><span class="c-userfunc">ᵘt̲wiceOf</span></a></li>
+<li class="item"><a href="#k">k</a></li>
+<li><a href="#section-5">6. A variable that changes holds one type</a></li>
+<li class="item"><a href="#c-21">c!</a></li>
+<li><a href="#section-6">7. Functions that take functions</a></li>
+<li class="item"><a href="#s">s</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/functions.xtl</h1>
+<div class="doc">
+<p>All about functions (docs/all-about-functions.md): every example of
+that document that runs, in its order. Arguments, application,
+currying, partial application, lambdas and their parameters, named
+functions and functions held in variables.</p>
+<p>Run it with ./demos/functions.xtl or &quot;xetal run demos/functions.xtl&quot;;
+&quot;xetal type demos/functions.xtl&quot; shows every definition's type. The
+golden run-functions pins both; functions-errors pins the refusals
+and functions-shapes what the parser and the type checker make of a
+line.</p>
+</div>
+<p class="meta"><a href="demos-functions.xtl.src.html">source</a></p>
+<h2 class="section" id="section-1">3. Named functions</h2>
+<div class="item" id="u.a_nswer">
+<h3><a href="#u.a_nswer"><span class="c-userfunc">ᵘa̲nswer</span></a> <span class="type">: Num a =&gt; Unit -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L50">line 50</a></div>
+<div class="doc">
+<p>u:a_nswer @: a function of no argument (it takes @).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘa̲nswer</span> ← <span class="c-depth0">{</span> @ → <span class="c-number">42</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L73">demos/functions.xtl:73</a></div>
+</div>
+<div class="item" id="u.d_ouble">
+<h3><a href="#u.d_ouble"><span class="c-userfunc">ᵘd̲ouble</span></a> <span class="type">: Num a =&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L53">line 53</a></div>
+<div class="doc">
+<p>u:d_ouble x: twice x.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘd̲ouble</span> ← <span class="c-depth0">{</span> x → x <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">2</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L74">demos/functions.xtl:74</a>, <a href="demos-functions.xtl.src.html#L78">demos/functions.xtl:78</a>, <a href="demos-functions.xtl.src.html#L79">demos/functions.xtl:79</a>, <a href="demos-functions.xtl.html#v">v</a>, <a href="demos-functions.xtl.src.html#L182">demos/functions.xtl:182</a></div>
+</div>
+<div class="item" id="u.m_inus">
+<h3><a href="#u.m_inus"><span class="c-userfunc">ᵘm̲inus</span></a> <span class="type">: Num a =&gt; a -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L56">line 56</a></div>
+<div class="doc">
+<p>a u:m_inus b: a minus b.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘm̲inus</span> ← <span class="c-depth0">{</span> a b → a <a href="builtins.html#-2d" class="c-symbol">−</a> b <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L75">demos/functions.xtl:75</a>, <a href="demos-functions.xtl.html#from10">from10</a></div>
+</div>
+<div class="item" id="u.p_ow">
+<h3><a href="#u.p_ow"><span class="c-userfunc">ᵘp̲ow</span></a> <span class="type">: Num a =&gt; a -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L59">line 59</a></div>
+<div class="doc">
+<p>b u:p_ow e: b to the power e.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘp̲ow</span> ← <span class="c-depth0">{</span> b e → b <a href="builtins.html#-5e" class="c-symbol">^</a> e <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L103">demos/functions.xtl:103</a>, <a href="demos-functions.xtl.src.html#L104">demos/functions.xtl:104</a>, <a href="demos-functions.xtl.src.html#L105">demos/functions.xtl:105</a>, <a href="demos-functions.xtl.src.html#L106">demos/functions.xtl:106</a>, <a href="demos-functions.xtl.html#x">x</a>, <a href="demos-functions.xtl.html#y">y</a>, <a href="demos-functions.xtl.html#z">z</a>, <a href="demos-functions.xtl.html#a">a</a></div>
+</div>
+<div class="item" id="u.s_um3">
+<h3><a href="#u.s_um3"><span class="c-userfunc">ᵘs̲um3</span></a> <span class="type">: Num a =&gt; a -&gt; a -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L62">line 62</a></div>
+<div class="doc">
+<p>a u:s_um3 b, then c: three curried arguments.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲um3</span> ← <span class="c-depth0">{</span> a b c → a <a href="builtins.html#-2b" class="c-symbol">+</a> b <a href="builtins.html#-2b" class="c-symbol">+</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L76">demos/functions.xtl:76</a></div>
+</div>
+<div class="item" id="u.t_ri">
+<h3><a href="#u.t_ri"><span class="c-userfunc">ᵘt̲ri</span></a> <span class="type">: Num a =&gt; (a, a, a) -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L65">line 65</a></div>
+<div class="doc">
+<p>u:t_ri (a, b, c): three arguments as one tuple.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘt̲ri</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><a href="demos-functions.xtl.html#a">a</a>, b, c<span class="c-depth1">)</span> → <a href="demos-functions.xtl.html#a">a</a> <a href="builtins.html#-2b" class="c-symbol">+</a> b <a href="builtins.html#-2a" class="c-symbol">×</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L77">demos/functions.xtl:77</a></div>
+</div>
+<div class="item" id="u.t_wice">
+<h3><a href="#u.t_wice"><span class="c-userfunc">ᵘt̲wice</span></a> <span class="type">: Any a =&gt; (a -&gt; a) -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L68">line 68</a></div>
+<div class="doc">
+<p>'f u:t_wice x: f applied twice; f is a function parameter.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘt̲wice</span> ← <span class="c-depth0">{</span> <span class="c-builtin">f̲</span> x → <span class="c-builtin">f̲</span> <span class="c-builtin">f̲</span> x <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L78">demos/functions.xtl:78</a></div>
+</div>
+<div class="item" id="u.f_act">
+<h3><a href="#u.f_act"><span class="c-userfunc">ᵘf̲act</span></a> <span class="type">: Num a =&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L71">line 71</a></div>
+<div class="doc">
+<p>u:f_act n: n factorial, recursive by its name.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘf̲act</span> ← <span class="c-depth0">{</span> n → n <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">2</span> ? <span class="c-number">1</span>◆ n <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-functions.xtl.html#u.f_act" class="c-userfunc">ᵘf̲act</a> n <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.html#u.f_act"><span class="c-userfunc">ᵘf̲act</span></a>, <a href="demos-functions.xtl.src.html#L80">demos/functions.xtl:80</a></div>
+</div>
+<h2 class="section" id="section-2">4. Partial application</h2>
+<div class="item" id="from10">
+<h3><a href="#from10">from10</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L85">line 85</a></div>
+<div class="doc">
+<p>from10: the function u:m_inus waiting for its right argument.</p>
+</div>
+<pre class="code">from10 ← <a href="demos-functions.xtl.html#u.m_inus" class="c-userfunc">ᵘm̲inus</a> <span class="c-number">10</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L86">demos/functions.xtl:86</a></div>
+</div>
+<div class="item" id="ten">
+<h3><a href="#ten">ten</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L89">line 89</a></div>
+<div class="doc">
+<p>ten: the function - with 10 on its left.</p>
+</div>
+<pre class="code">ten ← <span class="c-applied c-depth0">(</span><span class="c-symbol">'</span><a href="builtins.html#-2d" class="c-symbol">−</a><span class="c-applied c-depth0">)</span> <span class="c-number">10</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L90">demos/functions.xtl:90</a></div>
+</div>
+<h2 class="section" id="section-3">4a. Two arguments are written around a function</h2>
+<div class="item" id="x">
+<h3><a href="#x">x</a> <span class="type">: Int -&gt; Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L111">line 111</a></div>
+<div class="doc">
+<p>x: u:p_ow itself, nothing given.</p>
+</div>
+<pre class="code">x ← <a href="demos-functions.xtl.html#u.p_ow" class="c-userfunc">ᵘp̲ow</a></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L44">demos/functions.xtl:44</a>, <a href="demos-functions.xtl.src.html#L118">demos/functions.xtl:118</a>, <a href="demos-functions.xtl.src.html#L122">demos/functions.xtl:122</a>, <a href="demos-functions.xtl.src.html#L123">demos/functions.xtl:123</a></div>
+</div>
+<div class="item" id="y">
+<h3><a href="#y">y</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L113">line 113</a></div>
+<div class="doc">
+<p>y: u:p_ow with base 2.</p>
+</div>
+<pre class="code">y ← <a href="demos-functions.xtl.html#u.p_ow" class="c-userfunc">ᵘp̲ow</a> <span class="c-number">2</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L119">demos/functions.xtl:119</a>, <a href="demos-functions.xtl.src.html#L124">demos/functions.xtl:124</a>, <a href="demos-functions.xtl.src.html#L125">demos/functions.xtl:125</a></div>
+</div>
+<div class="item" id="z">
+<h3><a href="#z">z</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L115">line 115</a></div>
+<div class="doc">
+<p>z: u:p_ow with two bases, the array 2 10.</p>
+</div>
+<pre class="code">z ← <a href="demos-functions.xtl.html#u.p_ow" class="c-userfunc">ᵘp̲ow</a> <span class="c-number">2</span> <span class="c-number">10</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L120">demos/functions.xtl:120</a>, <a href="demos-functions.xtl.src.html#L126">demos/functions.xtl:126</a></div>
+</div>
+<div class="item" id="a">
+<h3><a href="#a">a</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L117">line 117</a></div>
+<div class="doc">
+<p>a: the number.</p>
+</div>
+<pre class="code">a ← <span class="c-number">2</span> <a href="demos-functions.xtl.html#u.p_ow" class="c-userfunc">ᵘp̲ow</a> <span class="c-number">10</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L41">demos/functions.xtl:41</a>, <a href="demos-functions.xtl.src.html#L42">demos/functions.xtl:42</a>, <a href="demos-functions.xtl.html#u.t_ri"><span class="c-userfunc">ᵘt̲ri</span></a>, <a href="demos-functions.xtl.src.html#L121">demos/functions.xtl:121</a>, <a href="demos-functions.xtl.src.html#L127">demos/functions.xtl:127</a></div>
+</div>
+<h2 class="section" id="section-4">5. Functions held in variables</h2>
+<div class="item" id="f">
+<h3><a href="#f">f</a> <span class="type">: Num a =&gt; a -&gt; a</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L132">line 132</a></div>
+<div class="doc">
+<p>f: a lambda held in a variable; called with (f)_ x.</p>
+</div>
+<pre class="code">f ← <span class="c-depth0">{</span> x → x <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">2</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L133">demos/functions.xtl:133</a>, <a href="demos-functions.xtl.src.html#L134">demos/functions.xtl:134</a>, <a href="demos-functions.xtl.src.html#L135">demos/functions.xtl:135</a>, <a href="demos-functions.xtl.html#u.t_wiceOf"><span class="c-userfunc">ᵘt̲wiceOf</span></a></div>
+</div>
+<div class="item" id="g">
+<h3><a href="#g">g</a> <span class="type">: Num a =&gt; a -&gt; a</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L138">line 138</a></div>
+<div class="doc">
+<p>g: the same function; a quote on the right of := changes nothing.</p>
+</div>
+<pre class="code">g ← <span class="c-quote">'</span><span class="c-depth0">{</span> x → x <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">2</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L139">demos/functions.xtl:139</a></div>
+</div>
+<div class="item" id="h">
+<h3><a href="#h">h</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L142">line 142</a></div>
+<div class="doc">
+<p>h: a built-in held in a variable.</p>
+</div>
+<pre class="code">h ← <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L143">demos/functions.xtl:143</a></div>
+</div>
+<div class="item" id="v">
+<h3><a href="#v">v</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L146">line 146</a></div>
+<div class="doc">
+<p>v: a named function copied into a variable.</p>
+</div>
+<pre class="code">v ← <a href="demos-functions.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L147">demos/functions.xtl:147</a></div>
+</div>
+<div class="item" id="u.t_wiceOf">
+<h3><a href="#u.t_wiceOf"><span class="c-userfunc">ᵘt̲wiceOf</span></a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-functions.xtl.src.html#L150">line 150</a></div>
+<div class="doc">
+<p>u:t_wiceOf: a variable's function given a function name.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘt̲wiceOf</span> ← <a href="demos-functions.xtl.html#f">f</a></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L151">demos/functions.xtl:151</a></div>
+</div>
+<div class="item" id="k">
+<h3><a href="#k">k</a> <span class="type">: Num a =&gt; a -&gt; a</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L154">line 154</a></div>
+<div class="doc">
+<p>k: recursion through a variable.</p>
+</div>
+<pre class="code">k ← <span class="c-depth0">{</span> n → n <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">2</span> ? <span class="c-number">1</span>◆ n <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-applied c-depth1">(</span><a href="demos-functions.xtl.html#k">k</a><span class="c-applied c-depth1">)</span> n <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.html#k">k</a>, <a href="demos-functions.xtl.src.html#L155">demos/functions.xtl:155</a></div>
+</div>
+<h2 class="section" id="section-5">6. A variable that changes holds one type</h2>
+<div class="item" id="c-21">
+<h3><a href="#c-21">c!</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L161">line 161</a></div>
+<div class="doc">
+<p>c!: a function that is replaced later.</p>
+</div>
+<pre class="code">c! ← <span class="c-depth0">{</span> x → x <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">2</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L162">demos/functions.xtl:162</a>, <a href="demos-functions.xtl.src.html#L164">demos/functions.xtl:164</a></div>
+</div>
+<h2 class="section" id="section-6">7. Functions that take functions</h2>
+<div class="item" id="s">
+<h3><a href="#s">s</a> <span class="type">: Int -&gt; Int</span></h3>
+<div class="meta">value &middot; <a href="demos-functions.xtl.src.html#L187">line 187</a></div>
+<div class="doc">
+<p>s: the pair &quot;sum&quot; held in a variable.</p>
+</div>
+<pre class="code">s ← <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a></pre>
+<div class="uses">Used in: <a href="demos-functions.xtl.src.html#L188">demos/functions.xtl:188</a></div>
+</div>
+</main>
+</body>
+</html>

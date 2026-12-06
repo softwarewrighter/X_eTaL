@@ -1,0 +1,21 @@
+/* The live demo's library development view (xetal-libdev): the
+   library's row over the program's, the types below; the page's .pane
+   and .divider styles frame them, and --source and --output (the
+   splits, xetal-layout) size the columns and the bottom row. */
+.panes.libdev-panes {
+  grid-template-columns: minmax(0, var(--source, 50%)) 8px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 8px minmax(0, var(--output, 32%));
+  grid-template-areas: "library columns library-drawn" "program columns program-drawn" "rows rows rows" "output output output";
+  row-gap: 0;
+}
+.libdev-panes .library { grid-area: library; margin-bottom: 4px; }
+.libdev-panes .library-drawn { grid-area: library-drawn; margin-bottom: 4px; }
+.libdev-panes .program { grid-area: program; }
+.libdev-panes .program-drawn { grid-area: program-drawn; }
+.libdev-panes .output { grid-area: output; }
+.libdev-bar .libdev-name { font-family: inherit; width: 12em; }
+.libdev-bar .libdev-name.bad { outline: 2px solid #ff6b6b; }
+.libdev-panes h2 .run { margin-left: 1em; padding: 0 0.6em; font: inherit; }
+.libdev-panes h2 .libdev-boxes { margin-left: 0.6em; font-weight: normal; }
+.xetal-libdev .libdev-stray { margin: 0.3em 0.8em; padding: 0.3em 0.6em; border-left: 3px solid #ffb347; }
+.xetal-libdev .libdev-stray .remove { margin-left: 0.6em; padding: 0 0.6em; font: inherit; }
