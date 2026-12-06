@@ -3,11 +3,14 @@
 4321
 4321
 4321
+4321
+4321
 #!/usr/bin/env xetal
-## Calling a function of several arguments, three ways
-## (docs/several-arguments.md). Every X_eTaL function takes one
-## argument: `x f y` is `(f x) y`, so a third argument goes to the
-## function that call gives, as an applied group `(...)_ z`.
+## Calling a function of several arguments, four ways
+## (docs/several-arguments.md). A call has at most one argument on the
+## function's left and one on its right: `x f y` is `(f x) y`, so a
+## third argument goes to the function that call gives, as an applied
+## group `(...)_ z`, or the values travel together in a tuple.
 ##
 ## Run it with ./demos/apply.xtl or "xetal run demos/apply.xtl"; each
 ## way prints 4321. "xetal expand demos/apply.xtl" shows what the
@@ -30,6 +33,14 @@ u:f_ := { a b c d -> a + (10 * b) + (100 * c) + 1000 * d }
 ## u:g_ (a, b, c, d): the same number, its four digits as one tuple.
 u:g_ := { (a, b, c, d) -> a + (10 * b) + (100 * c) + 1000 * d }
 u:g_ (1, 2, 3, 4)
+
+# 4. Settings and data: a tuple on the left, the data on the right.
+## (b, c, d) u:h_ a: the same number, a as the data.
+u:h_ := { (b, c, d) a -> a + (10 * b) + (100 * c) + 1000 * d }
+(2, 3, 4) u:h_ 1
+## u:a_dd432 a: u:h_ given its settings, waiting for the data.
+u:a_dd432 := u:h_ (2, 3, 4)
+u:a_dd432 1
 
 # Written out, a call can stop early: a partial application, here the
 # function still waiting for d (a tuple comes whole and cannot).

@@ -186,3 +186,29 @@ u:d_ouble^3 1
 ## s: the pair "sum" held in a variable.
 s := '+ r_/
 (s)_ 1 2 3
+
+### 7a. Three orders, and composition
+
+10 - 3 - 2
+(p_rint! 1) + p_rint! 2
+
+## u:i_nc x: x plus one.
+u:i_nc := { x -> x + 1 }
+
+## u:n_egDouble x: minus twice x, a named train.
+u:n_egDouble := [n_eg u:d_ouble]
+
+u:d_ouble 5
+n_eg u:d_ouble 5
+u:n_egDouble 5
+[n_eg u:d_ouble] 5
+{ x -> n_eg u:d_ouble x } 5
+'n_eg 'u:d_ouble c_ompose 5
+[u:d_ouble n_eg] 5
+[u:i_nc u:d_ouble] 5
+[u:d_ouble u:i_nc] 5
+'n_eg 'a_bs c_ompose -5
+[n_eg a_bs] -5
+('n_eg c_ompose 'a_bs)_ -5
+"c:" u_se< "Combinators"
+'n_eg 'a_bs c:B_ -5

@@ -1,0 +1,9 @@
+number = 267
+slug = "function-docs"
+status = "completed"
+description = "The user, 2026-12-06: add the uploaded 'Explaining X_eTaL Functions' (a ChatG..."
+role = "production"
+context_files = []
+created_at = "2026-12-06T18:38:16"
+completed_at = "2026-12-06T18:48:38"
+commits = ["65d6a1996a8b5b6c61a04b13cd3fd8e214f94dbb"]
