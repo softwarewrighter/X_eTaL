@@ -1,0 +1,1 @@
+DS4 follow-up to step 259: reading after d_rop (and t_ake, and other views) still copies the array; make a read of a dropped array cost one item, measured by components/step/crates/xetal-step/tests/reads.rs extended with d_rop-made arrays, test-first.

@@ -1,0 +1,8 @@
+number = 264
+slug = "one-argument-wording"
+status = "pending"
+description = "Say what 'one argument' means everywhere it is said (the user, 2026-12-06): a..."
+role = "production"
+context_files = []
+created_at = "2026-12-06T02:47:37"
+commits = []

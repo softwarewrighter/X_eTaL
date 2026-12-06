@@ -1,0 +1,8 @@
+number = 266
+slug = "failing-tests"
+status = "pending"
+description = "Fix the two tests failing before today's work: xetal-dap a_session_steps_forw..."
+role = "production"
+context_files = []
+created_at = "2026-12-06T02:47:37"
+commits = []

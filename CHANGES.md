@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-05
 
+- 18:48 `docs` "One argument" said exactly everywhere: a function is built of one-argument functions (currying), and a call is written with at most one argument on its left and exactly one on its right, values side by side being one array. docs/several-arguments.md's opening, lang-choices F1 (wording only; the decision is unchanged), learn-xetal's section (now "Where arguments go", .xtl and .md), idioms (template and generated). Saga step 264.
 - 18:23 `chore` Step 263 (arguments-on-the-right) closed.
 - 18:23 `docs` docs/all-about-functions.md: a function sits between its arguments, at most one on its left and exactly one on its right; values side by side on one side are one array, never several arguments, so `u:p_ow 2 10` gives `u:p_ow` the base `2 10` and returns a function (`(u:p_ow 2 10)_ 3` is `8 1000`), while `2 u:p_ow 10` is 1024 (section 3). The stages of one function bound to names, `x := u:p_ow`, `y := u:p_ow 2`, `z := u:p_ow 2 10`, `a := 2 u:p_ow 10`: what each holds, its type and its use; `y` and `z` share a type (section 9). Two rows in the errors table; `u:p_ow` in section 7. Examples in demos/functions.xtl; goldens run-functions and functions-errors rebased (new lines only).
 - 15:20 `chore` Step 262 (missing-left) closed.
