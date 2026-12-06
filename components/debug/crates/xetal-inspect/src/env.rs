@@ -26,13 +26,14 @@ pub fn own<'e, 'a>(env: &'e Env<'a>, top: &Env<'a>) -> Vec<&'e Rc<EnvFrame<'a>>>
 
 /// The bindings of `env` above `stop`, innermost first; a name hidden
 /// by an inner one is left out, and so are the names the compiler made
-/// (`#n1`). A lazy argument not yet needed is a note.
+/// (`#n1`). A lazy argument not yet needed is a note; a range or a
+/// window of an array is shown as its array.
 pub fn bindings<'a>(env: &Env<'a>, stop: &Env<'a>) -> Vec<(String, Result<Value<'a>, String>)> {
     let mut out: Vec<(String, Result<Value<'a>, String>)> = Vec::new();
     for f in own(env, stop) {
         if !f.name.starts_with('#') && !out.iter().any(|(n, _)| n == f.name) {
             let value = match &*f.slot.borrow() {
-                Slot::Value(v) => Ok(v.clone()),
+                Slot::Value(v) => Ok(xetal_value::settled(v)),
                 Slot::Thunk(..) => Err("(lazy: not evaluated yet)".to_string()),
                 _ => Err("(no value yet)".to_string()),
             };

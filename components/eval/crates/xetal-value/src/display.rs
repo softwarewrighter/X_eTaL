@@ -42,6 +42,7 @@ impl fmt::Display for Value<'_> {
             Value::Error(e) => write!(f, "error[{}]: {}", e.code, e.message),
             Value::Outcome(_) => f.write_str("<outcome>"),
             Value::Tuple(parts) => f.write_str(&tuple_text(parts)),
+            Value::View(v) => write!(f, "{}", Value::Array(std::rc::Rc::new(v.items()))),
             Value::Range(p) => match crate::range_array(p) {
                 Ok(a) => write!(f, "{}", Value::Array(std::rc::Rc::new(a))),
                 Err(_) => write!(
@@ -95,5 +96,18 @@ fn block(part: &str) -> String {
         part.lines().map(|l| format!("\n {l}")).collect()
     } else {
         format!(" {part}")
+    }
+}
+
+/// `v` as the language sees it, for a tool that shows values (a
+/// debugger's variables): a window or a range made its array; a range
+/// too long for one is left as it is (it prints its ends).
+pub fn settled<'a>(v: &Value<'a>) -> Value<'a> {
+    match v {
+        Value::View(w) => Value::Array(std::rc::Rc::new(w.items())),
+        Value::Range(p) => {
+            crate::range_array(p).map_or_else(|_| v.clone(), |a| Value::Array(std::rc::Rc::new(a)))
+        }
+        other => other.clone(),
     }
 }

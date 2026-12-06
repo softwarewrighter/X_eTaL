@@ -16,7 +16,7 @@ pub fn example_ty(v: &Value<'_>) -> Result<Ty, String> {
         Value::Char(_) => Ty::Char,
         Value::Boxed(x) => Ty::Box(Box::new(example_ty(x)?)),
         Value::Tuple(ps) => Ty::Tuple(ps.iter().map(example_ty).collect::<Result<_, _>>()?),
-        Value::Array(_) => {
+        Value::Array(_) | Value::View(_) => {
             let a = as_array(v);
             match (a.data().first(), a.kind()) {
                 (Some(item), _) => example_ty(item)?,
@@ -51,7 +51,7 @@ pub fn same_names(example: &Value<'_>, d: &Data) -> Result<(), String> {
 fn text_of(v: &Value<'_>) -> Option<String> {
     match v {
         Value::Char(c) => Some(c.to_string()),
-        Value::Array(_) => {
+        Value::Array(_) | Value::View(_) => {
             let a = as_array(v);
             (a.rank() == 1 && a.kind() == Kind::Char).then(|| {
                 a.data()
@@ -85,7 +85,7 @@ fn a_text(a: &xetal_xtln_data::Array) -> Option<String> {
 /// tuple's parts (a type says neither).
 pub fn same_shape(example: &Value<'_>, d: &Data) -> Result<(), String> {
     let rank = |v: &Value<'_>| match v {
-        Value::Array(_) | Value::Range(_) => as_array(v).rank(),
+        Value::Array(_) | Value::Range(_) | Value::View(_) => as_array(v).rank(),
         _ => 0,
     };
     let (want, got) = match (example, d) {

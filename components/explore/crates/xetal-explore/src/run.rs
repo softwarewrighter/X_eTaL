@@ -109,6 +109,7 @@ fn record(node: &mut Node, v: &Value) {
     }
     let shown = match v {
         Value::Range(p) if p.count() <= SHOWN_RANGE => Value::Array(xetal_value::as_array(v)),
+        Value::View(_) => Value::Array(xetal_value::as_array(v)),
         other => other.clone(),
     };
     node.value = Some(xetal_inspect::summary(&shown));
@@ -116,6 +117,7 @@ fn record(node: &mut Node, v: &Value) {
     node.shape = Some(match v {
         Value::Array(a) => a.shape().to_vec(),
         Value::Range(p) => vec![p.count()],
+        Value::View(w) => vec![w.len()],
         _ => Vec::new(),
     });
 }
