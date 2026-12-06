@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-05
 
+- 18:51 `test` Four stale tests fixed, the language unchanged. xetal-dap `a_session_steps_forward_and_back` and xetal-debug's two time-travel tests (`back_then_forward_reaches_the_same_states`, `reverse_continue_stops_where_the_forward_run_stopped`) ran a program that assigns `total!` in a function, which since M6 makes a new local: they now write the global `h:total!` (the long-run test too). xetal-types `user_functions` expected `u:h_yp : Float -> Float -> Float`; since D216 a decimal exponent makes its base a Float first, so the legs may be Int: `Num a => a -> a -> Float`. Saga step 266.
 - 18:49 `chore` Step 264 (one-argument-wording) closed.
 - 18:48 `docs` "One argument" said exactly everywhere: a function is built of one-argument functions (currying), and a call is written with at most one argument on its left and exactly one on its right, values side by side being one array. docs/several-arguments.md's opening, lang-choices F1 (wording only; the decision is unchanged), learn-xetal's section (now "Where arguments go", .xtl and .md), idioms (template and generated). Saga step 264.
 - 18:23 `chore` Step 263 (arguments-on-the-right) closed.
