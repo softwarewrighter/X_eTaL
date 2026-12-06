@@ -85,6 +85,27 @@ Drawn as boxes, the first:
 There is no precedence: `2 * 3 + 4` is `2 * (3 + 4)`, 14, and
 `(2 * 3) + 4` is 10. `10 - 3 - 2` is 9.
 
+**A function sits between its arguments: at most one on its left,
+exactly one on its right.** It never takes two arguments from one side.
+Values written side by side on one side are one value, an array (a
+strand), so `u:p_ow 2 10` (with `u:p_ow := { b e -> b ^ e }`, section 7)
+does not give `u:p_ow` a base and an exponent: it gives it one
+argument, the array `2 10`, as its base, and the result is a function
+still waiting for the exponent:
+
+| Written | The arguments | Value |
+| ------- | ------------- | ----- |
+| `2 u:p_ow 10` | left 2 (the base), right 10 (the exponent) | 1024 |
+| `(u:p_ow 2)_ 10` | 2 into the first parameter, then 10 | 1024 |
+| `u:p_ow 2 10` | one: the array `2 10` as the base | a function |
+| `(u:p_ow 2 10)_ 3` | the bases `2 10`, then the exponent 3 | 8 1000 (2^3 and 10^3) |
+| `c_at 2 10` | one: the array `2 10`, as the left of `c_at` | a function |
+| `2 c_at 10` | left 2, right 10 | 2 10 |
+
+This is APL's arrangement, not Haskell's or C's: there `pow 2 10` and
+`pow(2, 10)` put both arguments after the name. In X_eTaL two arguments
+are always written around the function, `2 u:p_ow 10`.
+
 A two-argument call is two applications, the left argument first:
 
 ```
@@ -226,6 +247,7 @@ A named function is a lambda given a function name:
 u:a_nswer := { @ -> 42 }                     Unit -> a
 u:d_ouble := { x -> x * 2 }                  a -> a
 u:m_inus  := { a b -> a - b }                a -> a -> a
+u:p_ow    := { b e -> b ^ e }                a -> a -> a
 u:s_um3   := { a b c -> a + b + c }          a -> a -> a -> a
 u:t_ri    := { (a, b, c) -> a + b * c }      (a, a, a) -> a
 u:t_wice  := { f_ x -> f_ f_ x }             (a -> a) -> a -> a
@@ -237,6 +259,7 @@ u:f_act   := { n -> n < 2 ? 1; n * u:f_act n - 1 }
 | `u:a_nswer @` | 42 |
 | `u:d_ouble 5` | 10 |
 | `10 u:m_inus 3` | 7 |
+| `2 u:p_ow 10` | 1024 |
 | `(1 u:s_um3 2)_ 3` | 6 |
 | `u:t_ri (1, 2, 3)` | 7 |
 | `'u:d_ouble u:t_wice 5` | 20 |
@@ -305,6 +328,21 @@ the rest, as a function. Nothing special is needed:
 | `r_/ '+` | sum, waiting for the data | `(r_/ '+)_ 1 2 3` is 6 |
 | `1 u:s_um3 2` | waiting for the third argument | `(1 u:s_um3 2)_ 3` is 6 |
 | `{ _l - _r } 10` | a lambda's partial application | a function |
+
+Bound to names, the stages of one function, `u:p_ow := { b e -> b ^ e }`,
+from no argument given to both:
+
+| Binding | Holds | Type | Printed | Used |
+| ------- | ----- | ---- | ------- | ---- |
+| `x := u:p_ow` | the function, nothing given | `Int -> Int -> Int` | `<function>` | `2 (x)_ 10` is 1024; `((x)_ 2)_ 10` is 1024 |
+| `y := u:p_ow 2` | the function with base 2 | `Int -> Int` | `<function>` | `(y)_ 10` is 1024 |
+| `z := u:p_ow 2 10` | the function with two bases, the array `2 10` | `Int -> Int` | `<function>` | `(z)_ 3` is 8 1000 |
+| `a := 2 u:p_ow 10` | the number | `Int` | 1024 | `a + 1` is 1025 |
+
+`y` and `z` have the same type and still differ: a type says what an
+array's items are, not how many there are, so `(y)_ 3` is 8 and
+`(z)_ 3` is 8 1000. A function in a variable is called with `_`, and
+may still take a left argument: `2 (x)_ 10` is `2 u:p_ow 10`.
 
 Two things to remember. With nothing on the left, the value fills the
 first parameter: `u:m_inus 10` is "10 minus", not "minus 10". And a
@@ -473,6 +511,8 @@ both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 | `2 -`, `2 n_eg` | `missing-argument` | a function with nothing on its right; to pass it as a value, quote it |
 | `3 '{ _r * 2 } p_ower`, `1 2 3 '+ e_ach` | `missing-argument` | the data on the right is missing; leave out the left instead to hold a partial application |
 | `p_ower 3`, `3 p_ower 1` | `type-mismatch`: expected `a -> a` | power takes its function first, quoted, directly left of its name |
+| `u:p_ow 2 10` printing `<function>` | (no error) | `2 10` is one array, the base; write `2 u:p_ow 10` |
+| `x 10`, with `x` holding a function | `adjacent-values` | call a variable with `_`: `(x)_ 10` |
 | `3 n_eg 5` | `type-mismatch`: expected a number, found `a -> b` | a one-argument function given a left argument |
 | `p_i 5`, `{ @ -> 42 } 7` | `type-mismatch`: expected Unit | a function of no argument takes only `@` |
 | `3 { _r * 2 } 5` | `type-mismatch` | a one-argument lambda given a left argument |

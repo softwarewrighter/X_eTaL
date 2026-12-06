@@ -1,0 +1,1 @@
+docs/all-about-functions.md: arguments around a function, a strand is one argument (u:p_ow 2 10 vs 2 u:p_ow 10); bindings x/y/z/a of u:p_ow with types and uses; demo and goldens
