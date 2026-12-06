@@ -101,6 +101,25 @@ reported: it is a truth that becomes an Int only in arithmetic. On by default; a
 guard meant to test an Int that is always 1 or 0 is silenced with `# lint: allow int-condition`.",
     },
     Lint {
+        name: "operand-on-right",
+        group: Group::Suspicious,
+        level: Level::Warn,
+        summary: "a built-in that takes two functions given one of them on its right",
+        explain: "What it does: warns on `c_ompose` or `i_nner` given a function on its \
+right, as in `('f c_ompose 'g)_ x` or `'+ i_nner '*`. It runs after type checking, and \
+only when the program type-checks.\n\nWhy: the two functions fill the built-in's \
+parameters first to last. Written as operands, directly left of the name, the one \
+nearest the name binds first (F9), so `'f 'g c_ompose x` is f (g x), as `[f g] x` and \
+`f g x` are. A function on the right binds after the one on its left, so the same two \
+functions in the same written order, `('f c_ompose 'g)_ x`, give g (f x). Both functions \
+have types that fit either way, so nothing else catches the swap \
+(docs/all-about-functions.md, section 11).\n\nExample:\n    ('n_eg c_ompose 'a_bs)_ -5\n\
+Instead, the same (a_bs after n_eg, 5), as operands:\n    'a_bs 'n_eg c_ompose -5\n\nOr, \
+if n_eg after a_bs was meant (-5):\n    'n_eg 'a_bs c_ompose -5\n\nWhere the argument form is \
+meant, silence it on the line with `# lint: allow operand-on-right`, or for a run with \
+`-A operand-on-right`.",
+    },
+    Lint {
         name: "missing-left",
         group: Group::Suspicious,
         level: Level::Warn,

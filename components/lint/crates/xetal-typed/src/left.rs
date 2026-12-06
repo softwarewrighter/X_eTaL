@@ -59,7 +59,10 @@ fn visit(e: &Expr, kept: bool, defs: &Defs, out: &mut Vec<Diagnostic>) {
             visit(other, kept, defs, out);
         }
         Kind::Axes { f, .. } => visit(f, true, defs, out),
-        _ => e.children().into_iter().for_each(|c| visit(c, false, defs, out)),
+        _ => e
+            .children()
+            .into_iter()
+            .for_each(|c| visit(c, false, defs, out)),
     }
 }
 

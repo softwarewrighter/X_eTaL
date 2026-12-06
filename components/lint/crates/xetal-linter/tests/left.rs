@@ -46,14 +46,18 @@ fn each_with_a_two_argument_function_and_no_left_is_found() {
     assert!(reported("t_ally '+ e_ach 1 2 3"));
     assert!(reported("t_ally '{ _l + _r } e_ach 1 2 3"));
     assert!(reported("t_ally '{ a b -> a + b } e_ach 1 2 3"));
-    assert!(reported("u:a_dd := { a b -> a + b }\nt_ally 'u:a_dd e_ach 1 2 3"));
+    assert!(reported(
+        "u:a_dd := { a b -> a + b }\nt_ally 'u:a_dd e_ach 1 2 3"
+    ));
 }
 
 #[test]
 fn each_with_a_one_argument_function_is_not() {
     assert!(!reported("'n_eg e_ach 1 2 3"));
     assert!(!reported("'{ _r * 2 } e_ach 1 2 3"));
-    assert!(!reported("u:d_ouble := { x -> x * 2 }\n'u:d_ouble e_ach 1 2 3"));
+    assert!(!reported(
+        "u:d_ouble := { x -> x * 2 }\n'u:d_ouble e_ach 1 2 3"
+    ));
 }
 
 #[test]
@@ -75,7 +79,9 @@ fn a_partial_application_applied_at_once_is_not() {
 fn a_partial_application_bound_to_a_name_is_not() {
     assert!(!reported("r := '{ _r * 2 } p_ower 3\n(r)_ 1"));
     assert!(!reported("u:t_hrice := '{ _r * 2 } p_ower 3\nu:t_hrice 1"));
-    assert!(!reported("u:t_ry := { x -> y := 'n_eg p_ower x\n(y)_ 1 }\nu:t_ry 2"));
+    assert!(!reported(
+        "u:t_ry := { x -> y := 'n_eg p_ower x\n(y)_ 1 }\nu:t_ry 2"
+    ));
 }
 
 #[test]

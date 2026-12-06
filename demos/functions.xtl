@@ -209,6 +209,8 @@ u:n_egDouble 5
 [u:d_ouble u:i_nc] 5
 'n_eg 'a_bs c_ompose -5
 [n_eg a_bs] -5
-('n_eg c_ompose 'a_bs)_ -5
+# Shown on purpose: compose with a function on its right applies the
+# first function first (operand-on-right).
+('n_eg c_ompose 'a_bs)_ -5  # lint: allow operand-on-right
 "c:" u_se< "Combinators"
 'n_eg 'a_bs c:B_ -5

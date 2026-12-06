@@ -540,10 +540,14 @@ for `u:i_nc := { x -> x + 1 }`).
 
 Two traps of order:
 
-- `c_ompose` called as a function, `('f c_ompose 'g)_ x`, applies `f`
-  first (its first parameter), the opposite of `'f 'g c_ompose x`,
-  where the operand nearest the name binds first (F9). Write it with
-  both functions as operands.
+- `c_ompose` given a function on its right, `('f c_ompose 'g)_ x`,
+  applies `f` first (it fills the first parameter), the opposite of the
+  operand form `'f 'g c_ompose x`, where the operand nearest the name
+  binds first (F9). Both are calls of the same function; only the
+  order the functions arrive in differs. Write both functions as
+  operands. The lint `operand-on-right` warns on the other spelling (on
+  `i_nner` too); where it is meant, `# lint: allow operand-on-right` on
+  the line, or `xetal lint -A operand-on-right`.
 - The library's Bluebird reads the other way at the use site:
   `'n_eg 'a_bs c:B_ -5` is 5 (`a_bs` after `n_eg`), where `'n_eg 'a_bs
   c_ompose -5` and `[n_eg a_bs] -5` are -5. Prefer the train or the
@@ -620,7 +624,7 @@ form does not fit.
 | a variable given a function name | `u:t_wiceOf := f` | to call a held function by juxtaposition; note it is used at one type |
 | a built-in held in a variable | `h := r_ev` | choosing a built-in at run time |
 | a changing variable holding a function | `c! := { ... }` then `c! := { ... }` | swapping behavior, a strategy chosen at run time (an activation function, a scoring rule); one type only |
-| composition called as a function | `('n_eg c_ompose 'a_bs)_ -5` | applies its first function first, the opposite of the operand form; write both as operands |
+| composition with a function on its right | `('n_eg c_ompose 'a_bs)_ -5` | applies its first function first, the opposite of the operand form; the `operand-on-right` lint warns; write both as operands |
 | `@` among named parameters | `{ @ r -> r * 2 }`, called `@ f 5` | a two-argument function whose left side takes nothing: how a macro's empty side is written (L6) |
 | `_u` among parameters | `{ x _u -> x + 1 }` | a signature needs a second argument the body ignores (the K combinator) |
 | a higher-order built-in written first | `r_/ '+`, `e_ach '{ _r * 2 }` | the same function as the quoted-operand form, built where it reads better as a call |
