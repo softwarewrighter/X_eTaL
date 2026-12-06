@@ -101,6 +101,26 @@ reported: it is a truth that becomes an Int only in arithmetic. On by default; a
 guard meant to test an Int that is always 1 or 0 is silenced with `# lint: allow int-condition`.",
     },
     Lint {
+        name: "missing-left",
+        group: Group::Suspicious,
+        level: Level::Warn,
+        summary: "a built-in that takes functions given only a right argument where a left is due",
+        explain: "What it does: warns on a built-in that takes functions, given its operands \
+and only a right argument where its type expects a left one next: power without its \
+count (`'f p_ower x`), table and inner with one side (`'* t_able v`), each with a \
+two-argument function and no left (`'+ e_ach v`). It runs after type checking, and \
+only when the program type-checks.\n\nWhy: with nothing on the left, the right value \
+fills the next parameter, so `'f p_ower 1` makes 1 the count and gives a function, \
+not f applied to 1. The type checker catches it only where the result is used as a \
+number; `t_ally` of it is 1 and a line of its own prints `<function>` \
+(docs/all-about-functions.md, section 10).\n\nExample:\n    '{ _r * 2 } p_ower 5\n\
+Instead (double 5, three times):\n    3 '{ _r * 2 } p_ower 5\n\nNot reported where the \
+partial application is deliberate: applied at once (`('f p_ower 3)_ x`), bound to a \
+name (`r := 'f p_ower 3`), or the operand of another built-in that takes functions. \
+Each's function counts when its form shows it: a built-in, a lambda's parameters, a \
+named function; one held in a variable is not known and not reported.",
+    },
+    Lint {
         name: "global-assigned-in-function",
         group: Group::Correctness,
         level: Level::Warn,

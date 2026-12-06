@@ -387,6 +387,11 @@ Things to watch:
 - **Table and inner need both sides.** `'* t_able 1 2` is a function
   still waiting.
 
+`xetal lint` reports each of these as `missing-left` (on by default,
+in the suspicious group; `xetal lint --explain missing-left`), except
+where the partial application is clearly meant: applied at once with
+`_`, bound to a name, or given as another built-in's operand.
+
 Shorter forms: power with a literal count is a superscript on a named
 function, `n_eg^3 5` (-5) or `u:d_ouble^3 1` (8). Rarer forms: the
 built-in written first as an ordinary function, `r_/ '+` or

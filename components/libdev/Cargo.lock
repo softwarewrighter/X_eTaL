@@ -2103,6 +2103,7 @@ name = "xetal-typed"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
+ "xetal-catalog",
  "xetal-ir",
  "xetal-types",
 ]
