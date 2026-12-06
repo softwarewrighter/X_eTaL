@@ -10,6 +10,13 @@ parser and the type checker make of a line). The rules are the
 language's own, cited by their numbers in `docs/lang-choices.md` (F
 functions, L lambdas, SC symbols, M bindings, T types).
 
+This is the reference: what each form is and how it is read. Two
+companions: `docs/function-design.md` is the design guide (which shape
+to give a function you write, which form to define it in, and why the
+less common forms exist), and `docs/combinators-macros-and-trains.md`
+covers combinators and trains in depth. `docs/research9.pdf` is the
+review this layout came from (archival; its last pages correct it).
+
 Contents:
 
 1. The short version
@@ -22,11 +29,12 @@ Contents:
 8. Functions held in variables
 9. Partial application
 10. Functions that take functions: reduce, scan, each, table, inner, power
-11. Three or more arguments
-12. Which form to use
-13. Rare forms
-14. Errors and what they mean
-15. Seeing it for yourself
+11. Composition: application, composition and partial application
+12. Three or more arguments
+13. Which form to use
+14. Rare forms
+15. Errors and what they mean
+16. Seeing it for yourself
 
 ## 1. The short version
 
@@ -38,6 +46,36 @@ Contents:
 > sides, so negation is the named function `n_eg`. Lines are read from
 > the right, with no precedence.
 
+**One value, whatever its size.** An argument is one value: a number,
+an array of a million numbers, a tuple of three arrays, or a function.
+`1 2 3` is one value; so is `(1, 2, 3)`; so is `u:m_inus 10`, a
+function still waiting for an argument. Once that is clear, "a
+function receives a value and gives a value" covers every case.
+
+**Three layers.** A line is written one way, means something, and is
+checked by its types; keeping the three apart removes most confusion:
+
+| Layer | Question | Answer in X_eTaL | Example |
+| ----- | -------- | ---------------- | ------- |
+| What you write | where do the arguments go? | at most one on the function's left, exactly one on its right (section 3) | `10 u:m_inus 3`, `n_eg 5`, `u:t_ri (1, 2, 3)` |
+| What it means | how many applications? | one per value the function receives: `x f y` is f applied to x, and the result applied to y (F1) | `10 u:m_inus 3` is `(u:m_inus 10)` applied to 3 |
+| What is checked | does it fit? | the types: `Int -> Int -> Int` takes an Int, then an Int (section 4) | `3 n_eg 5` is refused: `n_eg 3` is a number |
+
+**Six shapes.** Every function is one of these, or a combination;
+they are not six mechanisms, only values, functions and application:
+
+| Shape | Definition | Call | Type |
+| ----- | ---------- | ---- | ---- |
+| needs nothing | `u:a_nswer := { @ -> 42 }` | `u:a_nswer @` | `Unit -> a` |
+| one value | `u:d_ouble := { x -> x * 2 }` | `u:d_ouble 5` | `a -> a` |
+| two values | `u:m_inus := { a b -> a - b }` | `10 u:m_inus 3` | `a -> a -> a` |
+| one tuple | `u:t_ri := { (a, b, c) -> a + b * c }` | `u:t_ri (1, 2, 3)` | `(a, a, a) -> a` |
+| gives a function | `u:m_inus` given one value | `from10 := u:m_inus 10` | `from10 : Int -> Int` |
+| takes a function | `u:t_wice := { f_ x -> f_ f_ x }` | `'u:d_ouble u:t_wice 5` | `(a -> a) -> a -> a` |
+
+(The types are shown without their constraints, `Num a =>`; `xetal
+type demos/functions.xtl` prints them in full.)
+
 ## 2. One argument or two? Both, in two different senses
 
 X_eTaL's documents say "every function takes one argument" (F1). That
@@ -47,13 +85,25 @@ about what a call looks like.
 | Sense | What is true | Example |
 | ----- | ------------ | ------- |
 | Types and meaning | Every function takes exactly one argument. A two-argument function takes its left argument and returns a function that takes the right one. | `'-` is `Int -> Int -> Int`, read `Int -> (Int -> Int)` |
-| What you write | A call has two places for an argument, left and right. Each function has a fixed arity, one or two. | `n_eg 5` (one), `3 - 2` (two) |
+| What you write | A call has two places for an argument, left and right: at most one value on the left, exactly one on the right. | `n_eg 5` (one), `3 - 2` (two) |
 | No argument | Still one argument: the unit value `@` | `p_i @` |
 | Three or more | Still one argument: a tuple, or more curried calls | `u:t_ri (1, 2, 3)` |
 
 So explain it to newcomers with the second row first ("one or two
 arguments, a right one and sometimes a left one") and keep "every
 function takes one argument" for the types.
+
+"Arity" means different things in those rows, so these documents
+avoid the bare word and say which count they mean:
+
+| Term | Means | `u:s_um3 := { a b c -> a + b + c }` |
+| ---- | ----- | ----------------------------------- |
+| written call | one function with its right argument and perhaps a left one | `1 u:s_um3 2` is one written call |
+| application | a function value receiving one value | `1 u:s_um3 2` is two applications |
+| parameters | the parameter patterns of a definition (a tuple pattern is one) | three |
+| tuple size | the parts of one tuple value | `(1, 2, 3)` has three |
+| partial application | an application whose result is a function waiting for more | `1 u:s_um3 2` |
+| full application | enough applications to reach the value meant | `(1 u:s_um3 2)_ 3`, 6 |
 
 ## 3. Where the arguments go: how a line is read
 
@@ -125,6 +175,14 @@ A two-argument call is two applications, the left argument first:
 `Y`, then `X` (right to left), but the left argument is the first one
 the function receives.
 
+Three different orders, then, and none contradicts another:
+
+| Order | Rule | Example |
+| ----- | ---- | ------- |
+| grouping | from the right, no precedence | `10 - 3 - 2` is `10 - (3 - 2)`, 9 |
+| evaluating the arguments | the right one first, then the left (E4) | `(p_rint! 1) + p_rint! 2` prints 2, then 1, then 3 |
+| filling the parameters | the left argument fills the first parameter | `10 u:m_inus 3` binds `a` to 10, `b` to 3 |
+
 ## 4. How the checker knows: tokens first, types second
 
 The parser never knows how many arguments a function takes. It groups
@@ -183,9 +241,11 @@ Section 10 shows how each of them takes its arguments.
 
 A lambda's parameter list is shorthand for nested one-argument lambdas
 (L4): `{ a b c -> body }` is `{ a -> { b -> { c -> body } } }`, of
-type `a -> b -> c -> result`. The number of parameters is the number
-of arrows in the type, and arguments fill the parameters first to
-last. A call supplies them:
+type `a -> b -> c -> result`. The parameters are the arrows of the
+type's outer chain, and arguments fill them first to last. Count only
+the outer chain: a parenthesized function type is one parameter, so
+`'p_ower`, `(a -> a) -> Int -> a -> a`, has three (a function, a
+count, the data) though it has four arrows. A call supplies them:
 
 | Call | Fills |
 | ---- | ----- |
@@ -300,6 +360,13 @@ nothing. What differs is the name, and so how it is written:
 | Recursion | `n * u:f_act n - 1` | `n * (k)_ n - 1` |
 | Types | generalized | generalized when bound to a lambda literal and not changing |
 
+Why two kinds of name: grouping comes from spelling alone (section 4).
+If a plain name could be a function or a value depending on what it
+holds, `f 5` could be a call or a strand of two values, and a reader
+could not tell without its definition. So the underlined name is the
+function word, and a value that happens to be a function is called
+with `_`.
+
 Each can be copied to the other: `v := u:d_ouble` then `(v)_ 4` is 8;
 `u:t_wiceOf := f` then `u:t_wiceOf 4` is 8.
 
@@ -315,10 +382,18 @@ type: `(c!)_ 5` then `(c!)_ 2.5` is `expected Int, found Float`
 (D235). Without that rule, replacing the function could change its
 type behind a use.
 
+**Generalized is not dispatch.** A generalized function, `Num a => a
+-> a`, is one definition the checker lets you use at several types:
+`(f)_ 5` and `(f)_ 2.5` both work. This is static polymorphism
+(parametric, with constraints such as `Num`), decided when the program
+is checked. Nothing is chosen while the program runs, and there are no
+classes, inheritance or dynamic types.
+
 ## 9. Partial application
 
-Giving a function fewer arguments than its type has arrows gives back
-the rest, as a function. Nothing special is needed:
+Giving a function fewer arguments than it has parameters (the arrows
+of its type's outer chain, section 6) gives back the rest, as a
+function. Nothing special is needed:
 
 | Expression | Is | Then |
 | ---------- | -- | ---- |
@@ -437,7 +512,57 @@ built-in written first as an ordinary function, `r_/ '+` or
 (`(r_/ '+)_ 1 2 3` is 6, `(e_ach '{ _r * 2 })_ 1 2 3` is 2 4 6); and a
 pair held in a variable, `s := '+ r_/` then `(s)_ 1 2 3`.
 
-## 11. Three or more arguments
+## 11. Composition: application, composition and partial application
+
+Four things look alike and are not:
+
+| | What it makes | Example | Value |
+| - | ------------- | ------- | ----- |
+| application | a value from a value | `u:d_ouble 5` | 10 |
+| nested application | a value, several functions applied at once | `n_eg u:d_ouble 5` | -10 |
+| composition | a new function from functions, nothing applied yet | `u:n_egDouble := [n_eg u:d_ouble]` | `u:n_egDouble 5` is -10 |
+| partial application | a new function from a function and some of its arguments | `from10 := u:m_inus 10` | `(from10)_ 3` is 7 |
+
+Composition is written three ways:
+
+| Way | Example | When |
+| --- | ------- | ---- |
+| a train (atop) | `[n_eg u:d_ouble] 5`, `u:n_egDouble := [n_eg u:d_ouble]` | the usual way: terse, built in, nothing extra at run time (TR2) |
+| a lambda | `{ x -> n_eg u:d_ouble x }` | when the body does more than chain functions |
+| the built-in `c_ompose` | `'n_eg 'u:d_ouble c_ompose 5` | when the functions are values: passed in, chosen at run time |
+
+All three apply the right-hand function first and the left-hand one
+to its result: `n_eg` after `u:d_ouble`, as the nested application
+`n_eg u:d_ouble 5` reads. For the other order, write the two the other
+way round: `[u:d_ouble n_eg] 5` is `u:d_ouble n_eg 5`, also -10 here
+(but `[u:i_nc u:d_ouble] 5` is 11 and `[u:d_ouble u:i_nc] 5` is 12
+for `u:i_nc := { x -> x + 1 }`).
+
+Two traps of order:
+
+- `c_ompose` called as a function, `('f c_ompose 'g)_ x`, applies `f`
+  first (its first parameter), the opposite of `'f 'g c_ompose x`,
+  where the operand nearest the name binds first (F9). Write it with
+  both functions as operands.
+- The library's Bluebird reads the other way at the use site:
+  `'n_eg 'a_bs c:B_ -5` is 5 (`a_bs` after `n_eg`), where `'n_eg 'a_bs
+  c_ompose -5` and `[n_eg a_bs] -5` are -5. Prefer the train or the
+  built-in.
+
+A written expression reads right to left, `n_eg u:d_ouble 5`, while
+its data flows from 5 through `u:d_ouble` to `n_eg`; drawn as a
+pipeline the same expression reads left to right:
+
+```
+ n_eg u:d_ouble 5          5 --> u:d_ouble --> 10 --> n_eg --> -10
+```
+
+Trains have more shapes (forks `[f g h] x`, a value on the left of a
+fork, the one-element commute `[f]`), and the library
+`lib/Combinators.xtl` has the rest of Smullyan's birds:
+`docs/combinators-macros-and-trains.md`.
+
+## 12. Three or more arguments
 
 A call has two places for arguments, so a third needs another
 application. Three ways, in order of preference (more in
@@ -449,10 +574,12 @@ application. Three ways, in order of preference (more in
 | A tuple on one side | `{ (a, b) c -> ... }`, like `a_mend` | `(1, 2) f 3`, `v a_mend (2, 9)` | when one argument is the main data and the rest describe what to do to it |
 | Curried | `{ a b c -> ... }` | `(1 u:s_um3 2)_ 3` | when you want partial application of the first ones; it nests one level per extra argument |
 
-## 12. Which form to use
+## 13. Which form to use
 
 The forms below are all correct; the choice is between terse and
-explicit, and between the common and the rare. A rough guide:
+explicit, and between the common and the rare. A rough guide (for
+designing a function's interface, curried, tuple or configuration and
+data, see `docs/function-design.md`):
 
 | You want | Prefer | Why | Also correct, used less |
 | -------- | ------ | --- | ----------------------- |
@@ -479,7 +606,7 @@ Terse versus explicit, in general:
   reader must stop to work out, anything called from several places,
   and anything in a library.
 
-## 13. Rare forms
+## 14. Rare forms
 
 Correct, tested, and seldom needed. Reach for them when the common
 form does not fit.
@@ -492,7 +619,8 @@ form does not fit.
 | a quote on the right of `:=` | `g := '{ x -> x * 2 }` | the same as without the quote |
 | a variable given a function name | `u:t_wiceOf := f` | to call a held function by juxtaposition; note it is used at one type |
 | a built-in held in a variable | `h := r_ev` | choosing a built-in at run time |
-| a changing variable holding a function | `c! := { ... }` then `c! := { ... }` | swapping behavior; one type only |
+| a changing variable holding a function | `c! := { ... }` then `c! := { ... }` | swapping behavior, a strategy chosen at run time (an activation function, a scoring rule); one type only |
+| composition called as a function | `('n_eg c_ompose 'a_bs)_ -5` | applies its first function first, the opposite of the operand form; write both as operands |
 | `@` among named parameters | `{ @ r -> r * 2 }`, called `@ f 5` | a two-argument function whose left side takes nothing: how a macro's empty side is written (L6) |
 | `_u` among parameters | `{ x _u -> x + 1 }` | a signature needs a second argument the body ignores (the K combinator) |
 | a higher-order built-in written first | `r_/ '+`, `e_ach '{ _r * 2 }` | the same function as the quoted-operand form, built where it reads better as a call |
@@ -503,7 +631,7 @@ Macros (`u_se<`, `t_ry<`, names ending in `<`) are not covered here:
 they run when the program is compiled, take source text (strings) on
 both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 
-## 14. Errors and what they mean
+## 15. Errors and what they mean
 
 | Source | Error | Meaning |
 | ------ | ----- | ------- |
@@ -513,6 +641,7 @@ both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 | `p_ower 3`, `3 p_ower 1` | `type-mismatch`: expected `a -> a` | power takes its function first, quoted, directly left of its name |
 | `u:p_ow 2 10` printing `<function>` | (no error) | `2 10` is one array, the base; write `2 u:p_ow 10` |
 | `x 10`, with `x` holding a function | `adjacent-values` | call a variable with `_`: `(x)_ 10` |
+| `{ _r * 2 } e_ach 1 2 3` | `type-mismatch`: expected `a -> b`, found a number | an unquoted lambda is applied; quote a function given to a function: `'{ _r * 2 } e_ach 1 2 3` |
 | `3 n_eg 5` | `type-mismatch`: expected a number, found `a -> b` | a one-argument function given a left argument |
 | `p_i 5`, `{ @ -> 42 } 7` | `type-mismatch`: expected Unit | a function of no argument takes only `@` |
 | `3 { _r * 2 } 5` | `type-mismatch` | a one-argument lambda given a left argument |
@@ -525,7 +654,7 @@ both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 | a function name defined twice | `duplicate-definition` | function names are defined once |
 | `(c!)_ 5` then `(c!)_ 2.5` | `type-mismatch`: expected Int, found Float | a changing variable has one type |
 
-## 15. Seeing it for yourself
+## 16. Seeing it for yourself
 
 | Command | Shows | Example output |
 | ------- | ----- | -------------- |
@@ -534,7 +663,8 @@ both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 | `xetal parse -e "3 n_eg 5"` | the parse, before any type | `(n_eg 3 5)` |
 | `xetal core -e "3 - 2"` | one application or two | `(eval (app2 #- 3 2))` |
 | `xetal core -e "{ a b c -> a + b + c }"` | parameters as nested lambdas | `(lam a (lam b (lam c ...)))` |
-| `xetal type -e "'r_eshape"` | how many arguments: count the arrows | `Any a => Int -> a -> a` |
+| `xetal type -e "'r_eshape"` | how many parameters: the arrows of the outer chain | `Any a => Int -> a -> a` |
+| `xetal type -e "'p_ower"` | a function as a parameter is one parameter | `Any a => (a -> a) -> Int -> a -> a` |
 | `xetal type -e "r_eshape 2 3"` | what a partial application leaves | `Any a => a -> a` |
 | `xetal type demos/functions.xtl` | every definition's type | `u:m_inus : Num a => a -> a -> a` |
 

@@ -1,0 +1,44 @@
+0 3 10
+0 3 10
+0 3 10
+255 0 17
+0.0 0.25 1.0
+5 6
+1 2 3
+4 5 6
+8
+1 9 3
+2 4 6
+250.0
+-5
+42
+3
+6
+6
+10
+6
+u:c_lampC : Num a => a -> a -> a -> a
+u:c_lampT : Num a => (a, a, a) -> a
+u:c_lamp : Num a => (a, a) -> a -> a
+Int
+Int
+Int
+byte : Int -> Int
+Int
+u:t_oUnit : Float -> Float
+Float
+Int
+Int
+Int
+Int
+Int
+Float
+Int
+Int
+Int
+Int
+Int
+score! : Int -> Int
+Int
+score! : Int -> Int
+Int

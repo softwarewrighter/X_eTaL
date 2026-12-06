@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/function-design.xtl && ./target/debug/xetal type demos/function-design.xtl"
+exit_code = 0
+desc = "every runnable example of docs/function-design.md: one clamp as three interfaces, settings and data half applied, the built-ins that put the data last, the definition forms, a strategy swapped while running; then its types"

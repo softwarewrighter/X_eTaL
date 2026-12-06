@@ -1,0 +1,58 @@
+#!/usr/bin/env xetal
+## Designing functions (docs/function-design.md): every example of
+## that guide that runs, in its order. One clamp written as three
+## interfaces, a settings-and-data function half applied, the built-ins
+## that put the data last, the definition forms and a strategy swapped
+## while running.
+##
+## Run it with ./demos/function-design.xtl or "xetal run
+## demos/function-design.xtl"; the golden run-function-design pins its
+## output and "xetal type demos/function-design.xtl".
+
+### 3. Curried, tuple, or settings and data
+
+## lo u:c_lampC hi, then x: x clamped between lo and hi, curried.
+u:c_lampC := { lo hi x -> hi m_in lo m_ax x }
+
+## u:c_lampT (lo, hi, x): the same, one tuple.
+u:c_lampT := { (lo, hi, x) -> hi m_in lo m_ax x }
+
+## (lo, hi) u:c_lamp x: the same, settings on the left, data on the right.
+u:c_lamp := { (lo, hi) x -> hi m_in lo m_ax x }
+
+(0 u:c_lampC 10)_ -5 3 15
+u:c_lampT (0, 10, -5 3 15)
+(0, 10) u:c_lamp -5 3 15
+
+## byte: u:c_lamp given its settings, waiting for the data.
+byte := u:c_lamp (0, 255)
+(byte)_ 300 -4 17
+
+## u:t_oUnit x: x clamped to 0 .. 1, a named transform.
+u:t_oUnit := u:c_lamp (0.0, 1.0)
+u:t_oUnit -0.5 0.25 2.0
+
+2 t_ake 5 6 7
+2 3 r_eshape r_ange 6
+3 '{ _r * 2 } p_ower 1
+1 2 3 a_mend (2, 9)
+
+### 4. Choosing the definition form
+
+'{ _r * 2 } e_ach 1 2 3
+10 { total count -> 100 * total / count } 4
+
+### 6. Why the less common forms exist
+
+n_eg 5
+{ @ -> 42 } @
+3 { x _u -> x } 4
+{ 10 - _r } 4
+(('-)_ 10)_ 4
+
+# lint: allow global-mutable
+## score!: a strategy, swapped while the program runs.
+score! := { x -> x * 2 }
+(score!)_ 5
+score! := { x -> x + 1 }
+(score!)_ 5

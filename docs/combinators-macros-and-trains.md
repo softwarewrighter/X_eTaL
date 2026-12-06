@@ -173,7 +173,7 @@ arguments are written at the call.
 | I, Idiot | `I x = x` | `i_d` | `[i_d]` slot | `c:I_` | trivial |
 | K, Kestrel | `K x y = x` | `l_eft` | `x [l_eft ...] y` slot | `c:K_` | inline (drops y unevaluated) |
 | KI, Kite | `KI x y = y` | `r_ight` | `x [... r_ight] y` slot | K applied to I | inline |
-| B, Bluebird | `B f g x = f (g x)` | `c_ompose` | atop `[f_ g_] x` | `c:B_` | inline |
+| B, Bluebird | `B f g x = f (g x)` | `c_ompose`: `'f_ 'g_ c_ompose x` | atop `[f_ g_] x` | `c:B_`, but written `'g_ 'f_ c:B_ x` (below) | inline |
 | B1, Blackbird | `B1 f g x y = f (g x y)` | | dyadic atop `x [f_ g_] y` | `c:B_1` | inline |
 | C, Cardinal | `C f x y = f y x` | `s_wap` | proposed: `x [f_] y` | `c:C_` | inline (swaps the text) |
 | W, Warbler | `W f x = f x x` | | `[i_d f_ i_d] x`, proposed: `[f_] x` | `c:W_` | inline, binding x once |
@@ -187,6 +187,14 @@ arguments are written at the call.
 | Y, Sage Bird | `Y f = f (Y f)` | | | `c:Y_` (lazy self) | named recursion: the self parameter renamed |
 | function power | `f` applied n times | `p_ower`, `f_^n` (literal n) | | | unrolled only for a literal n |
 | M, L, U (self-applying) | `M x = x x` | | | none: no finite type | none (still ill-typed) |
+
+Written with its functions as operands, the operand nearest the name
+binds first (F9). `c_ompose` takes its parameters in that order, so
+`'f_ 'g_ c_ompose x` reads as written, `f_ (g_ x)`; the library's
+`c:B_` lists them in Smullyan's order, so the same spelling,
+`'f_ 'g_ c:B_ x`, is `g_ (f_ x)`: `'n_eg 'a_bs c_ompose -5` and
+`[n_eg a_bs] -5` are -5, `'n_eg 'a_bs c:B_ -5` is 5. The other
+library birds with two function operands read the same way.
 
 ## Summary
 
