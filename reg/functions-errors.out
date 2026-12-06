@@ -38,3 +38,5 @@ error[missing-argument]: this function needs an argument on its right (to pass i
 error[type-mismatch]: expected a -> a, found a number
 == 3 p_ower 1
 error[type-mismatch]: expected a -> a, found a number
+== x := { b e -> b ^ e } ; x 10
+error[adjacent-values]: two values side by side (only literals of one kind form strands: numbers, or strings)
