@@ -187,7 +187,7 @@ hi:h_ello @               # niladic: called with Unit
 "c:" u_se< "Combinators" # Smullyan's birds, a standard library
 1 c:K_ 2                 # K keeps its first argument
 10 '- c:C_ 3             # C swaps the arguments: 3 - 10
-'n_eg 'a_bs c:B_ -5      # B composes, the nearest operand last: a_bs n_eg -5
+'n_eg 'a_bs c:B_ -5      # B composes as c_ompose does: n_eg a_bs -5
 '* c:W_ 4                # W uses its argument twice: 4 * 4
 ## u:t_riangle n: 1 + 2 + ... + n, with s_elf standing for the function
 ## itself (lazy, so u:t_riangle is given to c:Y_ to recurse).
