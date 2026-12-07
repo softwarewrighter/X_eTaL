@@ -14,9 +14,9 @@ use xetal_value::as_array;
 type Out<'a> = Result<Kernel<'a, Value<'a>>, Diagnostic>;
 
 /// The higher-order built-ins' names.
-const NAMES: [&str; 13] = [
-    "r_/", "s_\\", "e_ach", "#each", "m_ap", "t_able", "i_nner", "c_ompose", "#axes", "s_wap",
-    "p_ower", "r_ank", "n_wise",
+const NAMES: [&str; 14] = [
+    "r_/", "s_\\", "e_ach", "#each", "m_ap", "t_able", "i_nner", "c_ompose", "t_hen", "#axes",
+    "s_wap", "p_ower", "r_ank", "n_wise",
 ];
 
 /// Whether `name` is a higher-order built-in (one that calls functions).
@@ -45,6 +45,12 @@ pub fn call<'a>(
             let f = f.clone();
             Ok(then(apply(g.clone(), vec![x.clone()]), move |gx| {
                 Ok(apply(f, vec![gx]))
+            }))
+        }
+        ("t_hen", [g, f, x]) => {
+            let g = g.clone();
+            Ok(then(apply(f.clone(), vec![x.clone()]), move |fx| {
+                Ok(apply(g, vec![fx]))
             }))
         }
         ("#axes", [spec, f, rest @ ..]) => on_axes(&digits(spec), f, rest),

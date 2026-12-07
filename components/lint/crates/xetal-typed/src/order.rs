@@ -11,7 +11,7 @@ use xetal_ir::{Expr, Item, Kind, Program};
 
 /// The built-ins whose two function parameters may swap with no type
 /// error, so the order written decides the meaning.
-const TWO_FUNCTIONS: [&str; 2] = ["c_ompose", "i_nner"];
+const TWO_FUNCTIONS: [&str; 3] = ["c_ompose", "t_hen", "i_nner"];
 
 /// Every `operand-on-right` finding in `program`, one per call.
 pub(crate) fn operand_on_right(program: &Program) -> Vec<Diagnostic> {
@@ -71,6 +71,11 @@ fn message(name: &str) -> String {
                        first is applied first: `('f c_ompose 'g)_ x` is g (f x), where the \
                        operand form `'f 'g c_ompose x` is f (g x); write both functions as \
                        operands, the one applied first nearest c_ompose"
+            .to_string(),
+        "t_hen" => "t_hen is given a function on its right, so the function written \
+                    first is applied last: `('f t_hen 'g)_ x` is f (g x), where the \
+                    operand form `'f 'g t_hen x` is g (f x); write both functions as \
+                    operands, the one applied first farthest from t_hen"
             .to_string(),
         _ => format!(
             "{name} is given a function on its right, so its functions fill its parameters \

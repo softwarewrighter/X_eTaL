@@ -1,5 +1,5 @@
 //! `operand-on-right`: a built-in that takes two functions (`c_ompose`,
-//! `i_nner`) given one of them on its right, where the functions fill
+//! `t_hen`, `i_nner`) given one of them on its right, where the functions fill
 //! its parameters in the order written, the reverse of the operand form
 //! (the operand nearest the name binds first, F9):
 //! `('n_eg c_ompose 'a_bs)_ x` is a_bs (n_eg x), `'n_eg 'a_bs c_ompose x`
@@ -37,6 +37,7 @@ fn every_spelling_with_a_function_on_the_right_is_found() {
     assert!(reported("(c_ompose 'n_eg)_ 'a_bs"));
     assert!(reported("g := 'a_bs\n('n_eg c_ompose g)_ -5"));
     assert!(reported("u:i_p := '+ i_nner '*\n1 2 u:i_p 3 4"));
+    assert!(reported("('n_eg t_hen 'a_bs)_ -5"));
 }
 
 #[test]
@@ -45,6 +46,7 @@ fn the_operand_form_is_not() {
     assert!(!reported("u:n_a := 'n_eg 'a_bs c_ompose\nu:n_a -5"));
     assert!(!reported("('n_eg 'a_bs c_ompose)_ -5"));
     assert!(!reported("1 2 '+ '* i_nner 3 4"));
+    assert!(!reported("'n_eg 'a_bs t_hen -5"));
 }
 
 #[test]
@@ -70,4 +72,17 @@ fn it_can_be_silenced() {
     let rules = command_line([&allow, &[], &[]]).unwrap();
     let findings = lint("t.xtl", "('n_eg c_ompose 'a_bs)_ -5", &rules).expect("loads");
     assert!(findings.iter().all(|f| f.lint.name != "operand-on-right"));
+}
+
+#[test]
+fn then_says_which_function_runs_first() {
+    let got = found("('n_eg t_hen 'a_bs)_ -5");
+    assert_eq!(got.len(), 1, "{got:?}");
+    let out = &got[0].1;
+    assert!(
+        out.contains("t_hen is given a function on its right"),
+        "{out}"
+    );
+    assert!(out.contains("is f (g x)"), "{out}");
+    assert!(out.contains("`'f 'g t_hen x` is g (f x)"), "{out}");
 }

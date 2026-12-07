@@ -206,6 +206,7 @@ shapes = { i_nner = "inner" }
 entries = [
   ["i_nner", 4, "(a -> b -> c) -> (c -> c -> c) -> a -> b -> c"],
   ["c_ompose", 3, "(Any a, Any b, Any c) => (a -> b) -> (b -> c) -> a -> c"],
+  ["t_hen", 3, "(Any a, Any b, Any c) => (b -> c) -> (a -> b) -> a -> c"],
   ["s_wap", 3, "(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c"],
   ["p_ower", 3, "Any a => (a -> a) -> Int -> a -> a"],
   ["n_wise", 3, "Any a => (a -> a -> a) -> Int -> a -> a"],

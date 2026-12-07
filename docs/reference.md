@@ -1121,6 +1121,24 @@ axis of A with the first of B).
 -5
 ```
 
+### `t_hen`
+
+`(Any a, Any b, Any c) => (b -> c) -> (a -> b) -> a -> c`, three arguments.
+
+`'f 'g t_hen x` is g applied to f applied to x: composition in
+pipeline order, f then g, as Haskell's `>>>` and F#'s `>>`. It
+applies the function written first first; `c_ompose` applies the one
+nearest its name first. Given one operand, `'g t_hen` is "then g".
+
+```
+      'n_eg 'a_bs t_hen -5
+5
+      'n_eg 'a_bs c_ompose -5
+-5
+      '{ _r * 10 } '{ _r + 1 } t_hen 2
+21
+```
+
 ### `s_wap`
 
 `(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c`, three arguments.

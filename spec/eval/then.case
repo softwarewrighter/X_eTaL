@@ -14,7 +14,7 @@ u:p_ipe 1 2 3
 Int
 Int
 Int
-u:p_ipe : Any a => a -> Float
+u:p_ipe : a -> Float
 Float
 Any a => a -> Float
 == RESULT
@@ -22,3 +22,4 @@ Any a => a -> Float
 -3 -4
 21
 3.0
+<function>
