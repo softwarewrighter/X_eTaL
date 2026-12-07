@@ -1,0 +1,16 @@
+# `t_hen` given one operand is a function waiting for the function to
+# run after it; given both, a function waiting for the data. Its type
+# lists the function applied last first (F9, nearest-first).
+== SOURCE
+u:a_fterAbs := 'a_bs t_hen
+u:n_egAbs := 'n_eg u:a_fterAbs
+u:n_egAbs -5
+(('n_eg 'a_bs t_hen))_ -5
+== TYPE
+u:a_fterAbs : Num b => (b -> c) -> b -> c
+u:n_egAbs : Num a => a -> a
+Int
+Int
+== RESULT
+5
+5

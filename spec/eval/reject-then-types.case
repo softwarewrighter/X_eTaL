@@ -1,0 +1,6 @@
+# `t_hen : (b -> c) -> (a -> b) -> a -> c`: the result of the left
+# function must suit the right one.
+== SOURCE
+'{ _r c_at "ab" } 'n_eg t_hen "x"
+== ERROR
+error[type-mismatch]: expected Char, found a number
