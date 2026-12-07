@@ -1298,14 +1298,14 @@ one on the right.
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
-'n̲eg 'a̲bs ᶜB̲ -5      ⍝ B composes, the nearest operand last: a_bs n_eg -5
+'n̲eg 'a̲bs ᶜB̲ -5      ⍝ B composes as c_ompose does: n_eg a_bs -5
 #+end_example
 #+begin_src xetal
-'n_eg 'a_bs c:B_ -5      # B composes, the nearest operand last: a_bs n_eg -5
+'n_eg 'a_bs c:B_ -5      # B composes as c_ompose does: n_eg a_bs -5
 #+end_src
 
 #+RESULTS:
-: 5
+: -5
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example

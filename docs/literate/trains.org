@@ -45,17 +45,17 @@ u:s_quare := { _r * _r }
 
 Two functions in a train are an atop: the right one applies first, the
 left one to its result. That is the Bluebird, ~B x y z = x (y z)~. A
-bird takes its functions as operands, the nearest first, so the
-function applied first is written first.
+bird's functions are written in Smullyan's order, so the Bluebird
+reads as the train does: the function applied last is written first.
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
 [ᵘi̲nc ᵘd̲ouble] 5
-'ᵘd̲ouble 'ᵘi̲nc ᶜB̲ 5
+'ᵘi̲nc 'ᵘd̲ouble ᶜB̲ 5
 #+end_example
 #+begin_src xetal
 [u:i_nc u:d_ouble] 5
-'u:d_ouble 'u:i_nc c:B_ 5
+'u:i_nc 'u:d_ouble c:B_ 5
 #+end_src
 
 #+RESULTS:
@@ -66,10 +66,10 @@ The two agree on arrays too: ~m_atch~ compares whole arrays.
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
-([ᵘi̲nc ᵘd̲ouble] 1 2 3) m̲atch 'ᵘd̲ouble 'ᵘi̲nc ᶜB̲ 1 2 3
+([ᵘi̲nc ᵘd̲ouble] 1 2 3) m̲atch 'ᵘi̲nc 'ᵘd̲ouble ᶜB̲ 1 2 3
 #+end_example
 #+begin_src xetal
-([u:i_nc u:d_ouble] 1 2 3) m_atch 'u:d_ouble 'u:i_nc c:B_ 1 2 3
+([u:i_nc u:d_ouble] 1 2 3) m_atch 'u:i_nc 'u:d_ouble c:B_ 1 2 3
 #+end_src
 
 #+RESULTS:
@@ -82,11 +82,11 @@ w)~.
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
 1 [ᵘi̲nc ᵘa̲b] 2
-1 'ᵘa̲b 'ᵘi̲nc ᶜB̲1 2
+1 'ᵘi̲nc 'ᵘa̲b ᶜB̲1 2
 #+end_example
 #+begin_src xetal
 1 [u:i_nc u:a_b] 2
-1 'u:a_b 'u:i_nc c:B_1 2
+1 'u:i_nc 'u:a_b c:B_1 2
 #+end_src
 
 #+RESULTS:
@@ -103,11 +103,11 @@ x)~, which is ~x F (G x)~: J's hook. For example ~[i_d - n_eg] 5~ is
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
 [i̲d ᵘa̲b ᵘd̲ouble] 3
-'ᵘd̲ouble 'ᵘa̲b ᶜS̲ 3
+'ᵘa̲b 'ᵘd̲ouble ᶜS̲ 3
 #+end_example
 #+begin_src xetal
 [i_d u:a_b u:d_ouble] 3
-'u:d_ouble 'u:a_b c:S_ 3
+'u:a_b 'u:d_ouble c:S_ 3
 #+end_src
 
 #+RESULTS:
@@ -142,11 +142,11 @@ another), because the fork is the train readers reach for first.
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
 [n̲eg + ᵘs̲quare] 1 2 3
-'ᵘs̲quare 'n̲eg '+ ᶜP̲hi 1 2 3
+'+ 'n̲eg 'ᵘs̲quare ᶜP̲hi 1 2 3
 #+end_example
 #+begin_src xetal
 [n_eg + u:s_quare] 1 2 3
-'u:s_quare 'n_eg '+ c:P_hi 1 2 3
+'+ 'n_eg 'u:s_quare c:P_hi 1 2 3
 #+end_src
 
 #+RESULTS:
@@ -210,11 +210,11 @@ as an operand, here to ~e_ach~ and to a bird:
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
 '[t̲ally d̲isclose] e̲ach "ab" "cde" "f"
-'[ᵘi̲nc ᵘd̲ouble] 'n̲eg ᶜB̲ 5
+'n̲eg '[ᵘi̲nc ᵘd̲ouble] ᶜB̲ 5
 #+end_example
 #+begin_src xetal
 '[t_ally d_isclose] e_ach "ab" "cde" "f"
-'[u:i_nc u:d_ouble] 'n_eg c:B_ 5
+'n_eg '[u:i_nc u:d_ouble] c:B_ 5
 #+end_src
 
 #+RESULTS:
@@ -275,9 +275,9 @@ both sides become Floats first, in trains of their own:
 
 | Train            | Means             | Bird                          |
 |------------------+-------------------+-------------------------------|
-| ~[F G] x~        | ~F (G x)~         | Bluebird: ~'G 'F c:B_ x~      |
-| ~x [F G] y~      | ~F (x G y)~       | Blackbird: ~x 'G 'F c:B_1 y~  |
-| ~[i_d F G] x~    | ~x F (G x)~       | Starling: ~'G 'F c:S_ x~      |
+| ~[F G] x~        | ~F (G x)~         | Bluebird: ~'F 'G c:B_ x~      |
+| ~x [F G] y~      | ~F (x G y)~       | Blackbird: ~x 'F 'G c:B_1 y~  |
+| ~[i_d F G] x~    | ~x F (G x)~       | Starling: ~'F 'G c:S_ x~      |
 | ~[i_d F i_d] x~  | ~x F x~           | Warbler: ~'F c:W_ x~          |
-| ~[F G H] x~      | ~(F x) G (H x)~   | Phoenix: ~'H 'F 'G c:P_hi x~  |
+| ~[F G H] x~      | ~(F x) G (H x)~   | Phoenix: ~'G 'F 'H c:P_hi x~  |
 | ~i_d~, ~l_eft~, ~r_ight~ | x; x of x y; y of x y | Idiot, Kestrel, Kite |
