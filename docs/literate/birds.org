@@ -38,8 +38,8 @@ K, the Kestrel, keeps its first argument and drops the second.
 
 To watch a bird move its arguments around, give it functions whose
 results spell their arguments: ~u:a_b 1 2~ is 12, ~u:a_bc 1 2 3~ is
-123. A quoted function before a bird is its first argument (the
-nearest first), then comes a value on the left, then one on the
+123. The quoted functions before a bird are its first arguments, in
+Smullyan's order, then comes a value on the left, then one on the
 right; ~(e)_ v~ applies a function that is computed.
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
@@ -69,17 +69,17 @@ the right one:
 
 * Composing
 
-B, the Bluebird, composes: ~B x y z~ is ~x (y z)~. Here x is inc (the
-nearest operand) and y is double:
+B, the Bluebird, composes: ~B x y z~ is ~x (y z)~. Here x is inc, written
+first, and y is double:
 
 [[file:../../images/compose-annotated.svg]]
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
-'ᵘd̲ouble 'ᵘi̲nc ᶜB̲ 5
+'ᵘi̲nc 'ᵘd̲ouble ᶜB̲ 5
 #+end_example
 #+begin_src xetal
-'u:d_ouble 'u:i_nc c:B_ 5
+'u:i_nc 'u:d_ouble c:B_ 5
 #+end_src
 
 #+RESULTS:
@@ -93,10 +93,10 @@ w~ is ~x (y z w)~, inc applied to a_b 1 2:
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
-1 'ᵘa̲b 'ᵘi̲nc ᶜB̲1 2
+1 'ᵘi̲nc 'ᵘa̲b ᶜB̲1 2
 #+end_example
 #+begin_src xetal
-1 'u:a_b 'u:i_nc c:B_1 2
+1 'u:i_nc 'u:a_b c:B_1 2
 #+end_src
 
 #+RESULTS:
@@ -113,11 +113,11 @@ z)~, here a_b 3 (double 3):
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example
 'ᵘa̲b ᶜW̲ 3
-'ᵘd̲ouble 'ᵘa̲b ᶜS̲ 3
+'ᵘa̲b 'ᵘd̲ouble ᶜS̲ 3
 #+end_example
 #+begin_src xetal
 'u:a_b c:W_ 3
-'u:d_ouble 'u:a_b c:S_ 3
+'u:a_b 'u:d_ouble c:S_ 3
 #+end_src
 
 #+RESULTS:

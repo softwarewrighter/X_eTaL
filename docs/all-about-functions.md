@@ -545,7 +545,7 @@ f then g, as a pipeline reads (Haskell's `>>>`, F#'s `>>`). `'u:d_ouble
 Given one operand, `'n_eg t_hen` is "then n_eg": a function waiting
 for the one to apply first.
 
-Two traps of order:
+Two notes on order:
 
 - `c_ompose` given a function on its right, `('f c_ompose 'g)_ x`,
   applies `f` first (it fills the first parameter), the opposite of the
@@ -556,10 +556,10 @@ Two traps of order:
   on `t_hen` and `i_nner` too (`('f t_hen 'g)_ x` is `f g x`, the
   reverse of `'f 'g t_hen x`); where it is meant, `# lint: allow
   operand-on-right` on the line, or `xetal lint -A operand-on-right`.
-- The library's Bluebird reads the other way at the use site:
-  `'n_eg 'a_bs c:B_ -5` is 5 (`a_bs` after `n_eg`), where `'n_eg 'a_bs
-  c_ompose -5` and `[n_eg a_bs] -5` are -5. Prefer the train or the
-  built-in.
+- `c_ompose` and `t_hen` take the same functions in opposite orders:
+  `'f 'g c_ompose x` is `f g x`, `'f 'g t_hen x` is `g f x`. The
+  library's birds read as `c_ompose` does (the Bluebird, `c:B_`) or
+  name the other order (the Queer Bird, `c:Q_`, as `t_hen`).
 
 A written expression reads right to left, `n_eg u:d_ouble 5`, while
 its data flows from 5 through `u:d_ouble` to `n_eg`; drawn as a

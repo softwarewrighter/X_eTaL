@@ -1,7 +1,7 @@
 # Every bird in the Combinators library (CB1, docs/birds.md), checked
 # with functions whose digits spell their arguments: u:a_bc 1 2 3 is
-# 123, so an argument out of place shows. A quoted operand is the
-# bird's first argument, the nearest operand first (F9).
+# 123, so an argument out of place shows. Quoted operands are the
+# bird's first arguments, written in Smullyan's order.
 == SOURCE
 "c:" u_se< "Combinators"
 u:a_b := { a b -> (10 * a) + b }
@@ -14,28 +14,28 @@ c:I_ 7
 3 c:T_ 'u:d_bl
 'u:a_b c:W_ 3
 3 c:W_1 'u:a_b
-'u:d_bl 'u:i_nc c:B_ 5
-1 'u:a_b 'u:i_nc c:B_1 2
-(1 'u:a_bc 'u:i_nc c:B_2 2)_ 3
-'u:i_nc 'u:d_bl 'n_eg c:B_3 5
+'u:i_nc 'u:d_bl c:B_ 5
+1 'u:i_nc 'u:a_b c:B_1 2
+(1 'u:i_nc 'u:a_bc c:B_2 2)_ 3
+'n_eg 'u:d_bl 'u:i_nc c:B_3 5
 1 'u:a_b c:C_ 2
 (1 'u:a_b c:D_ 'u:d_bl)_ 2
 ((1 'u:a_bc c:D_1 2)_ 'u:d_bl)_ 3
-(1 'u:d_bl 'u:a_b c:D_2 'u:i_nc)_ 2
+(1 'u:a_b 'u:d_bl c:D_2 'u:i_nc)_ 2
 ((1 'u:a_b c:E_ 'u:a_b)_ 2)_ 3
 (((1 'u:a_b 'u:a_b c:E_h 2)_ 'u:a_b)_ 3)_ 4
 (1 c:F_ 2)_ 'u:a_b
-1 'u:d_bl 'u:a_b c:G_ 2
+1 'u:a_b 'u:d_bl c:G_ 2
 1 'u:a_bc c:H_ 2
 (1 'u:a_b c:J_ 2)_ 3
 '{ f_ -> f_ 3 } c:O_ 'u:d_bl
-'u:d_bl 'u:i_nc c:Q_ 5
+'u:i_nc 'u:d_bl c:Q_ 5
 5 'u:i_nc c:Q_1 'u:d_bl
 (5 c:Q_2 'u:i_nc)_ 'u:d_bl
 5 'u:d_bl c:Q_3 'u:i_nc
 (5 c:Q_4 'u:d_bl)_ 'u:i_nc
 (1 c:R_ 'u:a_b)_ 2
-'u:d_bl 'u:a_b c:S_ 3
+'u:a_b 'u:d_bl c:S_ 3
 (1 c:V_ 2)_ 'u:a_b
 (1 'u:a_bc c:C_s 2)_ 3
 (1 'u:a_bc c:R_s 2)_ 3

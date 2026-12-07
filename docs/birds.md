@@ -45,7 +45,7 @@ Y: recursion through the library's own name, with a quoted function:
 
 And a call from a program that imported it as `c:`:
 
-![Using a library function: quoted operands, nearest first](../images/call-annotated.svg)
+![Using a library function: quoted operands, in Smullyan's order](../images/call-annotated.svg)
 
 ## Typability
 
