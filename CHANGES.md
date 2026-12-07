@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-06
 
+- 11:04 `chore` Step 268 (operand-on-right-lint) closed.
+- 11:03 `feat` A lint, operand-on-right (suspicious, warn): `c_ompose` or `i_nner` given a function on its right, as in `('f c_ompose 'g)_ x`, which applies f first, the reverse of the operand form `'f 'g c_ompose x` (the operand nearest the name binds first, F9); either order type-checks, so nothing else caught the swap. Found in Core by its spans after a successful type check (xetal-typed `order`); its explanation shows the operand form that means the same. Silenced by `# lint: allow operand-on-right` or `-A operand-on-right`. demos/functions.xtl's deliberate example allows it; docs/lint.md, all-about-functions.md sections 11 and 14; golden lint-list rebased (its new row). Saga step 268.
 - 10:58 `plan` Step 270 (combinator-order) widened (the user): every user of the c: birds found, tested and fixed, the sibling repositories at their next pin move and the blog's combinator posts, corrected with an [Ed. ...] footnote rather than silently rewritten.
 - 10:57 `plan` Steps added (the user): 268 operand-on-right-lint, a warning for a function given as the right argument of c_ompose or i_nner (the order trap of all-about-functions.md section 11); 269 then-built-in, t_hen, composition in pipeline order beside c_ompose; 270 combinator-order, the library's birds take their function operands nearest-first (F9), so 'f 'g c:B_ x reads f (g x) as c_ompose does.
 - 10:48 `chore` Step 267 (function-docs) closed.

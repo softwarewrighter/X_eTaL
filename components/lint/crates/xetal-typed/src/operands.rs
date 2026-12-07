@@ -15,7 +15,9 @@ pub(crate) type Defs<'a> = HashMap<&'a str, &'a Expr>;
 pub(crate) fn operands(name: &str) -> Option<(usize, usize)> {
     let builtin = xetal_catalog::find(name)?;
     let sig = builtin.sig.rsplit("=> ").next().unwrap_or(builtin.sig);
-    let k = params(sig).take_while(|p| p.starts_with('(') && p.contains("->")).count();
+    let k = params(sig)
+        .take_while(|p| p.starts_with('(') && p.contains("->"))
+        .count();
     (k > 0).then_some((k, builtin.arity))
 }
 
@@ -55,7 +57,12 @@ pub(crate) fn arity(e: &Expr, defs: &Defs) -> usize {
 /// The named parameters of the lambdas nested directly in `e`.
 fn lambdas(mut e: &Expr) -> usize {
     let mut n = 0;
-    while let Kind::Lam { param: Param::Name(_), lazy: false, body } = &e.kind {
+    while let Kind::Lam {
+        param: Param::Name(_),
+        lazy: false,
+        body,
+    } = &e.kind
+    {
         n += 1;
         e = body;
     }

@@ -22,5 +22,6 @@ pub fn typed(program: &Program) -> Vec<Diagnostic> {
         .map(|(span, _)| Diagnostic::warning("int-condition", message).with_span(span))
         .collect();
     out.extend(crate::left::missing_left(program));
+    out.extend(crate::order::operand_on_right(program));
     out
 }
