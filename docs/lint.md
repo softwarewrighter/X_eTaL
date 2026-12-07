@@ -127,8 +127,10 @@ unsaved until Save.
 | `macro-capture` | suspicious | warn | the text of a macro call reads a name the macro wrote and bound itself, neither from `[]G_ENSYM` nor declared in `## binds:` (section 8) |
 | `unused-anaphor` | pedantic | allow | a call's text never reads a name the macro declares it binds for it (`## binds: it`) |
 | `macro-internals` | pedantic | allow | another lint's finding in code a macro wrote, not text copied from the call (section 8) |
-| `shape-mismatch` | correctness | warn | shapes the shape lint proves differ where they must agree: an item-by-item function on two arrays of different shapes, an inner product whose paired axes differ, an `r_equireShape` check that cannot pass. Shapes follow names bound to literals, `r_eshape` and checks, through a tuple binding (`(O, Ho) := (1, 3)`) and out of a block applied at once (`({ @ -> ... } @)`, what a macro expands to), so an equation macro's result has a shape the lint sees with no check written by the library |
+| `shape-mismatch` | correctness | warn | shapes the shape lint proves differ where they must agree: an item-by-item function on two arrays of different shapes, an inner product whose paired axes differ, an `a_mend` whose values neither are one nor fill its positions, an `r_equireShape` check that cannot pass. Shapes follow names bound to literals, `r_eshape` and checks, through a tuple binding (`(O, Ho) := (1, 3)`) and out of a block applied at once (`({ @ -> ... } @)`, what a macro expands to), so an equation macro's result has a shape the lint sees with no check written by the library |
 | `shape-check-proven` | pedantic | allow | an `r_equireShape` check the shape lint proves always passes, so it can go |
+| `index-out-of-range` | correctness | warn | an index or checked cut the shape lint proves outside its array: an `s_elect` index or `a_mend` position outside `1..n`, a `t_akeExact` or `d_ropExact` count past either end (each `error[index]` at run time) |
+| `cut-past-end` | pedantic | allow | a `t_ake` the shape lint proves pads, or a `d_rop` it proves empties; `t_akeExact` and `d_ropExact` fail instead where the cut must fit |
 | `needless-raw-hashes` | style | warn | a raw string with more `#` than it needs (`r##"a"##`); the fewest is none without a `"` inside, else one more than the most `#` after a `"`; fix: the delimiters |
 | `needless-raw-string` | pedantic | allow | a raw string with no backslash, `"` or newline, which plain spells the same (`r"abc"` is `"abc"`); fix: drop the `r` and `#` |
 | `escapes-could-be-raw` | pedantic | allow | a plain string with two or more `\"` or `\\` and no `\n` or `\t`, clearer raw; fix: `r"..."`, or `r#"..."#` with the fewest `#` when it holds a `"` |
@@ -336,8 +338,11 @@ the same shape and `N 3` and `N 4` differ. How each built-in's result
 follows from its arguments is the `shape` (or `shapes`) field of its
 group in builtins.toml, beside its type, so the catalog stays the one
 list: `scalar` (item by item, a single value extends), `reshape`,
-`cat`, `shape`, `count`, `reduce` (`r_/` without a subscript), `inner`
-and `check`. Anything else (a parameter, a file read, a function call,
+`cat`, `shape`, `count`, `reduce` (`r_/` without a subscript), `inner`,
+`check`, and the indices and cuts `select`, `amend`, `take`, `drop`,
+`takeExact` and `dropExact`, which compare an index or count with the
+leading extent (`index-out-of-range`, `cut-past-end`) and give the
+result's shape. A subscripted call (`2 t_ake_2 M`) is not followed. Anything else (a parameter, a file read, a function call,
 a mutable `!` variable) is unknown, and an unknown shape never makes a
 finding: the lint warns only where the program surely fails.
 

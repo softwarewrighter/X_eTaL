@@ -665,6 +665,7 @@ both sides, and expand into ordinary code (`docs/user-macro-design.md`).
 | `'f`, with `f` a variable | `bad-quote` | a variable is already a value; pass `f` as it is |
 | a function name defined twice | `duplicate-definition` | function names are defined once |
 | `(c!)_ 5` then `(c!)_ 2.5` | `type-mismatch`: expected Int, found Float | a changing variable has one type |
+| `4 s_elect 1 2 3`, `4 t_akeExact 1 2 3` | `index` (run time; `index-out-of-range` from `xetal lint` when the lint can see the length) | a position or cut past the end; index with `s_elect`, cut with `t_akeExact` and `d_ropExact`, test data's indices with `i_nBounds?`, and the last item is `(t_ally v) s_elect v`. Plain `t_ake` and `d_rop` pad and empty instead, as in APL |
 
 ## 16. Seeing it for yourself
 

@@ -603,8 +603,9 @@ along that axis: `f_irst_2` is the first column.
 
 The first n items (the last n for a negative n) along the first axis,
 or along the subscript's axis. Taking more than there are pads with 0 or
-a space; an empty text pads with spaces, while an empty array of
-numbers is `error[empty]` (it does not record Int, Float or Bool).
+a space (APL's overtake; `t_akeExact` fails instead); an empty text pads
+with spaces, while an empty array of numbers is `error[empty]` (it does
+not record Int, Float or Bool).
 
 ```
       5 t_ake "ab"
@@ -629,7 +630,8 @@ ab
 `Int -> a -> a`, two arguments.
 
 All but the first n items (the last n for a negative n), along the
-first axis or the subscript's.
+first axis or the subscript's. Dropping more than there are gives an
+empty array (`d_ropExact` fails instead).
 
 ```
       1 d_rop v
@@ -648,7 +650,9 @@ first axis or the subscript's.
 `Int -> a -> a`, two arguments.
 
 The items at the given positions (from 1) along the first axis, or
-along the subscript's axis.
+along the subscript's axis. This is how to index: a position outside
+the array is an error, never a wrong or padded item (`i_nBounds?`
+tests positions first).
 
 ```
       3 1 s_elect v
@@ -659,6 +663,62 @@ along the subscript's axis.
 4 5 6
       2 s_elect_2 M
 2 5
+      4 s_elect v
+error[index]: index 4 is outside 1..3
+```
+
+### `t_akeExact`
+
+`Int -> a -> a`, two arguments.
+
+Like `t_ake`, but a count larger than the array (from either end) is
+`error[index]`, never padding: the cut to use when the items must be
+there.
+
+```
+      2 t_akeExact v
+3 1
+      -2 t_akeExact v
+1 2
+      1 t_akeExact_2 M
+1
+4
+      4 t_akeExact v
+error[index]: 4 t_akeExact: the array has 3 major cells, not 4
+```
+
+### `d_ropExact`
+
+`Int -> a -> a`, two arguments.
+
+Like `d_rop`, but a count larger than the array (from either end) is
+`error[index]`, never an empty result.
+
+```
+      1 d_ropExact v
+1 2
+      3 d_ropExact v
+
+      4 d_ropExact v
+error[index]: 4 d_ropExact: the array has 3 major cells, not 4
+```
+
+### `i_nBounds?`
+
+`Truthy b => Int -> a -> b`, two arguments.
+
+Whether each position on the left is one `s_elect` would find in the
+leading axis of the right (from 1 to its length): the test for an
+index that comes from data. For another axis, compare with its extent
+(`i <= 2 s_elect s_hape M`).
+
+```
+      0 1 3 4 i_nBounds? v
+0 1 1 0
+      3 i_nBounds? M
+0
+      (w_here 2 5 i_nBounds? v) s_elect 2 5
+2
 ```
 
 ### `a_mend`

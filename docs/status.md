@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 150 | 0 | 0 |
-| Language decisions | 216 | 0 | 3 |
+| Built-in functions | 153 | 0 | 0 |
+| Language decisions | 217 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 586 | 0 | 0 |
+| Spec cases | 591 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -190,14 +190,17 @@ conventions (naming, layout) work without a spec case citing them.
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `s_hape` | `a -> Int` | works | 18 | 2 |
 | `t_ally` | `a -> Int` | works | 34 | 5 |
-| `r_ange` | `Int -> Int` | works | 53 | 1 |
+| `r_ange` | `Int -> Int` | works | 55 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 81 | 2 |
+| `r_eshape` | `Int -> a -> a` | works | 83 | 2 |
 | `t_ake` | `Int -> a -> a` | works | 23 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 5 | 4 |
-| `s_elect` | `Int -> a -> a` | works | 16 | 4 |
+| `s_elect` | `Int -> a -> a` | works | 16 | 5 |
+| `t_akeExact` | `Int -> a -> a` | works | 3 | 4 |
+| `d_ropExact` | `Int -> a -> a` | works | 2 | 3 |
+| `i_nBounds?` | `Truthy b => Int -> a -> b` | works | 1 | 3 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
 | `c_at` | `a -> a -> a` | works | 26 | 5 |
@@ -308,6 +311,7 @@ conventions (naming, layout) work without a spec case citing them.
 | A9 | Mix (X_eTaL-demos, X_eTaL-games' G15): `m_ix v` turns an array of boxes (what `m_ap` gives) into one array (...) | works | 2 |
 | A10 | Rank (X_eTaL-demos, X_eTaL-ML: grade per row): `k 'f r_ank x` applies the monadic f to each rank-k cell of (...) | works | 2 |
 | A11 | Fill is constructed, never extracted (the user, 2026-11-29) | works | 3 |
+| A12 | Indexing fails, never guesses (the user, 2026-12-07: "we need at least one (recommended, idiomatic) way to (...) | works | 0 |
 | L1 | Shorthand arguments: `_r` alone makes a monadic lambda; `_l` and `_r` make a dyadic (curried) one | works | 6 |
 | L2 | `_l` and `_r` refer to the innermost enclosing lambda | works | 1 |
 | L3 | An inline lambda is an ordinary function, so `X { ... } Y` is a dyadic application | works | 1 |

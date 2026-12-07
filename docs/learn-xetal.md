@@ -106,6 +106,13 @@ t_ally r_ange 5          # 5
 3 s_elect 10 20 30 40    # 30
 2 t_ake 10 20 30         # 10 20
 1 d_rop 10 20 30         # 20 30
+5 t_ake 10 20 30         # 10 20 30 0 0: APL pads past the end
+# To index, use s_elect: a position outside the array is
+# error[index], never a wrong item. t_akeExact and d_ropExact cut
+# the same way but fail past the end instead of padding or
+# emptying; i_nBounds? tests positions that come from data.
+3 t_akeExact 10 20 30    # 10 20 30 (4 t_akeExact would fail)
+0 2 4 i_nBounds? 10 20 30  # 0 1 0
 r_ev 1 2 3               # 3 2 1
 1 2 c_at 3 4             # 1 2 3 4: join
 
