@@ -1,0 +1,16 @@
+# `t_hen` given one operand binds the function applied last (its
+# nearest operand, F9) and waits for the one to apply first; given
+# both, it waits for the data. `'a_bs t_hen` is "then a_bs".
+== SOURCE
+u:t_henAbs := 'a_bs t_hen
+u:n_egThenAbs := 'n_eg u:t_henAbs
+u:n_egThenAbs -5
+(('n_eg 'a_bs t_hen))_ -5
+== TYPE
+u:t_henAbs : (Int -> Int) -> Int -> Int
+u:n_egThenAbs : Int -> Int
+Int
+Int
+== RESULT
+5
+5

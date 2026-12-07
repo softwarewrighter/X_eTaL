@@ -120,7 +120,10 @@ function can be a `u:` name, an `l:` export or a lambda.
 - **Curry on purpose**, when giving the first values early is the
   point, not to avoid a tuple.
 - **Compose with a train**, `[f g]`, before reaching for a lambda or
-  `c_ompose` (`docs/all-about-functions.md`, section 11).
+  `c_ompose` (`docs/all-about-functions.md`, section 11). For functions
+  held in values, pick by how the line should read: `'f 'g c_ompose`
+  is f after g, as `[f g]`; `'f 'g t_hen` is f then g, a pipeline.
+  Write both as operands, never one on the right.
 - **Hold functions in plain variables; change one only to swap
   behavior.** A `!` variable keeps one type.
 - **Parenthesize a long line** where the right-to-left reading is not
@@ -161,6 +164,7 @@ types checked as strictly as Rust's:
 | implicit arguments | `_l`, `_r` | alpha and omega in a dfn | none | none |
 | a function as a value | `'u:f_`, a variable | an operand | the name | the name, or a closure |
 | composition | `[f g]`, `c_ompose` | atop, jot | `f . g` | a closure, `\|x\| f(g(x))` |
+| composition, pipeline order | `'f 'g t_hen` | jot with the two functions swapped | `f >>> g` | a closure, `\|x\| g(f(x))` |
 | an ignored parameter | `_u` | none | `_` | `_` |
 | no information | `@` | none (niladic functions) | `()` | `()` |
 | negation | `n_eg x` | `- Y` | `negate x` | `-x` |

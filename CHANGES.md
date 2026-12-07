@@ -10,6 +10,12 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-07
+
+- 11:32 `chore` Step 269 (then-built-in) closed.
+- 11:30 `feat` A built-in `t_hen`, composition in pipeline order: `'f 'g t_hen x` is `g f x`, f then g, as Haskell's `>>>` and F#'s `>>`; `c_ompose` keeps its order (`'f 'g c_ompose x` is `f g x`, as `[f g]`). Its type `(b -> c) -> (a -> b) -> a -> c` lists the function applied last first (F9), so `'g t_hen` is "then g". The operand-on-right lint covers it, with its own message. Decision F10 (lang-choices) and D240 (design); reference, status, all-about-functions section 11, function-design. Saga step 269.
+- 11:23 `test` Spec cases for `t_hen` (then, then-partial, reject-then-types), written before it existed; their expected types and error text completed from the first green run after review.
+
 ## 2026-12-06
 
 - 11:04 `chore` Step 268 (operand-on-right-lint) closed.

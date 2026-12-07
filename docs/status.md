@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 149 | 0 | 0 |
-| Language decisions | 214 | 0 | 3 |
+| Built-in functions | 150 | 0 | 0 |
+| Language decisions | 215 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 583 | 0 | 0 |
+| Spec cases | 586 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,22 +35,22 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 122 | 3 |
+| `+` | `Num a => a -> a -> a` | works | 123 | 3 |
 | `-` | `Num a => a -> a -> a` | works | 30 | 2 |
-| `*` | `Num a => a -> a -> a` | works | 57 | 2 |
+| `*` | `Num a => a -> a -> a` | works | 58 | 2 |
 | `^` | `Num a => a -> a -> a` | works | 12 | 2 |
 | `m_ax` | `Num a => a -> a -> a` | works | 5 | 2 |
 | `m_in` | `Num a => a -> a -> a` | works | 1 | 2 |
 | `/` | `Num a => a -> a -> Float` | works | 20 | 2 |
 | `d_iv` | `Int -> Int -> Int` | works | 4 | 1 |
 | `m_od` | `Int -> Int -> Int` | works | 2 | 2 |
-| `n_eg` | `Num a => a -> a` | works | 23 | 1 |
-| `a_bs` | `Num a => a -> a` | works | 6 | 1 |
+| `n_eg` | `Num a => a -> a` | works | 26 | 1 |
+| `a_bs` | `Num a => a -> a` | works | 8 | 1 |
 | `f_loor` | `Num a => a -> Int` | works | 4 | 1 |
 | `c_eiling` | `Num a => a -> Int` | works | 0 | 1 |
 | `e_xp` | `Num a => a -> Float` | works | 1 | 1 |
 | `l_og` | `Num a => a -> Float` | works | 0 | 1 |
-| `f_loat` | `Num a => a -> Float` | works | 8 | 3 |
+| `f_loat` | `Num a => a -> Float` | works | 9 | 3 |
 
 ### B13: trigonometry (radians)
 
@@ -189,7 +189,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `s_hape` | `a -> Int` | works | 18 | 2 |
-| `t_ally` | `a -> Int` | works | 33 | 5 |
+| `t_ally` | `a -> Int` | works | 34 | 5 |
 | `r_ange` | `Int -> Int` | works | 53 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
@@ -200,7 +200,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `s_elect` | `Int -> a -> a` | works | 16 | 4 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
-| `c_at` | `a -> a -> a` | works | 25 | 5 |
+| `c_at` | `a -> a -> a` | works | 26 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
@@ -223,7 +223,8 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `i_nner` | `(a -> b -> c) -> (c -> c -> c) -> a -> b -> c` | works | 6 | 1 |
-| `c_ompose` | `(Any a, Any b, Any c) => (a -> b) -> (b -> c) -> a -> c` | works | 4 | 2 |
+| `c_ompose` | `(Any a, Any b, Any c) => (a -> b) -> (b -> c) -> a -> c` | works | 5 | 2 |
+| `t_hen` | `(Any a, Any b, Any c) => (b -> c) -> (a -> b) -> a -> c` | works | 3 | 3 |
 | `s_wap` | `(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c` | works | 5 | 1 |
 | `p_ower` | `Any a => (a -> a) -> Int -> a -> a` | works | 5 | 3 |
 | `n_wise` | `Any a => (a -> a -> a) -> Int -> a -> a` | works | 3 | 4 |
@@ -287,7 +288,8 @@ conventions (naming, layout) work without a spec case citing them.
 | F6 | Functions that take functions put them first, data last: `'+ r_/ A` is `reduce '+ A`; rotate takes the (...) | works | 1 |
 | F7 | There is no separate operator class | works | 2 |
 | F8 | A quoted function directly left of a function name binds to it as its operand, and the pair acts as one (...) | works | 4 |
-| F9 | Quoted operands chain: in `'+ '* i_nner` the operand nearest the function binds first, so a two-operand (...) | works | 4 |
+| F9 | Quoted operands chain: in `'+ '* i_nner` the operand nearest the function binds first, so a two-operand (...) | works | 6 |
+| F10 | `t_hen` composes in pipeline order, beside `c_ompose`: `'f 'g t_hen x` is `g f x` (f then g, as Haskell's (...) | works | 0 |
 | N1 | A name starts with a letter | works | 1 |
 | N2 | A function name contains exactly one `_`, directly after its first letter, which underlines that letter (...) | works | 4 |
 | N3 | A function name may end in one punctuation character from `\/ - / \ + * < > ~ ! ? % $ &` (`r_/`, `o_-`, (...) | works | 2 |
@@ -403,7 +405,7 @@ conventions (naming, layout) work without a spec case citing them.
 | B3 | One name per built-in; no aliases (`r_ev` exists, `r_everse` does not) | works | 0 |
 | B4 | Structural built-ins (one arity each, leading axis default, `_digits` for other axes, 1-origin): `s_hape` (...) | works | 5 |
 | B5 | `o_ffsets n` gives `0 1 ... n-1`: a distinct built-in for offset arithmetic (place values, wrap-around), (...) | works | 1 |
-| B6 | Higher-order built-ins: `r_/` reduce and `s_\` scan (leading axis; empty reduce gives the operand's (...) | works | 15 |
+| B6 | Higher-order built-ins: `r_/` reduce and `s_\` scan (leading axis; empty reduce gives the operand's (...) | works | 16 |
 | B7 | Arithmetic, search and effect built-ins: `n_eg`, `a_bs`, `f_loor`, `c_eiling`, `m_ax` / `m_in` (dyadic; (...) | works | 5 |
 | B8 | `f_loat` converts a number to Float (T5): `f_loat 3` is `3.0` | works | 0 |
 | B9 | Identity and the tacks (APL's sideways T symbols) are three built-ins, because dyadic use is currying and (...) | works | 6 |

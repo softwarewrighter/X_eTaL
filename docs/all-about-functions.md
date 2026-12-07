@@ -530,13 +530,20 @@ Composition is written three ways:
 | a train (atop) | `[n_eg u:d_ouble] 5`, `u:n_egDouble := [n_eg u:d_ouble]` | the usual way: terse, built in, nothing extra at run time (TR2) |
 | a lambda | `{ x -> n_eg u:d_ouble x }` | when the body does more than chain functions |
 | the built-in `c_ompose` | `'n_eg 'u:d_ouble c_ompose 5` | when the functions are values: passed in, chosen at run time |
+| the built-in `t_hen` | `'u:d_ouble 'n_eg t_hen 5` | the same, written in pipeline order: the left function first |
 
-All three apply the right-hand function first and the left-hand one
+The first three apply the right-hand function first and the left-hand one
 to its result: `n_eg` after `u:d_ouble`, as the nested application
 `n_eg u:d_ouble 5` reads. For the other order, write the two the other
 way round: `[u:d_ouble n_eg] 5` is `u:d_ouble n_eg 5`, also -10 here
 (but `[u:i_nc u:d_ouble] 5` is 11 and `[u:d_ouble u:i_nc] 5` is 12
 for `u:i_nc := { x -> x + 1 }`).
+
+`t_hen` is the one written the other way: `'f 'g t_hen x` is `g f x`,
+f then g, as a pipeline reads (Haskell's `>>>`, F#'s `>>`). `'u:d_ouble
+'n_eg t_hen 5` is -10 too, and `'u:d_ouble 'u:i_nc t_hen 5` is 11.
+Given one operand, `'n_eg t_hen` is "then n_eg": a function waiting
+for the one to apply first.
 
 Two traps of order:
 
@@ -545,9 +552,10 @@ Two traps of order:
   operand form `'f 'g c_ompose x`, where the operand nearest the name
   binds first (F9). Both are calls of the same function; only the
   order the functions arrive in differs. Write both functions as
-  operands. The lint `operand-on-right` warns on the other spelling (on
-  `i_nner` too); where it is meant, `# lint: allow operand-on-right` on
-  the line, or `xetal lint -A operand-on-right`.
+  operands. The lint `operand-on-right` warns on the other spelling,
+  on `t_hen` and `i_nner` too (`('f t_hen 'g)_ x` is `f g x`, the
+  reverse of `'f 'g t_hen x`); where it is meant, `# lint: allow
+  operand-on-right` on the line, or `xetal lint -A operand-on-right`.
 - The library's Bluebird reads the other way at the use site:
   `'n_eg 'a_bs c:B_ -5` is 5 (`a_bs` after `n_eg`), where `'n_eg 'a_bs
   c_ompose -5` and `[n_eg a_bs] -5` are -5. Prefer the train or the

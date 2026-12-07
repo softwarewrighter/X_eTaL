@@ -1,0 +1,25 @@
+# Then `t_hen` (B6, F9): composition in pipeline order, the left
+# function first, as Haskell's `>>>` and F#'s `>>`: `'f 'g t_hen x`
+# is `g f x`. The operand nearest the name binds first (F9), so its
+# first parameter is the function applied last. `c_ompose` reads the
+# other way: `'f 'g c_ompose x` is `f g x`.
+== SOURCE
+'n_eg 'a_bs t_hen 3 -4
+'n_eg 'a_bs c_ompose 3 -4
+'{ _r * 10 } '{ _r + 1 } t_hen 2
+u:p_ipe := { x -> 't_ally 'f_loat t_hen x }
+u:p_ipe 1 2 3
+'u:p_ipe
+== TYPE
+Int
+Int
+Int
+u:p_ipe : a -> Float
+Float
+Any a => a -> Float
+== RESULT
+3 4
+-3 -4
+21
+3.0
+<function>

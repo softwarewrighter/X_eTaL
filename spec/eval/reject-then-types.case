@@ -1,0 +1,12 @@
+# `t_hen : (b -> c) -> (a -> b) -> a -> c`: the left function runs
+# first, so its result must suit the right one; here "x" is no number.
+== SOURCE
+'{ _r c_at "ab" } 'n_eg t_hen "x"
+== ERROR
+error[type-mismatch]: expected a number, found Char
+ --> -e:1:1
+  |
+1 | '{ _r c_at "ab" } 'n_eg t_hen "x"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |  ---------------- this is a Char -> Char
+  = help: a string is text, not a number: write a number without quotes
