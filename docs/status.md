@@ -19,7 +19,7 @@ conventions (naming, layout) work without a spec case citing them.
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
 | Built-in functions | 150 | 0 | 0 |
-| Language decisions | 215 | 0 | 3 |
+| Language decisions | 216 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
 | Spec cases | 586 | 0 | 0 |
 
@@ -288,7 +288,7 @@ conventions (naming, layout) work without a spec case citing them.
 | F6 | Functions that take functions put them first, data last: `'+ r_/ A` is `reduce '+ A`; rotate takes the (...) | works | 1 |
 | F7 | There is no separate operator class | works | 2 |
 | F8 | A quoted function directly left of a function name binds to it as its operand, and the pair acts as one (...) | works | 4 |
-| F9 | Quoted operands chain: in `'+ '* i_nner` the operand nearest the function binds first, so a two-operand (...) | works | 6 |
+| F9 | Quoted operands chain: in `'+ '* i_nner` the operand nearest the function binds first, so a two-operand (...) | works | 5 |
 | F10 | `t_hen` composes in pipeline order, beside `c_ompose`: `'f 'g t_hen x` is `g f x` (f then g, as Haskell's (...) | works | 0 |
 | N1 | A name starts with a letter | works | 1 |
 | N2 | A function name contains exactly one `_`, directly after its first letter, which underlines that letter (...) | works | 4 |
@@ -498,6 +498,7 @@ conventions (naming, layout) work without a spec case citing them.
 | CB3 | A second standard library, `Maybe`, Church-encoded (`n_othing`, `j_ust`, `b_ind` and helpers), shows a (...) | works | 2 |
 | CB4 | `xetal type FILE` on a library (a file that names `l:`) checks it on its own, as it is loaded when (...) | works | 0 |
 | CB5 | The standard macro library `Combinators.xtlm` sits beside `Combinators.xtl`, so one alias reaches both (...) | works | 0 |
+| CB6 | A bird's functions are written in Smullyan's order at the use site: `'x 'y c:B_ z` is B x y z, x (y z), as (...) | works | 0 |
 
 ## Standard libraries
 

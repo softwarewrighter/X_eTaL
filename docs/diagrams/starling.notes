@@ -1,14 +1,14 @@
 == SOURCE
-l:S_ := { x_ y_ z -> z x_ y_ z }
+l:S_ := { y_ x_ z -> z x_ y_ z }
 == TITLE
 S, the Starling: one value used twice
-== NOTE x_ y_
+== NOTE y_ x_
 Two functions
-x takes two arguments, y one.
+x takes two arguments, y one; listed nearest-first, so a call writes `'x 'y c:S_ z`.
 == NOTE z
 The value
 Given once, used twice.
-== NOTE y_ z #2
+== NOTE y_ z
 y z
 Right to left, first: y applied to z.
 == NOTE z x_ y_ z
