@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-07
 
+- 12:25 `plan` Step 271 (checked-indexing) added: the recommended way to index that fails, never gives a wrong item (s_elect, a_mend named as the idiom), an in-range predicate (its name asked of the user), and lints that fail earlier when the shape analysis proves an index out of range.
 - 12:23 `docs` Step 270's docs: decision CB6 (lang-choices) and D241 (design); combinators-macros-and-trains.md (the order note removed, B's type now c_ompose's, the table row); all-about-functions section 11 (the Bluebird no longer a trap; c_ompose and t_hen beside B and Q); the call, compose and starling diagrams (notes and SVGs) and birds.md.
 - 12:23 `docs` images/import-annotated.svg redrawn from its unchanged notes: the renderer had changed how the import line is drawn since it was last generated (scripts/diagrams.sh --check had drifted).
 - 12:22 `docs` trains.org and tour.org: the Bluebird, Blackbird, Starling and Phoenix written in Smullyan's order, results re-run (trains unchanged; tour's `'n_eg 'a_bs c:B_ -5` now -5).
