@@ -1,8 +1,9 @@
 number = 270
 slug = "combinator-order"
-status = "pending"
+status = "completed"
 description = "The user, 2026-12-06: lib/Combinators.xtl lists the birds' parameters in Smul..."
 role = "production"
 context_files = []
 created_at = "2026-12-06T18:57:24"
-commits = []
+completed_at = "2026-12-07T20:38:25"
+commits = ["777a1e7163eb1f071fa4b778d0cda31920b19450"]
