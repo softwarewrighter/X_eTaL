@@ -1,8 +1,9 @@
 number = 269
 slug = "then-built-in"
-status = "pending"
+status = "completed"
 description = "The user, 2026-12-06: a built-in t_hen, composition in pipeline order: 'f 'g ..."
 role = "production"
 context_files = []
 created_at = "2026-12-06T18:57:24"
-commits = []
+completed_at = "2026-12-07T19:32:47"
+commits = ["b8d4fccc51a0dd3d124e8e4a8099b6199dddc5e9"]

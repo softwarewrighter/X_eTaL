@@ -1,0 +1,1 @@
+t_hen built-in: 'f 'g t_hen x is g (f x), pipeline order; type (b -> c) -> (a -> b) -> a -> c (F9 nearest-first); operand-on-right lint covers it; F10, D240, reference, docs
