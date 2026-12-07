@@ -38,6 +38,9 @@ pub(crate) fn dyadic(rule: &str, [l, r]: [Fact; 2], span: Span, out: &mut Vec<Di
             }
         }
         "check" => check(l.value, r, span, out),
+        "select" | "amend" | "take" | "drop" | "takeExact" | "dropExact" => {
+            crate::cut::dyadic(rule, [l, r], span, out)
+        }
         _ => Fact::default(),
     }
 }

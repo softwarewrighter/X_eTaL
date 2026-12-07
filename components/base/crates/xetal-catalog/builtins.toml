@@ -166,7 +166,7 @@ entries = [
 
 [[group]]
 rule = "B4, B5, B10: structural"
-shapes = { s_hape = "shape", t_ally = "count", r_eshape = "reshape", c_at = "cat", r_equireShape = "check" }
+shapes = { s_hape = "shape", t_ally = "count", r_eshape = "reshape", c_at = "cat", r_equireShape = "check", s_elect = "select", a_mend = "amend", t_ake = "take", d_rop = "drop", t_akeExact = "takeExact", d_ropExact = "dropExact" }
 entries = [
   ["s_hape", 1, "a -> Int"],
   ["t_ally", 1, "a -> Int"],

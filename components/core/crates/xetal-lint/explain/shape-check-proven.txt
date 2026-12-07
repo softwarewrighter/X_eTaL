@@ -1,0 +1,11 @@
+What it does: reports an `r_equireShape` check whose argument's shape the shape lint already knows to be the checked one, extent by extent (the same numbers, or the same named extents).
+
+Why: the check costs a test at run time and says nothing a reader does not already know there; a macro may emit such checks freely, and this shows the ones that can go.
+
+Example:
+    X := 2 3 r_eshape 0
+    2 3 r_equireShape X
+Instead:
+    X
+
+Off by default: `xetal lint -W pedantic` turns it on.

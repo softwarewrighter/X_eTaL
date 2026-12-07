@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-07
 
+- 13:25 `feat` Shape lint for indices and cuts (D242): `index-out-of-range` (correctness, warn) where it proves an s_elect index or a_mend position outside its array, or a t_akeExact/d_ropExact count past either end; `cut-past-end` (pedantic, allow) for a t_ake that pads or a d_rop that empties; `shape-mismatch` now also for a_mend values that neither are one nor fill their positions. Cuts and select carry shapes onward. Catalog shape rules select, amend, take, drop, takeExact, dropExact; the shape lints' explanations move to text files (xetal-lint/explain/); golden lint-list rebased for the two new lints.
 - 13:19 `feat` t_akeExact, d_ropExact and i_nBounds? (D242): the checked cuts fail with error[index] when the count is past either end, instead of padding or emptying; i_nBounds? gives 1 for each 1-origin index s_elect would find in the leading axis. In xetal-struct's new checked module; spec cases take-drop-exact, in-bounds, and three rejections.
 - 12:38 `chore` Step 270 (combinator-order) closed: users fixed here (#206), in X_eTaL-video (a note for its next pin move; its al-10 psi line) and in the blog (four posts corrected with Ed. notes, branch errata/combinator-order-2026-12-07).
 - 12:31 `plan` Step 271 revised with the user's decisions: t_ake and d_rop keep APL's padding, checked variants that fail past the end are added and recommended, and the in-range check is a built-in (names to be chosen).

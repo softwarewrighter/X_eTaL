@@ -21,6 +21,8 @@ unused-anaphor              pedantic     allow  a call's text never reads a name
 macro-internals             pedantic     allow  a finding in code a macro wrote, not the call's text
 shape-mismatch              correctness  warn   shapes that surely differ where they must agree (fails at run time)
 shape-check-proven          pedantic     allow  an `r_equireShape` check the shape lint proves always passes
+index-out-of-range          correctness  warn   an index or checked cut the shape lint proves outside its array (fails at run time)
+cut-past-end                pedantic     allow  a `t_ake` or `d_rop` the shape lint proves cuts past the end (pads or empties)
 needless-raw-hashes         style        warn   a raw string with more `#` than it needs
 needless-raw-string         pedantic     allow  a raw string with no backslash, quote or newline (plain is the same)
 escapes-could-be-raw        pedantic     allow  a string with several `\"` or `\\` escapes (clearer raw)

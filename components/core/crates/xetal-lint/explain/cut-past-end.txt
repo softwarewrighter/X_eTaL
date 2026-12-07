@@ -1,0 +1,11 @@
+What it does: reports a `t_ake` whose count is larger than the array's known length (it pads with the fill) and a `d_rop` that drops every cell (it gives an empty array) (D242).
+
+Why: APL's padding and empty result are sometimes meant and sometimes a silent mistake; where the cut must fit, `t_akeExact` and `d_ropExact` fail instead.
+
+Example:
+    V := 1 2 3
+    5 t_ake V
+Instead (when padding is not meant):
+    3 t_akeExact V
+
+Off by default: `xetal lint -W pedantic` turns it on.
