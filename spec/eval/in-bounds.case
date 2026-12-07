@@ -1,0 +1,16 @@
+# i_nBounds? says, for each 1-origin index on the left, whether
+# s_elect would find it in the array's leading axis (D242): the check
+# to run before an index from outside the program is used.
+== SOURCE
+1 2 3 i_nBounds? 10 20 30
+0 4 -1 i_nBounds? 10 20 30
+3 i_nBounds? 2 3 r_eshape r_ange 6
+1 i_nBounds? r_ange 0
+(2 2 r_eshape 1 2 3 9) i_nBounds? "abc"
+== RESULT
+1 1 1
+0 0 0
+0
+0
+1 1
+1 0

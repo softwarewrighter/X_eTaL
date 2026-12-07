@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-07
 
+- 13:19 `feat` t_akeExact, d_ropExact and i_nBounds? (D242): the checked cuts fail with error[index] when the count is past either end, instead of padding or emptying; i_nBounds? gives 1 for each 1-origin index s_elect would find in the leading axis. In xetal-struct's new checked module; spec cases take-drop-exact, in-bounds, and three rejections.
 - 12:38 `chore` Step 270 (combinator-order) closed: users fixed here (#206), in X_eTaL-video (a note for its next pin move; its al-10 psi line) and in the blog (four posts corrected with Ed. notes, branch errata/combinator-order-2026-12-07).
 - 12:31 `plan` Step 271 revised with the user's decisions: t_ake and d_rop keep APL's padding, checked variants that fail past the end are added and recommended, and the in-range check is a built-in (names to be chosen).
 - 12:25 `plan` Step 271 (checked-indexing) added: the recommended way to index that fails, never gives a wrong item (s_elect, a_mend named as the idiom), an in-range predicate (its name asked of the user), and lints that fail earlier when the shape analysis proves an index out of range.
