@@ -64,23 +64,31 @@ impl Parser {
         Ok(Fun::new(kind, span))
     }
 
-    /// Named parameters before `->`, if the lambda has them.
+    /// Named parameters before `->`, if the lambda has them. Inside
+    /// their `( )` a newline is whitespace, as inside any (S2, ask M21).
     fn params(&mut self) -> Result<Option<Params>, Diagnostic> {
         let mut i = self.pos;
+        let mut depth = 0usize;
         while self.tokens.get(i).is_some_and(|t| {
-            matches!(
-                t.kind,
-                TokenKind::Lazy
-                    | TokenKind::Var(_)
-                    | TokenKind::Func(_)
-                    | TokenKind::Unit
-                    | TokenKind::Num(_)
-                    | TokenKind::LParen
-                    | TokenKind::RParen
-                    | TokenKind::Comma
-                    | TokenKind::Wild
-                    | TokenKind::Unused
-            )
+            depth = match t.kind {
+                TokenKind::LParen => depth + 1,
+                TokenKind::RParen => depth.saturating_sub(1),
+                _ => depth,
+            };
+            (depth > 0 && t.kind == TokenKind::Newline)
+                || matches!(
+                    t.kind,
+                    TokenKind::Lazy
+                        | TokenKind::Var(_)
+                        | TokenKind::Func(_)
+                        | TokenKind::Unit
+                        | TokenKind::Num(_)
+                        | TokenKind::LParen
+                        | TokenKind::RParen
+                        | TokenKind::Comma
+                        | TokenKind::Wild
+                        | TokenKind::Unused
+                )
         }) {
             i += 1;
         }
@@ -91,7 +99,11 @@ impl Parser {
         {
             return Ok(None);
         }
-        let tokens: Vec<_> = self.tokens[self.pos..i].to_vec();
+        let tokens: Vec<_> = self.tokens[self.pos..i]
+            .iter()
+            .filter(|t| t.kind != TokenKind::Newline)
+            .cloned()
+            .collect();
         self.pos = i + 1;
         if tokens.len() == 1 && tokens[0].kind == TokenKind::Unit {
             return Ok(Some(Params::Niladic));

@@ -1,0 +1,8 @@
+number = 272
+slug = "reflow-params"
+status = "pending"
+description = "Ask M21 (X_eTaL-ML, bug): the expansion reflow (D159, xetal-reflow) breaks a ..."
+role = "production"
+context_files = []
+created_at = "2026-12-08T20:38:44"
+commits = []

@@ -1,0 +1,12 @@
+# A lambda's parameter tuple may break across lines inside its ( ),
+# nested tuples too (S2, ask M21); the results are the one-line forms'.
+== SOURCE
+u:f_ := { (a, b,
+    c) -> a + b + c }
+u:g_ := { ((a,
+  b), c) -> a * b + c }
+u:f_ (1, 2, 3)
+u:g_ ((2, 3), 4)
+== RESULT
+6
+14
