@@ -12,6 +12,10 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-08
 
+- 12:45 `chore` Step 272 (reflow-params) closed.
+- 12:45 `design` D243 and S2's row: a lambda's parameters may break inside their ( ), and an expansion's layout must parse where the macro's text did; ask M21 (X_eTaL-ML) recorded landed in docs/asks.toml with its repro (asks.md and X_eTaL-ML-asks.md regenerated), status regenerated.
+- 12:43 `fix` An expansion's layout (D159) is kept only when it parses where the macro's text did; otherwise the text as written stands (`xetal_expand::kept_layout`, ask M21), so the reflow's promise of the same program is checked. Tests in xetal-expand/tests/layout.rs, one a Net-like step of 13 parameters whose laid-out tuple breaks across lines and parses.
+- 12:40 `fix` A lambda's parameter tuple may break across lines inside its ( ) (S2, ask M21): the parser's look-ahead for named parameters stopped at a newline, so `{ (a, b,` then `c) -> ... }` was error[unexpected-token]; a break before `->`, outside the ( ), is still one. Spec cases newline-in-lambda-params (Core as the one-line form's), lambda-params-break, reject-newline-before-arrow.
 - 12:30 `chore` Step 271's recorded commit remapped after its branch was rebased onto main (a linear history, so the pull request can be rebase-merged).
 
 ## 2026-12-07

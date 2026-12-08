@@ -172,7 +172,7 @@ u:s_ign := { x -> x < 0 ? -1; x = 0 ? 0; 1 }
 | #  | Decision |
 | -- | -------- |
 | S1 | Binding is `:=` (`x := 3`); `=` is always equality. The display may render `:=` as APL's left arrow. Accepting the arrow as input is a far-future idea. |
-| S2 | A newline separates statements at the top level and inside `{ }`; inside `( )` and `[ ]` it is whitespace. |
+| S2 | A newline separates statements at the top level and inside `{ }`; inside `( )` and `[ ]` it is whitespace, a lambda's parameters `{ (a, b,` then `c) -> ... }` included (step 272, ask M21). |
 | S3 | `;` separates statements on one line (APL's diamond), at the top level and inside `{ }`; it is an error inside `( )` and `[ ]`. Empty statements are ignored. The display may render `;` as the diamond. |
 | S4 | `#` starts a comment anywhere on a line and runs to the end of the line; the newline still separates statements. The display renders `#` as APL's lamp. |
 | S5 | Scripts use the extension `.xtl` and start with `#!/usr/bin/env xetal` (a plain comment). `xetal FILE` runs FILE. |

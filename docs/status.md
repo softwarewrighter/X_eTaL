@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 153 | 0 | 0 |
 | Language decisions | 217 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 591 | 0 | 0 |
+| Spec cases | 594 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,9 +35,9 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 123 | 3 |
+| `+` | `Num a => a -> a -> a` | works | 125 | 3 |
 | `-` | `Num a => a -> a -> a` | works | 30 | 2 |
-| `*` | `Num a => a -> a -> a` | works | 58 | 2 |
+| `*` | `Num a => a -> a -> a` | works | 59 | 2 |
 | `^` | `Num a => a -> a -> a` | works | 12 | 2 |
 | `m_ax` | `Num a => a -> a -> a` | works | 5 | 2 |
 | `m_in` | `Num a => a -> a -> a` | works | 1 | 2 |
@@ -329,7 +329,7 @@ conventions (naming, layout) work without a spec case citing them.
 | G1 | Branching uses APL dfn-style guards inside lambdas: a statement `condition ? result` returns `result` from (...) | works | 5 |
 | G2 | A guard's condition must be a scalar Bool (or Int 1 / 0, per T1); an array condition is an error | works | 3 |
 | S1 | Binding is `:=` (`x := 3`); `=` is always equality | works | 2 |
-| S2 | A newline separates statements at the top level and inside `{ }`; inside `( )` and `[ ]` it is whitespace | works | 2 |
+| S2 | A newline separates statements at the top level and inside `{ }`; inside `( )` and `[ ]` it is whitespace, (...) | works | 5 |
 | S3 | `;` separates statements on one line (APL's diamond), at the top level and inside `{ }`; it is an error (...) | works | 2 |
 | S4 | `#` starts a comment anywhere on a line and runs to the end of the line; the newline still separates (...) | works | 1 |
 | S5 | Scripts use the extension `.xtl` and start with `#!/usr/bin/env xetal` (a plain comment) | works | 1 |

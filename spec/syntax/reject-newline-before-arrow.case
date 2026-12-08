@@ -1,0 +1,11 @@
+# A newline outside the parameters' ( ), before `->`, still ends a
+# statement (S2): the parameters must reach `->` on their line.
+== SOURCE
+{ (a, b)
+  -> a }
+== ERROR
+error[unexpected-token]: `->` separates parameters from the body inside `{ }`
+ --> -e:2:3
+  |
+2 |   -> a }
+  |   ^^

@@ -616,6 +616,15 @@ here = "2026-11-17 (B21, step 172): `n 'f n_wise v`: `2 '- n_wise c` the differe
 repro = "2 '- n_wise 1 3 6"
 
 [[ask]]
+id = "M21"
+repo = "X_eTaL-ML"
+ask = "the expansion reflow (D159, xetal-reflow, applied to every expansion before it is compiled) breaks a long line inside a lambda's parameter tuple, where the parser takes no line break, so a valid one-line expansion is refused; asked: no break inside a lambda's parameters (or keep a line whose laid-out form does not parse), or the parser takes one"
+state = "landed"
+here = "step 272 (reflow-params): the parser takes a line break inside a lambda's parameter ( ), as S2 says of any ( ) (its look-ahead for named parameters stopped at a newline); a break before `->`, outside them, still ends the statement; and an expansion's layout is kept only when it parses where the macro's text did (D243), so Net's one-parameter workaround in `t_rain<` and `g_radient<` can go at the next pin move"
+repro = "u:f_ := { (a, b,\n    c) -> a + b + c }\nu:f_ (1, 2, 3)"
+works = "6"
+
+[[ask]]
 id = "G1"
 repo = "X_eTaL-games"
 ask = "a terminal for interactive programs, in the browser too"
