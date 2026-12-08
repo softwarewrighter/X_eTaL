@@ -14,7 +14,7 @@ build already does what the ask wants.
 | Repository | Landed | Partly landed | Planned | Declined | New |
 | ---------- | ------ | ------------- | ------- | -------- | --- |
 | X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
-| X_eTaL-ML | 13 | 1 | 5 | 1 | 0 |
+| X_eTaL-ML | 14 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
 | X_eTaL-libraries | 18 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
@@ -24,7 +24,7 @@ build already does what the ask wants.
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
 | X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
-| All | 78 | 11 | 19 | 10 | 26 |
+| All | 79 | 11 | 19 | 10 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -291,6 +291,7 @@ late, 2026-11-29.
 | M18 | `c"..."` reads the backslash of `o_\` and `s_\` as an escape: let the linter or the lexer's error point to `c#"..."#` | planned | step 170 (code-string-escape-hint): the unknown-escape error names the verbatim form, and the string lints look at code strings too (`escapes-could-be-raw` with the fix `c#"..."#`) | - |
 | M19 | the libm built-ins t_anh, e_rf (e_rfc), s_qrt, e_xpm1, l_og1p: a built-in is what libm gives at full accuracy and a library cannot write as well; the rest of trigonometry and the special functions stay libraries | landed | step 169 (libm-builtins), by the rule B20 the user approved: `t_anh`, `s_qrt`, `e_xpm1`, `l_og1p`, `e_rf` and `e_rfc`, each `Num a => a -> Float` item by item; `s_qrt` of a negative number and `l_og1p` of -1 or less are `error[domain]`; erf through the libm crate (in wasm too); X_eTaL-libraries' X22 (`t_anh`) is answered by the same | passes |
 | M20 | n-wise reduction, APL2's `N f/ V`: f over every window of N consecutive items (`2 -/ V` the differences, `2 ,/ S` the pairs), a negative N reversing each window; a spelling for the window, since `r_/` takes its function on the left | landed | 2026-11-17 (B21, step 172): `n 'f n_wise v`: `2 '- n_wise c` the differences, `-2 '- n_wise c` in reading order, `3 '+ n_wise c` moving sums; `li:d_eltas` and `li:w_indows` can go | passes |
+| M21 | the expansion reflow (D159, xetal-reflow, applied to every expansion before it is compiled) breaks a long line inside a lambda's parameter tuple, where the parser takes no line break, so a valid one-line expansion is refused; asked: no break inside a lambda's parameters (or keep a line whose laid-out form does not parse), or the parser takes one | landed | step 272 (reflow-params): the parser takes a line break inside a lambda's parameter ( ), as S2 says of any ( ) (its look-ahead for named parameters stopped at a newline); a break before `->`, outside them, still ends the statement; and an expansion's layout is kept only when it parses where the macro's text did (D243), so Net's one-parameter workaround in `t_rain<` and `g_radient<` can go at the next pin move | passes |
 
 ## X_eTaL-games
 
