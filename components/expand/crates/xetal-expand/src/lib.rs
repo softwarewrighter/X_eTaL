@@ -20,7 +20,7 @@ mod hygiene;
 mod user;
 
 pub use calls::{Call, calls};
-pub use expand::{DEPTH, expand, expand_with};
+pub use expand::{DEPTH, expand, expand_with, kept_layout};
 pub use user::{MacroCall, Macros, NoMacros};
 pub use xetal_contract::{Contract, Uses, contracts_of};
 pub use xetal_mapped::{Mapped, Piece};

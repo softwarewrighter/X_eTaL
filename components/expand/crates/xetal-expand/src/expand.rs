@@ -69,11 +69,24 @@ fn expand_at(src: &Mapped, cx: &Cx, depth: usize) -> Result<Mapped, Diagnostic> 
         // Laid out as a program where a line of it is long (D159); the
         // breaks map to the call, as any text the macro added does.
         let at_call = src.span(call.span);
-        out.push(&xetal_reflow::laid_out(&whole, at_call.start..at_call.end));
+        let laid = xetal_reflow::laid_out(&whole, at_call.start..at_call.end);
+        out.push(&kept_layout(&whole, laid));
         at = call.span.end;
     }
     out.push(&src.slice(at..src.text().len()));
     Ok(out)
+}
+
+/// `laid`, the reflow of `written` (D159), unless it does not parse
+/// where `written` does: then `written`, as the macro wrote it. The
+/// reflow promises the same program; this checks it (ask M21, where a
+/// break inside a lambda's parameters made a valid expansion fail).
+pub fn kept_layout(written: &Mapped, laid: Mapped) -> Mapped {
+    let parses = |m: &Mapped| xetal_syntax::parse_body(m.text()).is_ok();
+    if laid.text() != written.text() && !parses(&laid) && parses(written) {
+        return written.clone();
+    }
+    laid
 }
 
 /// The text `call` stands for, its arguments mapped where they were written.
