@@ -1,0 +1,24 @@
+# t_akeExact / d_ropExact cut like t_ake / d_rop, from the front or
+# (negative) from the end, but never past the end: a count larger
+# than the array is an error, not padding or an empty result (D242).
+== SOURCE
+2 t_akeExact 10 20 30
+-2 t_akeExact 10 20 30
+3 t_akeExact 10 20 30
+0 t_akeExact 10 20 30
+1 d_ropExact 10 20 30
+-1 d_ropExact 10 20 30
+3 d_ropExact 10 20 30
+1 t_akeExact 2 3 r_eshape r_ange 6
+2 t_akeExact_2 2 3 r_eshape r_ange 6
+== RESULT
+10 20
+20 30
+10 20 30
+
+20 30
+10 20
+
+1 2 3
+1 2
+4 5

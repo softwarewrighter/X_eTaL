@@ -1,0 +1,11 @@
+What it does: where the shape lint knows an array's leading extent and the index or count used on it, warns on an `s_elect` index outside `1..n`, an `a_mend` position outside the array, and a `t_akeExact` or `d_ropExact` count past either end (D242).
+
+Why: each is `error[index]` at run time; found before running, it is found at the place that is wrong.
+
+Example:
+    V := 1 2 3
+    4 s_elect V
+Instead:
+    3 s_elect V
+
+It speaks only where it proves the index wrong: an index or array from data (a file read, a parameter) is checked at run time, where `i_nBounds?` tests it first.

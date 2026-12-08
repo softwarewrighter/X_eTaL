@@ -52,7 +52,10 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
         ("e_nclose", [x]) => Ok(Value::Boxed(std::rc::Rc::new(x.clone()))),
         ("d_isclose", [x]) => disclose(x),
         ("d_isplay", [x]) => Ok(lines_matrix(&xetal_value::picture(x))),
-        _ => xetal_assemble::call(name, args)?,
+        _ => match crate::checked::call(name, args) {
+            Some(r) => r,
+            None => xetal_assemble::call(name, args)?,
+        },
     };
     Some(result.map_err(|d| match d.span {
         Some(_) => d,
@@ -70,7 +73,7 @@ fn shape<'a>(x: &Value<'a>) -> Value<'a> {
 }
 
 /// A single integer: a count or a position.
-fn count(n: &Value<'_>) -> Result<i64, Diagnostic> {
+pub(crate) fn count(n: &Value<'_>) -> Result<i64, Diagnostic> {
     let n = ints(n)?;
     match n.data() {
         [k] if n.rank() == 0 => Ok(*k),

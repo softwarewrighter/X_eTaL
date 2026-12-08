@@ -10,8 +10,16 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-08
+
+- 12:30 `chore` Step 271's recorded commit remapped after its branch was rebased onto main (a linear history, so the pull request can be rebase-merged).
+
 ## 2026-12-07
 
+- 13:28 `chore` Step 271 (checked-indexing) closed.
+- 13:28 `docs` Step 271's docs: decision A12 (lang-choices: indexing fails, never guesses) and D242 (design); the reference's t_akeExact, d_ropExact and i_nBounds? entries, s_elect named as how to index, t_ake and d_rop pointing at the checked cuts; learn-xetal's indexing lines (golden learn-xetal rebased, reviewed: the three new lines' output); idioms rows for indexing and an exact first-n; all-about-functions' error table; lint.md's two lints and the shape lint's new rules; status regenerated.
+- 13:25 `feat` Shape lint for indices and cuts (D242): `index-out-of-range` (correctness, warn) where it proves an s_elect index or a_mend position outside its array, or a t_akeExact/d_ropExact count past either end; `cut-past-end` (pedantic, allow) for a t_ake that pads or a d_rop that empties; `shape-mismatch` now also for a_mend values that neither are one nor fill their positions. Cuts and select carry shapes onward. Catalog shape rules select, amend, take, drop, takeExact, dropExact; the shape lints' explanations move to text files (xetal-lint/explain/); golden lint-list rebased for the two new lints.
+- 13:19 `feat` t_akeExact, d_ropExact and i_nBounds? (D242): the checked cuts fail with error[index] when the count is past either end, instead of padding or emptying; i_nBounds? gives 1 for each 1-origin index s_elect would find in the leading axis. In xetal-struct's new checked module; spec cases take-drop-exact, in-bounds, and three rejections.
 - 12:38 `chore` Step 270 (combinator-order) closed: users fixed here (#206), in X_eTaL-video (a note for its next pin move; its al-10 psi line) and in the blog (four posts corrected with Ed. notes, branch errata/combinator-order-2026-12-07).
 - 12:31 `plan` Step 271 revised with the user's decisions: t_ake and d_rop keep APL's padding, checked variants that fail past the end are added and recommended, and the in-range check is a built-in (names to be chosen).
 - 12:25 `plan` Step 271 (checked-indexing) added: the recommended way to index that fails, never gives a wrong item (s_elect, a_mend named as the idiom), an in-range predicate (its name asked of the user), and lints that fail earlier when the shape analysis proves an index out of range.

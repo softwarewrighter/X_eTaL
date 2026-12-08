@@ -7,6 +7,7 @@
 //! passes. Where data decides, it says nothing and the run-time check
 //! stays the backstop.
 
+mod cut;
 mod env;
 mod ext;
 mod infer;

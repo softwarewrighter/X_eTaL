@@ -1,0 +1,10 @@
+# t_akeExact past the end fails at once instead of padding (D242).
+== SOURCE
+5 t_akeExact 1 2 3
+== ERROR
+error[index]: 5 t_akeExact: the array has 3 major cells, not 5
+ --> -e:1:1
+  |
+1 | 5 t_akeExact 1 2 3
+  | ^^^^^^^^^^^^^^^^^^
+  = help: t_akeExact never cuts past the end; t_ake pads and d_rop empties, if that is what is meant

@@ -23,8 +23,21 @@ fn arrows(sig: &str) -> usize {
 }
 
 /// The shape rules the shape lint knows (docs/lint.md, shape-mismatch).
-const SHAPES: [&str; 8] = [
-    "scalar", "shape", "count", "reshape", "cat", "check", "inner", "reduce",
+const SHAPES: [&str; 14] = [
+    "scalar",
+    "shape",
+    "count",
+    "reshape",
+    "cat",
+    "check",
+    "inner",
+    "reduce",
+    "select",
+    "amend",
+    "take",
+    "drop",
+    "takeExact",
+    "dropExact",
 ];
 
 fn check(catalog: &Catalog) {

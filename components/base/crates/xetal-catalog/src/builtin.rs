@@ -18,7 +18,9 @@ pub struct Builtin {
     /// (`c_at`: a vector's values joined), `check` (`r_equireShape`: the
     /// left's values, which the right must have), `inner` (A's leading
     /// axes then B's trailing ones, A's last equal to B's first),
-    /// `reduce` (the right's shape less its leading axis); empty when
+    /// `reduce` (the right's shape less its leading axis), `select`,
+    /// `amend`, `take`, `drop`, `takeExact`, `dropExact` (the cuts and
+    /// indices of D242, checked against the leading extent); empty when
     /// unknown.
     pub shape: &'static str,
     pub implemented: bool,
