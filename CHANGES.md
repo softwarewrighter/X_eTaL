@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-08
+
+- 12:30 `chore` Step 271's recorded commit remapped after its branch was rebased onto main (a linear history, so the pull request can be rebase-merged).
+
 ## 2026-12-07
 
 - 13:28 `chore` Step 271 (checked-indexing) closed.
