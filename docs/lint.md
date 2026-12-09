@@ -99,7 +99,7 @@ unsaved until Save.
 | Term | Meaning |
 | ---- | ------- |
 | lint | A named check with a stable kebab-case name, which is also the diagnostic's code (`warning[function-name-case]`). |
-| group | What a lint is about: `correctness`, `suspicious`, `complexity`, `style`, `pedantic`, `deprecated`. A group name selects all its lints. |
+| group | What a lint is about: `correctness`, `suspicious`, `complexity`, `style`, `pedantic`, `deprecated`, `idiom`. A group name selects all its lints (`xetal lint -W idiom`). |
 | level | `allow` (not reported), `warn` (reported, exit 0) or `deny` (reported as an error; the command fails with `error[lint-denied]`). |
 | default level | The level a lint has unless a rule changes it; `pedantic` lints default to `allow`. |
 | rule | A level set for a lint, a group or `all`, from the command line or a `# lint:` comment, over some lines. |
@@ -131,6 +131,9 @@ unsaved until Save.
 | `shape-check-proven` | pedantic | allow | an `r_equireShape` check the shape lint proves always passes, so it can go |
 | `index-out-of-range` | correctness | warn | an index or checked cut the shape lint proves outside its array: an `s_elect` index or `a_mend` position outside `1..n`, a `t_akeExact` or `d_ropExact` count past either end (each `error[index]` at run time) |
 | `cut-past-end` | pedantic | allow | a `t_ake` the shape lint proves pads, or a `d_rop` it proves empties; `t_akeExact` and `d_ropExact` fail instead where the cut must fit |
+| `literal-cat` | idiom | allow | number literals joined with `c_at` (`512 c_at 512`), which side by side (`512 512`) are the same vector |
+| `literal-power` | idiom | allow | `p_ower` with a literal count of 0 or more and a function written by name (`3 'n_eg p_ower x`), which D-7 writes as a superscript (`n_eg^3 x`) |
+| `each-item-by-item` | idiom | allow | `e_ach` with a function that already works item by item (`'n_eg e_ach v`, `a '+ e_ach b`, `'{ _r * 2 } e_ach v`), which is that function on the arrays, errors included |
 | `needless-raw-hashes` | style | warn | a raw string with more `#` than it needs (`r##"a"##`); the fewest is none without a `"` inside, else one more than the most `#` after a `"`; fix: the delimiters |
 | `needless-raw-string` | pedantic | allow | a raw string with no backslash, `"` or newline, which plain spells the same (`r"abc"` is `"abc"`); fix: drop the `r` and `#` |
 | `escapes-could-be-raw` | pedantic | allow | a plain string with two or more `\"` or `\\` and no `\n` or `\t`, clearer raw; fix: `r"..."`, or `r#"..."#` with the fewest `#` when it holds a `"` |
@@ -484,3 +487,16 @@ would edit the notation), and a name it binds is never a
 equation binds its indices). `## takes:` adds nothing here: the shape
 of a call is checked before the macro runs, so a call that reaches the
 lints has the declared shape.
+
+### The idiom lints
+
+An idiom lint reports code that is right but written the long way,
+only where the short form is exact: the same result, type and errors
+for every input. The group is off by default, since the sibling
+repositories fail their gates on warnings; `xetal lint -W idiom` turns
+it on, and `# lint: allow NAME` keeps a deliberate long form (a lesson
+showing what `e_ach` does). The candidates were audited before any was
+written, against the evaluator and across the X_eTaL repositories:
+`docs/idiom-lints-audit.md` lists the three kept and the three dropped,
+with why. A new idiom lint meets the same four tests (exact, clearly
+better, off by default, explained).
