@@ -1,0 +1,15 @@
+What it does: warns on a macro (`m:n_ame< := ...`) whose doc block has no `## >>` example, or that has no doc block.
+
+Why: a macro is read by the text it gives; an example shows a call and its result, and `xetal doc --test` keeps it true.
+
+Example:
+    ## Its argument.
+    m:i_d< := { @ e -> e }
+Instead:
+    ## Its argument.
+    ## >> "x:" u_se< "M"
+    ## >> @ x:i_d< "3"
+    ## 3
+    m:i_d< := { @ e -> e }
+
+Off by default: `xetal lint -W pedantic` turns it on.

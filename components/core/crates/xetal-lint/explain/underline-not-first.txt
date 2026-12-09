@@ -1,0 +1,10 @@
+What it does: warns on a function name whose underline follows a letter other than the first (`u:ab_c`, a parameter `step_`), and its fix moves the underline to the first letter everywhere the name is written.
+
+Why: N2, decided with the user: a function name underlines its first letter. A later letter, the last above all, makes names that differ only by where the underline is, and reads like an axis subscript or a derived form.
+
+Example:
+    u:a_pply := { step_ x -> step_ x }
+Instead:
+    u:a_pply := { s_tep x -> s_tep x }
+
+A warning for now; it becomes an error once the programs that use the old spelling have moved.

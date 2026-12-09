@@ -1,0 +1,12 @@
+What it does: warns on a lambda's parameter or a local `:=` with the name of a `!` variable bound at the file's top level.
+
+Why: a plain name bound in a function is the function's own (M6), so `n! := 0` there declares a local beside the global `n!`, and a reader who expects the global to change is misled. A value that never changes is shadowed as any lexical name is, and is not reported. `shadows-builtin` is the same warning for a built-in's name.
+
+Example:
+    n! := 0
+    u:c_ount := { v -> n! := t_ally v
+    n! }
+Instead:
+    n! := 0
+    u:c_ount := { v -> k! := t_ally v
+    k! }

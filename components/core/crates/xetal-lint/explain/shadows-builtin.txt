@@ -1,0 +1,10 @@
+What it does: warns when a lambda parameter or a local `:=` has the name of a built-in (L7).
+
+Why: inside its scope the name no longer means the built-in, which surprises a reader who knows the built-in.
+
+Example:
+    { r_ev -> r_ev 1 2 3 }
+Instead:
+    { f_ -> f_ 1 2 3 }
+
+Also printed by `xetal run`.

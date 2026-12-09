@@ -1,0 +1,9 @@
+What it does: reports a finding of another lint in code a macro's expansion wrote (not text copied from the call), naming the macro and the lint.
+
+Why: the caller cannot change code the macro writes, so such findings are not reported as the caller's; they belong to the macro's author.
+
+Example (the macro writes `tmp := 1; ` before its argument, and never reads `tmp`):
+    @ x:w_aste< "1"
+Instead (in the macro library): write `_ := 1; `, or drop it.
+
+Off by default: `xetal lint -W macro-internals` shows them.

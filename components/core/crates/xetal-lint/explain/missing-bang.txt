@@ -1,0 +1,10 @@
+What it does: warns on a top-level function that calls a `!` built-in (`p_rint!`, `r_oll!`) or a `!` function of the program or a library, anywhere in its body, but whose own name has no `!`.
+
+Why: lang-choices section 16 ends the name of a function with a side effect with `!`, so a reader sees where output, time and randomness come from; an unmarked caller hides it.
+
+Example:
+    u:s_ay := { v -> p_rint! v }
+Instead:
+    u:s_ay! := { v -> p_rint! v }
+
+Not counted: a `!` function passed in as a parameter (the caller's effect), and the system functions (`[]S_HOW`), which are named without `!` (QD3).

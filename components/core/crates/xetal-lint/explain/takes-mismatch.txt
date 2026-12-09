@@ -1,0 +1,10 @@
+What it does: warns on a macro whose `## takes:` line (MC31) says a side takes text where its parameter is `@`, or `@` where its parameter is named.
+
+Why: the runner refuses every call of another shape before the macro runs, so a side declared text but written `@` never sees the text it is given, and a named side declared `@` names nothing.
+
+Example:
+    ## takes: text text
+    m:o_ne< := { @ e -> e }
+Instead:
+    ## takes: @ text
+    m:o_ne< := { @ e -> e }

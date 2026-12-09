@@ -12,6 +12,10 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-08
 
+- 19:15 `chore` Step 273 (idiom-lints) closed.
+- 19:15 `design` D244, the idiom lint group: its bar, the audit's verdicts; lint.md lists the three lints, the `idiom` group and a section on idiom lints.
+- 19:14 `feat` The idiom lint group (off by default, `xetal lint -W idiom`): `literal-cat` (number literals joined with c_at, side by side), `literal-power` (p_ower with a literal count and a named function, the superscript of D-7), `each-item-by-item` (e_ach with a function that already works item by item); each reported only where the rewrite is exact, in xetal-complexity. Every lint's --explain text now lives in xetal-lint/explain/NAME.txt (all 39 compared unchanged). Golden lint-list rebased for the three new lints; 22 component Cargo.lock files gain xetal-complexity's two new dependencies.
+- 19:14 `docs` docs/idiom-lints-audit.md: the idiom-lint candidates checked against the evaluator and counted across X_eTaL and 18 siblings; three kept, three dropped (the identity lambda is redundant-lambda's, composing with the identity is never written, a chaining lambda as a train is a style choice and a fork past two functions).
 - 12:45 `chore` Step 272 (reflow-params) closed.
 - 12:45 `design` D243 and S2's row: a lambda's parameters may break inside their ( ), and an expansion's layout must parse where the macro's text did; ask M21 (X_eTaL-ML) recorded landed in docs/asks.toml with its repro (asks.md and X_eTaL-ML-asks.md regenerated), status regenerated.
 - 12:43 `fix` An expansion's layout (D159) is kept only when it parses where the macro's text did; otherwise the text as written stands (`xetal_expand::kept_layout`, ask M21), so the reflow's promise of the same program is checked. Tests in xetal-expand/tests/layout.rs, one a Net-like step of 13 parameters whose laid-out tuple breaks across lines and parses.

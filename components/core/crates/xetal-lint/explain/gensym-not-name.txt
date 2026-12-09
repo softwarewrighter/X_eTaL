@@ -1,0 +1,10 @@
+What it does: warns on `[]G_ENSYM "..."` whose literal is not a plain name: a letter, then letters and digits, with at most one underline, second (`t`, `s_um`).
+
+Why: the call fails with error[bad-gensym] whenever the macro runs, but only a call shows it; the library itself loads.
+
+Example:
+    t := []G_ENSYM "the total"
+Instead:
+    t := []G_ENSYM "total"
+
+A name computed at expansion is not checked.

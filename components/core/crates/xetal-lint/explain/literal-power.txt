@@ -1,0 +1,10 @@
+What it does: reports `p_ower` with a literal count of 0 or more and a function written by name (`3 'n_eg p_ower x`), which D-7 writes as a superscript (docs/idiom-lints-audit.md).
+
+Why: the superscript is the language's spelling for a known count, drawn beside the function; `p_ower` is for a count computed while the program runs. A count of 0 is the identity either way. A lambda, a symbol or a parenthesized function takes no superscript, so those are not reported.
+
+Example:
+    3 'u:s_tep p_ower s
+Instead:
+    u:s_tep^3 s
+
+Off by default: `xetal lint -W idiom` turns on the idiom group.

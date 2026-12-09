@@ -1,0 +1,10 @@
+What it does: warns on a raw string `r"..."` or `r#"..."#` whose text has no backslash, no `"` and no newline.
+
+Why: a plain string spells the same value, and a reader need not recall the raw rules.
+
+Example:
+    s := r"plain text"
+Instead:
+    s := "plain text"
+
+`--fix` drops the `r` and any `#`. Off by default: `xetal lint -W pedantic` turns it on.

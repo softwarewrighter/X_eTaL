@@ -38,3 +38,6 @@ ignored-argument            correctness  warn   a copying macro that never reads
 string-kind                 style        warn   a plain string where a macro takes code, or a code string where it takes text
 code-check                  correctness  deny   the inside of a code string a macro takes as code does not check on its own
 binds-unwritten             suspicious   warn   a `## binds:` name that no text the macro writes contains
+literal-cat                 idiom        allow  number literals joined with `c_at`, which side by side are the same vector
+literal-power               idiom        allow  `p_ower` with a literal count, which is a superscript (D-7)
+each-item-by-item           idiom        allow  `e_ach` with a function that already works item by item

@@ -1,0 +1,8 @@
+What it does: warns on a literal `"code place" []R_EJECT message` whose place is not `left`, `right` or `call`.
+
+Why: an unknown place is ignored, so the error lands on the macro's name instead of the argument meant.
+
+Example:
+    "bad-macro-argument rigth" []R_EJECT "an empty argument"
+Instead:
+    "bad-macro-argument right" []R_EJECT "an empty argument"

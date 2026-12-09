@@ -18,6 +18,9 @@ pub enum Group {
     Pedantic,
     /// Forms that still work but are on their way out.
     Deprecated,
+    /// Right code written the long way, where the short form is exact
+    /// (off by default: `xetal lint -W idiom`).
+    Idiom,
 }
 
 /// What happens when a lint fires.
@@ -40,13 +43,14 @@ pub struct Lint {
 }
 
 impl Group {
-    pub const ALL: [Group; 6] = [
+    pub const ALL: [Group; 7] = [
         Group::Correctness,
         Group::Suspicious,
         Group::Complexity,
         Group::Style,
         Group::Pedantic,
         Group::Deprecated,
+        Group::Idiom,
     ];
 
     pub fn name(self) -> &'static str {
@@ -57,6 +61,7 @@ impl Group {
             Group::Style => "style",
             Group::Pedantic => "pedantic",
             Group::Deprecated => "deprecated",
+            Group::Idiom => "idiom",
         }
     }
 }

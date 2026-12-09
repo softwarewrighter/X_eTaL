@@ -1,0 +1,12 @@
+What it does: warns on a function (any lambda) binding a `!` name that a plain top-level variable has, from a value that reads that name (`n! := n! + x`), and its fix renames the global `h:NAME!` everywhere it is written.
+
+Why: M6, decided with the user: a name bound in a function is the function's own, so a function does not change meaning when a global is added above it. `n! := n! + x` in a function therefore makes a local from the global's value and leaves the global unchanged; written to change the global, the write is lost. A function changes a global only through a prefixed name, `h:n!` (private to its file) or a library's `l:n!`.
+
+Example:
+    n! := 0
+    u:b_ump := { x -> n! := n! + x }
+Instead:
+    h:n! := 0
+    u:b_ump := { x -> h:n! := h:n! + x }
+
+A function's own `!` variable (bound in it, or in a function around it) is not reported; a fresh local beside a global (`n! := 0`) is `shadowed-global`'s.

@@ -1,0 +1,10 @@
+What it does: warns where a macro's contract (`## takes:`, MC31) says a side takes code and the call gives a plain or raw string, or says it takes text and the call gives a code string `c"..."` (ST5).
+
+Why: a code string is drawn as code and checked with the file (lexed, parsed, its inside type-checked and linted); text that is X_eTaL should say so, and text that is not (a label, a notation) should not.
+
+Example:
+    "2 > 0" i_f< "1; -1"
+Instead:
+    c"2 > 0" i_f< c"1; -1"
+
+The fix adds or drops the `c` and keeps the value: `"..."` and `c"..."` share their escapes, `r#"..."#` and `c#"..."#` are both verbatim.

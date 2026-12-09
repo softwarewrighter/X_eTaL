@@ -1,0 +1,13 @@
+What it does: warns on a `!` variable bound at a file's top level, plain, `h:` or `l:`, once, where it is first bound.
+
+Why: M6, decided with the user: functions use locals and globals are the exception; state kept in a function is easier to follow and to test than a global any function may change.
+
+Example:
+    h:n! := 0
+    u:b_ump := { x -> h:n! := h:n! + x }
+Instead:
+    u:s_um := { v -> n! := 0
+    ...
+    n! }
+
+Where a global is the point (a program's running total, a library's state), say so: `# lint: allow global-mutable`.

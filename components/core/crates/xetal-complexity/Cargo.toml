@@ -1,6 +1,6 @@
 [package]
 name = "xetal-complexity"
-description = "The complexity lints over Core: redundant-lambda"
+description = "The complexity and idiom lints over Core: redundant-lambda, literal-cat, literal-power, each-item-by-item"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,3 +10,5 @@ repository.workspace = true
 [dependencies]
 xetal-base.workspace = true
 xetal-ir.workspace = true
+xetal-catalog.workspace = true
+xetal-lex.workspace = true
