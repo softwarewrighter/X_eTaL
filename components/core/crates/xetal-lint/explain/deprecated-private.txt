@@ -1,0 +1,10 @@
+What it does: warns on a bare top-level function in a library (PN2).
+
+Why: a library's private helpers are written `h:` (`h:j_oin`); bare ones are deprecated.
+
+Example (in Lib.xtl):
+    d_ouble := { _r * 2 }
+Instead:
+    h:d_ouble := { _r * 2 }
+
+`xetal migrate FILE` rewrites them. Also printed by `xetal run`.

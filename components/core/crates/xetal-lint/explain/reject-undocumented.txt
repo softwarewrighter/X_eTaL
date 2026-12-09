@@ -1,0 +1,13 @@
+What it does: warns on a literal code a macro rejects its call with (`"code place" []R_EJECT message`) that the macro's `##` block does not name, as a word in its prose or its examples.
+
+Why: a macro's users meet the code as `error[code]`; one nobody documented sends them to the library's source.
+
+Example:
+    ## Its argument.
+    m:i_d< := { @ e ->
+      0 = t_ally e ? "empty-argument right" []R_EJECT "an empty argument"
+      e }
+Instead:
+    ## Its argument, which may not be empty (empty-argument).
+
+Each code once a macro; a code in a helper (`h:`), or one computed, is not checked. Off by default: `xetal lint -W pedantic` turns it on.

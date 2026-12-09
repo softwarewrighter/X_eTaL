@@ -1,0 +1,10 @@
+What it does: reports number literals joined with `c_at` (`512 c_at 512`, `1 c_at -2 c_at 3`), whose vector is the same written side by side (docs/idiom-lints-audit.md).
+
+Why: a strand of number literals is one array already; `c_at` asks the reader to check what it joins. The vector is the same Int or Float vector (`1 c_at 2.5` and `1 2.5` are both `1.0 2.5`).
+
+Example:
+    (512 c_at 512) r_eshape x
+Instead:
+    512 512 r_eshape x
+
+Off by default: `xetal lint -W idiom` turns on the idiom group.

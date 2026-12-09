@@ -1,0 +1,10 @@
+What it does: warns on a top-level function named with `!` whose body could not have an effect: no `!` function, `!` parameter or variable, mutation or system function.
+
+Why: `!` tells a reader to look for an effect; a pure function named with one misleads.
+
+Example:
+    u:d_ouble! := { _r * 2 }
+Instead:
+    u:d_ouble := { _r * 2 }
+
+Off by default: `xetal lint -W pedantic` turns it on.

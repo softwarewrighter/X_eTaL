@@ -1,0 +1,10 @@
+What it does: warns on a raw string (ST4) written with more `#` than it needs to end where it does: the fewest is none when it holds no `"`, else one more than the most `#` after a `"` in it.
+
+Why: each `#` tells a reader to look for a `"#` inside; extra ones send them looking for nothing.
+
+Example:
+    s := r##"a "quoted" word"##
+Instead:
+    s := r#"a "quoted" word"#
+
+`--fix` rewrites the delimiters; the value is unchanged.

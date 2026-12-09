@@ -1,0 +1,10 @@
+What it does: warns on a literal `"code" []R_EJECT message` with no place after the code.
+
+Why: with no place the error is reported at the macro's name; naming the argument at fault (`left`, `right`) points the user at what to change, and `call` says the whole call was meant.
+
+Example:
+    "bad-macro-argument" []R_EJECT "an empty argument"
+Instead:
+    "bad-macro-argument right" []R_EJECT "an empty argument"
+
+Off by default: `xetal lint -W pedantic` turns it on.

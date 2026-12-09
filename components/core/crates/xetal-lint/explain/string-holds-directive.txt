@@ -1,0 +1,14 @@
+What it does: warns on a line of a string, of any kind, whose text starts with `# lint:` or `# lint-file:`.
+
+Why: inside a string it is text and sets no level; the author probably meant a comment.
+
+Example:
+    s := r"one
+    # lint: allow unused-binding
+    two"
+Instead:
+    # lint: allow unused-binding
+    s := r"one
+    two"
+
+No fix: only the author knows whether the text belongs in the string.

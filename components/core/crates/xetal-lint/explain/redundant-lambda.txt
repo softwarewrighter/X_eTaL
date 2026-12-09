@@ -1,0 +1,10 @@
+What it does: warns on a lambda whose body only applies a built-in or a named function to its parameters, in order (`{ x -> n_eg x }`, `{ a b -> a + b }`), or returns its one parameter (`{ x -> x }`).
+
+Why: the quoted name says the same thing in fewer tokens, and a reader does not have to check what the lambda adds.
+
+Example:
+    '{ x -> n_eg x } e_ach v
+Instead:
+    'n_eg e_ach v
+
+`{ x -> x }` is `'i_d`. A lambda that is a definition's whole value (`u:n_ot := { x -> n_eg x }`) is not reported: it names its parameters for a reader. Nor is a lambda passing its arguments to power (`{ a b -> a ^ b }`): power has no quoted form, since `'^` is an exponent (D-6).

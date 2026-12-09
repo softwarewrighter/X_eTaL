@@ -1,0 +1,10 @@
+What it does: warns on a macro call whose text never reads a name the macro declares it binds for that text (`## binds: it`, an anaphor).
+
+Why: the macro offers the name for the text to use; not using it may mean another macro was meant. The binding is the macro's, so the caller cannot write `_ :=` for it: it is reported here, at the call, not as `unused-binding`.
+
+Example:
+    "3 + 4" x:w_ith< "5"
+Instead:
+    "3 + 4" x:w_ith< "it * it"
+
+Off by default: `xetal lint -W pedantic` turns it on.

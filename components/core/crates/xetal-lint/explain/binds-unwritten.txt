@@ -1,0 +1,12 @@
+What it does: warns on a macro whose `## binds:` line (MC30) names an anaphor that no string literal in its body has as a word.
+
+Why: the line stops a call's text from binding that name (shadows-anaphor); if the macro never binds it, the line refuses good calls for nothing, and is likely left from an older body.
+
+Example:
+    ## binds: it
+    m:w_ith< := { e body -> "{ @ -> x := (" c_at e c_at "); " c_at body c_at " } @" }
+Instead:
+    ## binds: it
+    m:w_ith< := { e body -> "{ @ -> it := (" c_at e c_at "); " c_at body c_at " } @" }
+
+A name written by a helper the macro calls is not seen: allow it there.

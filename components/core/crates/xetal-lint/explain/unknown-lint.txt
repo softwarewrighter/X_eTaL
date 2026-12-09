@@ -1,0 +1,8 @@
+What it does: warns on a `# lint:` or `# lint-file:` comment whose level is not allow, warn or deny, or which names no lint or group.
+
+Why: a misspelled directive would otherwise silence nothing, quietly.
+
+Example:
+    # lint: allow shadow-builtin
+Instead:
+    # lint: allow shadows-builtin

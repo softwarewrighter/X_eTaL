@@ -1,0 +1,10 @@
+What it does: warns on a variable of two or more letters, all capitals.
+
+Why: the style guide writes a constant UpperCamel (`MaxSize`) and a variable lowerCamel (`maxSize`); all capitals hides the word boundaries.
+
+Example:
+    MAXSIZE := 9
+Instead:
+    MaxSize := 9
+
+Off by default: `xetal lint -W pedantic` turns it on.

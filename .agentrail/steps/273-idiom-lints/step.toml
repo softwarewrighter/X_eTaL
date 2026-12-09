@@ -1,0 +1,8 @@
+number = 273
+slug = "idiom-lints"
+status = "pending"
+description = "Idiom lints (the user, 2026-12-05 to 12-09: 'does it make sense to add lint c..."
+role = "production"
+context_files = []
+created_at = "2026-12-09T03:04:13"
+commits = []

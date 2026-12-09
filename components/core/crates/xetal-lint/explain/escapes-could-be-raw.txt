@@ -1,0 +1,10 @@
+What it does: warns on a plain string with two or more of the escapes `\"` and `\\` and no `\n` or `\t`.
+
+Why: a raw string (ST4) writes the text as it is, which is easier to read, above all for code passed to a macro.
+
+Example:
+    c := "x := \"3 + 4\""
+Instead:
+    c := r#"x := "3 + 4""#
+
+`--fix` writes it raw with the fewest `#` that work; the value (what a macro receives, D156) is unchanged. Off by default: `xetal lint -W pedantic` turns it on.

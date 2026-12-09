@@ -19,6 +19,7 @@ pub fn lints(program: &Program) -> Vec<Diagnostic> {
     out.extend(xetal_globals::style(program));
     out.extend(xetal_bang::bangs(program));
     out.extend(xetal_complexity::redundant(program));
+    out.extend(xetal_complexity::idioms(program));
     out
 }
 

@@ -1,0 +1,12 @@
+What it does: warns on a macro that copies its text (`## uses: copied`, the default, MC31) but never reads one of its named parameters.
+
+Why: a copying macro must write every name and number of its arguments into its expansion; one it never reads fails every call that gives text there with error[unused-argument].
+
+Example:
+    ## takes: text text
+    m:l_eft< := { a b -> a }
+Instead:
+    ## takes: text @
+    m:l_eft< := { a @ -> a }
+
+A macro that reads a notation says `## uses: parsed` and is not checked. Reported instead of `unused-binding` at the same parameter.

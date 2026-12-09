@@ -1,0 +1,10 @@
+What it does: reports `e_ach` given a function that already works item by item: an arithmetic or comparison built-in (`'n_eg e_ach v`, `a '+ e_ach b`), or a lambda whose body applies only such built-ins to its parameter and single numbers (`'{ _r * 2 } e_ach v`) (docs/idiom-lints-audit.md).
+
+Why: the function on the array gives the same items, extends a single value the same way, and fails on the same shapes and values (a dyadic `e_ach` refuses shapes that differ, as `+` does). A lambda that ignores its parameter, or adds a vector, is not reported: its `e_ach` changes the result.
+
+Example:
+    '{ _r * 2 } e_ach v
+Instead:
+    v * 2
+
+Off by default: `xetal lint -W idiom` turns on the idiom group.

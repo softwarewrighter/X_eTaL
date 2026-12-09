@@ -1,0 +1,10 @@
+What it does: warns on a function whose name starts with a capital and is more than one letter.
+
+Why: the style guide (lang-choices section 16) names functions lowerCamel, first letter underlined, and gives a capital start to combinators and their variants (`K_`, `C_s`). Decoration, not case, makes a name a function, so this is a convention only: off by default.
+
+Example:
+    u:N_extGen := { _r + 1 }
+Instead:
+    u:n_extGen := { _r + 1 }
+
+Off by default: `xetal lint -W pedantic` turns it on.
