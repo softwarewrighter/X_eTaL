@@ -1,0 +1,8 @@
+number = 276
+slug = "notebook-bindings"
+status = "pending"
+description = "Ask T5 from X_eTaL-tensors (feature): the live demo's notebook (xetal-play no..."
+role = "production"
+context_files = []
+created_at = "2026-12-11T13:43:56"
+commits = []

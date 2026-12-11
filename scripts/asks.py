@@ -31,7 +31,8 @@ OUT = ROOT / "docs/asks.md"
 XETAL = Path(os.environ.get("XETAL_BIN", ROOT / "target/release/xetal"))
 WORK = ROOT / "work/asks"
 REPOS = ["X_eTaL-demos", "X_eTaL-ML", "X_eTaL-games", "X_eTaL-libraries", "X_eTaL-extensions", "X_eTaL-video", "X_eTaL-FBP",
-         "X_eTaL-gpu", "X_eTaL-fpga", "X_eTaL-data-structures", "X_eTaL-algorithms"]
+         "X_eTaL-gpu", "X_eTaL-fpga", "X_eTaL-data-structures", "X_eTaL-algorithms",
+         "X_eTaL-tensors"]
 STATES = ["landed", "partly landed", "planned", "declined", "new"]
 
 

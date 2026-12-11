@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-11
+
+- 13:44 `plan` The X_eTaL-tensors asks entered in docs/asks.toml (scripts/asks.py lists the repository; asks.md and X_eTaL-tensors-asks.md generated): T1 declined with the user (the open type is right and general), T2 and T4 planned as step 274 (tensor-builtins: r_ankOf, B30; r_ound, B33 in lang-choices, a half to the even Int, decided with the user), T3 as step 275 (never-tuple, a Never bug in a tuple-valued guard), T5 as step 276 (notebook-bindings).
+
 ## 2026-12-08
 
 - 19:15 `chore` Step 273 (idiom-lints) closed.

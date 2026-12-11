@@ -1400,3 +1400,42 @@ repo = "X_eTaL-algorithms"
 ask = "a tuple pattern rebinds an immutable name: `a := 1` then `(a, c) := (3, 4)` binds a again with no error (its X3)"
 state = "new"
 here = "not yet planned; still so at f5146333 (a is 3); expected error[rebind] at the pattern, as for a plain binding"
+
+[[ask]]
+id = "T1"
+repo = "X_eTaL-tensors"
+ask = "a comparison's result keeps an open numeric type when it meets an argument: `{ p q -> (p = 1) * q }` is `(Num a, Num b, Truthy b) => a -> b -> b`, so a broadcast length computed with one needs a fixed type"
+state = "declined"
+here = "with the user, 2026-12-11: the type is right and general (q may be a Float); T10 settles only a result variable in no argument, and widening it would break Float callers. Their `m_ax`/`m_in` form, `Num a => a -> a -> a`, stays; still so at 5f71b0a8"
+
+[[ask]]
+id = "T2"
+repo = "X_eTaL-tensors"
+ask = "`r_ankOf t`, the number of axes (B30, decided at step 219 but not built)"
+state = "planned"
+here = "step 274 (tensor-builtins), with T4"
+repro = "r_ankOf 2 3 r_eshape r_ange 6"
+works = "2"
+
+[[ask]]
+id = "T3"
+repo = "X_eTaL-tensors"
+ask = "a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); \"x\" []S_IGNAL \"y\" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)`"
+state = "planned"
+here = "step 275 (never-tuple), a bug in D205; still so at 5f71b0a8"
+
+[[ask]]
+id = "T4"
+repo = "X_eTaL-tensors"
+ask = "a rounding built-in, `r_ound`, saying which halves it rounds which way"
+state = "planned"
+here = "step 274 (tensor-builtins): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int`"
+repro = "r_ound 2.5 3.5 -2.5"
+works = "2 4 -2"
+
+[[ask]]
+id = "T5"
+repo = "X_eTaL-tensors"
+ask = "the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines"
+state = "planned"
+here = "step 276 (notebook-bindings)"

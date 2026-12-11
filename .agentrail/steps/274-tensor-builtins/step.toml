@@ -1,0 +1,8 @@
+number = 274
+slug = "tensor-builtins"
+status = "pending"
+description = "Asks T2 and T4 from X_eTaL-tensors (../X_eTaL-tensors/docs/xetal-asks.md), te..."
+role = "production"
+context_files = []
+created_at = "2026-12-11T13:43:56"
+commits = []

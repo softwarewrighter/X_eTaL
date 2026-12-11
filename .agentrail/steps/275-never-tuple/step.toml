@@ -1,0 +1,8 @@
+number = 275
+slug = "never-tuple"
+status = "pending"
+description = "Ask T3 from X_eTaL-tensors (bug, D205 Never type): a guard whose value is a t..."
+role = "production"
+context_files = []
+created_at = "2026-12-11T13:43:56"
+commits = []
