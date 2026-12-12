@@ -24,8 +24,8 @@ build already does what the ask wants.
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
 | X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
-| X_eTaL-tensors | 0 | 0 | 4 | 1 | 0 |
-| All | 79 | 11 | 23 | 11 | 26 |
+| X_eTaL-tensors | 2 | 0 | 2 | 1 | 0 |
+| All | 81 | 11 | 21 | 11 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -446,7 +446,7 @@ late, 2026-11-29.
 | # | Ask | State | Here | Repro |
 | - | --- | ----- | ---- | ----- |
 | T1 | a comparison's result keeps an open numeric type when it meets an argument: `{ p q -> (p = 1) * q }` is `(Num a, Num b, Truthy b) => a -> b -> b`, so a broadcast length computed with one needs a fixed type | declined | with the user, 2026-12-11: the type is right and general (q may be a Float); T10 settles only a result variable in no argument, and widening it would break Float callers. Their `m_ax`/`m_in` form, `Num a => a -> a -> a`, stays; still so at 5f71b0a8 | - |
-| T2 | `r_ankOf t`, the number of axes (B30, decided at step 219 but not built) | planned | step 274 (tensor-builtins), with T4 | fails |
+| T2 | `r_ankOf t`, the number of axes (B30, decided at step 219 but not built) | landed | step 274 (tensor-builtins, D245), with T4 | passes |
 | T3 | a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); "x" []S_IGNAL "y" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)` | planned | step 275 (never-tuple), a bug in D205; still so at 5f71b0a8 | - |
-| T4 | a rounding built-in, `r_ound`, saying which halves it rounds which way | planned | step 274 (tensor-builtins): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int` | fails |
+| T4 | a rounding built-in, `r_ound`, saying which halves it rounds which way | landed | step 274 (tensor-builtins, D245): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int` | passes |
 | T5 | the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines | planned | step 276 (notebook-bindings) | - |

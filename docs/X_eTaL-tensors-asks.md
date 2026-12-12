@@ -30,13 +30,12 @@ Each notice's text is in `docs/asks.md`.
 
 ## Landed: drop the workaround
 
-None.
+- T2 (landed): `r_ankOf t`, the number of axes (B30, decided at step 219 but not built). Here: step 274 (tensor-builtins, D245), with T4
+- T4 (landed): a rounding built-in, `r_ound`, saying which halves it rounds which way. Here: step 274 (tensor-builtins, D245): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int`
 
 ## Waiting here
 
-- T2 (planned): `r_ankOf t`, the number of axes (B30, decided at step 219 but not built). Here: step 274 (tensor-builtins), with T4
 - T3 (planned): a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); "x" []S_IGNAL "y" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)`. Here: step 275 (never-tuple), a bug in D205; still so at 5f71b0a8
-- T4 (planned): a rounding built-in, `r_ound`, saying which halves it rounds which way. Here: step 274 (tensor-builtins): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int`
 - T5 (planned): the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines. Here: step 276 (notebook-bindings)
 
 ## Declined

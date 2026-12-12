@@ -201,6 +201,21 @@ Round up to an Int.
 3 -2
 ```
 
+### `r_ound`
+
+`Num a => a -> Int`, one argument.
+
+Round to the nearest Int; a number exactly halfway between two goes to
+the even one (IEEE round-half-to-even), so rounding many halves does
+not drift upward on average.
+
+```
+      r_ound 2.4 2.6 -2.6
+2 3 -3
+      r_ound 0.5 1.5 2.5 -2.5
+0 2 2 -2
+```
+
 ### `e_xp`
 
 `Num a => a -> Float`, one argument.
@@ -525,6 +540,22 @@ as one more (docs/xetal-strings.md).
 2
       t_ally_2 M
 error[axis]: a function under an axis subscript changed the rank from 2 to 0
+```
+
+### `r_ankOf`
+
+`a -> Int`, one argument.
+
+The number of axes, `t_ally s_hape v`: 0 for a scalar (a box too), 1
+for a vector, 2 for a matrix.
+
+```
+      r_ankOf 7
+0
+      r_ankOf v
+1
+      r_ankOf M
+2
 ```
 
 ### `r_ange`

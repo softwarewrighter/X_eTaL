@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 153 | 0 | 0 |
+| Built-in functions | 155 | 0 | 0 |
 | Language decisions | 218 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 594 | 0 | 0 |
+| Spec cases | 599 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -48,6 +48,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `a_bs` | `Num a => a -> a` | works | 8 | 1 |
 | `f_loor` | `Num a => a -> Int` | works | 4 | 1 |
 | `c_eiling` | `Num a => a -> Int` | works | 0 | 1 |
+| `r_ound` | `Num a => a -> Int` | works | 3 | 2 |
 | `e_xp` | `Num a => a -> Float` | works | 1 | 1 |
 | `l_og` | `Num a => a -> Float` | works | 0 | 1 |
 | `f_loat` | `Num a => a -> Float` | works | 9 | 3 |
@@ -188,14 +189,15 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `s_hape` | `a -> Int` | works | 18 | 2 |
-| `t_ally` | `a -> Int` | works | 34 | 5 |
-| `r_ange` | `Int -> Int` | works | 55 | 1 |
+| `s_hape` | `a -> Int` | works | 19 | 2 |
+| `t_ally` | `a -> Int` | works | 35 | 5 |
+| `r_ankOf` | `a -> Int` | works | 2 | 3 |
+| `r_ange` | `Int -> Int` | works | 56 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 9 | 4 |
 | `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 83 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 23 | 7 |
+| `r_eshape` | `Int -> a -> a` | works | 85 | 2 |
+| `t_ake` | `Int -> a -> a` | works | 24 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 5 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 5 |
 | `t_akeExact` | `Int -> a -> a` | works | 3 | 4 |
@@ -239,7 +241,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `i_ndexOf` | `Eq a => a -> a -> Int` | works | 7 | 2 |
 | `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 3 | 1 |
-| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 14 | 8 |
+| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 15 | 8 |
 | `u_nique` | `Eq a => a -> a` | works | 3 | 1 |
 | `w_ithout` | `Eq a => a -> a -> a` | works | 2 | 3 |
 | `s_ort` | `Ord a => a -> a` | works | 5 | 3 |
@@ -250,7 +252,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 13 | 5 |
+| `e_nclose` | `Any a => a -> Box a` | works | 14 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
@@ -433,10 +435,10 @@ conventions (naming, layout) work without a spec case citing them.
 | B27 | Pick (APL2's dyadic disclose): `i p_ick v` is the item of v at index i (one Int per axis of v), disclosed, (...) | works | 0 |
 | B28 | Depth (APL2's monadic match): `d_epth v` is v's depth, 0 for a simple scalar, 1 for a simple array, one (...) | works | 0 |
 | B29 | APL2 left out (decided with the user, 2026-11-24, step 201): factorial and binomial are library functions (...) | works | 0 |
-| B30 | Rank: `r_ankOf v` is the number of v's axes, 0 for a scalar (`t_ally s_hape v`, APL's rho-rho, BQN's (...) | works | 0 |
+| B30 | Rank: `r_ankOf v` is the number of v's axes, 0 for a scalar (`t_ally s_hape v`, APL's rho-rho, BQN's (...) | works | 1 |
 | B31 | Domino (APL's domino), as two names, one job each: `i_nverse m` is the inverse of a square matrix, and `b (...) | works | 0 |
 | B32 | Fixed format (APL's dyadic format): `wd f_ixed v`, with wd two Ints (width, then decimals), is each number (...) | works | 0 |
-| B33 | Rounding: `r_ound v` is each number of v rounded to the nearest Int, a half to the even Int (`r_ound 2.5 (...) | works | 0 |
+| B33 | Rounding: `r_ound v` is each number of v rounded to the nearest Int, a half to the even Int (`r_ound 2.5 (...) | works | 1 |
 | SC1 | A symbol function applied to one argument is an error (`- 3`, `/ 2`, `2 +`): under currying it would fill (...) | works | 4 |
 | ST1 | A string is written `"..."` | works | 2 |
 | ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 2 |
