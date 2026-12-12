@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-11
 
+- 17:11 `chore` Step 275 (never-tuple) closed.
+- 17:11 `fix` Never is not passed into a tuple's parts or a box's item (D246, ask T3 of X_eTaL-tensors, landed): a guard giving a tuple beside a branch that stops is `(Any a, Any b) => a -> b -> (a, b)`, not `Never -> Never -> (Never, Never)`; spec eval/never-structured.
 - 16:39 `chore` Step 274 (tensor-builtins) closed.
 - 16:39 `feat` r_ankOf (B30), the number of axes, and r_ound (B33), to the nearest Int with a half to the even Int (D245; asks T2 and T4 of X_eTaL-tensors, landed in the ledger): catalog entries, kernels beside s_hape and f_loor, five spec cases, reference entries; reference.md, status.md, asks.md and X_eTaL-tensors-asks.md regenerated.
 - 16:36 `fix` t_hen's catalog signature written as the checker prints it, `(a -> b) -> (c -> a) -> c -> b` (the same type, its variables named in order of appearance), so xetal-prim-types' signatures_round_trip passes again (red since step 269); reference.md and status.md regenerated.

@@ -1,0 +1,20 @@
+# Never (T11, D205) is lost when it meets a tuple or a box, as when it
+# meets any other type: the branch that stops does not pass Never on to
+# the other branch's parts (ask T3 of X_eTaL-tensors).
+== SOURCE
+u:g_ := { a b -> 1 = 1 ? (a, b); "x" []S_IGNAL "y" }
+u:h_ := { a b -> 1 = 1 ? "x" []S_IGNAL "y"; (a, b) }
+u:k_ := { a -> 1 = 1 ? e_nclose a; "x" []S_IGNAL "y" }
+u:e_q := { a b -> a = b ? (a, b); []P_ANIC "differ" }
+2 u:g_ "two"
+1 u:e_q 1
+== TYPE
+u:g_ : (Any a, Any b) => a -> b -> (a, b)
+u:h_ : (Any a, Any b) => a -> b -> (a, b)
+u:k_ : Any a => a -> Box a
+u:e_q : Eq a => a -> a -> (a, a)
+(Int, Char)
+(Int, Int)
+== RESULT
+(2, two)
+(1, 1)

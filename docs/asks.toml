@@ -1421,8 +1421,8 @@ works = "2"
 id = "T3"
 repo = "X_eTaL-tensors"
 ask = "a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); \"x\" []S_IGNAL \"y\" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)`"
-state = "planned"
-here = "step 275 (never-tuple), a bug in D205; still so at 5f71b0a8"
+state = "landed"
+here = "step 275 (never-tuple, D246): the guard is `(Any a, Any b) => a -> b -> (a, b)`, a box `Any a => a -> Box a`; pinned by spec/eval/never-structured.case"
 
 [[ask]]
 id = "T4"
