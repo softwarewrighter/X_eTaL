@@ -1,8 +1,9 @@
 number = 274
 slug = "tensor-builtins"
-status = "pending"
+status = "completed"
 description = "Asks T2 and T4 from X_eTaL-tensors (../X_eTaL-tensors/docs/xetal-asks.md), te..."
 role = "production"
 context_files = []
 created_at = "2026-12-11T13:43:56"
-commits = []
+completed_at = "2026-12-12T00:39:56"
+commits = ["586a61abe8827fe3c6208dd60a5e9ba035365a67"]
