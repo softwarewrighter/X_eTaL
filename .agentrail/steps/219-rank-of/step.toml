@@ -1,8 +1,9 @@
 number = 219
 slug = "rank-of"
-status = "pending"
+status = "completed"
 description = "Implement B30 test-first (the user, 2026-11-24): r_ankOf v, the number of axe..."
 role = "production"
 context_files = []
 created_at = "2026-11-24T11:18:34"
-commits = []
+completed_at = "2026-12-12T04:20:34"
+commits = ["586a61abe8827fe3c6208dd60a5e9ba035365a67"]

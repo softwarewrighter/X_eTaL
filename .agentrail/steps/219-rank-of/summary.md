@@ -1,0 +1,1 @@
+Done by step 274 (tensor-builtins, D245, commit 586a61ab): r_ankOf built test-first there with r_ound, at X_eTaL-tensors' ask T2; this step was found pending afterward and closed without new work.
