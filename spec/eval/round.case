@@ -1,0 +1,18 @@
+# r_ound (B33): each number to the nearest Int, a half to the even Int
+# (IEEE roundTiesToEven), so rounding many halves does not drift.
+== SOURCE
+r_ound 2.5 3.5 -2.5 -3.5 0.5 1.5
+r_ound 2.4 2.6 -2.4 -2.6 0.0
+r_ound 7 -3
+r_ound 2 2 r_eshape 0.5 1.5 2.5 3.5
+== TYPE
+Int
+Int
+Int
+Int
+== RESULT
+2 4 -2 -4 0 2
+2 3 -2 -3 0
+7 -3
+0 2
+2 4

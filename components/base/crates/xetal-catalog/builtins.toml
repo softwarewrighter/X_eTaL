@@ -24,6 +24,7 @@ entries = [
   ["a_bs", 1, "Num a => a -> a"],
   ["f_loor", 1, "Num a => a -> Int"],
   ["c_eiling", 1, "Num a => a -> Int"],
+  ["r_ound", 1, "Num a => a -> Int"],
   ["e_xp", 1, "Num a => a -> Float"],
   ["l_og", 1, "Num a => a -> Float"],
   ["f_loat", 1, "Num a => a -> Float"],
@@ -166,10 +167,11 @@ entries = [
 
 [[group]]
 rule = "B4, B5, B10: structural"
-shapes = { s_hape = "shape", t_ally = "count", r_eshape = "reshape", c_at = "cat", r_equireShape = "check", s_elect = "select", a_mend = "amend", t_ake = "take", d_rop = "drop", t_akeExact = "takeExact", d_ropExact = "dropExact" }
+shapes = { s_hape = "shape", t_ally = "count", r_ankOf = "count", r_eshape = "reshape", c_at = "cat", r_equireShape = "check", s_elect = "select", a_mend = "amend", t_ake = "take", d_rop = "drop", t_akeExact = "takeExact", d_ropExact = "dropExact" }
 entries = [
   ["s_hape", 1, "a -> Int"],
   ["t_ally", 1, "a -> Int"],
+  ["r_ankOf", 1, "a -> Int"],
   ["r_ange", 1, "Int -> Int"],
   ["o_ffsets", 1, "Int -> Int"],
   ["f_irst", 1, "a -> a"],
@@ -209,7 +211,7 @@ shapes = { i_nner = "inner" }
 entries = [
   ["i_nner", 4, "(a -> b -> c) -> (c -> c -> c) -> a -> b -> c"],
   ["c_ompose", 3, "(Any a, Any b, Any c) => (a -> b) -> (b -> c) -> a -> c"],
-  ["t_hen", 3, "(Any a, Any b, Any c) => (b -> c) -> (a -> b) -> a -> c"],
+  ["t_hen", 3, "(Any a, Any b, Any c) => (a -> b) -> (c -> a) -> c -> b"],
   ["s_wap", 3, "(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c"],
   ["p_ower", 3, "Any a => (a -> a) -> Int -> a -> a"],
   ["n_wise", 3, "Any a => (a -> a -> a) -> Int -> a -> a"],

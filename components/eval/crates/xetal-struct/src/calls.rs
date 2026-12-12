@@ -14,7 +14,7 @@ type Out<'a> = Result<Value<'a>, Diagnostic>;
 /// Call the structural built-in `name`, if it is one.
 pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
     let result = match (name, args) {
-        ("s_hape", [x]) => Ok(shape(x)),
+        ("s_hape" | "r_ankOf", [x]) => Ok(shape(name, x)),
         ("t_ally", [x]) => Ok(Value::Int(as_vector(x).shape()[0] as i64)),
         ("r_avel", [x]) => {
             let a = as_array(x);
@@ -63,12 +63,13 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
     }))
 }
 
-fn shape<'a>(x: &Value<'a>) -> Value<'a> {
-    let dims = as_array(x)
-        .shape()
-        .iter()
-        .map(|d| Value::Int(*d as i64))
-        .collect();
+/// `s_hape x`, the length of each axis; `r_ankOf x`, how many axes (B30).
+fn shape<'a>(name: &str, x: &Value<'a>) -> Value<'a> {
+    let a = as_array(x);
+    if name == "r_ankOf" {
+        return Value::Int(a.rank() as i64);
+    }
+    let dims = a.shape().iter().map(|d| Value::Int(*d as i64)).collect();
     to_value(Array::vector(dims))
 }
 

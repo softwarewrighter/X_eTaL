@@ -1,0 +1,12 @@
+# r_ound : Num a => a -> Int; a Char is not a number.
+== SOURCE
+r_ound "a"
+== ERROR
+error[type-mismatch]: expected a number, found Char
+ --> -e:1:1
+  |
+1 | r_ound "a"
+  | ^^^^^^^^^^
+  |        --- a string: a vector of Char
+  = note: `r_ound` has type Num a => a -> Int
+  = help: a string is text, not a number: write a number without quotes

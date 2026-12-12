@@ -1,0 +1,11 @@
+# r_ankOf takes one argument; written between two it is an error.
+== SOURCE
+1 r_ankOf 2
+== ERROR
+error[type-mismatch]: expected Int, found a -> b
+ --> -e:1:1
+  |
+1 | 1 r_ankOf 2
+  | ^^^^^^^^^^^
+  = note: `r_ankOf` has type a -> Int
+  = help: this is a function still waiting for an argument: give it one, or quote it ('f_) to pass the function itself

@@ -1,0 +1,9 @@
+# r_ound of a Float past the Int range overflows, as f_loor does.
+== SOURCE
+r_ound 1.0e300
+== ERROR
+error[integer-overflow]: integer overflow
+ --> -e:1:1
+  |
+1 | r_ound 1.0e300
+  | ^^^^^^^^^^^^^^

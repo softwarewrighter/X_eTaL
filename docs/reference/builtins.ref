@@ -75,6 +75,13 @@ Round down to an Int.
 Round up to an Int.
 > c_eiling 2.5 -2.5
 
+== r_ound
+Round to the nearest Int; a number exactly halfway between two goes to
+the even one (IEEE round-half-to-even), so rounding many halves does
+not drift upward on average.
+> r_ound 2.4 2.6 -2.6
+> r_ound 0.5 1.5 2.5 -2.5
+
 == e_xp
 e to a power.
 > e_xp 1
@@ -212,6 +219,13 @@ as one more (docs/xetal-strings.md).
 > t_ally "a\\b"
 > t_ally_1 M
 !> t_ally_2 M
+
+== r_ankOf
+The number of axes, `t_ally s_hape v`: 0 for a scalar (a box too), 1
+for a vector, 2 for a matrix.
+> r_ankOf 7
+> r_ankOf v
+> r_ankOf M
 
 == r_ange
 The numbers 1 to n.
