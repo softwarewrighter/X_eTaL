@@ -19,7 +19,7 @@ conventions (naming, layout) work without a spec case citing them.
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
 | Built-in functions | 153 | 0 | 0 |
-| Language decisions | 217 | 0 | 3 |
+| Language decisions | 218 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
 | Spec cases | 594 | 0 | 0 |
 
@@ -227,7 +227,7 @@ conventions (naming, layout) work without a spec case citing them.
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `i_nner` | `(a -> b -> c) -> (c -> c -> c) -> a -> b -> c` | works | 6 | 1 |
 | `c_ompose` | `(Any a, Any b, Any c) => (a -> b) -> (b -> c) -> a -> c` | works | 5 | 2 |
-| `t_hen` | `(Any a, Any b, Any c) => (b -> c) -> (a -> b) -> a -> c` | works | 3 | 3 |
+| `t_hen` | `(Any a, Any b, Any c) => (a -> b) -> (c -> a) -> c -> b` | works | 3 | 3 |
 | `s_wap` | `(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c` | works | 5 | 1 |
 | `p_ower` | `Any a => (a -> a) -> Int -> a -> a` | works | 5 | 3 |
 | `n_wise` | `Any a => (a -> a -> a) -> Int -> a -> a` | works | 3 | 4 |
@@ -436,6 +436,7 @@ conventions (naming, layout) work without a spec case citing them.
 | B30 | Rank: `r_ankOf v` is the number of v's axes, 0 for a scalar (`t_ally s_hape v`, APL's rho-rho, BQN's (...) | works | 0 |
 | B31 | Domino (APL's domino), as two names, one job each: `i_nverse m` is the inverse of a square matrix, and `b (...) | works | 0 |
 | B32 | Fixed format (APL's dyadic format): `wd f_ixed v`, with wd two Ints (width, then decimals), is each number (...) | works | 0 |
+| B33 | Rounding: `r_ound v` is each number of v rounded to the nearest Int, a half to the even Int (`r_ound 2.5 (...) | works | 0 |
 | SC1 | A symbol function applied to one argument is an error (`- 3`, `/ 2`, `2 +`): under currying it would fill (...) | works | 4 |
 | ST1 | A string is written `"..."` | works | 2 |
 | ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 2 |

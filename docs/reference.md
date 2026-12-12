@@ -1183,7 +1183,7 @@ axis of A with the first of B).
 
 ### `t_hen`
 
-`(Any a, Any b, Any c) => (b -> c) -> (a -> b) -> a -> c`, three arguments.
+`(Any a, Any b, Any c) => (a -> b) -> (c -> a) -> c -> b`, three arguments.
 
 `'f 'g t_hen x` is g applied to f applied to x: composition in
 pipeline order, f then g, as Haskell's `>>>` and F#'s `>>`. It
