@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-11
 
+- 20:17 `test` Golden encodings-write passes on macOS too: its od dump is piped through xargs, so GNU's and BSD's spacing both read `63 61 66 e9 0a` (recorded with GNU od in a cloud session at step 240, red on macOS since); rebased on purpose, the bytes unchanged.
 - 17:11 `chore` Step 275 (never-tuple) closed.
 - 17:11 `fix` Never is not passed into a tuple's parts or a box's item (D246, ask T3 of X_eTaL-tensors, landed): a guard giving a tuple beside a branch that stops is `(Any a, Any b) => a -> b -> (a, b)`, not `Never -> Never -> (Never, Never)`; spec eval/never-structured.
 - 16:39 `chore` Step 274 (tensor-builtins) closed.

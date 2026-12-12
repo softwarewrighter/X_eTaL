@@ -1,2 +1,2 @@
-command = "bash -c 'mkdir -p work/encodings && ./target/debug/xetal run reg/fixtures/encodings/write.xtl && od -An -tx1 work/encodings/latin1.txt'"
+command = "bash -c 'mkdir -p work/encodings && ./target/debug/xetal run reg/fixtures/encodings/write.xtl && od -An -tx1 work/encodings/latin1.txt | xargs'"
 desc = "ST7: []N_PUTE writes Latin-1, a byte per character (e9 for the accented e), and reads back as the same text"
