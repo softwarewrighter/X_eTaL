@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-13
+
+- 13:26 `feat` The Byte type (T12, D249; step 279): a scalar from 0 to 255, its own element kind (Byte arrays of any rank, padding with 00), in Eq, Ord, Match and Bits, not Num; printed as two hex digits; `i_nt`, `b_yte` (checked, `error[domain]` outside 0 to 255) and `b_yteWrap` (n m_od 256); the bit operations on Bytes (a logical right shift, counts 0 to 8); no literal and no Char conversion. Reference section Bytes, a tour section, docs/xetal-strings.md on bytes as data; the tour goldens rebased for the new section.
+
 ## 2026-12-12
 
 - 17:35 `chore` Step 278 (bits) closed.

@@ -1,0 +1,11 @@
+# The bit operations take two Bytes or two Ints (B34, T12), never one of each.
+== SOURCE
+(b_yte 12) b_itAnd 10
+== ERROR
+error[type-mismatch]: expected Byte, found a number
+ --> -e:1:2
+  |
+1 | (b_yte 12) b_itAnd 10
+  |  ^^^^^^^^^^^^^^^^^^^^
+  |  -------- `b_yte` always gives a Byte
+  = note: `b_itAnd` has type Bits a => a -> a -> a

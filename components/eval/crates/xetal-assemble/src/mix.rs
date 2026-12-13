@@ -52,6 +52,7 @@ fn fill<'a>(kind: Kind) -> Value<'a> {
     match kind {
         Kind::Number => Value::Int(0),
         Kind::Char => Value::Char(' '),
+        Kind::Byte => Value::Byte(0),
         Kind::Box => {
             let empty = Array::vector(Vec::new()).with_kind(Kind::Number);
             Value::Boxed(Rc::new(to_value(empty)))

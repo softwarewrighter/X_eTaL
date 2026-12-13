@@ -1,0 +1,11 @@
+# An array holds one kind (T12): no Byte beside an Int.
+== SOURCE
+(b_yte 1) c_at 2
+== ERROR
+error[type-mismatch]: expected Byte, found a number
+ --> -e:1:2
+  |
+1 | (b_yte 1) c_at 2
+  |  ^^^^^^^^^^^^^^^
+  |  ------- `b_yte` always gives a Byte
+  = note: `c_at` has type a -> a -> a

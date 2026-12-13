@@ -230,7 +230,8 @@ fn defaulting_skips_quantified_variables_inside_structures() {
 
 #[test]
 fn eq_and_ord_classes() {
-    // T8: `=` on any scalar type, the orderings on numbers and Char.
+    // T8: `=` on any scalar type, the orderings on numbers, Char and
+    // Byte (T12); a Byte is not a number.
     use xetal_ty::Classes;
     let (eq, ord) = (
         Classes::named("Eq").unwrap(),
@@ -241,7 +242,12 @@ fn eq_and_ord_classes() {
     assert!(u.unify(&a, &Type::Char, span()).is_ok());
     let b = u.fresh_in(ord);
     let e = u.unify(&b, &Type::Bool, span()).unwrap_err();
-    assert_eq!(e.message, "expected a number or Char, found Bool");
+    assert_eq!(e.message, "expected a number, Char or Byte, found Bool");
+    let byte = u.fresh_in(ord);
+    assert!(u.unify(&byte, &Type::Byte, span()).is_ok());
+    let n = u.fresh_num();
+    let e = u.unify(&n, &Type::Byte, span()).unwrap_err();
+    assert_eq!(e.message, "expected a number, found Byte");
     let c = u.fresh_in(ord);
     let d = u.fresh_num();
     u.unify(&c, &d, span()).unwrap();

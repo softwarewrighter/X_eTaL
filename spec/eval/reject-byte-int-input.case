@@ -1,0 +1,10 @@
+# i_nt takes a Byte (T12); an Int is already one.
+== SOURCE
+i_nt 5
+== ERROR
+error[type-mismatch]: expected Byte, found a number
+ --> -e:1:1
+  |
+1 | i_nt 5
+  | ^^^^^^
+  = note: `i_nt` has type Byte -> Int

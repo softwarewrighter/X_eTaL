@@ -25,6 +25,7 @@ impl fmt::Display for Value<'_> {
             Value::Float(x) => write!(f, "{x}"),
             Value::Bool(b) => f.write_str(if *b { "1" } else { "0" }),
             Value::Char(c) => write!(f, "{c}"),
+            Value::Byte(b) => write!(f, "{b:02x}"),
             Value::Tag(ty, i) => f.write_str(&crate::tags::name(ty, *i)),
             Value::Event(e) => write!(f, "{e}"),
             Value::Unit => f.write_str("@"),

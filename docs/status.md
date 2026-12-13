@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 162 | 0 | 0 |
+| Built-in functions | 165 | 0 | 0 |
 | Language decisions | 220 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 607 | 0 | 0 |
+| Spec cases | 623 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -35,7 +35,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `+` | `Num a => a -> a -> a` | works | 125 | 3 |
+| `+` | `Num a => a -> a -> a` | works | 126 | 3 |
 | `-` | `Num a => a -> a -> a` | works | 30 | 2 |
 | `*` | `Num a => a -> a -> a` | works | 59 | 2 |
 | `^` | `Num a => a -> a -> a` | works | 12 | 2 |
@@ -57,13 +57,21 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `b_itAnd` | `Bits a => a -> a -> a` | works | 1 | 1 |
-| `b_itOr` | `Bits a => a -> a -> a` | works | 1 | 1 |
-| `b_itXor` | `Bits a => a -> a -> a` | works | 2 | 2 |
-| `b_itNot` | `Bits a => a -> a` | works | 2 | 1 |
-| `s_hiftLeft` | `Bits a => Int -> a -> a` | works | 3 | 2 |
-| `s_hiftLeftWrap` | `Bits a => Int -> a -> a` | works | 1 | 1 |
-| `s_hiftRight` | `Bits a => Int -> a -> a` | works | 2 | 1 |
+| `b_itAnd` | `Bits a => a -> a -> a` | works | 3 | 1 |
+| `b_itOr` | `Bits a => a -> a -> a` | works | 2 | 1 |
+| `b_itXor` | `Bits a => a -> a -> a` | works | 3 | 3 |
+| `b_itNot` | `Bits a => a -> a` | works | 3 | 2 |
+| `s_hiftLeft` | `Bits a => Int -> a -> a` | works | 5 | 4 |
+| `s_hiftLeftWrap` | `Bits a => Int -> a -> a` | works | 2 | 2 |
+| `s_hiftRight` | `Bits a => Int -> a -> a` | works | 4 | 2 |
+
+### T12: bytes (checked conversions; no literal, no Char conversion)
+
+| Name | Type | State | Spec cases | Reference examples |
+| ---- | ---- | ----- | ---------- | ------------------ |
+| `i_nt` | `Byte -> Int` | works | 2 | 2 |
+| `b_yte` | `Int -> Byte` | works | 15 | 3 |
+| `b_yteWrap` | `Int -> Byte` | works | 1 | 1 |
 
 ### B13: trigonometry (radians)
 
@@ -89,12 +97,12 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 44 | 2 |
-| `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 6 | 1 |
-| `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 21 | 1 |
+| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 46 | 2 |
+| `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 7 | 1 |
+| `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
 | `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 23 | 1 |
 | `<=` | `(Ord a, Truthy b) => a -> a -> b` | works | 12 | 1 |
-| `>=` | `(Ord a, Truthy b) => a -> a -> b` | works | 5 | 1 |
+| `>=` | `(Ord a, Truthy b) => a -> a -> b` | works | 6 | 1 |
 | `e_q~` | `(Num a, Truthy b) => a -> a -> b` | works | 2 | 1 |
 | `&` | `(Truthy a, Truthy b) => a -> a -> b` | works | 5 | 1 |
 | `|` | `(Truthy a, Truthy b) => a -> a -> b` | works | 3 | 1 |
@@ -121,7 +129,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]TS` | `Int` | works | 1 | 2 |
 | `[]D_L` | `Num a => a -> Float` | works | 2 | 2 |
 | `[]U_CS` | `Char -> Int` | works | 4 | 2 |
-| `[]U_CHAR` | `Int -> Char` | works | 6 | 4 |
+| `[]U_CHAR` | `Int -> Char` | works | 7 | 4 |
 
 ### QD10: the program's arguments, the words after its file
 
@@ -201,30 +209,30 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `s_hape` | `a -> Int` | works | 19 | 2 |
+| `s_hape` | `a -> Int` | works | 20 | 2 |
 | `t_ally` | `a -> Int` | works | 35 | 5 |
-| `r_ankOf` | `a -> Int` | works | 2 | 3 |
+| `r_ankOf` | `a -> Int` | works | 3 | 3 |
 | `r_ange` | `Int -> Int` | works | 56 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
-| `f_irst` | `a -> a` | works | 9 | 4 |
-| `r_avel` | `a -> a` | works | 2 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 86 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 24 | 7 |
-| `d_rop` | `Int -> a -> a` | works | 5 | 4 |
+| `f_irst` | `a -> a` | works | 10 | 4 |
+| `r_avel` | `a -> a` | works | 3 | 2 |
+| `r_eshape` | `Int -> a -> a` | works | 88 | 2 |
+| `t_ake` | `Int -> a -> a` | works | 25 | 7 |
+| `d_rop` | `Int -> a -> a` | works | 6 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 5 |
 | `t_akeExact` | `Int -> a -> a` | works | 3 | 4 |
 | `d_ropExact` | `Int -> a -> a` | works | 2 | 3 |
 | `i_nBounds?` | `Truthy b => Int -> a -> b` | works | 1 | 3 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
-| `r_eplicate` | `Truthy a => a -> b -> b` | works | 6 | 6 |
-| `c_at` | `a -> a -> a` | works | 26 | 5 |
+| `r_eplicate` | `Truthy a => a -> b -> b` | works | 7 | 6 |
+| `c_at` | `a -> a -> a` | works | 29 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_/` | `(a -> a -> a) -> a -> a` | works | 23 | 7 |
+| `r_/` | `(a -> a -> a) -> a -> a` | works | 24 | 7 |
 | `s_\` | `(a -> a -> a) -> a -> a` | works | 5 | 4 |
 
 ### B6: each and table (item by item; dyadic each by currying)
@@ -251,22 +259,22 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `i_ndexOf` | `Eq a => a -> a -> Int` | works | 7 | 2 |
-| `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 3 | 1 |
-| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 15 | 8 |
-| `u_nique` | `Eq a => a -> a` | works | 3 | 1 |
+| `i_ndexOf` | `Eq a => a -> a -> Int` | works | 8 | 2 |
+| `m_ember?` | `(Eq a, Truthy b) => a -> a -> b` | works | 4 | 1 |
+| `m_atch` | `(Match a, Truthy b) => a -> a -> b` | works | 16 | 8 |
+| `u_nique` | `Eq a => a -> a` | works | 4 | 1 |
 | `w_ithout` | `Eq a => a -> a -> a` | works | 2 | 3 |
-| `s_ort` | `Ord a => a -> a` | works | 5 | 3 |
-| `g_rade` | `Ord a => a -> Int` | works | 3 | 2 |
+| `s_ort` | `Ord a => a -> a` | works | 6 | 3 |
+| `g_rade` | `Ord a => a -> Int` | works | 4 | 2 |
 | `w_here` | `Truthy a => a -> Int` | works | 5 | 2 |
 
 ### A7, B14: nested arrays (Box a)
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 15 | 5 |
+| `e_nclose` | `Any a => a -> Box a` | works | 16 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
-| `m_ix` | `Any a => Box a -> a` | works | 2 | 2 |
+| `m_ix` | `Any a => Box a -> a` | works | 3 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
 | `g_lyphs` | `Char -> Box Char` | works | 3 | 3 |
 | `d_isplay` | `a -> Char` | works | 10 | 5 |
@@ -283,14 +291,14 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 23 | 4 |
-| `o_-` | `Int -> a -> a` | works | 6 | 6 |
+| `r_ev` | `a -> a` | works | 24 | 4 |
+| `o_-` | `Int -> a -> a` | works | 7 | 6 |
 
 ### B17: transpose
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `o_\` | `a -> a` | works | 5 | 4 |
+| `o_\` | `a -> a` | works | 6 | 4 |
 | `t_ranspose` | `Int -> a -> a` | works | 4 | 3 |
 
 ## Language decisions
@@ -365,7 +373,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
 | T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 3 |
-| T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 1 |
+| T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 17 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
 | M1 | Values are immutable | works | 14 |
 | M2 | Mutation is an explicit escape hatch: only variables named with a trailing `!` may be reassigned in place (...) | works | 3 |
@@ -452,7 +460,7 @@ conventions (naming, layout) work without a spec case citing them.
 | B31 | Domino (APL's domino), as two names, one job each: `i_nverse m` is the inverse of a square matrix, and `b (...) | works | 0 |
 | B32 | Fixed format (APL's dyadic format): `wd f_ixed v`, with wd two Ints (width, then decimals), is each number (...) | works | 0 |
 | B33 | Rounding: `r_ound v` is each number of v rounded to the nearest Int, a half to the even Int (`r_ound 2.5 (...) | works | 1 |
-| B34 | Bitwise operations (X_eTaL-libraries' ask X24, for X_eTaL-WSP's random draws; the user, 2026-12-12): a (...) | works | 7 |
+| B34 | Bitwise operations (X_eTaL-libraries' ask X24, for X_eTaL-WSP's random draws; the user, 2026-12-12): a (...) | works | 11 |
 | SC1 | A symbol function applied to one argument is an error (`- 3`, `/ 2`, `2 +`): under currying it would fill (...) | works | 4 |
 | ST1 | A string is written `"..."` | works | 2 |
 | ST2 | A string may not span lines (use `\n`) and may hold any Unicode (I1 as revised); a string is a vector of (...) | works | 2 |

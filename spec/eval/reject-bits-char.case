@@ -2,7 +2,7 @@
 == SOURCE
 b_itNot "a"
 == ERROR
-error[type-mismatch]: expected an Int, found Char
+error[type-mismatch]: expected Int or Byte, found Char
  --> -e:1:1
   |
 1 | b_itNot "a"

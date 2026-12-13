@@ -60,6 +60,16 @@ m c_at_2 0 9             # ... or along axis 2: a column on the right
 r_avel m
 10 ^ r_ev o_ffsets 3     # `o_ffsets` counts from 0: place values 100 10 1
 
+### Bytes and bits
+## Bytes, 0 to 255: made from Ints (checked), printed as two hex digits.
+b := b_yte 72 105 255
+b
+2 3 r_eshape b c_at b      # a Byte array is an ordinary array
+i_nt b                     # back to Ints, for arithmetic
+b_yteWrap 256 257 -1       # n m_od 256, on purpose; b_yte 256 is an error
+b b_itXor b_yte 15         # bit operations on Bytes stay in 0 to 255
+12 b_itAnd 10; 1 s_hiftLeft 1 2 3   # ... and on the 64-bit Int
+
 ### Functions
 ## u:s_quare x: x times x, item by item.
 u:s_quare := { _r * _r }         # `_r` is the right argument

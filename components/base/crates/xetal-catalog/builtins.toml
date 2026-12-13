@@ -44,6 +44,15 @@ entries = [
 ]
 
 [[group]]
+rule = "T12: bytes (checked conversions; no literal, no Char conversion)"
+shape = "scalar"
+entries = [
+  ["i_nt", 1, "Byte -> Int"],
+  ["b_yte", 1, "Int -> Byte"],
+  ["b_yteWrap", 1, "Int -> Byte"],
+]
+
+[[group]]
 rule = "B13: trigonometry (radians)"
 shape = "scalar"
 entries = [

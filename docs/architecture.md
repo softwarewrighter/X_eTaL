@@ -184,7 +184,8 @@ components/
   radix/                   xetal-radix (encode and decode in a mixed
                            radix: e_ncode, d_ecode)
   bits/                    xetal-bits (bitwise operations and shifts
-                           on the Int, B34)
+                           on the Int and the Byte, B34; the Byte
+                           conversions i_nt, b_yte, b_yteWrap, T12)
   draw/                    xetal-svg (the pieces: shapes and cells,
                            colors, SVG elements, frames in turn),
                            xetal-draw (grids, large grids as images,

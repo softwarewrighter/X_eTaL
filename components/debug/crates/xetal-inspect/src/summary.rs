@@ -13,6 +13,7 @@ pub fn type_name(v: &Value) -> String {
         Value::Float(_) => "Float".into(),
         Value::Bool(_) => "Bool".into(),
         Value::Char(_) => "Char".into(),
+        Value::Byte(_) => "Byte".into(),
         Value::Unit => "Unit".into(),
         Value::Boxed(_) => "Box".into(),
         Value::Closure(_) | Value::Prim(_) => "function".into(),

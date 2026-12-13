@@ -1,0 +1,12 @@
+# An array holds one kind (T12): no Byte beside a Char.
+== SOURCE
+(b_yte 65) c_at "a"
+== ERROR
+error[type-mismatch]: expected Byte, found Char
+ --> -e:1:2
+  |
+1 | (b_yte 65) c_at "a"
+  |  ^^^^^^^^^^^^^^^^^^
+  |  -------- `b_yte` always gives a Byte
+  |                 --- a string: a vector of Char
+  = note: `c_at` has type a -> a -> a

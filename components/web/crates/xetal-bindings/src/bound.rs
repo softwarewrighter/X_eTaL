@@ -123,7 +123,9 @@ fn shape(v: &Value<'_>) -> Option<Vec<usize>> {
         Value::Array(a) => Some(a.shape().to_vec()),
         Value::Range(p) => Some(vec![p.count()]),
         Value::View(_) => shape(&settled(v)),
-        Value::Int(_) | Value::Float(_) | Value::Bool(_) | Value::Char(_) => Some(Vec::new()),
+        Value::Int(_) | Value::Float(_) | Value::Bool(_) | Value::Char(_) | Value::Byte(_) => {
+            Some(Vec::new())
+        }
         Value::Tag(..) | Value::Boxed(_) => Some(Vec::new()),
         _ => None,
     }

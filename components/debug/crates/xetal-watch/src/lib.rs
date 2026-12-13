@@ -20,6 +20,7 @@ pub fn placeholder(v: &Value) -> Option<String> {
         Value::Float(_) => "0.0".into(),
         Value::Bool(_) => "(1 = 1)".into(),
         Value::Char(_) => "\"a\"".into(),
+        Value::Byte(_) => "(b_yte 0)".into(),
         Value::Array(a) => placeholder(a.data().first()?)?,
         Value::Boxed(inner) => format!("(e_nclose {})", placeholder(inner)?),
         Value::Tuple(parts) => {

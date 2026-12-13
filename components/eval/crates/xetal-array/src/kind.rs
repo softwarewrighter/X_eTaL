@@ -12,6 +12,8 @@ pub enum Kind {
     Number,
     /// Characters.
     Char,
+    /// Bytes (T12).
+    Byte,
     /// Boxes (enclosed items).
     Box,
 }

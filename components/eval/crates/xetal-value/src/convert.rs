@@ -23,6 +23,7 @@ pub fn as_array<'a>(v: &Value<'a>) -> Rc<Array<Value<'a>>> {
 pub fn kind_of(v: &Value<'_>) -> Kind {
     match v {
         Value::Char(_) => Kind::Char,
+        Value::Byte(_) => Kind::Byte,
         Value::Boxed(_) | Value::Array(_) | Value::Range(_) | Value::View(_) => Kind::Box,
         _ => Kind::Number,
     }

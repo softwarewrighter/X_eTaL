@@ -2,7 +2,7 @@
 == SOURCE
 s_ort "b" "a"
 == ERROR
-error[type-mismatch]: expected a number or Char, found Box Char
+error[type-mismatch]: expected a number, Char or Byte, found Box Char
  --> -e:1:1
   |
 1 | s_ort "b" "a"

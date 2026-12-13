@@ -1,0 +1,9 @@
+# A Byte shifts by 0 to 8 places (B34, T12); more is error[domain].
+== SOURCE
+9 s_hiftRight b_yte 1
+== ERROR
+error[domain]: a Byte's shift count is from 0 to 8, not 9
+ --> -e:1:1
+  |
+1 | 9 s_hiftRight b_yte 1
+  | ^^^^^^^^^^^^^^^^^^^^^

@@ -10,6 +10,7 @@ enum Key {
     Int(i64),
     Float(f64),
     Char(char),
+    Byte(u8),
     Other,
 }
 
@@ -19,12 +20,14 @@ fn key(v: &Value<'_>) -> Key {
         Value::Bool(b) => Key::Int(i64::from(*b)),
         Value::Float(x) => Key::Float(*x),
         Value::Char(c) => Key::Char(*c),
+        Value::Byte(b) => Key::Byte(*b),
         _ => Key::Other,
     }
 }
 
 /// Numbers compare exactly (Int with Int as integers), Chars by code;
-/// a number sorts before a Char (mixing is a type error when checked).
+/// a number sorts before a Char and a Char before a Byte, by its value
+/// (mixing is a type error when checked).
 /// Boxes compare by what they hold: its shape, then its items.
 /// Tuples compare part by part, each part as a box's item (TU7).
 pub(crate) fn order(a: &Value<'_>, b: &Value<'_>) -> Ordering {
@@ -41,6 +44,9 @@ pub(crate) fn order(a: &Value<'_>, b: &Value<'_>) -> Ordering {
     match (key(a), key(b)) {
         (Key::Int(x), Key::Int(y)) => x.cmp(&y),
         (Key::Char(x), Key::Char(y)) => x.cmp(&y),
+        (Key::Byte(x), Key::Byte(y)) => x.cmp(&y),
+        (Key::Byte(_), _) => Ordering::Greater,
+        (_, Key::Byte(_)) => Ordering::Less,
         (Key::Int(x), Key::Float(y)) => (x as f64).total_cmp(&y),
         (Key::Float(x), Key::Int(y)) => x.total_cmp(&(y as f64)),
         (Key::Float(x), Key::Float(y)) => x.partial_cmp(&y).unwrap_or(Ordering::Equal),

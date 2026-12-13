@@ -1,0 +1,11 @@
+# No built-in converts a Byte to a Char (T12): text and bytes meet only through encodings.
+== SOURCE
+[]U_CHAR b_yte 65
+== ERROR
+error[type-mismatch]: expected Int, found Byte
+ --> -e:1:1
+  |
+1 | []U_CHAR b_yte 65
+  | ^^^^^^^^^^^^^^^^^
+  |          -------- `b_yte` always gives a Byte
+  = note: `[]U_CHAR` has type Int -> Char

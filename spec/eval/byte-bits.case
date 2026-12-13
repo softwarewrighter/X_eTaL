@@ -1,0 +1,36 @@
+# The bit operations of B34 on Byte (T12): they never leave 0 to 255;
+# a right shift is logical (no sign), a left shift that loses a 1 bit
+# is an error and s_hiftLeftWrap drops it.
+== SOURCE
+(b_yte 12) b_itAnd b_yte 10
+(b_yte 12) b_itOr b_yte 10
+(b_yte 12) b_itXor b_yte 10 255
+b_itNot b_yte 0 15 255
+1 s_hiftRight b_yte 128 255
+3 s_hiftLeft b_yte 1 31
+1 s_hiftLeftWrap b_yte 129 255
+8 s_hiftRight b_yte 255
+8 s_hiftLeftWrap b_yte 255
+'b_itXor r_/ b_yte 1 2 4 8
+== TYPE
+Byte
+Byte
+Byte
+Byte
+Byte
+Byte
+Byte
+Byte
+Byte
+Byte
+== RESULT
+08
+0e
+06 f3
+ff f0 00
+40 7f
+08 f8
+02 fe
+00
+00
+0f

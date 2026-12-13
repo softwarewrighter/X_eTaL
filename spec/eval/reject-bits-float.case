@@ -2,7 +2,7 @@
 == SOURCE
 1.5 b_itXor 2.0
 == ERROR
-error[type-mismatch]: expected an Int, found Float
+error[type-mismatch]: expected Int or Byte, found Float
  --> -e:1:1
   |
 1 | 1.5 b_itXor 2.0

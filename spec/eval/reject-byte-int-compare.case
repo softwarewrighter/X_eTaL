@@ -1,0 +1,11 @@
+# A Byte compares only with a Byte (T12), never with an Int.
+== SOURCE
+(b_yte 1) = 1
+== ERROR
+error[type-mismatch]: expected Byte, found a number
+ --> -e:1:2
+  |
+1 | (b_yte 1) = 1
+  |  ^^^^^^^^^^^^
+  |  ------- `b_yte` always gives a Byte
+  = note: `=` has type (Eq a, Truthy b) => a -> a -> b
