@@ -17,6 +17,8 @@ pub struct Run {
     /// The latest frame of a program whose pictures replace one another
     /// (an animation run with `frames`), kept instead of every picture.
     pub frame: Option<String>,
+    /// What each statement bound, in order: a notebook's run only.
+    pub bindings: Vec<crate::Binding>,
 }
 
 /// The program loaded, reported by the name its text is checked under

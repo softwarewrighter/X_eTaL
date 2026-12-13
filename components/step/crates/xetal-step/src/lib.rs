@@ -10,5 +10,5 @@ mod machine;
 mod resume;
 mod trap;
 
-pub use machine::{Machine, Status};
+pub use machine::{Machine, Status, Watch};
 pub use xetal_frame::{Control, Journal, Kont, State, View};

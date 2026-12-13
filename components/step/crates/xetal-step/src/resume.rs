@@ -155,18 +155,24 @@ impl<'a> Machine<'a, '_> {
     /// Start the item `next`, or finish when there is none.
     fn item(&mut self, next: usize) -> Result<Option<Control<'a>>, Diagnostic> {
         let program = self.program;
-        let Some(item) = program.items.get(next) else {
+        let item = program.items.get(next);
+        let span = item.map(|item| match item {
+            Item::Def { value, .. } | Item::Let { value, .. } | Item::Set { value, .. } => {
+                value.span
+            }
+            Item::Eval(e) => e.span,
+        });
+        if let Some(hook) = self.watch.take() {
+            hook(span, &self.view());
+            self.watch = Some(hook);
+        }
+        let (Some(item), Some(span)) = (item, span) else {
             return Ok(None);
         };
         self.state.stack.push(Kont::Items { next: next + 1 });
         let env = self.state.env.clone();
         if let Some(hook) = self.before.as_mut() {
-            hook(match item {
-                Item::Def { value, .. } | Item::Let { value, .. } | Item::Set { value, .. } => {
-                    value.span
-                }
-                Item::Eval(e) => e.span,
-            });
+            hook(span);
         }
         Ok(Some(match item {
             Item::Def { name, value } => {

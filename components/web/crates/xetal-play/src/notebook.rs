@@ -11,6 +11,7 @@ use xetal_program::Loaded;
 
 use crate::Run;
 use crate::engine::{finish, ready};
+use xetal_bindings::Bound;
 
 /// Where an item starts in the program's combined text.
 fn span(item: &Item) -> Span {
@@ -32,6 +33,17 @@ pub(crate) fn last_lines(loaded: &Loaded, src: &str) -> Vec<usize> {
         }
     }
     lines
+}
+
+/// A tracker of what each statement of `loaded` (its text `src`)
+/// binds, with each name's type as `check` gives it (D247).
+pub(crate) fn bound(loaded: &Loaded, src: &str) -> Bound {
+    let types = crate::engine::check(src)
+        .iter()
+        .filter_map(|l| l.split_once(" : "))
+        .map(|(name, ty)| (name.to_string(), ty.to_string()))
+        .collect();
+    Bound::new(loaded, src, types, &last_lines(loaded, src))
 }
 
 /// How many statements the program has (none if it does not load).
@@ -66,11 +78,19 @@ pub fn notebook_to(
             next = line + 1;
         }
     };
+    let mut bound = bound(&loaded, &src);
     xetal_store::take_shown();
-    let (warnings, result) = xetal_eval::eval_items(&loaded.program, out, Some(seed), &mut before);
+    let (warnings, result) =
+        xetal_eval::eval_watching(&loaded.program, out, Some(seed), &mut |span, view| {
+            bound.watch(&loaded, view);
+            span.map(&mut before);
+        });
     let rest = lines.get(next..).unwrap_or_default().join("\n");
     if !rest.trim().is_empty() {
         cell(rest.trim_end());
     }
-    finish(&loaded, warnings, result)
+    Run {
+        bindings: bound.found,
+        ..finish(&loaded, warnings, result)
+    }
 }

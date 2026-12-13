@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-12
+
+- 17:09 `feat` A notebook reports what each statement bound (D247, ask T5 of X_eTaL-tensors, landed): the machine's hooks take a watch (`xetal_step::Watch`), given the state at each top-level item's start and at the end; `xetal_eval::eval_watching`; a new crate xetal-bindings records each name a statement bound (statement, name, type, shape, value when at most 64 items) into `Run.bindings` from `notebook_to` and `Interactive::notebook`. Step 277 added to show them on the live demo's page. The lock files of libdev and rosetta gain xetal-bindings.
+
 ## 2026-12-11
 
 - 20:20 `chore` Step 219 (rank-of) closed: r_ankOf was built by step 274 (586a61ab).

@@ -32,7 +32,7 @@ impl<'a> Debugger<'a, '_> {
         let status = {
             let (mut sink, mut keep) = (std::io::sink(), |v: &Value<'a>| kept.push(v.clone()));
             let machine = Machine::new(program, &mut sink, Rng::seeded(0));
-            let mut machine = machine.hooks(Some(&mut keep), None);
+            let mut machine = machine.hooks(Some(&mut keep), None, None);
             (machine.state().env, machine.state().globals) = (env, globals);
             machine.run(BUDGET)
         };
