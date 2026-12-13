@@ -1,0 +1,12 @@
+# Byte is not Num (T12): no arithmetic on Bytes; compute in Int.
+== SOURCE
+(b_yte 1) + b_yte 2
+== ERROR
+error[type-mismatch]: expected a number, found Byte
+ --> -e:1:2
+  |
+1 | (b_yte 1) + b_yte 2
+  |  ^^^^^^^^^^^^^^^^^^
+  |  ------- `b_yte` always gives a Byte
+  |             ------- `b_yte` always gives a Byte
+  = note: `+` has type Num a => a -> a -> a

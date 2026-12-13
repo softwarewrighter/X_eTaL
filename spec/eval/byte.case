@@ -1,0 +1,28 @@
+# Byte (T12): a scalar from 0 to 255, its own element kind, printed as
+# two hex digits so it never reads as an Int. No literal: b_yte makes
+# one from an Int (checked), b_yteWrap wraps on purpose (n m_od 256),
+# i_nt gives the Int back. All three go item by item.
+== SOURCE
+b_yte 0 1 2 255
+b_yte 10
+i_nt b_yte 0 1 2 255
+b_yteWrap 256 -1 513 1000
+b := b_yte 72 105 33
+i_nt b
+2 3 r_eshape b_yte 0 15 16 127 128 255
+== TYPE
+Byte
+Byte
+Int
+Byte
+b : Byte
+Int
+Byte
+== RESULT
+00 01 02 ff
+0a
+0 1 2 255
+00 ff 01 e8
+72 105 33
+00 0f 10
+7f 80 ff

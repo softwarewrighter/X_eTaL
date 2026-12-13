@@ -16,6 +16,8 @@ pub enum Type {
     Int,
     Float,
     Char,
+    /// A byte, 0 to 255 (T12): its own element kind, not a number.
+    Byte,
     Var(TypeVar),
     Fn(Box<Type>, Box<Type>),
     /// An enclosed item of a nested array (A7, B14).
@@ -80,6 +82,7 @@ fn write(ty: &Type, names: &HashMap<TypeVar, String>, f: &mut fmt::Formatter<'_>
         Type::Int => f.write_str("Int"),
         Type::Float => f.write_str("Float"),
         Type::Char => f.write_str("Char"),
+        Type::Byte => f.write_str("Byte"),
         Type::Named(name) => f.write_str(name),
         Type::Tuple(parts) => write_tuple(parts, names, f),
         Type::Var(v) => match names.get(v) {

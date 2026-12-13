@@ -19,19 +19,25 @@ pub(crate) fn ints(v: &Value<'_>) -> Result<Array<i64>, Diagnostic> {
     })
 }
 
-/// The fill for padding (B10), taken from the items: 0, 0.0 or a space.
-/// An empty array of characters still has one, a space (its kind, T9);
+/// The fill for padding (B10), taken from the items: 0, 0.0, a space or
+/// the byte 00 (T12). An empty array of characters still has one, a
+/// space (its kind, T9), and of bytes 00;
 /// an empty array of numbers has none, since its kind does not say
 /// whether they are Int, Float or Bool.
 pub(crate) fn fill<'a>(a: &Array<Value<'a>>) -> Option<Value<'a>> {
     let Some(item) = a.data().first() else {
-        return (a.kind() == Kind::Char).then_some(Value::Char(' '));
+        return match a.kind() {
+            Kind::Char => Some(Value::Char(' ')),
+            Kind::Byte => Some(Value::Byte(0)),
+            _ => None,
+        };
     };
     Some(match item {
         Value::Int(_) => Value::Int(0),
         Value::Bool(_) => Value::Bool(false),
         Value::Float(_) => Value::Float(0.0),
         Value::Char(_) => Value::Char(' '),
+        Value::Byte(_) => Value::Byte(0),
         _ => return None,
     })
 }

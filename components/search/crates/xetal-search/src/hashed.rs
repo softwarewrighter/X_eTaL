@@ -15,6 +15,7 @@ enum Key {
     Whole(i64),
     Float(u64),
     Char(char),
+    Byte(u8),
 }
 
 /// 2^53: past it a Float no longer holds every integer, and an Int is
@@ -26,6 +27,7 @@ fn key(v: &Value<'_>) -> Option<Key> {
         Value::Int(i) => Some(Key::Whole(*i)),
         Value::Bool(b) => Some(Key::Whole(i64::from(*b))),
         Value::Char(c) => Some(Key::Char(*c)),
+        Value::Byte(b) => Some(Key::Byte(*b)),
         Value::Float(x) if x.is_nan() => None,
         Value::Float(x) if x.fract() == 0.0 && x.abs() <= EXACT as f64 => {
             Some(Key::Whole(*x as i64))

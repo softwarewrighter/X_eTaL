@@ -101,6 +101,10 @@ fn scalar2<'a>(
                 Ok(Value::Bool((s == t && x == y) == (name == "=")))
             }
             (Value::Char(x), Value::Char(y)) if name != "e_q~" => Ok(compare_chars(name, *x, *y)),
+            (Value::Byte(x), Value::Byte(y)) if name != "e_q~" => {
+                let int = |b: &u8| xetal_arith::Num::I(i64::from(*b));
+                Ok(compare(name, int(x), int(y)))
+            }
             (Value::Boxed(_), Value::Boxed(_)) if name == "=" || name == "!=" => {
                 Ok(Value::Bool(xetal_search::equal(a, b) == (name == "=")))
             }

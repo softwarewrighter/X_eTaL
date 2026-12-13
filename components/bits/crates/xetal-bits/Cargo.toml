@@ -1,6 +1,6 @@
 [package]
 name = "xetal-bits"
-description = "Bitwise operations and shifts on the 64-bit two's-complement Int (B34)"
+description = "Bitwise operations and shifts on the 64-bit Int and the Byte (B34), and the Byte conversions (T12)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

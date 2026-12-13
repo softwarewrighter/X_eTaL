@@ -56,6 +56,7 @@ fn atom(tokens: &mut Vec<&str>, vars: &mut Vars, u: &mut Unifier) -> Result<Type
         "Float" => Type::Float,
         "Bool" => Type::Bool,
         "Char" => Type::Char,
+        "Byte" => Type::Byte,
         "Unit" => Type::Unit,
         // What never gives a value (T11): a variable only `Never` holds.
         "Never" => u.fresh_in(Classes::named("Never").unwrap_or_default()),

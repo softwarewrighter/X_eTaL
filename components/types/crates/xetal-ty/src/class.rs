@@ -25,15 +25,21 @@ const TABLE: [Class; 8] = [
         admits: |t| {
             matches!(
                 t,
-                Type::Int | Type::Float | Type::Bool | Type::Char | Type::Box(_) | Type::Named(_)
+                Type::Int
+                    | Type::Float
+                    | Type::Bool
+                    | Type::Char
+                    | Type::Byte
+                    | Type::Box(_)
+                    | Type::Named(_)
             )
         },
-        phrase: "Int, Float, Bool or Char",
+        phrase: "Int, Float, Bool, Char or Byte",
     },
     Class {
         name: "Ord",
-        admits: |t| matches!(t, Type::Int | Type::Float | Type::Char),
-        phrase: "a number or Char",
+        admits: |t| matches!(t, Type::Int | Type::Float | Type::Char | Type::Byte),
+        phrase: "a number, Char or Byte",
     },
     // What m_atch compares (TU7): what Eq admits, and tuples, part by
     // part (the parts are constrained as a box's item is).
@@ -46,12 +52,13 @@ const TABLE: [Class; 8] = [
                     | Type::Float
                     | Type::Bool
                     | Type::Char
+                    | Type::Byte
                     | Type::Box(_)
                     | Type::Named(_)
                     | Type::Tuple(_)
             )
         },
-        phrase: "Int, Float, Bool, Char or a tuple of them",
+        phrase: "Int, Float, Bool, Char, Byte or a tuple of them",
     },
     // An array of any rank (T7): anything but a tuple (TU5). Every
     // variable of a built-in's signature is one unless written `Any a`
@@ -71,12 +78,12 @@ const TABLE: [Class; 8] = [
         admits: |_| true,
         phrase: "anything",
     },
-    // What the bit operations take (B34): the 64-bit Int, and Byte
-    // when it arrives (T12). The table's eighth and last slot.
+    // What the bit operations take (B34): the 64-bit Int and the Byte
+    // (T12). The table's eighth and last slot.
     Class {
         name: "Bits",
-        admits: |t| matches!(t, Type::Int),
-        phrase: "an Int",
+        admits: |t| matches!(t, Type::Int | Type::Byte),
+        phrase: "Int or Byte",
     },
 ];
 
@@ -85,14 +92,15 @@ const TABLE: [Class; 8] = [
 pub const ANY: &str = "Any";
 
 /// The base types a class may admit.
-const BASE: [Type; 4] = [Type::Int, Type::Float, Type::Bool, Type::Char];
+const BASE: [Type; 5] = [Type::Int, Type::Float, Type::Bool, Type::Char, Type::Byte];
 
 /// The types that tell classes apart: the base types and a tuple.
-const PROBES: [Type; 5] = [
+const PROBES: [Type; 6] = [
     Type::Int,
     Type::Float,
     Type::Bool,
     Type::Char,
+    Type::Byte,
     Type::Tuple(Vec::new()),
 ];
 

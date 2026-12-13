@@ -14,8 +14,10 @@ the spec cases hold the real characters.
 ## Definitions
 
 - **Byte**: 8 bits. Text is stored in a file, sent over a network or
-  held in memory as bytes, in some encoding. X_eTaL has no byte type,
-  and no X_eTaL value is "a byte of text".
+  held in memory as bytes, in some encoding. X_eTaL's `Byte` type
+  holds one, 0 to 255, as data (T12); no X_eTaL value is "a byte of
+  text", and no built-in turns a Byte into a Char or a Char into a
+  Byte (see "Bytes are data, never text" below).
 - **Encoding**: the rule that turns code points into bytes. UTF-8,
   the encoding of X_eTaL's files, spends 1 byte on an ASCII code
   point, 2 on most other Latin, Greek and Cyrillic letters, 3 on most
@@ -44,7 +46,7 @@ X_eTaL's name for one code point, and a glyph is what the eye sees.
 
 ## How a string is stored
 
-The language never shows bytes. No built-in tells how many bytes a
+A string never shows its bytes. No built-in tells how many bytes a
 string takes or gives the bytes of its encoding; `t_ally` counts
 characters, `[]U_CS` gives code points, and files are read and written
 whole, as text.
@@ -84,6 +86,26 @@ as `cafe` with its accent, and writing a character Latin-1 cannot hold
 byte-order mark at the start of a file is dropped; Windows line
 endings are kept, `\r\n` as two characters. `[]N_PUT` writes UTF-8
 with no mark and the newlines it is given. UTF-16 is not offered yet.
+
+## Bytes are data, never text
+
+A `Byte` holds 0 to 255 (T12): its own kind of item beside the numbers
+and the characters, so a Byte vector or matrix is an ordinary array,
+printed as two hex digits (`48 69 ff`) so it never reads as an Int or
+as text. Bytes are what a binary file, a checksum or a hash is made
+of; they are not text, and the language keeps the two apart:
+
+- No built-in converts a Char to a Byte or a Byte to a Char, and an
+  array never holds both. `[]U_CHAR b_yte 65` is a type error, not
+  `A`: which character a byte stands for depends on an encoding, and
+  in UTF-8 a byte above 127 is only part of a character.
+- Text and bytes meet only through an encoding, written in a library
+  over Bytes and Ints (UTF-8, UTF-16, Latin-1): code points from
+  `[]U_CS`, bytes from `b_yte`, and the arithmetic between them done
+  in Int, since a Byte is not a number.
+- The conversions are checked, never casts: `b_yte n` is an error
+  outside 0 to 255 rather than keeping the low 8 bits, and
+  `b_yteWrap n` (n m_od 256) is the name for wrapping on purpose.
 
 ## Why X_eTaL has no indexing problem
 

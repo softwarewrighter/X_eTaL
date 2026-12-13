@@ -1,0 +1,11 @@
+# No built-in converts a Char to a Byte (T12).
+== SOURCE
+b_yte "a"
+== ERROR
+error[type-mismatch]: expected Int, found Char
+ --> -e:1:1
+  |
+1 | b_yte "a"
+  | ^^^^^^^^^
+  |       --- a string: a vector of Char
+  = note: `b_yte` has type Int -> Byte

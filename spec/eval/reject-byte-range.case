@@ -1,0 +1,9 @@
+# b_yte never truncates (T12): outside 0 to 255 is error[domain].
+== SOURCE
+b_yte 1 256
+== ERROR
+error[domain]: b_yte takes 0 to 255, not 256 (b_yteWrap wraps on purpose)
+ --> -e:1:1
+  |
+1 | b_yte 1 256
+  | ^^^^^^^^^^^

@@ -82,6 +82,7 @@ fn mark(items: &[Value<'_>], kind: Kind) -> char {
         [] => match kind {
             Kind::Box => '∊',
             Kind::Char => '─',
+            Kind::Byte => '~',
             Kind::Number => '~',
         },
         _ if items
