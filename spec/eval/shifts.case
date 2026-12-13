@@ -1,0 +1,30 @@
+# Shifts (B34): n s_hiftLeft x checks that no bit is lost, n
+# s_hiftLeftWrap x drops them on purpose, n s_hiftRight x is arithmetic
+# (the sign kept).
+== SOURCE
+3 s_hiftLeft 1 5
+0 s_hiftLeft 7
+62 s_hiftLeft 1
+1 s_hiftLeft -3
+4 s_hiftLeftWrap 1152921504606846977
+2 s_hiftRight 20 21 -20
+63 s_hiftRight -1
+64 s_hiftRight 5
+== TYPE
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+== RESULT
+8 40
+7
+4611686018427387904
+-6
+16
+5 5 -5
+-1
+0

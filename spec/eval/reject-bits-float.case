@@ -1,0 +1,12 @@
+# Bits admits Int (and Byte, T12), not Float (B34).
+== SOURCE
+1.5 b_itXor 2.0
+== ERROR
+error[type-mismatch]: expected an Int, found Float
+ --> -e:1:1
+  |
+1 | 1.5 b_itXor 2.0
+  | ^^^^^^^^^^^^^^^
+  | --- a Float literal
+  |             --- a Float literal
+  = note: `b_itXor` has type Bits a => a -> a -> a

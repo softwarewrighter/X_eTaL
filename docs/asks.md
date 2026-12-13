@@ -16,7 +16,7 @@ build already does what the ask wants.
 | X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 14 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
-| X_eTaL-libraries | 18 | 2 | 1 | 3 | 0 |
+| X_eTaL-libraries | 19 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
@@ -25,7 +25,8 @@ build already does what the ask wants.
 | X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
-| All | 83 | 11 | 20 | 11 | 26 |
+| reasoning-from-scratch | 0 | 0 | 4 | 0 | 0 |
+| All | 84 | 11 | 23 | 11 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -349,7 +350,7 @@ late, 2026-11-29.
 | X21 | a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math | landed | d5d54ae8 (step 154, MC32, D178) | - |
 | X22 | a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates) | landed | 4aedfb12 (step 169, B20, D187); also answered under M19 | passes |
 | X23 | an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `"" c_at e` draw the numbers mark though typed Char (T9) | landed | step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user) | passes |
-| X24 | bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1) | planned | step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12 | fails |
+| X24 | bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1) | landed | step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12. Ten xors of 32,000 words: 0.02 s, as plain arithmetic, against 1.48 s | passes |
 
 ## X_eTaL-extensions
 
@@ -451,3 +452,12 @@ late, 2026-11-29.
 | T3 | a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); "x" []S_IGNAL "y" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)` | landed | step 275 (never-tuple, D246): the guard is `(Any a, Any b) => a -> b -> (a, b)`, a box `Any a => a -> Box a`; pinned by spec/eval/never-structured.case | - |
 | T4 | a rounding built-in, `r_ound`, saying which halves it rounds which way | landed | step 274 (tensor-builtins, D245): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int` | passes |
 | T5 | the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines | landed | step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` and `Interactive::notebook`, a `Binding` per name (statement, name, type, shape, value when at most 64 items); the live demo's page shows them in step 277 | - |
+
+## reasoning-from-scratch
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| RX1 | read a range of a file's bytes (offset and length) without loading it whole, for a safetensors header and tensor spans | planned | step 280 (byte-files): a Byte vector (T12, decided with the user 2026-12-12) rather than Ints 0 to 255; names to confirm (`[]B_GET`, `[]B_PUT` proposed). The real checkpoint's weights still belong to their extension RE1: each item is an evaluator value | - |
+| M16 | the matrix product's speed (X_eTaL-ML's M16): 166 ns a multiply-add on a 1x1024 by 1024x3072 product | planned | Saga 22 (speed, vector kernels), as X_eTaL-ML's M16; a kernel for `'+ '* i_nner` on Floats is its cheapest part. Interactive speed for a 0.6 G multiply-add token is not expected from the evaluator: the accelerated tier stays | - |
+| E1 | a native hook with arrays passed in binary (X_eTaL-extensions' E1) | planned | Saga 23 (host bindings and native packages), as X_eTaL-extensions' E1; not started | - |
+| S11 | `@test` registration and `xetal test` (decision S11) | planned | Saga 33 (unit tests); decision S11 in lang-choices; not started (`xetal test` does not exist yet) | - |

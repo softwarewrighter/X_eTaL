@@ -1,0 +1,9 @@
+# A left shift that would change the sign is an error (B34).
+== SOURCE
+63 s_hiftLeft 1
+== ERROR
+error[integer-overflow]: 1 shifted left 63 places does not fit an Int (s_hiftLeftWrap drops the bits)
+ --> -e:1:1
+  |
+1 | 63 s_hiftLeft 1
+  | ^^^^^^^^^^^^^^^

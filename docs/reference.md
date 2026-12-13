@@ -255,6 +255,98 @@ shows every digit it holds.
 0.30000000000000004
 ```
 
+## Bits
+
+Bitwise operations on the 64-bit two's-complement Int, item by item
+with a single number extending as in arithmetic. They take a class of
+their own, Bits, so a Float or a Char is a type error; a comparison
+used as a number is an Int and takes part. The logical `&`, `|` and
+`n_ot` work on truth values; a logical xor is `!=`.
+
+### `b_itAnd`
+
+`Bits a => a -> a -> a`, two arguments.
+
+The bits set in both.
+
+```
+      12 b_itAnd 10
+8
+```
+
+### `b_itOr`
+
+`Bits a => a -> a -> a`, two arguments.
+
+The bits set in either.
+
+```
+      12 b_itOr 10
+14
+```
+
+### `b_itXor`
+
+`Bits a => a -> a -> a`, two arguments.
+
+The bits set in one but not the other.
+
+```
+      12 b_itXor 10
+6
+      5 b_itXor 3 5 6
+6 0 3
+```
+
+### `b_itNot`
+
+`Bits a => a -> a`, one argument.
+
+Every bit flipped: `-1 - x` on the two's-complement Int.
+
+```
+      b_itNot 0 5 -1
+-1 -6 0
+```
+
+### `s_hiftLeft`
+
+`Bits a => Int -> a -> a`, two arguments.
+
+`n s_hiftLeft x` is x shifted left n places (n from 0 to 64), doubling
+it n times; an error when a 1 bit, or the sign, would be lost.
+
+```
+      3 s_hiftLeft 1 5
+8 40
+      63 s_hiftLeft 1
+error[integer-overflow]: 1 shifted left 63 places does not fit an Int (s_hiftLeftWrap drops the bits)
+```
+
+### `s_hiftLeftWrap`
+
+`Bits a => Int -> a -> a`, two arguments.
+
+`n s_hiftLeftWrap x` shifts left and drops the bits past the top on
+purpose (hashes, random number generators).
+
+```
+      4 s_hiftLeftWrap 1152921504606846977
+16
+```
+
+### `s_hiftRight`
+
+`Bits a => Int -> a -> a`, two arguments.
+
+`n s_hiftRight x` shifts right n places, the sign copied in from the
+top, so a negative number stays negative.
+
+```
+      2 s_hiftRight 20 21 -20
+5 5 -5
+```
+
 ## Trigonometry
 
 Angles are in radians. Each gives a Float, item by item, for any

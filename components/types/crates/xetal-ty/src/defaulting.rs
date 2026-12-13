@@ -94,7 +94,8 @@ impl Unifier {
     }
 
     /// Resolve `ty` and default its constrained variables: a number (or
-    /// a number used as a condition) is Int, a condition is Bool (T5).
+    /// a number used as a condition, or bits) is Int, a condition is
+    /// Bool (T5, B34).
     pub fn defaulted(&self, ty: &Type) -> Type {
         let ty = self.resolve(ty);
         let mut vars = Vec::new();
@@ -104,7 +105,9 @@ impl Unifier {
             .filter_map(|v| {
                 let c = self.classes.get(&v).copied().unwrap_or_default();
                 let names: Vec<&str> = c.names().collect();
-                let default = match (names.contains(&"Num"), names.contains(&"Truthy")) {
+                // Bits (B34) names a number too: it implies Num.
+                let number = names.contains(&"Num") || names.contains(&"Bits");
+                let default = match (number, names.contains(&"Truthy")) {
                     (true, _) => Type::Int,
                     (false, true) => Type::Bool,
                     _ => return None,

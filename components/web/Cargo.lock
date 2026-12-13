@@ -2890,6 +2890,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-bits"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-buffer"
 version = "0.1.0"
 
@@ -3578,6 +3586,7 @@ dependencies = [
  "xetal-arith",
  "xetal-array",
  "xetal-base",
+ "xetal-bits",
  "xetal-catalog",
  "xetal-encoding",
  "xetal-hof",

@@ -1,0 +1,36 @@
+# Bitwise operations (B34): b_itAnd, b_itOr, b_itXor, b_itNot on the
+# 64-bit two's-complement Int, item by item with scalar extension as +.
+# A comparison used as a number is an Int (T1, T5), so it takes part.
+== SOURCE
+12 b_itAnd 10
+12 b_itOr 10
+12 b_itXor 10
+5 b_itXor 3 5 6
+b_itNot 0 5 -1
+(2 2 r_eshape 1 2 3 4) b_itAnd 1
+x := 4294967295
+(x b_itXor 7919) b_itXor 7919
+'b_itXor r_/ 1 2 4 8
+(3 > 2) b_itXor 1 1 0
+== TYPE
+Int
+Int
+Int
+Int
+Int
+Int
+x : Int
+Int
+Int
+Int
+== RESULT
+8
+14
+6
+6 0 3
+-1 -6 0
+1 0
+1 0
+4294967295
+15
+0 0 1

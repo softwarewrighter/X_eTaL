@@ -1444,7 +1444,35 @@ here = "step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` an
 id = "X24"
 repo = "X_eTaL-libraries"
 ask = "bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1)"
-state = "planned"
-here = "step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12"
+state = "landed"
+here = "step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12. Ten xors of 32,000 words: 0.02 s, as plain arithmetic, against 1.48 s"
 repro = "5 b_itXor 3"
 works = "6"
+
+[[ask]]
+id = "RX1"
+repo = "reasoning-from-scratch"
+ask = "read a range of a file's bytes (offset and length) without loading it whole, for a safetensors header and tensor spans"
+state = "planned"
+here = "step 280 (byte-files): a Byte vector (T12, decided with the user 2026-12-12) rather than Ints 0 to 255; names to confirm (`[]B_GET`, `[]B_PUT` proposed). The real checkpoint's weights still belong to their extension RE1: each item is an evaluator value"
+
+[[ask]]
+id = "M16"
+repo = "reasoning-from-scratch"
+ask = "the matrix product's speed (X_eTaL-ML's M16): 166 ns a multiply-add on a 1x1024 by 1024x3072 product"
+state = "planned"
+here = "Saga 22 (speed, vector kernels), as X_eTaL-ML's M16; a kernel for `'+ '* i_nner` on Floats is its cheapest part. Interactive speed for a 0.6 G multiply-add token is not expected from the evaluator: the accelerated tier stays"
+
+[[ask]]
+id = "E1"
+repo = "reasoning-from-scratch"
+ask = "a native hook with arrays passed in binary (X_eTaL-extensions' E1)"
+state = "planned"
+here = "Saga 23 (host bindings and native packages), as X_eTaL-extensions' E1; not started"
+
+[[ask]]
+id = "S11"
+repo = "reasoning-from-scratch"
+ask = "`@test` registration and `xetal test` (decision S11)"
+state = "planned"
+here = "Saga 33 (unit tests); decision S11 in lang-choices; not started (`xetal test` does not exist yet)"
