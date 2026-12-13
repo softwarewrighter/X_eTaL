@@ -9,7 +9,7 @@ struct Class {
     phrase: &'static str,
 }
 
-const TABLE: [Class; 7] = [
+const TABLE: [Class; 8] = [
     Class {
         name: "Num",
         admits: |t| matches!(t, Type::Int | Type::Float),
@@ -71,6 +71,13 @@ const TABLE: [Class; 7] = [
         admits: |_| true,
         phrase: "anything",
     },
+    // What the bit operations take (B34): the 64-bit Int, and Byte
+    // when it arrives (T12). The table's eighth and last slot.
+    Class {
+        name: "Bits",
+        admits: |t| matches!(t, Type::Int),
+        phrase: "an Int",
+    },
 ];
 
 /// The class spelled in signatures for a variable that may be any
@@ -95,7 +102,7 @@ const PROBES: [Type; 5] = [
 pub struct Classes(u8);
 
 impl Classes {
-    /// The class spelled `name` (`Num`, `Truthy`, `Eq`, `Ord`, `Match`).
+    /// The class spelled `name` (`Num`, `Truthy`, `Eq`, `Ord`, `Match`, `Bits`).
     pub fn named(name: &str) -> Option<Classes> {
         if name == ANY {
             return Some(Classes::default());

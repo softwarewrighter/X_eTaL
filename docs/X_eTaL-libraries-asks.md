@@ -50,10 +50,11 @@ Each notice's text is in `docs/asks.md`.
 - X21 (landed): a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math. Here: d5d54ae8 (step 154, MC32, D178)
 - X22 (landed): a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates). Here: 4aedfb12 (step 169, B20, D187); also answered under M19
 - X23 (landed): an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `"" c_at e` draw the numbers mark though typed Char (T9). Here: step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user)
+- X24 (landed): bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1). Here: step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12. Ten xors of 32,000 words: 0.02 s, as plain arithmetic, against 1.48 s
 
 ## Waiting here
 
-- X24 (planned): bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1). Here: step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12
+None.
 
 ## Declined
 

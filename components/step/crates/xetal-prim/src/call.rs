@@ -88,6 +88,9 @@ fn scalar2<'a>(
     b: &Value<'a>,
     span: Span,
 ) -> Result<Value<'a>, Diagnostic> {
+    if let Some(result) = xetal_bits::binary(name, a, b, span) {
+        return result;
+    }
     match name {
         "&" | "|" => {
             let (a, b) = (truth(a, span)?, truth(b, span)?);
@@ -119,6 +122,9 @@ fn unary<'a>(name: &str, a: &Value<'a>, span: Span) -> Result<Value<'a>, Diagnos
     };
     if name == "n_ot" {
         return Ok(Value::Bool(!truth(a, span)?));
+    }
+    if let Some(result) = xetal_bits::unary(name, a, span) {
+        return result;
     }
     match (name, num(a, span)?) {
         ("n_eg", I(i)) => i.checked_neg().map(Value::Int).ok_or_else(overflow),

@@ -183,6 +183,8 @@ components/
                            member, unique, sort, grade, where)
   radix/                   xetal-radix (encode and decode in a mixed
                            radix: e_ncode, d_ecode)
+  bits/                    xetal-bits (bitwise operations and shifts
+                           on the Int, B34)
   draw/                    xetal-svg (the pieces: shapes and cells,
                            colors, SVG elements, frames in turn),
                            xetal-draw (grids, large grids as images,

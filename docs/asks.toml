@@ -1444,8 +1444,8 @@ here = "step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` an
 id = "X24"
 repo = "X_eTaL-libraries"
 ask = "bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1)"
-state = "planned"
-here = "step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12"
+state = "landed"
+here = "step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12. Ten xors of 32,000 words: 0.02 s, as plain arithmetic, against 1.48 s"
 repro = "5 b_itXor 3"
 works = "6"
 

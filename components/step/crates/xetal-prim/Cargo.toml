@@ -18,6 +18,7 @@ xetal-arith.workspace = true
 xetal-struct.workspace = true
 xetal-search.workspace = true
 xetal-radix.workspace = true
+xetal-bits.workspace = true
 xetal-system.workspace = true
 xetal-quad.workspace = true
 xetal-table.workspace = true

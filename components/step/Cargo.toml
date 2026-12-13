@@ -30,6 +30,7 @@ xetal-own = { path = "crates/xetal-own" }
 xetal-hof = { path = "../hof/crates/xetal-hof" }
 xetal-search = { path = "../search/crates/xetal-search" }
 xetal-radix = { path = "../radix/crates/xetal-radix" }
+xetal-bits = { path = "../bits/crates/xetal-bits" }
 xetal-system = { path = "../system/crates/xetal-system" }
 xetal-quad = { path = "../system/crates/xetal-quad" }
 xetal-table = { path = "../system/crates/xetal-table" }

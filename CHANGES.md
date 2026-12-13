@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-12
 
+- 17:34 `feat` Bitwise operations (B34, D248; X_eTaL-libraries' ask X24, landed): a class Bits (Int; Byte with T12), b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft (an error when bits are lost), s_hiftLeftWrap, s_hiftRight, in a new component bits (xetal-bits); ten xors of 32,000 words in 0.02 s against 1.48 s emulated. Spec cases, a Bits section in the reference, architecture and CLAUDE.md list the component; every component's Cargo.lock gains xetal-bits.
 - 17:25 `plan` reasoning-from-scratch's asks entered in the ledger (scripts/asks.py lists it; reasoning-from-scratch-asks.md generated), with the user's go-ahead: RX1 planned as step 280 (byte-files, a Byte vector by T12), M16 (Saga 22), E1 (Saga 23) and S11 (Saga 33) planned.
 - 17:13 `design` T12, a Byte type (0 to 255, an array kind beside numbers and characters; Eq, Ord, Bits, not Num; checked b_yte, named b_yteWrap, i_nt; no Char conversion, no literal; printed in hex), and B34, bitwise operations in a class Bits (Int and Byte: b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft checked, s_hiftLeftWrap, s_hiftRight), decided with the user; X_eTaL-libraries' ask X24 entered as planned; steps 278 (bits), 279 (byte-type) and 280 (byte-files) added.
 - 17:10 `chore` Step 276 (notebook-bindings) closed.

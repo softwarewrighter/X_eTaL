@@ -1,0 +1,9 @@
+# A left shift that would lose a 1 bit is an error (B34).
+== SOURCE
+1 s_hiftLeft 4611686018427387904
+== ERROR
+error[integer-overflow]: 4611686018427387904 shifted left 1 places does not fit an Int (s_hiftLeftWrap drops the bits)
+ --> -e:1:1
+  |
+1 | 1 s_hiftLeft 4611686018427387904
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

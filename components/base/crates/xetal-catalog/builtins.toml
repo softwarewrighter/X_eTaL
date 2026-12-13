@@ -31,6 +31,19 @@ entries = [
 ]
 
 [[group]]
+rule = "B34: bitwise operations and shifts"
+shape = "scalar"
+entries = [
+  ["b_itAnd", 2, "Bits a => a -> a -> a"],
+  ["b_itOr", 2, "Bits a => a -> a -> a"],
+  ["b_itXor", 2, "Bits a => a -> a -> a"],
+  ["b_itNot", 1, "Bits a => a -> a"],
+  ["s_hiftLeft", 2, "Bits a => Int -> a -> a"],
+  ["s_hiftLeftWrap", 2, "Bits a => Int -> a -> a"],
+  ["s_hiftRight", 2, "Bits a => Int -> a -> a"],
+]
+
+[[group]]
 rule = "B13: trigonometry (radians)"
 shape = "scalar"
 entries = [
