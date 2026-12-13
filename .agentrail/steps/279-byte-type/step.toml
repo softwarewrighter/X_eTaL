@@ -1,0 +1,8 @@
+number = 279
+slug = "byte-type"
+status = "pending"
+description = "T12 (lang-choices, the user 2026-12-12), test-first: a Byte scalar type and a..."
+role = "production"
+context_files = []
+created_at = "2026-12-12T17:13:34"
+commits = []

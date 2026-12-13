@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-12
 
+- 17:13 `design` T12, a Byte type (0 to 255, an array kind beside numbers and characters; Eq, Ord, Bits, not Num; checked b_yte, named b_yteWrap, i_nt; no Char conversion, no literal; printed in hex), and B34, bitwise operations in a class Bits (Int and Byte: b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft checked, s_hiftLeftWrap, s_hiftRight), decided with the user; X_eTaL-libraries' ask X24 entered as planned; steps 278 (bits), 279 (byte-type) and 280 (byte-files) added.
 - 17:10 `chore` Step 276 (notebook-bindings) closed.
 - 17:09 `feat` A notebook reports what each statement bound (D247, ask T5 of X_eTaL-tensors, landed): the machine's hooks take a watch (`xetal_step::Watch`), given the state at each top-level item's start and at the end; `xetal_eval::eval_watching`; a new crate xetal-bindings records each name a statement bound (statement, name, type, shape, value when at most 64 items) into `Run.bindings` from `notebook_to` and `Interactive::notebook`. Step 277 added to show them on the live demo's page. The lock files of libdev and rosetta gain xetal-bindings.
 
