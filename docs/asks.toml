@@ -1439,3 +1439,12 @@ repo = "X_eTaL-tensors"
 ask = "the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines"
 state = "landed"
 here = "step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` and `Interactive::notebook`, a `Binding` per name (statement, name, type, shape, value when at most 64 items); the live demo's page shows them in step 277"
+
+[[ask]]
+id = "X24"
+repo = "X_eTaL-libraries"
+ask = "bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1)"
+state = "planned"
+here = "step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12"
+repro = "5 b_itXor 3"
+works = "6"

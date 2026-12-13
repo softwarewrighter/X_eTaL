@@ -53,7 +53,7 @@ Each notice's text is in `docs/asks.md`.
 
 ## Waiting here
 
-None.
+- X24 (planned): bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1). Here: step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12
 
 ## Declined
 

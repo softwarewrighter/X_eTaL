@@ -16,7 +16,7 @@ build already does what the ask wants.
 | X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
 | X_eTaL-ML | 14 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
-| X_eTaL-libraries | 18 | 2 | 0 | 3 | 0 |
+| X_eTaL-libraries | 18 | 2 | 1 | 3 | 0 |
 | X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
 | X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
@@ -25,7 +25,7 @@ build already does what the ask wants.
 | X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
-| All | 83 | 11 | 19 | 11 | 26 |
+| All | 83 | 11 | 20 | 11 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -349,6 +349,7 @@ late, 2026-11-29.
 | X21 | a notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`), so an equation in a call is drawn as math | landed | d5d54ae8 (step 154, MC32, D178) | - |
 | X22 | a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates) | landed | 4aedfb12 (step 169, B20, D187); also answered under M19 | passes |
 | X23 | an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `"" c_at e` draw the numbers mark though typed Char (T9) | landed | step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user) | passes |
+| X24 | bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1) | planned | step 278 (bits): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12 | fails |
 
 ## X_eTaL-extensions
 
