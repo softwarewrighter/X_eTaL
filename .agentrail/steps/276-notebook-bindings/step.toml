@@ -1,8 +1,9 @@
 number = 276
 slug = "notebook-bindings"
-status = "pending"
+status = "completed"
 description = "Ask T5 from X_eTaL-tensors (feature): the live demo's notebook (xetal-play no..."
 role = "production"
 context_files = []
 created_at = "2026-12-11T13:43:56"
-commits = []
+completed_at = "2026-12-13T01:10:04"
+commits = ["32412b316ed0d97266ff7bde2f845fc609923816"]

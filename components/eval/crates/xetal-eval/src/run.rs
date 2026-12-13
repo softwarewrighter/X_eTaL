@@ -54,7 +54,26 @@ pub fn eval_items(
     let warnings = xetal_lint::warnings(program);
     let result = on_worker(|| {
         let rng = Rng::seeded(seed.unwrap_or_else(Rng::fresh_seed));
-        let mut machine = Machine::new(program, out, rng).hooks(None, Some(before));
+        let mut machine = Machine::new(program, out, rng).hooks(None, Some(before), None);
+        machine.finish().map_err(|d| program.annotate(d))
+    })
+    .and_then(|r| r);
+    (warnings, result)
+}
+
+/// [`eval_items`] with a watch instead: given each top-level item's
+/// span before it runs, `None` at the end, and the bindings made so far
+/// (a notebook reports what each statement bound, D247).
+pub fn eval_watching<'a, 'o>(
+    program: &'a Program,
+    out: &'o mut (dyn Write + Send),
+    seed: Option<u64>,
+    watch: xetal_step::Watch<'o, 'a>,
+) -> (Vec<Diagnostic>, Result<(), Diagnostic>) {
+    let warnings = xetal_lint::warnings(program);
+    let result = on_worker(|| {
+        let rng = Rng::seeded(seed.unwrap_or_else(Rng::fresh_seed));
+        let mut machine = Machine::new(program, out, rng).hooks(None, None, Some(watch));
         machine.finish().map_err(|d| program.annotate(d))
     })
     .and_then(|r| r);
@@ -95,7 +114,7 @@ pub(crate) fn run_showing(
     let mut keep = |v: &Value<'_>| values.push((text.len(), xetal_value::grid(v)));
     let rng = Rng::seeded(seed.unwrap_or_else(Rng::fresh_seed));
     let result = Machine::new(program, out, rng)
-        .hooks(Some(&mut keep), None)
+        .hooks(Some(&mut keep), None, None)
         .finish()
         .map_err(|d| program.annotate(d));
     (result, values)

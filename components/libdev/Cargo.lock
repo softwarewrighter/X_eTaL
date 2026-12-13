@@ -1398,6 +1398,16 @@ name = "xetal-base"
 version = "0.1.0"
 
 [[package]]
+name = "xetal-bindings"
+version = "0.1.0"
+dependencies = [
+ "xetal-core",
+ "xetal-program",
+ "xetal-step",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-catalog"
 version = "0.1.0"
 dependencies = [
@@ -1780,6 +1790,7 @@ version = "0.1.0"
 dependencies = [
  "xetal-arith",
  "xetal-base",
+ "xetal-bindings",
  "xetal-core",
  "xetal-eval",
  "xetal-grid",

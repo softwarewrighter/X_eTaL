@@ -1,0 +1,8 @@
+number = 277
+slug = "notebook-bindings-page"
+status = "pending"
+description = "Follow-up to step 276 (D247): the live demo's own notebook view shows what ea..."
+role = "production"
+context_files = []
+created_at = "2026-12-12T17:01:47"
+commits = []

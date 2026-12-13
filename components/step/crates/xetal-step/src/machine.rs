@@ -15,6 +15,12 @@ use xetal_frame::{Control, Inbox, Kont, State};
 /// runaway recursion reaches; deep finite recursion is well within it).
 const MAX_FRAMES: usize = 2_000_000;
 
+/// A hook given the machine's state between top-level items: an
+/// item's span at its start, `None` once every item has run, and the
+/// bindings made so far (a notebook reads what each statement bound,
+/// ask T5, D247).
+pub type Watch<'o, 'a> = &'o mut (dyn FnMut(Option<Span>, &xetal_frame::View<'_, 'a>) + Send);
+
 /// Where a run is after a slice.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Status {
@@ -42,6 +48,8 @@ pub struct Machine<'a, 'o> {
     pub(crate) keep: Option<&'o mut dyn FnMut(&Value<'a>)>,
     /// Called with each top-level item's span just before it runs.
     pub(crate) before: Option<&'o mut (dyn FnMut(Span) + Send)>,
+    /// Given the state at each top-level item's start and at the end.
+    pub(crate) watch: Option<Watch<'o, 'a>>,
     /// The uses of locals that are their last (`xetal_own::last_uses`):
     /// evaluating one moves the value out of its variable (DS3, X1).
     pub(crate) last_uses: std::collections::HashSet<usize>,
@@ -65,19 +73,23 @@ impl<'a, 'o> Machine<'a, 'o> {
             out,
             keep: None,
             before: None,
+            watch: None,
             last_uses: xetal_own::last_uses(program),
         }
     }
 
-    /// Give each top-level value to `keep` instead of printing it, and
-    /// call `before` with each item's span before it runs.
+    /// Give each top-level value to `keep` instead of printing it, call
+    /// `before` with each item's span before it runs, and give `watch`
+    /// the state at each item's start and at the end (D247).
     pub fn hooks(
         mut self,
         keep: Option<&'o mut dyn FnMut(&Value<'a>)>,
         before: Option<&'o mut (dyn FnMut(Span) + Send)>,
+        watch: Option<Watch<'o, 'a>>,
     ) -> Self {
         self.keep = keep;
         self.before = before;
+        self.watch = watch;
         self
     }
 

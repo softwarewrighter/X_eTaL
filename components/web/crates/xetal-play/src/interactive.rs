@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex};
 use xetal_arith::Rng;
 use xetal_base::{Diagnostic, Span};
 use xetal_program::Loaded;
-use xetal_step::{Machine, Status};
+use xetal_step::{Machine, Status, View, Watch};
 
 use crate::cells::Cells;
 use crate::engine::{Run, finish, ready};
@@ -70,15 +70,14 @@ impl Interactive {
             return Err(crate::engine::run(&text, seed));
         }
         let loaded: &'static Loaded = Box::leak(Box::new(ready(&text)?));
-        let cells = Arc::new(Mutex::new(Cells::new(&text, cell)));
+        let cells = Arc::new(Mutex::new(Cells::new(loaded, &text, cell)));
         let shown = cells.clone();
-        let before = move |span: Span| {
+        let watch = move |span: Option<Span>, view: &View<'_, 'static>| {
             if let Ok(mut c) = shown.lock() {
-                c.before(loaded, span);
+                c.watch(loaded, span, view);
             }
         };
-        let before: &'static mut (dyn FnMut(Span) + Send) = Box::leak(Box::new(before));
-        let mut run = Self::begin(loaded, seed, out, Some(before));
+        let mut run = Self::begin(loaded, seed, out, Some(Box::leak(Box::new(watch))));
         run.cells = Some(cells);
         Ok(run)
     }
@@ -87,13 +86,13 @@ impl Interactive {
         loaded: &'static Loaded,
         seed: u64,
         out: Box<dyn Write>,
-        before: Option<&'static mut (dyn FnMut(Span) + Send)>,
+        watch: Option<Watch<'static, 'static>>,
     ) -> Interactive {
         xetal_store::take_shown();
         let out: &'static mut dyn Write = Box::leak(out);
         let warnings = xetal_lint::warnings(&loaded.program);
         let machine = Machine::new(&loaded.program, out, Rng::seeded(seed))
-            .hooks(None, before)
+            .hooks(None, None, watch)
             .waiting_for_input();
         Interactive {
             loaded,
@@ -118,11 +117,15 @@ impl Interactive {
             }
             Err(e) => Err(self.loaded.program.annotate(e)),
         };
-        Step::Done(finish(
-            self.loaded,
-            std::mem::take(&mut self.warnings),
-            result,
-        ))
+        let bindings = match self.cells.as_ref().map(|c| c.lock()) {
+            Some(Ok(mut c)) => std::mem::take(&mut c.bound.found),
+            _ => Vec::new(),
+        };
+        let warnings = std::mem::take(&mut self.warnings);
+        Step::Done(Run {
+            bindings,
+            ..finish(self.loaded, warnings, result)
+        })
     }
 
     /// A line typed (without its newline) for the waiting `[]R_EAD`, or

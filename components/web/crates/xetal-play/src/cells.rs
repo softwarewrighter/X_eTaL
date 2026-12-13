@@ -6,9 +6,11 @@
 
 use xetal_base::Span;
 use xetal_program::Loaded;
+use xetal_step::View;
 
 use crate::Run;
 use crate::engine::ready;
+use xetal_bindings::Bound;
 
 /// The text of `src` up to and including statement `upto` (from 1;
 /// all of it with None): what Step runs.
@@ -27,22 +29,30 @@ pub(crate) struct Cells {
     lines: Vec<String>,
     next: usize,
     cell: Box<dyn FnMut(&str) + Send>,
+    /// What each statement bound (D247).
+    pub(crate) bound: Bound,
 }
 
 impl Cells {
-    pub(crate) fn new(src: &str, cell: Box<dyn FnMut(&str) + Send>) -> Self {
+    pub(crate) fn new(loaded: &Loaded, src: &str, cell: Box<dyn FnMut(&str) + Send>) -> Self {
         let lines = src.lines().map(String::from).collect();
-        let src = src.to_string();
         Cells {
-            src,
+            src: src.to_string(),
             lines,
             next: 0,
             cell,
+            bound: crate::notebook::bound(loaded, src),
         }
     }
 
-    /// The statement at `span` of `loaded` is about to run: show its cell.
-    pub(crate) fn before(&mut self, loaded: &Loaded, span: Span) {
+    /// The statement at `span` of `loaded` is about to run (or, with
+    /// None, every one has): note what the one before bound, and show
+    /// its cell.
+    pub(crate) fn watch(&mut self, loaded: &Loaded, span: Option<Span>, view: &View<'_, '_>) {
+        self.bound.watch(loaded, view);
+        let Some(span) = span else {
+            return;
+        };
         let at = loaded.sources.locate(span.end.max(1) - 1);
         let line = self.src[..at.offset.min(self.src.len())]
             .matches('\n')
