@@ -1,0 +1,9 @@
+### Life on a torus
+## count neighbors, keep or birth
+u:l_ife := { B ->
+  n := '+ r_/_12 -1 0 1 o_-_12 B
+  (n = 3) | B & n = 4 }
+v := 2^10 c_at x^-0.5
+w := 3 '{ _l * _r } e_ach 1 2 3
+k := (v != 0) & (v <= 9) | v >= 1
+s := v |> $h m:a_x ; []S_HOW s

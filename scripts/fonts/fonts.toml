@@ -1,0 +1,154 @@
+# The monospace fonts the font comparison (scripts/fonts.py, the page
+# /X_eTaL/fonts/ and docs/fonts.md) measures and shows. Only fonts whose
+# license lets anyone redistribute them are listed: the page serves each
+# one, beside its license, from this site. Each archive and license is
+# pinned by its SHA-256, so a changed download fails instead of
+# changing the comparison.
+#
+#   name     the name shown
+#   url      the font's own release archive (or the font file itself)
+#   sha256   of what url gives
+#   member   the regular face inside the archive
+#   license  its license, by SPDX id
+#   license_member  the license file inside the archive, or
+#   license_url and license_sha256  where the archive has none
+#   build    which build of the font: the maker's own, or Nerd Fonts'
+#            (the maker's font with icons added, renamed where its
+#            license reserves the name), used where the maker publishes
+#            no archive of the regular face
+#   cdn      where it is served by a font CDN, for a page of your own
+
+[[font]]
+name = "JuliaMono"
+url = "https://github.com/cormullion/juliamono/releases/download/v0.63.2/JuliaMono-ttf.zip"
+sha256 = "bc7140ccf1cbd84ee66a4c00a41628ee0a531a241e521773bad25a10c5066795"
+member = "JuliaMono-Regular.ttf"
+license = "OFL-1.1"
+license_member = "LICENSE"
+build = "maker"
+cdn = "jsDelivr (from its GitHub repository)"
+
+[[font]]
+name = "DejaVu Sans Mono"
+url = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip"
+sha256 = "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+member = "dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf"
+license = "Bitstream-Vera"
+license_member = "dejavu-fonts-ttf-2.37/LICENSE"
+build = "maker"
+cdn = "jsDelivr (npm)"
+
+[[font]]
+name = "Noto Sans Mono"
+url = "https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSansMono-v2.014/NotoSansMono-v2.014.zip"
+sha256 = "090cf6c5e03f337a755630ca888b1fef463e64ae7b33ee134e9309c05f978732"
+member = "NotoSansMono/googlefonts/ttf/NotoSansMono-Regular.ttf"
+license = "OFL-1.1"
+license_member = "OFL.txt"
+build = "maker"
+cdn = "Google Fonts"
+
+[[font]]
+name = "Fira Code"
+url = "https://github.com/tonsky/FiraCode/releases/download/6.2/Fira_Code_v6.2.zip"
+sha256 = "0949915ba8eb24d89fd93d10a7ff623f42830d7c5ffc3ecbf960e4ecad3e3e79"
+member = "ttf/FiraCode-Regular.ttf"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/tonsky/FiraCode/6.2/LICENSE"
+license_sha256 = "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c"
+build = "maker"
+cdn = "Google Fonts"
+
+[[font]]
+name = "JetBrains Mono"
+url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip"
+sha256 = "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf"
+member = "fonts/ttf/JetBrainsMono-Regular.ttf"
+license = "OFL-1.1"
+license_member = "OFL.txt"
+build = "maker"
+cdn = "Google Fonts"
+
+[[font]]
+name = "Hasklig"
+url = "https://github.com/i-tu/Hasklig/releases/download/v1.2/Hasklig-1.2.zip"
+sha256 = "9cd35a7449b220dc84f9516c57817e147003fc905a477f1ec727816d9d8a81d4"
+member = "TTF/Hasklig-Regular.ttf"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/i-tu/Hasklig/v1.2/LICENSE.md"
+license_sha256 = "b4c7aedade9a89833c14e1ec8eb5bd7e9ffece58eae0d5b800e00ca42abd418b"
+build = "maker"
+cdn = "jsDelivr (npm)"
+
+[[font]]
+name = "Hack"
+url = "https://github.com/source-foundry/Hack/releases/download/v3.003/Hack-v3.003-ttf.zip"
+sha256 = "0c2604631b1f055041c68a0e09ae4801acab6c5072ba2db6a822f53c3f8290ac"
+member = "ttf/Hack-Regular.ttf"
+license = "MIT AND Bitstream-Vera"
+license_url = "https://raw.githubusercontent.com/source-foundry/Hack/v3.003/LICENSE.md"
+license_sha256 = "1f61bb7c790c59b4b0ecdf304628b94e42ae4c8020094a8c3da73381ab212623"
+build = "maker"
+cdn = "jsDelivr (npm)"
+
+[[font]]
+name = "Source Code Pro"
+url = "https://github.com/adobe-fonts/source-code-pro/releases/download/2.042R-u%2F1.062R-i%2F1.026R-vf/TTF-source-code-pro-2.042R-u_1.062R-i.zip"
+sha256 = "0c85bac90d15c040b82939aa92bc8404420fccc02e37bbcb9c93a7f21abb52c6"
+member = "TTF/SourceCodePro-Regular.ttf"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/adobe-fonts/source-code-pro/release/LICENSE.md"
+license_sha256 = "7c940e28a5388e9bba866cf0e408edda45fe0899ba98665b8f6ab31dc5e4b8ff"
+build = "maker"
+cdn = "Google Fonts"
+
+[[font]]
+name = "SauceCodePro"
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/SourceCodePro.zip"
+sha256 = "f8abc5576d1761b8c2a7c03aaff54a692af109f12f2cde641320c8d2f4c5ad53"
+member = "SauceCodeProNerdFontMono-Regular.ttf"
+license = "OFL-1.1"
+license_member = "LICENSE.txt"
+build = "Nerd Fonts (Source Code Pro, renamed: the license reserves the name)"
+cdn = "none known (Source Code Pro is on Google Fonts)"
+
+[[font]]
+name = "Inconsolata"
+url = "https://github.com/googlefonts/Inconsolata/releases/download/v3.000/fonts_ttf.zip"
+sha256 = "626e8ee07501dbb544b50aa59ac2e4b9ec86b810670158a59c7a3cbaf475548a"
+member = "fonts/ttf/Inconsolata-Regular.ttf"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/googlefonts/Inconsolata/v3.000/OFL.txt"
+license_sha256 = "5d362a6f8690517fd9a5573128a081d8bbbb2f92714cf00556e08fbbe9600426"
+build = "maker"
+cdn = "Google Fonts"
+
+[[font]]
+name = "Roboto Mono"
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/RobotoMono.zip"
+sha256 = "84a4e9d0bc8b5f55c0476d82ab73f36315a16171a4d06bf5270fd604c7103c9f"
+member = "RobotoMonoNerdFontMono-Regular.ttf"
+license = "Apache-2.0"
+license_member = "LICENSE.txt"
+build = "Nerd Fonts"
+cdn = "Google Fonts (the maker's build)"
+
+[[font]]
+name = "Ubuntu Mono"
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/UbuntuMono.zip"
+sha256 = "5d040e67a5649e6c189cf62b3f1ab9c50adbfecbd341288d3a0558979319209e"
+member = "UbuntuMonoNerdFontMono-Regular.ttf"
+license = "Ubuntu-font-1.0"
+license_member = "LICENCE.txt"
+build = "Nerd Fonts"
+cdn = "Google Fonts (the maker's build)"
+
+[[font]]
+name = "Terminus"
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/Terminus.zip"
+sha256 = "b52a95517b920038396a64ea5ae9e4006541a63831c4a7397d5ce648a8d56d8e"
+member = "TerminessNerdFontMono-Regular.ttf"
+license = "OFL-1.1"
+license_member = "LICENSE.txt"
+build = "Nerd Fonts (as Terminess: the license reserves the name)"
+cdn = "none known"

@@ -129,6 +129,10 @@ check-xtln:
 name-image:
     scripts/name-image.sh
 
+# The font comparison: fetch the pinned fonts, measure them, write docs/fonts.md, pages/fonts/ and images/fonts-*.png
+fonts:
+    scripts/fonts.py
+
 # Export the literate documents to HTML under pages/literate/ (with an index page)
 literate-html:
     scripts/literate-html.sh

@@ -11,6 +11,8 @@
 #             and the doc tool's own sources
 #   poster    the syntax poster: its template
 #   latex     the LaTeX gallery: every line of code shipped or documented
+#   fonts     the font comparison: its fonts, page, sample, and the
+#             renderer's glyph tables (the characters it measures)
 # pages/INPUTS holds one line per part, the part's name and a hash of
 # its inputs as they were when the part was last built. This check
 # recomputes the hashes and fails, naming the parts, when inputs have
@@ -22,7 +24,7 @@
 set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-PARTS="web rosetta literate doc poster latex"
+PARTS="web rosetta literate doc poster latex fonts"
 
 # The files a part is built from, one per line.
 files() {
@@ -36,6 +38,7 @@ files() {
         poster) find scripts/poster -type f -name '*.html' ;;
         # The gallery reads the session lines (six spaces in) of the markdown:
         # only the files that have any count.
+        fonts) find scripts/fonts -type f; echo scripts/fonts.py; echo components/render/crates/xetal-glyphs/src/lib.rs; for f in lambda inverse comments; do echo "components/render/crates/xetal-render/src/$f.rs"; done ;;
         latex) find demos lib userlibs docs/literate spec -type f \( -name '*.xtl' -o -name '*.org' -o -name '*.case' \); grep -l '^      [^ ]' README.md docs/*.md || true ;;
     esac
 }
