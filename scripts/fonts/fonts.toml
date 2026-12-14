@@ -8,7 +8,8 @@
 #   name     the name shown
 #   url      the font's own release archive (or the font file itself)
 #   sha256   of what url gives
-#   member   the regular face inside the archive
+#   member   the regular face inside the archive (a file name, or a
+#            pattern: ? and * as in a shell)
 #   license  its license, by SPDX id
 #   license_member  the license file inside the archive, or
 #   license_url and license_sha256  where the archive has none
@@ -139,7 +140,7 @@ url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/UbuntuMo
 sha256 = "5d040e67a5649e6c189cf62b3f1ab9c50adbfecbd341288d3a0558979319209e"
 member = "UbuntuMonoNerdFontMono-Regular.ttf"
 license = "Ubuntu-font-1.0"
-license_member = "LICENCE.txt"
+license_member = "LICEN?E.txt"  # the file is named in British spelling
 build = "Nerd Fonts"
 cdn = "Google Fonts (the maker's build)"
 

@@ -22,6 +22,7 @@ a new glyph is measured without editing this file. Downloads are cached
 in work/fonts/.
 """
 
+import fnmatch
 import hashlib
 import html
 import io
@@ -91,7 +92,7 @@ def files(font):
     archive = zipfile.ZipFile(io.BytesIO(fetch(font["url"], font["sha256"])))
 
     def member(name):
-        hits = [n for n in archive.namelist() if n.endswith("/" + name) or n == name]
+        hits = [n for n in archive.namelist() if fnmatch.fnmatch(n, name) or fnmatch.fnmatch(n, "*/" + name)]
         if not hits:
             sys.exit(f"fonts: {font['name']}: no {name} in {font['url']}")
         return archive.read(min(hits, key=len))
