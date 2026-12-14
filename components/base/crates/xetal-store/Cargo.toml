@@ -10,3 +10,4 @@ repository.workspace = true
 [dependencies]
 xetal-replay = { path = "../xetal-replay" }
 xetal-program-origin = { path = "../xetal-program-origin" }
+xetal-binary = { path = "../xetal-binary" }

@@ -1,0 +1,11 @@
+## Files of bytes (T12; reasoning-from-scratch's RX1): a 16-byte file,
+## not UTF-8, read whole, its size, a middle range, an empty range at
+## the end, and the whole file as one range.
+
+f := "reg/fixtures/bytes/sixteen.bin"
+[]B_SIZE f
+[]B_GET f
+[]B_GETR (f, 4, 6)
+t_ally []B_GETR (f, 16, 0)
+([]B_GETR (f, 0, 16)) m_atch []B_GET f
+i_nt []B_GETR (f, 10, 2)

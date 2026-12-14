@@ -25,8 +25,8 @@ build already does what the ask wants.
 | X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
-| reasoning-from-scratch | 0 | 0 | 4 | 0 | 0 |
-| All | 84 | 11 | 23 | 11 | 26 |
+| reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
+| All | 85 | 11 | 22 | 11 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -457,7 +457,7 @@ late, 2026-11-29.
 
 | # | Ask | State | Here | Repro |
 | - | --- | ----- | ---- | ----- |
-| RX1 | read a range of a file's bytes (offset and length) without loading it whole, for a safetensors header and tensor spans | planned | step 280 (byte-files): a Byte vector (T12, decided with the user 2026-12-12) rather than Ints 0 to 255; names to confirm (`[]B_GET`, `[]B_PUT` proposed). The real checkpoint's weights still belong to their extension RE1: each item is an evaluator value | - |
+| RX1 | read a range of a file's bytes (offset and length) without loading it whole, for a safetensors header and tensor spans | landed | step 280 (D250): `[]B_GETR (path, offset, length)` gives a Byte vector (T12), seeking on the disk, `error[past-end]` past the end; `[]B_GET path` (whole), `[]B_SIZE path`, `bytes []B_PUT path`. The real checkpoint's weights still belong to their extension RE1: each item is an evaluator value | - |
 | M16 | the matrix product's speed (X_eTaL-ML's M16): 166 ns a multiply-add on a 1x1024 by 1024x3072 product | planned | Saga 22 (speed, vector kernels), as X_eTaL-ML's M16; a kernel for `'+ '* i_nner` on Floats is its cheapest part. Interactive speed for a 0.6 G multiply-add token is not expected from the evaluator: the accelerated tier stays | - |
 | E1 | a native hook with arrays passed in binary (X_eTaL-extensions' E1) | planned | Saga 23 (host bindings and native packages), as X_eTaL-extensions' E1; not started | - |
 | S11 | `@test` registration and `xetal test` (decision S11) | planned | Saga 33 (unit tests); decision S11 in lang-choices; not started (`xetal test` does not exist yet) | - |

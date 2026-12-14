@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/bytes/past-end.xtl"
+exit_code = 1
+desc = "T12, RX1: a range past the end of the file is error[past-end], naming the file's length"

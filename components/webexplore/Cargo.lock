@@ -1401,6 +1401,10 @@ name = "xetal-base"
 version = "0.1.0"
 
 [[package]]
+name = "xetal-binary"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-bits"
 version = "0.1.0"
 dependencies = [
@@ -1918,6 +1922,7 @@ dependencies = [
 name = "xetal-store"
 version = "0.1.0"
 dependencies = [
+ "xetal-binary",
  "xetal-program-origin",
  "xetal-replay",
 ]

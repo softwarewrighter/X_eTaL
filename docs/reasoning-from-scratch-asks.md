@@ -30,11 +30,10 @@ Each notice's text is in `docs/asks.md`.
 
 ## Landed: drop the workaround
 
-None.
+- RX1 (landed): read a range of a file's bytes (offset and length) without loading it whole, for a safetensors header and tensor spans. Here: step 280 (D250): `[]B_GETR (path, offset, length)` gives a Byte vector (T12), seeking on the disk, `error[past-end]` past the end; `[]B_GET path` (whole), `[]B_SIZE path`, `bytes []B_PUT path`. The real checkpoint's weights still belong to their extension RE1: each item is an evaluator value
 
 ## Waiting here
 
-- RX1 (planned): read a range of a file's bytes (offset and length) without loading it whole, for a safetensors header and tensor spans. Here: step 280 (byte-files): a Byte vector (T12, decided with the user 2026-12-12) rather than Ints 0 to 255; names to confirm (`[]B_GET`, `[]B_PUT` proposed). The real checkpoint's weights still belong to their extension RE1: each item is an evaluator value
 - M16 (planned): the matrix product's speed (X_eTaL-ML's M16): 166 ns a multiply-add on a 1x1024 by 1024x3072 product. Here: Saga 22 (speed, vector kernels), as X_eTaL-ML's M16; a kernel for `'+ '* i_nner` on Floats is its cheapest part. Interactive speed for a 0.6 G multiply-add token is not expected from the evaluator: the accelerated tier stays
 - E1 (planned): a native hook with arrays passed in binary (X_eTaL-extensions' E1). Here: Saga 23 (host bindings and native packages), as X_eTaL-extensions' E1; not started
 - S11 (planned): `@test` registration and `xetal test` (decision S11). Here: Saga 33 (unit tests); decision S11 in lang-choices; not started (`xetal test` does not exist yet)

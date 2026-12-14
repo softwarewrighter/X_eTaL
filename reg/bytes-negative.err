@@ -1,0 +1,5 @@
+error[domain]: []B_GETR: the offset is 0 or more, not -1
+ --> reg/fixtures/bytes/negative.xtl:3:1
+  |
+3 | []B_GETR ("reg/fixtures/bytes/sixteen.bin", -1, 4)
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

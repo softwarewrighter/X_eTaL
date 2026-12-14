@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-14
+
+- 09:45 `feat` Files of bytes (T12, D250; step 280; reasoning-from-scratch's RX1, landed): `[]B_GET path`, `[]B_GETR (path, offset, length)` (seeks, never reading the rest; `error[past-end]`), `[]B_SIZE path`, `bytes []B_PUT path`. The store's `get_bytes` takes an optional range; the new crate xetal-binary keeps non-UTF-8 bytes in text stores (the live demo) as marked hex. Goldens bytes-read, bytes-past-end, bytes-negative, bytes-write; two spec rejections; reference entries.
+
 ## 2026-12-13
 
 - 17:50 `test` The just-list golden rebased for the new `just fonts` recipe (reviewed: the one added line)

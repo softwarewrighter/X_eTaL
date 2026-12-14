@@ -1,0 +1,3 @@
+command = "bash -c 'rm -rf work/bytes && ./target/debug/xetal run reg/fixtures/bytes/write.xtl && od -An -tx1 work/bytes/matrix.bin | xargs'"
+exit_code = 0
+desc = "T12: []B_PUT writes a Byte array (all 256 values, a matrix in row order) and reads back the same"

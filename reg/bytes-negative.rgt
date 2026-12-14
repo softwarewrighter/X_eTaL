@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/bytes/negative.xtl"
+exit_code = 1
+desc = "T12: a negative offset or length of a range is error[domain]"

@@ -1,0 +1,3 @@
+## A range's offset and length are 0 or more (T12).
+
+[]B_GETR ("reg/fixtures/bytes/sixteen.bin", -1, 4)

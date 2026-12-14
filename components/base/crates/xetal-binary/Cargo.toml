@@ -1,0 +1,8 @@
+[package]
+name = "xetal-binary"
+description = "Files of bytes in any store (T12): a part of a file, and bytes that are not UTF-8 kept in a store that keeps text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true

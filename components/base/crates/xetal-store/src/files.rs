@@ -2,6 +2,8 @@
 //! are, and bytes through the store in use (a text in an encoding,
 //! ST7).
 
+use xetal_binary::Part;
+
 use crate::Store;
 
 /// The file system; writing makes missing directories.
@@ -16,8 +18,17 @@ impl Store for Disk {
         self.put_bytes(path, text.as_bytes())
     }
 
-    fn get_bytes(&self, path: &str) -> Result<Vec<u8>, String> {
-        std::fs::read(path).map_err(|e| format!("{path}: {e}"))
+    /// A range is read by seeking, never reading the rest (RX1).
+    fn get_bytes(&self, path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
+        use std::io::{Read, Seek, SeekFrom};
+        let fail = |e: std::io::Error| format!("{path}: {e}");
+        let mut file = std::fs::File::open(path).map_err(fail)?;
+        let size = file.metadata().map_err(fail)?.len();
+        let (at, len) = part.unwrap_or((0, size));
+        file.seek(SeekFrom::Start(at.min(size))).map_err(fail)?;
+        let mut bytes = Vec::new();
+        file.take(len).read_to_end(&mut bytes).map_err(fail)?;
+        Ok(Part { bytes, size })
     }
 
     fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
@@ -31,7 +42,13 @@ impl Store for Disk {
 
 /// The bytes of the file at `path` in the store in use.
 pub fn read_bytes(path: &str) -> Result<Vec<u8>, String> {
-    crate::current::current().get_bytes(path)
+    read_part(path, None).map(|p| p.bytes)
+}
+
+/// The range `part` (offset, length) of the file at `path`, or all of
+/// it, with the file's length, in the store in use (T12).
+pub fn read_part(path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
+    crate::current::current().get_bytes(path, part)
 }
 
 /// Write `bytes` to `path` in the store in use; a run gone back to an

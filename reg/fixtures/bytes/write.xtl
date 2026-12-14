@@ -1,0 +1,9 @@
+## Writing a Byte array (T12): every value 0 to 255, so not UTF-8; it
+## reads back as the same bytes, whole or in part, and its size is 256.
+
+all := b_yte o_ffsets 256
+all []B_PUT "work/bytes/all.bin"
+[]B_SIZE "work/bytes/all.bin"
+all m_atch []B_GET "work/bytes/all.bin"
+[]B_GETR ("work/bytes/all.bin", 250, 6)
+(2 2 r_eshape b_yte 1 2 3 4) []B_PUT "work/bytes/matrix.bin"
