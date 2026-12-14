@@ -12,7 +12,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 case "${1:-}" in
-    --all) parts="web rosetta literate doc poster latex" ;;
+    --all) parts="web rosetta literate doc poster latex fonts" ;;
     "") parts="$(scripts/check-pages.sh --stale | tr '\n' ' ')" ;;
     *) parts="$*" ;;
 esac
@@ -29,7 +29,7 @@ touch pages/.nojekyll
 web() {
     local dist="$root/target/dist-pages"
     (cd components/web/crates/xetal-web && trunk build --release --public-url /X_eTaL/ --dist "$dist")
-    rsync -a --delete --exclude='.nojekyll' --exclude='INPUTS' --exclude='literate/' --exclude='poster/' --exclude='doc/' --exclude='latex/' --exclude='rosetta/' "$dist/" pages/
+    rsync -a --delete --exclude='.nojekyll' --exclude='INPUTS' --exclude='literate/' --exclude='poster/' --exclude='doc/' --exclude='latex/' --exclude='rosetta/' --exclude='fonts/' "$dist/" pages/
     scripts/live-screenshot.sh
 }
 
@@ -50,7 +50,8 @@ for part in $parts; do
         doc) scripts/doc-site.sh ;;
         poster) scripts/py scripts/poster.py ;;
         latex) scripts/latex-gallery.sh --write ;;
-        *) echo "build-pages: no part named $part (web rosetta literate doc poster latex)" >&2; exit 2 ;;
+        fonts) scripts/fonts.py ;;
+        *) echo "build-pages: no part named $part (web rosetta literate doc poster latex fonts)" >&2; exit 2 ;;
     esac
     scripts/check-pages.sh --write "$part"
     echo "    ($((SECONDS - since))s)"

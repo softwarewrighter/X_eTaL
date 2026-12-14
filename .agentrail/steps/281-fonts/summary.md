@@ -1,0 +1,1 @@
+Fonts measured and compared: docs/fonts.md, the /fonts/ page (pick four), tiers in the README
