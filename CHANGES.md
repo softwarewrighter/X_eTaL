@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-13
 
+- 17:50 `test` The just-list golden rebased for the new `just fonts` recipe (reviewed: the one added line)
 - 17:49 `fix` scripts/fonts.py matches an archive's files by pattern, so the font table names Ubuntu Mono's British-spelled license file without the word (the spelling check)
 - 17:46 `chore` Step 281 (fonts) closed.
 - 17:46 `docs` Fonts: docs/fonts.md and the comparison page (/X_eTaL/fonts/, a new pages part `fonts`, `just fonts`): thirteen free fonts measured from their files by scripts/fonts.py (each pinned by SHA-256 in scripts/fonts/fonts.toml) for the 68 characters the decorated display draws (read from the renderer's glyph tables), the combining underline's placement, the raised digits' heights and code ligatures; tiers (1: JuliaMono, Noto Sans Mono; 2: DejaVu Sans Mono, whose underline is drawn beside its letter, Hasklig, Source Code Pro, SauceCodePro; 3: the rest); pick up to four side by side, in your order, with the look-alikes and a JuliaMono fallback switch; the fonts left out by license; the README's Fonts section rewritten with the tiers and images/fonts-complete.png (also fonts-popular.png, fonts-lookalikes.png)
