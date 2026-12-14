@@ -11,6 +11,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use xetal_binary::Part;
+
 use crate::{Disk, Store};
 
 /// The disk, writing pictures as numbered SVG files in one directory.
@@ -63,8 +65,8 @@ impl Store for Drawing {
         Disk.put(path, text)
     }
 
-    fn get_bytes(&self, path: &str) -> Result<Vec<u8>, String> {
-        Disk.get_bytes(path)
+    fn get_bytes(&self, path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
+        Disk.get_bytes(path, part)
     }
 
     fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {

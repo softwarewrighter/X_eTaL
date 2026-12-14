@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run reg/fixtures/bytes/read.xtl"
+exit_code = 0
+desc = "T12, RX1: []B_GET reads a file of bytes whole, []B_SIZE its length, []B_GETR a range (middle, empty at the end, the whole)"

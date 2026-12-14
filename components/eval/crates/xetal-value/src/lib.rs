@@ -14,4 +14,4 @@ pub use display::{picture, printed, settled};
 pub use grid::grid;
 pub use shown::{nested, shown};
 pub use tags::{COLORS, Event, KEYS, KINDS, SCALES, key_named, name as tag_name};
-pub use value::{Closure, Env, Frame, Outcome, Prim, Slot, Value, extend, lookup, text};
+pub use value::{Closure, Env, Frame, Outcome, Prim, Slot, Value, bytes, extend, lookup, text};

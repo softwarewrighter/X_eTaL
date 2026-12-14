@@ -123,3 +123,12 @@ pub fn text<'a>(s: &str) -> Value<'a> {
         Array::vector(chars).with_kind(xetal_array::Kind::Char),
     ))
 }
+
+/// `b` as a Byte vector, of the Byte kind even when empty (T12): what
+/// the built-ins that read files of bytes give.
+pub fn bytes<'a>(b: &[u8]) -> Value<'a> {
+    let items = b.iter().copied().map(Value::Byte).collect();
+    Value::Array(Rc::new(
+        Array::vector(items).with_kind(xetal_array::Kind::Byte),
+    ))
+}

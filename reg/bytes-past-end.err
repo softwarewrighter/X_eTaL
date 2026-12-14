@@ -1,0 +1,5 @@
+error[past-end]: []B_GETR: 8 bytes from 12 go past the end of reg/fixtures/bytes/sixteen.bin, which has 16
+ --> reg/fixtures/bytes/past-end.xtl:3:1
+  |
+3 | []B_GETR ("reg/fixtures/bytes/sixteen.bin", 12, 8)
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

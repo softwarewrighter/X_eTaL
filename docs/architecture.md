@@ -89,7 +89,10 @@ components/
                            the system's, or one the host installs),
                            xetal-replay (a run run again: pictures
                            shown, lines read and files written once;
-                           marks a debugger goes back to)
+                           marks a debugger goes back to),
+                           xetal-binary (files of bytes in any store:
+                           a part of a file, bytes kept as marked hex
+                           by a store that keeps text)
   expand/                  xetal-mapped (a text with a map back to
                            where each byte was written), xetal-expand
                            (macro calls found and replaced by what

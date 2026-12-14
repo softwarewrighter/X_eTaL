@@ -1969,6 +1969,61 @@ tuple names, `utf-8` or `latin-1`.
 café
 ```
 
+### `[]B_PUT`
+
+`Byte -> Char -> Int`, two arguments.
+
+`bytes []B_PUT path` writes a Byte array, in row order, as the file's
+bytes (the file and its directories made if missing, replaced if
+there), never encoding anything; it gives how many bytes it wrote.
+
+```
+      (b_yte 0 1 127 128 200 255) []B_PUT "work/reference-bytes.bin"
+6
+```
+
+### `[]B_GET`
+
+`Char -> Byte`, one argument.
+
+The bytes of a file, all of them, as a Byte vector: any file, text or
+not, since nothing is decoded.
+
+```
+      []B_GET "work/reference-bytes.bin"
+00 01 7f 80 c8 ff
+```
+
+### `[]B_GETR`
+
+`(Char, Int, Int) -> Byte`, one argument.
+
+`[]B_GETR (path, offset, length)` reads `length` bytes from `offset`,
+counted from 0, without reading the rest of the file (a header, a span
+of a large file). A range that goes past the end is an error,
+`past-end`, naming the file's length; a negative offset or length is a
+`domain` error.
+
+```
+      []B_GETR ("work/reference-bytes.bin", 2, 3)
+7f 80 c8
+      i_nt []B_GETR ("work/reference-bytes.bin", 4, 2)
+200 255
+      []B_GETR ("work/reference-bytes.bin", 4, 8)
+error[past-end]: []B_GETR: 8 bytes from 4 go past the end of work/reference-bytes.bin, which has 6
+```
+
+### `[]B_SIZE`
+
+`Char -> Int`, one argument.
+
+The length of a file in bytes, to plan the ranges to read.
+
+```
+      []B_SIZE "work/reference-bytes.bin"
+6
+```
+
 ### `[]R_EAD`
 
 `Unit -> Char`, one argument.

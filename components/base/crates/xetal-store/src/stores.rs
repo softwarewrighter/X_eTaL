@@ -2,27 +2,27 @@
 
 use std::io::BufRead;
 
+use xetal_binary::Part;
+
 /// A place files are read from and written to, by path, and where a
 /// line typed at the keyboard comes from (`[]R_EAD`).
 pub trait Store: Send + Sync {
     fn get(&self, path: &str) -> Result<String, String>;
     fn put(&self, path: &str, text: &str) -> Result<(), String>;
 
-    /// The file's bytes, for a text in another encoding (ST7). A store
-    /// that keeps text gives its text's UTF-8.
-    fn get_bytes(&self, path: &str) -> Result<Vec<u8>, String> {
-        self.get(path).map(String::into_bytes)
+    /// The file's bytes, all of them or the range `part` (offset,
+    /// length; clipped to the end), with the file's length: for a text
+    /// in another encoding (ST7) and files of bytes (T12). A store that
+    /// keeps text gives its text's UTF-8, or the bytes it marked.
+    fn get_bytes(&self, path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
+        let text = self.get(path)?;
+        Ok(Part::cut(xetal_binary::from_text(text), part))
     }
 
-    /// Write bytes. A store that keeps text takes only bytes that are
-    /// UTF-8.
+    /// Write bytes. A store that keeps text keeps UTF-8 as text and
+    /// other bytes marked (`xetal_binary::to_text`).
     fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
-        match std::str::from_utf8(bytes) {
-            Ok(text) => self.put(path, text),
-            Err(_) => Err(format!(
-                "{path}: this store keeps text, so it holds only UTF-8"
-            )),
-        }
+        self.put(path, &xetal_binary::to_text(bytes))
     }
 
     /// A line typed at the keyboard, without its newline; standard

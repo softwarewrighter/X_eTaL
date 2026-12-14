@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 165 | 0 | 0 |
+| Built-in functions | 169 | 0 | 0 |
 | Language decisions | 220 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 623 | 0 | 0 |
+| Spec cases | 625 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -145,6 +145,10 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]N_GET` | `Char -> Char` | works | 1 | 1 |
 | `[]N_PUTE` | `Char -> (Char, Char) -> Int` | works | 1 | 1 |
 | `[]N_GETE` | `(Char, Char) -> Char` | works | 2 | 1 |
+| `[]B_GET` | `Char -> Byte` | works | 0 | 1 |
+| `[]B_GETR` | `(Char, Int, Int) -> Byte` | works | 1 | 3 |
+| `[]B_SIZE` | `Char -> Int` | works | 0 | 1 |
+| `[]B_PUT` | `Byte -> Char -> Int` | works | 1 | 1 |
 | `[]R_EAD` | `Unit -> Char` | works | 0 | 1 |
 | `[]E_RR` | `Char -> Char` | works | 0 | 1 |
 | `[]P_ANIC` | `Char -> Never` | works | 3 | 1 |
@@ -373,7 +377,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
 | T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 3 |
-| T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 17 |
+| T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 19 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
 | M1 | Values are immutable | works | 14 |
 | M2 | Mutation is an explicit escape hatch: only variables named with a trailing `!` may be reassigned in place (...) | works | 3 |

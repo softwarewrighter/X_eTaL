@@ -1,0 +1,11 @@
+# []B_GETR takes (path, offset, length) (T12).
+== SOURCE
+[]B_GETR "f.bin"
+== ERROR
+error[type-mismatch]: expected a tuple of 3, found Char
+ --> -e:1:1
+  |
+1 | []B_GETR "f.bin"
+  | ^^^^^^^^^^^^^^^^
+  |          ------- a string: a vector of Char
+  = note: `[]B_GETR` has type (Char, Int, Int) -> Byte

@@ -1,0 +1,12 @@
+# []B_PUT writes Bytes (T12): text is written with []N_PUT.
+== SOURCE
+"abc" []B_PUT "f.bin"
+== ERROR
+error[type-mismatch]: expected Byte, found Char
+ --> -e:1:1
+  |
+1 | "abc" []B_PUT "f.bin"
+  | ^^^^^^^^^^^^^^^^^^^^^
+  | ----- a string: a vector of Char
+  |               ------- a string: a vector of Char
+  = note: `[]B_PUT` has type Byte -> Char -> Int

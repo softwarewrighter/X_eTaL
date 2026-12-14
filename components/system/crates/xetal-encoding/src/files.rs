@@ -7,7 +7,7 @@ use xetal_value::{Value, as_array};
 use crate::codec::{Encoding, decode, encode};
 
 /// The characters of a text value.
-fn chars(v: &Value<'_>) -> Result<String, Diagnostic> {
+pub(crate) fn chars(v: &Value<'_>) -> Result<String, Diagnostic> {
     as_array(v)
         .data()
         .iter()
