@@ -1,0 +1,26 @@
+## A macro library of your own (userlibs/, found as libraries of your
+## own are): statements written as many times as you ask, when the
+## program is expanded, a loop unrolled at compile time. Import it with
+## an alias of your choice, "r:" u_se< "Repeat", and see what a program
+## becomes with xetal expand FILE.
+
+### Repeating statements
+
+## The statements on the right, written the number of times on the
+## left, one copy per line; it stands as a statement of its own. A
+## count below 1 is refused when the program is expanded.
+## >> "r:" u_se< "Repeat"
+## >> "3" r:t_imes< "\"hip hip\""
+## hip hip
+## hip hip
+## hip hip
+m:t_imes< := { count body ->
+  n_ot []S_TATEMENT @ ? "misplaced-macro call" []R_EJECT "r:t_imes< writes statements: it stands as a statement of its own"
+  k := f_loor f_irst (n_umbers count) c_at 0.0
+  k < 1 ? "bad-macro-argument left" []R_EJECT "r:t_imes< writes its statements 1 or more times"
+  k h:c_opies body
+}
+
+## The text t written k times, one copy per line (once when k is 1 or
+## less).
+h:c_opies := { k t -> k <= 1 ? t; t c_at "\n" c_at (k - 1) h:c_opies t }

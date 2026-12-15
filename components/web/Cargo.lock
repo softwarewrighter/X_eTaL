@@ -3056,6 +3056,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-demos"
+version = "0.1.0"
+dependencies = [
+ "xetal-collection",
+ "xetal-libs",
+ "xetal-play",
+ "xetal-store",
+]
+
+[[package]]
 name = "xetal-diagram"
 version = "0.1.0"
 dependencies = [
@@ -4055,10 +4065,9 @@ dependencies = [
  "xetal-chrome",
  "xetal-clock",
  "xetal-collection",
+ "xetal-demos",
  "xetal-katex",
  "xetal-layout",
- "xetal-libdev",
- "xetal-libs",
  "xetal-macro",
  "xetal-play",
  "xetal-runner",
@@ -4068,8 +4077,7 @@ dependencies = [
  "xetal-terminal",
  "xetal-typing",
  "xetal-webclock",
- "xetal-webdebug",
- "xetal-webexplore",
+ "xetal-webkeys",
  "xetal-webstore",
  "xetal-webtui",
  "yew",
@@ -4108,6 +4116,17 @@ dependencies = [
  "web-sys",
  "xetal-explore-tree",
  "xetal-view",
+ "yew",
+]
+
+[[package]]
+name = "xetal-webkeys"
+version = "0.1.0"
+dependencies = [
+ "web-sys",
+ "xetal-libdev",
+ "xetal-webdebug",
+ "xetal-webexplore",
  "yew",
 ]
 

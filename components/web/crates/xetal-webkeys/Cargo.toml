@@ -1,0 +1,15 @@
+[package]
+name = "xetal-webkeys"
+description = "The live demo's keys, panes and their focus, and the pages shown in place of the editor (terminal, debugger, Explore, library development)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-webdebug.workspace = true
+xetal-webexplore.workspace = true
+xetal-libdev.workspace = true
+yew.workspace = true
+web-sys.workspace = true

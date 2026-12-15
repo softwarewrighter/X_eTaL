@@ -1,0 +1,16 @@
+[package]
+name = "xetal-demos"
+description = "What the live demo offers, with no browser in it: the demos, what Open lists and reads, the libraries seeded among your files (kept up to date), the shell's files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-collection.workspace = true
+xetal-libs.workspace = true
+xetal-store.workspace = true
+
+[dev-dependencies]
+xetal-play.workspace = true
