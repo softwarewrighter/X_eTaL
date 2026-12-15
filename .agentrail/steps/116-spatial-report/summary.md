@@ -1,0 +1,1 @@
+Not done here: the spatial equations' macros moved to X_eTaL-libraries (the user, 2026-10-16; docs/plan.md, 'Moved'); the explain report is that repository's to do, as an ask if wanted.

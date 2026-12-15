@@ -1,8 +1,13 @@
 number = 122
 slug = "kind-shown"
-status = "pending"
+status = "completed"
 description = "Saga 20 (array kinds, docs/plan.md), step 3, moved up by the user (2026-10-03..."
 role = "production"
 context_files = []
 created_at = "2026-10-03T11:25:42"
-commits = []
+completed_at = "2026-12-14T18:52:16"
+commits = [
+    "d0210f0aa255f6dba1116f93bd7d8fa0d79fdde6",
+    "dac19f1546ad6817febe9ce8a7166aacd1a5c6f0",
+    "79303ade4a38172f5a3a0c75098612b0ebec88d2",
+]

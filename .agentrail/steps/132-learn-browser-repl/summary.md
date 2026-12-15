@@ -1,0 +1,1 @@
+Done by step 165 (D186): the live demo's terminal is a shell running xetal repl on the REPL's line editor.
