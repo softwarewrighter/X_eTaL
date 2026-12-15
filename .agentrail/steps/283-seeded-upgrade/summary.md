@@ -1,0 +1,1 @@
+seed() upgrades a stored library that is a shipped version (seeded.txt, 14 hashes from git history), keeps edits; tests for the upgrade and for every library listed. xetal-web regrouped into xetal-demos, xetal-webkeys, xetal-web.
