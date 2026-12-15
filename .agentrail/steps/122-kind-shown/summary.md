@@ -1,0 +1,1 @@
+Done by Saga 20 steps 1-2 (D103, D107) and D225: empty arrays keep their kind; DISPLAY and --box mark an empty Char vector; ask X5 landed.

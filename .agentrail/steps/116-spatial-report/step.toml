@@ -1,8 +1,10 @@
 number = 116
 slug = "spatial-report"
-status = "pending"
+status = "completed"
 description = "Saga 41 step 6 (spatial equations; docs/plan.md, docs/spatial-equations-revie..."
 role = "production"
 context_files = []
 created_at = "2026-10-12T08:43:08"
+completed_at = "2026-12-14T18:52:16"
 commits = []
+done_elsewhere = "moved to X_eTaL-libraries (Equations, its Saga 12)"

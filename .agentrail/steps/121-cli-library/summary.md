@@ -1,0 +1,1 @@
+Done under step 145 (cli-library): crate xetal-command, the xetal binary a thin shell over it; ask E3 landed.

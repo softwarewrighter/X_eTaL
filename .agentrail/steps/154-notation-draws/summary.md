@@ -1,0 +1,1 @@
+Done in the draws lane (D178, MC32; PR #149): notations drawn by the library in every view.
