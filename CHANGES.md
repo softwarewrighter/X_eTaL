@@ -16,6 +16,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-13
 
+- 18:04 `docs` The live demo's README pictures (images/live-demo.png, images/live-demo-phone.png) retaken by the publish that put the font comparison page on the site
 - 17:50 `test` The just-list golden rebased for the new `just fonts` recipe (reviewed: the one added line)
 - 17:49 `fix` scripts/fonts.py matches an archive's files by pattern, so the font table names Ubuntu Mono's British-spelled license file without the word (the spelling check)
 - 17:46 `chore` Step 281 (fonts) closed.
