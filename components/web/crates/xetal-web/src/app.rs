@@ -5,28 +5,11 @@ use xetal_play::{Report, is_library, statements};
 use xetal_runner::{Mode, Runs, use_runs};
 use yew::prelude::*;
 
-use crate::demos::{saving, use_follow};
-use crate::keys::keys;
-use crate::{DEMOS, choices, demos, open, panes};
+use crate::panes;
+use crate::run::{saving, use_follow};
 use xetal_chrome as chrome;
-
-/// A pane of the editor, as in `xetal edit`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Pane {
-    Source,
-    Rendered,
-    Output,
-}
-
-impl Pane {
-    pub(crate) fn css(self) -> &'static str {
-        match self {
-            Pane::Source => "source",
-            Pane::Rendered => "rendered",
-            Pane::Output => "output",
-        }
-    }
-}
+use xetal_demos::{DEMOS, choices, open};
+use xetal_webkeys::{Pane, keys};
 
 #[function_component(App)]
 pub fn app() -> Html {
@@ -34,14 +17,14 @@ pub fn app() -> Html {
     let name = use_state(|| DEMOS[0].name.to_string());
     let (files, current) = (use_state(xetal_webstore::saved), use_state(|| Pane::Source));
     let (zoom, help) = (use_state(|| false), use_state(|| false));
-    let pages = crate::keys::use_pages();
+    let pages = xetal_webkeys::use_pages();
     let (runs, lint) = (use_runs(), use_state(|| None::<Report>));
     let running = runs.output.running;
     let split = use_split();
     let (drawn, printed, area) = (use_node_ref(), use_node_ref(), use_node_ref());
     use_follow(&runs.output.run, printed.clone());
     let buttons = run_buttons(&text, &files, &runs, &lint);
-    let (toggle, show_help, focus) = crate::keys::toggles(&zoom, &help, &current);
+    let (toggle, show_help, focus) = xetal_webkeys::toggles(&zoom, &help, &current);
     let page_keys = keys(buttons.run.clone(), toggle.clone(), show_help.clone());
     let in_source = *current == Pane::Source;
     let terminal = (&runs, in_source, focus.reform(|_| Pane::Output));
@@ -49,7 +32,7 @@ pub fn app() -> Html {
     let (edit, load) = editing(&text, &name, (&runs.clear, &lint), running);
     let save = saving(text.clone(), name.clone(), files.clone());
     let suggest = xetal_suggest::use_suggest((*files).clone(), area.clone(), edit.clone());
-    if let Some(page) = crate::keys::other_page(&pages, &name, &text) {
+    if let Some(page) = xetal_webkeys::other_page(&pages, &name, &text) {
         return page;
     }
     if *pages.tui {
@@ -142,13 +125,14 @@ fn run_buttons(
     let run = Callback::from(move |_: ()| match (running, library) {
         (true, _) => stop.emit(()),
         (false, true) => {}
-        (false, false) => start.emit(demos::request(&t, &f, Mode::Run)),
+        (false, false) => start.emit(crate::run::request(&t, &f, Mode::Run)),
     });
     let (t, f, start) = (text.clone(), files.clone(), runs.start.clone());
     let notebook =
-        Callback::from(move |_: ()| start.emit(demos::request(&t, &f, Mode::Notebook(None))));
+        Callback::from(move |_: ()| start.emit(crate::run::request(&t, &f, Mode::Notebook(None))));
     let (t, f, step) = (text.clone(), files.clone(), runs.step.clone());
-    let step = Callback::from(move |_: ()| step.emit(demos::request(&t, &f, Mode::Notebook(None))));
+    let step =
+        Callback::from(move |_: ()| step.emit(crate::run::request(&t, &f, Mode::Notebook(None))));
     let (c, l, toggle_boxed) = (runs.clear.clone(), lint.clone(), runs.toggle_boxed.clone());
     let clear = Callback::from(move |_: ()| {
         c.emit(());
@@ -181,7 +165,7 @@ fn terminal_view(
         &UseStateHandle<String>,
         &UseStateHandle<Vec<String>>,
     ),
-    pages: &crate::keys::Pages,
+    pages: &xetal_webkeys::Pages,
     (help, shown): (Callback<bool>, bool),
 ) -> Html {
     let (tui, leave, opened) = (&pages.tui, &pages.leave, &pages.opened);
@@ -206,7 +190,7 @@ fn terminal_view(
         <div class="app">
             { chrome::terminal_bar(name, back, help.clone(), menu) }
             <main class="tui-main">
-                <xetal_webtui::Tui name={(**name).clone()} text={(**text).clone()} files={crate::files::FILES}
+                <xetal_webtui::Tui name={(**name).clone()} text={(**text).clone()} files={crate::run::FILES}
                     {on_exit} leave={**leave} open={(**opened).clone()}/>
             </main>
             { chrome::footer() }
@@ -223,7 +207,7 @@ fn bar(
         Callback<bool>,
         chrome::RunButtons,
     ),
-    (zoom, help, pages): (Callback<()>, Callback<bool>, &crate::keys::Pages),
+    (zoom, help, pages): (Callback<()>, Callback<bool>, &xetal_webkeys::Pages),
     (files, name, zoomed): (&UseStateHandle<Vec<String>>, &UseStateHandle<String>, bool),
 ) -> chrome::Bar {
     let (t, d, x, l) = (

@@ -7,14 +7,10 @@
 //! language itself is `xetal-play`.
 
 mod app;
-mod demos;
-mod files;
-mod keys;
 mod panes;
+mod run;
 
 pub use app::App;
-pub use demos::{DEMOS, Demo, choices, open, seed};
-pub use keys::{Action, action};
 
 /// Start the app in the page's body.
 pub fn start() {
@@ -27,6 +23,6 @@ pub fn start() {
     xetal_macro::libraries_in_store(true);
     // Then X_eTaL-libraries' collection, after the standard libraries.
     xetal_collection::install();
-    seed();
+    xetal_demos::seed();
     yew::Renderer::<App>::new().render();
 }

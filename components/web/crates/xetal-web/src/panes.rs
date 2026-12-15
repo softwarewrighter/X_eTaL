@@ -7,7 +7,7 @@ use xetal_play::{Class, Kind, Report, check, decorate, decorated};
 use xetal_runner::Runs;
 use yew::prelude::*;
 
-use crate::app::Pane;
+use xetal_webkeys::Pane;
 
 /// A pane's frame: the current one is marked (a bright border and a
 /// triangle before its title).

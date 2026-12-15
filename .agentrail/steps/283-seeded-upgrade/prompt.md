@@ -1,0 +1,1 @@
+The user's report (2026-12-14): user-macros.xtl fails in the live demo, the browser keeping a Repeat.xtlm seeded before step 110. Upgrade a seeded library never edited; regroup xetal-web into three crates.

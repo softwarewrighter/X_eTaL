@@ -1,0 +1,17 @@
+# The versions of the libraries the live demo seeds among your files,
+# as shipped (FNV-1a 64 of the text): seeding replaces a stored copy
+# that is one of these with today's, and keeps any other (your edits).
+# A test fails until a changed library's new hash is added here.
+Hello.xtl c65239d3c2d5fc59
+Hello.xtl 55d8e59a9fdfddfc
+Hello.xtl 4ae899228927ed81
+Hello.xtl 5d9a42c13b720921
+Greetings.xtl c583d50b7cfd0f1b
+Greetings.xtl 8eca3cefa9f148d1
+Greetings.xtl 2c295706a9f3b766
+Greetings.xtl 82614fbafaf67697
+Repeat.xtlm 3b5681902ae1ef8c
+Repeat.xtlm 7b78690e8f3ed333
+Repeat.xtlm b394b4686f8b593d
+Repeat.xtlm e2541016cc5ec95e
+Apply.xtlm 26b31e590771fe36

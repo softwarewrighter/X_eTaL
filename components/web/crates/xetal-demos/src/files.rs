@@ -1,18 +1,13 @@
-//! The files the terminal page's shell sees: your files in the store
-//! first, then the demos by their names (`life.xtl`,
-//! `classics/hanoi.xtl`), then the standard libraries (`Stats.xtl`,
-//! `Macros.xtlm`), then X_eTaL-libraries' collection (`Equations.xtl`,
-//! its demos as `Equations/integrals.xtl`).
-
-use xetal_webtui::Files;
+//! The files the terminal page's shell sees besides yours: the demos by
+//! their names (`life.xtl`, `classics/hanoi.xtl`), the standard libraries
+//! (`Stats.xtl`, `Macros.xtlm`) and X_eTaL-libraries' collection
+//! (`Equations.xtl`, its demos as `Equations/integrals.xtl`). Your files
+//! come first: the page lists them from local storage.
 
 use crate::DEMOS;
 
-/// The shell's files.
-pub(crate) const FILES: Files = Files { read, list };
-
 /// The text of `path`: a saved file, a demo, or a standard library.
-fn read(path: &str) -> Option<String> {
+pub fn read(path: &str) -> Option<String> {
     if let Ok(text) = xetal_store::read(path) {
         return Some(text);
     }
@@ -29,8 +24,9 @@ fn read(path: &str) -> Option<String> {
     standard.or_else(collected).map(String::from)
 }
 
-/// What `ls` lists: your files, the demos, the standard libraries.
-fn list() -> Vec<String> {
+/// What `ls` lists after your files: the demos, the standard libraries
+/// and the collection.
+pub fn names() -> Vec<String> {
     let demos = DEMOS
         .iter()
         .map(|d| d.name.to_string())
@@ -42,9 +38,7 @@ fn list() -> Vec<String> {
     let collection = xetal_collection::LIBRARIES
         .iter()
         .chain(xetal_collection::DEMOS);
-    xetal_webstore::saved()
-        .into_iter()
-        .chain(demos)
+    demos
         .chain(libs)
         .chain(macros)
         .chain(collection.map(|(n, _)| n.to_string()))

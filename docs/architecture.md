@@ -274,7 +274,14 @@ components/
                            xetal-webclock (the browser's clock, which
                            the worker installs); xetal-webstore (local
                            storage as the program's files, the store
-                           the page installs)
+                           the page installs); xetal-demos (what the
+                           live demo offers, no browser in it: the
+                           demos, Open's list, the libraries seeded
+                           among your files and upgraded when never
+                           edited, the shell's files); xetal-webkeys
+                           (keys, panes and their focus, the pages
+                           shown in place of the editor); xetal-web
+                           (the editor page, running and saving)
   cli/                     xetal-command (the command line as a
                            library), xetal-shell (the browser
                            terminal's shell), xetal-words (a command
