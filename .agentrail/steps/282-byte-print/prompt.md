@@ -1,0 +1,1 @@
+D251 (the user, 2026-12-14): values that print alike are told apart: a Byte prints 0x and two hex digits, a boxed Byte array's frame carries the mark x, and a tuple's text parts print quoted.

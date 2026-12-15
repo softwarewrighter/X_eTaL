@@ -299,7 +299,7 @@ The bits set in one but not the other.
       5 b_itXor 3 5 6
 6 0 3
       (b_yte 12) b_itXor b_yte 10 255
-06 f3
+0x06 0xf3
 ```
 
 ### `b_itNot`
@@ -313,7 +313,7 @@ a Byte.
       b_itNot 0 5 -1
 -1 -6 0
       b_itNot b_yte 0 15
-ff f0
+0xff 0xf0
 ```
 
 ### `s_hiftLeft`
@@ -330,9 +330,9 @@ sign, would be lost.
       63 s_hiftLeft 1
 error[integer-overflow]: 1 shifted left 63 places does not fit an Int (s_hiftLeftWrap drops the bits)
       3 s_hiftLeft b_yte 1 31
-08 f8
+0x08 0xf8
       1 s_hiftLeft b_yte 128
-error[integer-overflow]: 80 shifted left 1 places does not fit a Byte (s_hiftLeftWrap drops the bits)
+error[integer-overflow]: 0x80 shifted left 1 places does not fit a Byte (s_hiftLeftWrap drops the bits)
 ```
 
 ### `s_hiftLeftWrap`
@@ -346,7 +346,7 @@ purpose (hashes, random number generators).
       4 s_hiftLeftWrap 1152921504606846977
 16
       1 s_hiftLeftWrap b_yte 129
-02
+0x02
 ```
 
 ### `s_hiftRight`
@@ -361,7 +361,7 @@ sign, so zeros come in.
       2 s_hiftRight 20 21 -20
 5 5 -5
       1 s_hiftRight b_yte 128 255
-40 7f
+0x40 0x7f
 ```
 
 ## Bytes
@@ -369,7 +369,8 @@ sign, so zeros come in.
 A Byte holds 0 to 255. It is its own kind of item beside the numbers
 and the characters: a Byte vector, matrix or array of any rank is an
 ordinary array, and every structural built-in works on it, padding with
-00. It prints as two hex digits, so it never reads as an Int. A Byte
+00. It prints as `0x` and two hex digits, so it never reads as an Int;
+boxed, its frame carries the mark `x`. A Byte
 compares with Bytes (`=`, `<`, `s_ort`, `i_ndexOf`) and takes the bit
 operations, but it is not a number: there is no arithmetic on Bytes,
 which therefore never overflow; compute in Int and convert. An array
@@ -386,10 +387,10 @@ an encoding.
 
 ```
       b_yte 0 1 72 255
-00 01 48 ff
+0x00 0x01 0x48 0xff
       2 3 r_eshape b_yte 0 15 16 127 128 255
-00 0f 10
-7f 80 ff
+0x00 0x0f 0x10
+0x7f 0x80 0xff
       b_yte 256
 error[domain]: b_yte takes 0 to 255, not 256 (b_yteWrap wraps on purpose)
 ```
@@ -403,7 +404,7 @@ saying so (hashes, checksums).
 
 ```
       b_yteWrap 256 -1 513 1000
-00 ff 01 e8
+0x00 0xff 0x01 0xe8
 ```
 
 ### `i_nt`
@@ -1991,7 +1992,7 @@ not, since nothing is decoded.
 
 ```
       []B_GET "work/reference-bytes.bin"
-00 01 7f 80 c8 ff
+0x00 0x01 0x7f 0x80 0xc8 0xff
 ```
 
 ### `[]B_GETR`
@@ -2006,7 +2007,7 @@ of a large file). A range that goes past the end is an error,
 
 ```
       []B_GETR ("work/reference-bytes.bin", 2, 3)
-7f 80 c8
+0x7f 0x80 0xc8
       i_nt []B_GETR ("work/reference-bytes.bin", 4, 2)
 200 255
       []B_GETR ("work/reference-bytes.bin", 4, 8)
@@ -2413,7 +2414,7 @@ is run: a file holding anything but values is refused, naming its line.
 
 ```
       ("demos/xtln/cases/settings.xtln", "db") []X_GET (("host", ""), ("port", 0), ("tls", 1 = 1))
-((host, x.local), (port, 5432), (tls, 0))
+(("host", "x.local"), ("port", 5432), ("tls", 0))
       ("demos/xtln/cases/settings.xtln", "grid") []X_GET 2 2 r_eshape 0
 1 2 3
 4 5 6

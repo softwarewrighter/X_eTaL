@@ -91,8 +91,8 @@ with no mark and the newlines it is given. UTF-16 is not offered yet.
 
 A `Byte` holds 0 to 255 (T12): its own kind of item beside the numbers
 and the characters, so a Byte vector or matrix is an ordinary array,
-printed as two hex digits (`48 69 ff`) so it never reads as an Int or
-as text. Bytes are what a binary file, a checksum or a hash is made
+printed as `0x` and two hex digits (`0x48 0x69 0xff`) so it never reads
+as an Int or as text. Bytes are what a binary file, a checksum or a hash is made
 of; they are not text, and the language keeps the two apart:
 
 - No built-in converts a Char to a Byte or a Byte to a Char, and an

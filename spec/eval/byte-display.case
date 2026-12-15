@@ -1,0 +1,30 @@
+# A Byte prints as 0x and two hex digits, so it never reads as an Int
+# (T12, the user 2026-12-14); drawn boxed, a Byte array's frame carries
+# the mark x, as numbers carry ~ and characters a line.
+== SOURCE
+b_yte 16 16 16
+10 10 10
+d_isplay b_yte 16 16 16
+d_isplay 10 10 10
+d_isplay 0 t_ake b_yte 1
+(42, 2.5, "hi", b_yte 10)
+== TYPE
+Byte
+Int
+Char
+Char
+Char
+(Int, Float, Char, Byte)
+== RESULT
+0x10 0x10 0x10
+10 10 10
+┌→─────────────┐
+│0x10 0x10 0x10│
+└x─────────────┘
+┌→───────┐
+│10 10 10│
+└~───────┘
+┌⊖┐
+│ │
+└x┘
+(42, 2.5, "hi", 0x0a)

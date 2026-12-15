@@ -97,19 +97,19 @@ hello X̲ᵉTᵃL
 100 10 1
 
       [1;32m⍝━━ Bytes and bits[0m
-      [3;32m⍝│ Bytes, 0 to 255: made from Ints (checked), printed as two hex digits.[0m
+      [3;32m⍝│ Bytes, 0 to 255: made from Ints (checked), printed as 0x and two hex digits.[0m
       b ← [34mb̲yte[0m [33m72[0m [33m105[0m [33m255[0m
       b[0m
-48 69 ff
+0x48 0x69 0xff
       [33m2[0m [33m3[0m [34mr̲eshape[0m b [34mc̲at[0m b        [2m⍝ a Byte array is an ordinary array[0m
-48 69 ff
-48 69 ff
+0x48 0x69 0xff
+0x48 0x69 0xff
       [34mi̲nt[0m b                      [2m⍝ back to Ints, for arithmetic[0m
 72 105 255
       [34mb̲yteWrap[0m [33m256[0m [33m257[0m [33m-1[0m        [2m⍝ n m_od 256, on purpose; b_yte 256 is an error[0m
-00 01 ff
+0x00 0x01 0xff
       b [34mb̲itXor[0m [34mb̲yte[0m [33m15[0m           [2m⍝ bit operations on Bytes stay in 0 to 255[0m
-47 66 f0
+0x47 0x66 0xf0
       [33m12[0m [34mb̲itAnd[0m [33m10[0m◆ [33m1[0m [34ms̲hiftLeft[0m [33m1[0m [33m2[0m [33m3[0m     [2m⍝ ... and on the 64-bit Int[0m
 8
 2 4 6
@@ -350,11 +350,11 @@ hello X̲ᵉTᵃL
 
       [1;32m⍝━━ Tuples and patterns[0m
       ([33m1[0m [33m2[0m [33m3[0m, [33m4.5[0m, [93m"abc"[0m)      [2m⍝ a tuple: several values of their own types side by side[0m
-(1 2 3, 4.5, abc)
+(1 2 3, 4.5, "abc")
       [3;32m⍝│ u:s_wapped p: the parts of a pair, swapped; a pattern takes them apart.[0m
       [32mᵘs̲wapped[0m ← { (a, b) → (b, a) }[0m
       [32mᵘs̲wapped[0m ([33m1[0m, [93m"x"[0m)[0m
-(x, 1)
+("x", 1)
       (n, (x, _)) ← ([33m3[0m, ([33m2.5[0m, [93m"unused"[0m))    [2m⍝ a pattern binds names; _ ignores a part[0m
       x [94m×[0m [34mf̲loat[0m n[0m
 7.5

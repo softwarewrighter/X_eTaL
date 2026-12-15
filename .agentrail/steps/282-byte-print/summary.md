@@ -1,0 +1,1 @@
+Byte prints 0x and two hex digits; boxed Byte frames marked x; tuple text parts quoted with ST1 escapes (D251). Spec byte-display, eight goldens rebased on purpose. Checks: clippy and tests for eval, bits, cli, web, debug; spec corpus; every golden through just spot; sw-checklist 474/0; spelling.
