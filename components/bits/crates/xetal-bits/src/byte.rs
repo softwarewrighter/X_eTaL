@@ -75,7 +75,7 @@ fn left(x: u8, k: u32, span: Span) -> Result<u8, Diagnostic> {
     u8::try_from(wide(x, k)).map_err(|_| {
         Diagnostic::new(
             "integer-overflow",
-            format!("{x:02x} shifted left {k} places does not fit a Byte (s_hiftLeftWrap drops the bits)"),
+            format!("0x{x:02x} shifted left {k} places does not fit a Byte (s_hiftLeftWrap drops the bits)"),
         )
         .with_span(span)
     })

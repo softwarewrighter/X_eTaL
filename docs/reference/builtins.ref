@@ -153,7 +153,8 @@ sign, so zeros come in.
 A Byte holds 0 to 255. It is its own kind of item beside the numbers
 and the characters: a Byte vector, matrix or array of any rank is an
 ordinary array, and every structural built-in works on it, padding with
-00. It prints as two hex digits, so it never reads as an Int. A Byte
+00. It prints as `0x` and two hex digits, so it never reads as an Int;
+boxed, its frame carries the mark `x`. A Byte
 compares with Bytes (`=`, `<`, `s_ort`, `i_ndexOf`) and takes the bit
 operations, but it is not a number: there is no arithmetic on Bytes,
 which therefore never overflow; compute in Int and convert. An array

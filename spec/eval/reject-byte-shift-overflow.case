@@ -2,7 +2,7 @@
 == SOURCE
 1 s_hiftLeft b_yte 128
 == ERROR
-error[integer-overflow]: 80 shifted left 1 places does not fit a Byte (s_hiftLeftWrap drops the bits)
+error[integer-overflow]: 0x80 shifted left 1 places does not fit a Byte (s_hiftLeftWrap drops the bits)
  --> -e:1:1
   |
 1 | 1 s_hiftLeft b_yte 128

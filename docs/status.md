@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 169 | 0 | 0 |
 | Language decisions | 220 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 625 | 0 | 0 |
+| Spec cases | 626 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -70,7 +70,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `i_nt` | `Byte -> Int` | works | 2 | 2 |
-| `b_yte` | `Int -> Byte` | works | 15 | 3 |
+| `b_yte` | `Int -> Byte` | works | 16 | 3 |
 | `b_yteWrap` | `Int -> Byte` | works | 1 | 1 |
 
 ### B13: trigonometry (radians)
@@ -221,7 +221,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `f_irst` | `a -> a` | works | 10 | 4 |
 | `r_avel` | `a -> a` | works | 3 | 2 |
 | `r_eshape` | `Int -> a -> a` | works | 88 | 2 |
-| `t_ake` | `Int -> a -> a` | works | 25 | 7 |
+| `t_ake` | `Int -> a -> a` | works | 26 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 6 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 16 | 5 |
 | `t_akeExact` | `Int -> a -> a` | works | 3 | 4 |
@@ -281,7 +281,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `m_ix` | `Any a => Box a -> a` | works | 3 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
 | `g_lyphs` | `Char -> Box Char` | works | 3 | 3 |
-| `d_isplay` | `a -> Char` | works | 10 | 5 |
+| `d_isplay` | `a -> Char` | works | 11 | 5 |
 | `p_artition` | `Truthy a => a -> b -> Box b` | works | 4 | 4 |
 
 ### B12, B18: encode and decode (radix on the left; decode on any numbers)
@@ -377,7 +377,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
 | T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 3 |
-| T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 19 |
+| T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 20 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
 | M1 | Values are immutable | works | 14 |
 | M2 | Mutation is an explicit escape hatch: only variables named with a trailing `!` may be reassigned in place (...) | works | 3 |

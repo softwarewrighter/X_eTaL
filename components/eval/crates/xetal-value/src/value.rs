@@ -12,7 +12,7 @@ pub enum Value<'a> {
     Float(f64),
     Bool(bool),
     Char(char),
-    /// A byte, 0 to 255 (T12): printed as two hex digits.
+    /// A byte, 0 to 255 (T12): printed as 0x and two hex digits.
     Byte(u8),
     /// A value of a built-in enumerated type (QD6): the type's name and
     /// the value's index (`tags`).

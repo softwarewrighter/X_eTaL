@@ -12,7 +12,7 @@
 
 use std::fmt;
 
-use xetal_array::layout;
+use xetal_array::{Kind, layout};
 
 use crate::Value;
 use crate::shown::{nested, shown};
@@ -25,7 +25,7 @@ impl fmt::Display for Value<'_> {
             Value::Float(x) => write!(f, "{x}"),
             Value::Bool(b) => f.write_str(if *b { "1" } else { "0" }),
             Value::Char(c) => write!(f, "{c}"),
-            Value::Byte(b) => write!(f, "{b:02x}"),
+            Value::Byte(b) => write!(f, "0x{b:02x}"),
             Value::Tag(ty, i) => f.write_str(&crate::tags::name(ty, *i)),
             Value::Event(e) => write!(f, "{e}"),
             Value::Unit => f.write_str("@"),
@@ -75,7 +75,7 @@ pub fn printed(v: &Value<'_>) -> String {
 
 /// The printed text of a tuple with these parts.
 fn tuple_text(parts: &[Value<'_>]) -> String {
-    let texts: Vec<String> = parts.iter().map(printed).collect();
+    let texts: Vec<String> = parts.iter().map(part_text).collect();
     if texts.iter().all(|t| !t.contains('\n')) {
         return format!("({})", texts.join(", "));
     }
@@ -87,6 +87,31 @@ fn tuple_text(parts: &[Value<'_>]) -> String {
     }
     let tall_last = texts.last().is_some_and(|t| t.contains('\n'));
     out.push_str(if tall_last { "\n)" } else { ")" });
+    out
+}
+
+/// A tuple's part as printed: a text (a Char scalar or vector) quoted
+/// as it is written, escapes and all, so `"10"` never reads as the Int
+/// 10 beside it (the user, 2026-12-14); when boxed, its frame says so.
+fn part_text(v: &Value<'_>) -> String {
+    let a = crate::as_array(v);
+    let chars = a.data().iter().all(|x| matches!(x, Value::Char(_)));
+    let text = a.rank() <= 1 && chars && (!a.data().is_empty() || a.kind() == Kind::Char);
+    if !text || xetal_grid::boxed() || matches!(v, Value::Boxed(_)) {
+        return printed(v);
+    }
+    let mut out = String::from("\"");
+    for item in a.data() {
+        if let Value::Char(c) = item {
+            match c {
+                '"' | '\\' => out.extend(['\\', *c]),
+                '\n' => out.push_str("\\n"),
+                '\t' => out.push_str("\\t"),
+                c => out.push(*c),
+            }
+        }
+    }
+    out.push('"');
     out
 }
 

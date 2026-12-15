@@ -16,5 +16,5 @@ u:e_q : Eq a => a -> a -> (a, a)
 (Int, Char)
 (Int, Int)
 == RESULT
-(2, two)
+(2, "two")
 (1, 1)

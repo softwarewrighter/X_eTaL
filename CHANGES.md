@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-14
 
+- 19:45 `feat` Values that print alike told apart (D251, T12, TU6; the user): a Byte prints `0x` and two hex digits (`0x10`, never read as the Int 10), a boxed Byte array's frame carries the mark `x`, and a tuple's text parts print quoted (`(10, 0x10, "10", "0x10")`). Spec byte-display; Byte and tuple cases reblessed; goldens learn-xetal, run-tour, run-echo-tour, bytes-read, bytes-write, xtln-data, xtln-io-read, xtln-io-write rebased on purpose.
 - 09:45 `feat` Files of bytes (T12, D250; step 280; reasoning-from-scratch's RX1, landed): `[]B_GET path`, `[]B_GETR (path, offset, length)` (seeks, never reading the rest; `error[past-end]`), `[]B_SIZE path`, `bytes []B_PUT path`. The store's `get_bytes` takes an optional range; the new crate xetal-binary keeps non-UTF-8 bytes in text stores (the live demo) as marked hex. Goldens bytes-read, bytes-past-end, bytes-negative, bytes-write; two spec rejections; reference entries.
 
 ## 2026-12-13

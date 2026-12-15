@@ -6,4 +6,4 @@
 scores
 1.5 2.5
 db
-((host, x.local), (port, 5432))
+(("host", "x.local"), ("port", 5432))
