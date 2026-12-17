@@ -1,0 +1,9 @@
+number = 284
+slug = "never-nested"
+status = "completed"
+description = "A function inside a result shows what it takes as Never (T11); found with a l..."
+role = "production"
+context_files = []
+created_at = "2026-12-16T18:34:35"
+completed_at = "2026-12-16T18:34:35"
+commits = ["b8cbaeb9111f377e14c62833c9a096efbff67bd0"]

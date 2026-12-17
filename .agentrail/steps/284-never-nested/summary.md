@@ -1,0 +1,1 @@
+What a nested function takes is no longer Never (D252); a value bound to such a result has one type (T5).
