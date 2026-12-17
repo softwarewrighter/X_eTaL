@@ -1,0 +1,34 @@
+/* The live demo's Explore mode (xetal-webexplore), scoped to
+   .xetal-explorer; the page's --bright, --bg, --line and --dim are
+   used when it sets them, and the token colors are the editor's
+   (.c-builtin, .c-number, ...). */
+.xetal-explorer { display: flex; flex-direction: column; height: 100vh; font-family: "JuliaMono", monospace; }
+.xetal-explorer h2 { font-size: 13px; margin: 6px 0 2px; color: var(--dim, #9aa0aa); font-weight: normal; }
+.xetal-explorer pre { margin: 0; white-space: pre; overflow: auto; }
+.ex-controls { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line, #333); }
+.ex-controls .help { margin-left: auto; }
+.ex-controls button[aria-pressed="true"] { border-color: var(--bright, #ffd21f); color: var(--bright, #ffd21f); }
+.ex-error { color: #ff6b6b; padding: 4px 8px; border-bottom: 1px solid var(--line, #333); white-space: pre-wrap; }
+.ex-panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
+.ex-source { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.ex-source textarea { height: 30%; min-height: 4em; font: inherit; font-size: 15px; resize: vertical; background: var(--bg, #16181d); color: inherit; border: 1px solid var(--line, #333); padding: 6px; }
+.ex-rendered { flex: 1; border: 1px solid var(--bright, #ffd21f); padding: 6px; font-size: 18px; line-height: 1.5; cursor: pointer; }
+.ex-hover { background: rgba(180, 83, 9, 0.35); }
+.ex-sel { background: rgba(220, 38, 38, 0.35); outline: 1px solid #dc2626; }
+.ex-side { overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.ex-focus { border: 1px solid var(--line, #333); padding: 6px; font-size: 15px; }
+.ex-type { color: var(--dim, #9aa0aa); }
+.ex-value { margin-top: 4px; color: var(--bright, #ffd21f); }
+.ex-dim { color: var(--dim, #9aa0aa); font-size: 12px; }
+.ex-values { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ex-row { cursor: pointer; }
+.ex-row td { padding: 1px 6px; vertical-align: top; border-bottom: 1px solid var(--line, #2a2a2a); }
+.ex-expr { white-space: nowrap; max-width: 30em; overflow: hidden; text-overflow: ellipsis; }
+.ex-val { white-space: pre; }
+.ex-tree { overflow: auto; }
+.ex-tree svg { background: #fff; border-radius: 4px; max-width: none; }
+.ex-tree g.node { cursor: pointer; }
+.ex-output { border: 1px solid var(--line, #333); padding: 4px; max-height: 12em; }
+.ex-help { position: fixed; top: 10%; left: 50%; transform: translateX(-50%); background: var(--bg, #16181d); border: 1px solid var(--bright, #ffd21f); padding: 12px 16px; max-width: 640px; z-index: 10; }
+.ex-help td { padding: 2px 8px; vertical-align: top; }
+@media (max-width: 800px) { .ex-panes { grid-template-columns: 1fr; } }

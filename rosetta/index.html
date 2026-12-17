@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X_eTaL -- the Rosetta stone</title>
+    <link rel="icon" href="/X_eTaL/rosetta/favicon-4e963492c77e259d.ico" integrity="sha384-NKMCH4BuN/1NVAgSqToQwJnP5xgiqUIJiOJ1eG5AC6sa/wf8wrswuP51hKKyrw4+"/>
+    
+<script type="module">
+import init, * as bindings from '/X_eTaL/rosetta/xetal-rosetta-81e641d7bb5970cf.js';
+const wasm = await init({ module_or_path: '/X_eTaL/rosetta/xetal-rosetta-81e641d7bb5970cf_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    <link rel="stylesheet" href="/X_eTaL/rosetta/app-b16baa1439c45a4a.css" integrity="sha384-OCk3/kYp/VYxhRZIblJ8gKoqQ8LWhfk0kUEphayDm5ylmRLGC5GRH2QPQbKkM9Ko"/>
+<link rel="modulepreload" href="/X_eTaL/rosetta/xetal-rosetta-81e641d7bb5970cf.js" crossorigin="anonymous" integrity="sha384-DJQZiBaGvlcHRmElDyjdzMDVZROx4tpBmz5AgxXuyvi7bLvj+v3+TcX34IQbZ6PT"><link rel="preload" href="/X_eTaL/rosetta/xetal-rosetta-81e641d7bb5970cf_bg.wasm" crossorigin="anonymous" integrity="sha384-uyKGPJM93KR+7i9YatJGLWgFFbwdOrTUuggbHw+7gOELsWkO0e9mg2A7F00I8+/f" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
