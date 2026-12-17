@@ -9,7 +9,7 @@ const PIECES: &[&str] = &[
     "count!",
     "m:pi",
     "r_ev",
-    "self_",
+    "s_elf",
     "u:s_quare",
     "c:K_",
     "r_/",

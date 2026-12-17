@@ -21,8 +21,9 @@ A name starts with a letter and continues with letters and digits.
 
 - A **variable** has no underline: `x`, `n`, `board2`.
 - A **function name** has exactly one underline, typed as `_`
-  directly after the letter it underlines: `r_ev` (reverse, r
-  underlined), `s_quare`, `self_` (f underlined).
+  directly after its first letter, which it underlines: `r_ev`
+  (reverse), `s_quare`. An underline anywhere else is an error that
+  shows the right spelling.
 - A function name may end in one **mark**:
   `| - / \ + * < > ~ ! ? % $ &`. Built-ins use marks only where APL
   gives them meaning (`r_/` reduce, `s_\` scan, `o_-` rotate); by

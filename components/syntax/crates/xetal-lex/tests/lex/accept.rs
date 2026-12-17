@@ -29,11 +29,11 @@ fn long_namespace_prefixes() {
 #[test]
 fn function_names() {
     assert_eq!(
-        kinds("r_ev s_quare self_ r_2 u:s_quare c:K_ l:B_"),
+        kinds("r_ev s_quare s_elf r_2 u:s_quare c:K_ l:B_"),
         [
             "Func(r_ev)",
             "Func(s_quare)",
-            "Func(self_)",
+            "Func(s_elf)",
             "Func(r_2)",
             "Func(u:s_quare)",
             "Func(c:K_)",

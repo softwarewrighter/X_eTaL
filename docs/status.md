@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 169 | 0 | 0 |
 | Language decisions | 220 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 626 | 0 | 0 |
+| Spec cases | 631 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -151,7 +151,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]B_PUT` | `Byte -> Char -> Int` | works | 1 | 1 |
 | `[]R_EAD` | `Unit -> Char` | works | 0 | 1 |
 | `[]E_RR` | `Char -> Char` | works | 0 | 1 |
-| `[]P_ANIC` | `Char -> Never` | works | 3 | 1 |
+| `[]P_ANIC` | `Char -> Never` | works | 4 | 1 |
 | `[]S_IGNAL` | `Char -> Char -> Never` | works | 15 | 2 |
 | `[]E_XIT` | `Int -> Never` | works | 5 | 1 |
 | `[]W_ARN` | `Any a => a -> Box Char -> a` | works | 8 | 3 |
@@ -223,13 +223,13 @@ conventions (naming, layout) work without a spec case citing them.
 | `r_eshape` | `Int -> a -> a` | works | 88 | 2 |
 | `t_ake` | `Int -> a -> a` | works | 26 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 6 | 4 |
-| `s_elect` | `Int -> a -> a` | works | 16 | 5 |
+| `s_elect` | `Int -> a -> a` | works | 18 | 5 |
 | `t_akeExact` | `Int -> a -> a` | works | 3 | 4 |
 | `d_ropExact` | `Int -> a -> a` | works | 2 | 3 |
 | `i_nBounds?` | `Truthy b => Int -> a -> b` | works | 1 | 3 |
-| `a_mend` | `a -> (Int, a) -> a` | works | 3 | 4 |
+| `a_mend` | `a -> (Int, a) -> a` | works | 4 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 7 | 6 |
-| `c_at` | `a -> a -> a` | works | 29 | 5 |
+| `c_at` | `a -> a -> a` | works | 31 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
@@ -276,8 +276,8 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 16 | 5 |
-| `d_isclose` | `Any a => Box a -> a` | works | 8 | 4 |
+| `e_nclose` | `Any a => a -> Box a` | works | 18 | 5 |
+| `d_isclose` | `Any a => Box a -> a` | works | 10 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 3 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
 | `g_lyphs` | `Char -> Box Char` | works | 3 | 3 |
@@ -320,7 +320,7 @@ conventions (naming, layout) work without a spec case citing them.
 | F9 | Quoted operands chain: in `'+ '* i_nner` the operand nearest the function binds first, so a two-operand (...) | works | 5 |
 | F10 | `t_hen` composes in pipeline order, beside `c_ompose`: `'f 'g t_hen x` is `g f x` (f then g, as Haskell's (...) | works | 0 |
 | N1 | A name starts with a letter | works | 1 |
-| N2 | A function name contains exactly one `_`, directly after its first letter, which underlines that letter (...) | works | 4 |
+| N2 | A function name contains exactly one `_`, directly after its first letter, which underlines that letter (...) | works | 7 |
 | N3 | A function name may end in one punctuation character from `\/ - / \ + * < > ~ ! ? % $ &` (`r_/`, `o_-`, (...) | works | 2 |
 | N4 | A mutable variable name ends in `!` (see M2) | works | 1 |
 | N5 | Namespaces are a leading prefix: `u:` for the user's definitions, `c:` for the combinator library; no (...) | works | 5 |
@@ -370,13 +370,13 @@ conventions (naming, layout) work without a spec case citing them.
 | T1 | A real `Bool` type; `=` and the comparisons return Bool | works | 11 |
 | T2 | `/` is true division and always returns a Float (`7 / 2` is `3.5`, `6 / 2` is `3.0`); integer quotient and (...) | works | 3 |
 | T3 | `=` is exact (IEEE) equality and transitive; `(0.1 + 0.2) = 0.3` is 0 | works | 3 |
-| T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 10 |
+| T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 11 |
 | T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 7 |
 | T7 | Array types are rank-erased, as in APL: every value is an array and a type names only the element type | works | 10 |
 | T8 | Comparisons: `=` and `!=` work on two values of any one scalar type (numbers compare exactly across Int (...) | works | 4 |
 | T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |
 | T10 | A comparison's open result type is settled at a top-level definition (X_eTaL-libraries' ask X17): when a (...) | works | 1 |
-| T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 3 |
+| T11 | A `Never` type, as Rust's `!` (the user, 2026-11-17): the type of an expression that never gives a value: (...) | works | 5 |
 | T12 | A `Byte` type (the user, 2026-12-12): a scalar holding 0 to 255, a third element kind beside the numbers (...) | works | 20 |
 | T4 | Type annotations: none in v0 (types are inferred) | works | 1 |
 | M1 | Values are immutable | works | 14 |

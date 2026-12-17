@@ -1,0 +1,10 @@
+# The underline goes on a function name's first letter (N2): a middle
+# letter is refused, and the message spells the name as it should be.
+== SOURCE
+u:ab_c := { _r }
+== ERROR
+error[bad-name]: a function name underlines its first letter: write `a_bc`
+ --> -e:1:5
+  |
+1 | u:ab_c := { _r }
+  |     ^

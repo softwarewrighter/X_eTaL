@@ -132,7 +132,7 @@ impl Symbol {
 }
 
 impl FuncName {
-    /// The name as written, without namespace or axes (`r_/`, `self_`).
+    /// The name as written, without namespace or axes (`r_/`, `s_elf`).
     pub fn spelled(&self) -> String {
         let (before, after) = self.stem.split_at(self.underline + 1);
         let mut out = format!("{before}_{after}");

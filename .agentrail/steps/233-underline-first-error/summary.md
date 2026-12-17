@@ -1,0 +1,1 @@
+A function name underlined on a later letter is error[bad-name] with the right spelling (N2, D253); lint underline-not-first retired; ask V1 landed. evolving-game and X_eTaL-gpu's generated samples move before their next pin.

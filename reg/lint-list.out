@@ -12,7 +12,6 @@ missing-left                suspicious   warn   a built-in that takes functions 
 global-assigned-in-function correctness  warn   a function makes a local from a global of the same name (write the global h:)
 global-mutable              style        warn   a top-level `!` variable (a global that changes)
 shadowed-global             style        warn   a parameter or local named like a top-level `!` variable (it hides it)
-underline-not-first         style        warn   a function name underlined on a later letter (the first letter is)
 function-name-case          pedantic     allow  a function named UpperCamel (functions are lowerCamel)
 mutable-constant            style        warn   a mutable variable named like a constant (UpperCamel)
 upper-case-name             pedantic     allow  a variable named in all capitals

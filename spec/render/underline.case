@@ -1,5 +1,5 @@
 # The underline is drawn under the underlined letter (N2).
 == SOURCE
-r_ev self_ u:s_quare
+r_ev s_elf u:s_quare
 == RENDER
-r̲ev self̲ ᵘs̲quare
+r̲ev s̲elf ᵘs̲quare

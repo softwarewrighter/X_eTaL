@@ -1,5 +1,5 @@
-//! Names: `[ns:]stem`, where a `_` directly after a letter underlines it
-//! and makes the name a function name (N1-N5, D-8, D-9).
+//! Names: `[ns:]stem`, where a `_` directly after the first letter
+//! underlines it and makes the name a function name (N1-N5, D-8, D-9).
 
 use xetal_base::Span;
 
@@ -66,7 +66,8 @@ fn namespace(cur: &mut Cursor) -> Result<Option<String>, LexError> {
 
 const PREFIX: &str = "a namespace prefix is a lowercase letter, then lowercase letters or digits (like b2: or combinators:)";
 
-/// Letters and digits with at most one `_`, which must follow a letter.
+/// Letters and digits with at most one `_`, directly after the first
+/// letter (N2).
 fn stem(cur: &mut Cursor) -> Result<(String, Option<usize>), LexError> {
     let mut stem = String::new();
     let mut underline = None;
@@ -81,7 +82,19 @@ fn stem(cur: &mut Cursor) -> Result<(String, Option<usize>), LexError> {
                     "an underline must directly follow a letter",
                 ));
             }
-            underline = Some(stem.len() - 1);
+            if stem.len() > 1 {
+                let rest: String = (1..)
+                    .map_while(|i| cur.peek_at(i).filter(u8::is_ascii_alphanumeric))
+                    .map(char::from)
+                    .collect();
+                let message = format!(
+                    "a function name underlines its first letter: write `{}_{}{rest}`",
+                    &stem[..1],
+                    &stem[1..]
+                );
+                return Err(LexError::at(ErrorKind::BadName, cur.pos, message));
+            }
+            underline = Some(0);
         } else {
             break;
         }
