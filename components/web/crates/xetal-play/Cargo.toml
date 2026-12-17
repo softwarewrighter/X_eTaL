@@ -24,6 +24,7 @@ xetal-bindings.workspace = true
 xetal-arith.workspace = true
 xetal-lint.workspace = true
 xetal-store.workspace = true
+xetal-trace.workspace = true
 
 [dev-dependencies]
 xetal-libs.workspace = true

@@ -353,8 +353,8 @@ here = "Saga 39, tuples with patterns (docs/tuples.md, lanes/tuples; with X_eTaL
 id = "D8"
 repo = "X_eTaL-demos"
 ask = "a per-operation evaluation trace through `xetal-play`"
-state = "planned"
-here = "a step of Saga 17, trace and explain"
+state = "landed"
+here = "step 288 (Saga 17's xetal-play part): `xetal_play::trace(src, seed, limit)` lists each operation of the program's own text (a built-in or a function applied) in the order it finishes, with its line, column, text, printed value and shape; a library's inner operations are left out; past the limit it stops listing and the run finishes"
 
 [[ask]]
 id = "D9"

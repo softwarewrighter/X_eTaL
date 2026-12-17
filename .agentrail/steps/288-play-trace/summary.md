@@ -1,0 +1,1 @@
+xetal_play::trace (xetal-trace crate): each operation of the program's own text with place, text, value and shape, in finishing order; ask D8 landed

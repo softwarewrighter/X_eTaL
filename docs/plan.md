@@ -1989,6 +1989,16 @@ through the trace tree. A step exposes the trace tree through
 `xetal-play` (ask D8 from X_eTaL-demos: a per-operation trace that
 programs embedding XeTaL can show).
 
+Done ahead of the rest (step 288, 2026-12-17, the user's request to
+satisfy X_eTaL-demos' open asks): `xetal_play::trace(src, seed,
+limit)` gives a page each operation of the program's own text in the
+order it finishes (line, column, text, the value printed, its shape),
+on the steppable machine (D50): an operation begins when the machine
+evaluates an application and finishes when a value comes back to the
+stack depth it began at; a function value (a function given only some
+of its arguments) is not listed; a library's own operations are left
+out. The trace tree, `xetal explain` and the stepper stay to do.
+
 ## Saga 18 -- transducers (research, then perhaps a library)
 
 Asked for by the user (2026-10-01), to research and possibly
