@@ -1,0 +1,3 @@
+command = """printf 'abcdef' | ./target/debug/xetal eval -e '[]B_GETR ("/dev/stdin", 2, 3)'"""
+exit_code = 0
+desc = "a range of a pipe is read in order, without seeking (D254)"

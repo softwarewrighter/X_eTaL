@@ -32,6 +32,7 @@ Each notice's text is in `docs/asks.md`.
 
 - V1 (landed): the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent. Here: step 233 (N2, D253): a later letter is error[bad-name], which gives the right spelling
 - V2 (landed): a code string standing alone was not parsed (`t_ally c"1 + (2"` ran). Here: step 227 (ST5, D214): every code string is lexed and parsed before any macro runs
+- V4 (landed): reading standard input from a pipe fails after the pin: `printf "a\n" | xetal run f.xtl`, where f.xtl is `[]N_GET "/dev/stdin"`, gives error[io] Illegal seek. Here: 2026-12-17 (D254): a whole read is read to its end again, whatever it is; broken since step 280 (83991b81), so dec771ee never had it
 
 ## Waiting here
 

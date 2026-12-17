@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-17
+
+- 09:48 `fix` Standard input from a pipe is read again: `printf "a\n" | xetal run f.xtl` with `[]N_GET "/dev/stdin"` was error[io] (Illegal seek) since step 280 (D254; X_eTaL-video's report). `[]B_GETR` of a pipe reads it in order; `[]B_SIZE` of one is an error, as it has no size.
+
 ## 2026-12-16
 
 - 20:36 `feat` A function name underlined on a later letter is an error (step 233, N2, D253; X_eTaL-video's ask V1): `ab_c`, `step_` and `fn_2` are error[bad-name], and the message gives the right spelling. The lint `underline-not-first` is retired; its notice says how to move. lint-list rebased on purpose.

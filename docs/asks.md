@@ -18,7 +18,7 @@ build already does what the ask wants.
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
 | X_eTaL-libraries | 19 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
-| X_eTaL-video | 2 | 0 | 0 | 0 | 1 |
+| X_eTaL-video | 3 | 0 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
 | X_eTaL-gpu | 1 | 0 | 3 | 1 | 9 |
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
@@ -26,7 +26,7 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| All | 86 | 10 | 22 | 11 | 26 |
+| All | 87 | 10 | 22 | 11 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -376,6 +376,7 @@ late, 2026-11-29.
 | V1 | the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent | landed | step 233 (N2, D253): a later letter is error[bad-name], which gives the right spelling | passes |
 | V2 | a code string standing alone was not parsed (`t_ally c"1 + (2"` ran) | landed | step 227 (ST5, D214): every code string is lexed and parsed before any macro runs | passes |
 | V3 | a reduce along the last axis whatever the rank: `'+ r_/_2 x` is error[axis] when x is a vector, so a function written for a matrix of comparisons fails for one frame | new | not yet triaged; the video library uses e_ach over the frames | - |
+| V4 | reading standard input from a pipe fails after the pin: `printf "a\n" | xetal run f.xtl`, where f.xtl is `[]N_GET "/dev/stdin"`, gives error[io] Illegal seek | landed | 2026-12-17 (D254): a whole read is read to its end again, whatever it is; broken since step 280 (83991b81), so dec771ee never had it | - |
 
 ## X_eTaL-FBP
 
