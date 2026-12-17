@@ -113,6 +113,7 @@ unsaved until Save.
 | `unknown-lint` | suspicious | warn | a `# lint:` comment with a bad level, no names, or an unknown name |
 | `unused-binding` | suspicious | warn | a lambda parameter or local `:=` nothing uses; `_ :=`, `_r`/`_l`, the unused parameter `_u` and top-level names are exempt |
 | `redundant-lambda` | complexity | warn | a lambda that only passes its arguments to a named function (`'{ x -> n_eg x }` is `'n_eg`) or returns its argument (`'i_d`); a definition's whole value is exempt, and so is power (`{ a b -> a ^ b }`: `'^` is an exponent, so power has no quoted form) |
+| `needless-apply` | complexity | warn | a group holding only a function's name, applied with `)_`: `(r_ev)_ v` and `('r_ev)_ v` are `r_ev v`; a variable (`(f)_ v`), a symbol (`('-)_ 10`) and a derived function (`('+ r_/)_ v`) are left; fix: write the name |
 | `global-assigned-in-function` | correctness | warn | a function (any lambda) binding a `!` name that a plain top-level variable has, from a value that reads it (`n! := n! + x`): under M6 that makes a local and leaves the global unchanged, so a write meant for the global is lost; each such binding is reported, in a `u:` or an `h:` function alike; fix (with the first finding for a global): rename the global `h:NAME!` everywhere it is written (docs/functions-mutating-globals.md). A fresh local beside a global (`n! := 0`) is `shadowed-global`'s |
 | `global-mutable` | style | warn | a `!` variable bound at a file's top level (plain, `h:` or `l:`), once at its first binding (M6: functions use locals, globals are the exception); `# lint: allow global-mutable` where a global is the point |
 | `shadowed-global` | style | warn | a parameter or local `:=` named like a top-level `!` variable, which it hides (M6); a value that never changes may be shadowed as any lexical name is |
@@ -282,6 +283,8 @@ these rules testable one by one.
                   escapes-could-be-raw
      directive.rs string-holds-directive
      scan.rs      strings() runs them all; line_col() places them
+  components/lint: xetal-applied  (needless-apply, over the file's
+                   own tokens: Core is the same either way)
   components/codecheck: xetal-codecheck  (string-kind, code-check:
                    code strings against their macros' contracts, over
                    the file's tokens and the calls the loader records)

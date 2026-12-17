@@ -1,0 +1,10 @@
+What it does: warns on a group that holds only a function's name, quoted or not, and is applied with `)_` (`(r_ev)_ x`, `('r_ev)_ x`). The fix writes the name alone.
+
+Why: `(expr)_ x` applies a value that holds a function. A name with an underline is a function already, so the group adds nothing.
+
+Example:
+    (r_ev)_ 1 2 3
+Instead:
+    r_ev 1 2 3
+
+A group around a variable (`f := 'r_ev`, then `(f)_ 1 2 3`) is not reported: that is how a held function is applied. Nor is a symbol (`('-)_ 10` is 10 minus something; `- 10` is an error) or a group that does more (`('+ r_/)_ v`).

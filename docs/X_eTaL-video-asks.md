@@ -32,11 +32,13 @@ Each notice's text is in `docs/asks.md`.
 
 - V1 (landed): the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent. Here: step 233 (N2, D253): a later letter is error[bad-name], which gives the right spelling
 - V2 (landed): a code string standing alone was not parsed (`t_ally c"1 + (2"` ran). Here: step 227 (ST5, D214): every code string is lexed and parsed before any macro runs
+- V3 (landed): a reduce along the last axis whatever the rank: `'+ r_/_2 x` is error[axis] when x is a vector, so a function written for a matrix of comparisons fails for one frame. Here: the rank form does it at any rank, and did at dec771ee: `1 '{ '+ r_/ _r } r_ank x` reduces each rank-1 cell, so a vector gives one number and a matrix one a row; `'+ r_/_2` names an axis, so a vector has none (A6). The reference says so under r_ank (2026-12-17)
 - V4 (landed): reading standard input from a pipe fails after the pin: `printf "a\n" | xetal run f.xtl`, where f.xtl is `[]N_GET "/dev/stdin"`, gives error[io] Illegal seek. Here: 2026-12-17 (D254): a whole read is read to its end again, whatever it is; broken since step 280 (83991b81), so dec771ee never had it
+- V5 (landed): a lint for an applied group around a function name: `(r_ev)_ 1 2 3` and `('r_ev)_ 1 2 3` are a longer way to write `r_ev 1 2 3`, and no lint group reports them. Here: 2026-12-17 (D255): `needless-apply` (complexity, warn), with a fix
 
 ## Waiting here
 
-- V3 (new): a reduce along the last axis whatever the rank: `'+ r_/_2 x` is error[axis] when x is a vector, so a function written for a matrix of comparisons fails for one frame. Here: not yet triaged; the video library uses e_ach over the frames
+None.
 
 ## Declined
 

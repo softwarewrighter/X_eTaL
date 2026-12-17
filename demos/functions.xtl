@@ -92,6 +92,7 @@ ten := ('-)_ 10
 # A lambda reads better than a quoted symbol: "10 minus" and "minus 10".
 { 10 - _r } 4
 { _r - 10 } 15
+# lint: allow needless-apply
 (('r_eshape)_ 2 3)_ r_ange 6
 
 # Negative three: the literal, or n_eg (a bare - 3 is refused).

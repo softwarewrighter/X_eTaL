@@ -4,6 +4,7 @@ deprecated-private          deprecated   warn   a library's bare top-level funct
 unknown-lint                suspicious   warn   a `# lint:` directive names no lint, group or level
 unused-binding              suspicious   warn   a lambda parameter or local binding that is never used
 redundant-lambda            complexity   warn   a lambda that only passes its arguments to a named function
+needless-apply              complexity   warn   a function's name in a group applied with `)_` (the name alone is the same)
 missing-bang                style        warn   a function that calls an effect but has no `!` in its name
 needless-bang               pedantic     allow  a `!` function that calls no effect
 int-condition               suspicious   warn   a guard whose condition is an Int (a count), not a truth

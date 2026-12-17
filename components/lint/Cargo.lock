@@ -538,6 +538,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-applied"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-core",
+ "xetal-lex",
+]
+
+[[package]]
 name = "xetal-arith"
 version = "0.1.0"
 dependencies = [
@@ -841,6 +850,7 @@ dependencies = [
 name = "xetal-linter"
 version = "0.1.0"
 dependencies = [
+ "xetal-applied",
  "xetal-base",
  "xetal-codecheck",
  "xetal-ir",

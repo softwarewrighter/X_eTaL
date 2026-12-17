@@ -1,0 +1,9 @@
+# needless-apply: the group holds only a function's name.
+(r_ev)_ 1 2 3
+('r_ev)_ 1 2 3
+1 ('c_at)_ 2
+# Not reported: a held function, a symbol, a derived function.
+f := 'r_ev
+(f)_ 1 2 3
+('-)_ 10
+('+ r_/)_ 1 2 3

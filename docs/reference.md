@@ -1455,7 +1455,8 @@ The rank form: `k 'f r_ank x` applies f to each rank-k cell of x (the
 cells made of its last k axes, so 1 means each row of a matrix and 0
 each item) and puts the results back along x's other axes, padded as
 `m_ix` pads them when they differ in length. A negative k counts the
-leading axes instead: -1 is each major cell.
+leading axes instead: -1 is each major cell. A reduce along the last
+axis, whatever the rank, is the rank form with k 1.
 
 ```
       1 'g_rade r_ank N
@@ -1464,6 +1465,10 @@ leading axes instead: -1 is each major cell.
       1 'r_ev r_ank M
 3 2 1
 6 5 4
+      1 '{ '+ r_/ _r } r_ank M
+6 15
+      1 '{ '+ r_/ _r } r_ank v
+6
       -1 '{ '+ r_/ _r } r_ank M
 6 15
 ```
