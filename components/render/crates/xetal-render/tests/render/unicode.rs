@@ -29,7 +29,7 @@ fn plain_tokens_are_unchanged() {
 #[test]
 fn the_underlined_letter_is_underlined() {
     assert_eq!(dec("r_ev"), format!("r{UL}ev"));
-    assert_eq!(dec("self_"), format!("self{UL}"));
+    assert_eq!(dec("s_elf"), format!("s{UL}elf"));
     assert_eq!(dec("r_/ o_-"), format!("r{UL}/ o{UL}-"));
 }
 

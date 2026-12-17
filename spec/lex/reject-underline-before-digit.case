@@ -1,0 +1,10 @@
+# `fn_2` underlines the n: it is no axis subscript, which comes after a
+# whole function name (`f_n_2`), so it is refused (N2).
+== SOURCE
+u:fn_2 := { _r }
+== ERROR
+error[bad-name]: a function name underlines its first letter: write `f_n2`
+ --> -e:1:5
+  |
+1 | u:fn_2 := { _r }
+  |     ^

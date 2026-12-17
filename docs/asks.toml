@@ -185,18 +185,16 @@ To act on it:
 [[notice]]
 title = "a function name's underline goes on its first letter"
 breaking = true
-since = "step 232, 2026-11-28"
-fix = "a function name underlined on a later letter (`u:ab_c`, a parameter `step_`) warns `underline-not-first`; `xetal lint --fix FILE` moves the underline to the first letter everywhere (`step_` becomes `s_tep`). It becomes an error once the repositories using it have moved."
+since = "step 233, 2026-12-16"
+fix = "a function name underlined on a later letter (`u:ab_c`, a parameter `step_`) is error[bad-name], and the message gives the right spelling. Before moving the pin, run `xetal lint --fix FILE` with the xetal you are pinned to (2dd88be0 or later): it renames the name everywhere. The lint `underline-not-first` is gone from this version."
 text = """
 A function name underlines its first letter (N2, decided with the
-user): `s_tep`, `o_utcome`, `u:n_ear`. A name underlined on a later
-letter still runs, but `xetal lint` warns `underline-not-first`, and
-its fix renames the name everywhere it is written. Underlining the
-last letter (`step_`, the snake-style function parameter) is the
-common case; at the time of writing that is X_eTaL-libraries (18
-names, among them `u:near_`, `u:hits_`, `legal_`, `view_`) and
-sw-fun/evolving-game (13, among them `step_`, `outcome_`, `status_`).
-After the move the old spelling becomes an error (step 233).
+user): `s_tep`, `o_utcome`, `u:n_ear`. From step 232 a later letter
+was a lint with a fix; it is now refused by the lexer, in a program,
+a library and a code string. X_eTaL-libraries has moved. Still to
+move before their next pin: sw-fun/evolving-game (10 files, among them
+`step_`, `legal_`, `outcome_`, `new_`) and X_eTaL-gpu's generated
+samples in site-assets/ray/pipes-rtx (`batch_`, `step_`).
 """
 
 [[notice]]
@@ -1224,8 +1222,10 @@ here = "2026-11-29, branch pr/lint-fix-g14: the rename's edits in an imported li
 id = "V1"
 repo = "X_eTaL-video"
 ask = "the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent"
-state = "partly landed"
-here = "step 232 (N2, D217): lint warns underline-not-first and --fix moves the underline; the lexer refusal is step 233"
+state = "landed"
+here = "step 233 (N2, D253): a later letter is error[bad-name], which gives the right spelling"
+repro = "u:ab_c := { _r }"
+works = "error[bad-name]"
 
 [[ask]]
 id = "V2"

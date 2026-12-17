@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-16
 
+- 20:36 `feat` A function name underlined on a later letter is an error (step 233, N2, D253; X_eTaL-video's ask V1): `ab_c`, `step_` and `fn_2` are error[bad-name], and the message gives the right spelling. The lint `underline-not-first` is retired; its notice says how to move. lint-list rebased on purpose.
 - 17:53 `fix` A function inside a result no longer shows what it takes as `Never` (D252, T11; found with a lens prototype): `{ k -> ('{ v -> v }, k) }` is `(Any a, Any b) => a -> (b -> b, a)`. A value bound to such a result has one type, as every value does (T5). Spec never-nested, reject-value-two-types.
 
 ## 2026-12-14

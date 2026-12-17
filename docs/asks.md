@@ -18,7 +18,7 @@ build already does what the ask wants.
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
 | X_eTaL-libraries | 19 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
-| X_eTaL-video | 1 | 1 | 0 | 0 | 1 |
+| X_eTaL-video | 2 | 0 | 0 | 0 | 1 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
 | X_eTaL-gpu | 1 | 0 | 3 | 1 | 9 |
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
@@ -26,7 +26,7 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| All | 85 | 11 | 22 | 11 | 26 |
+| All | 86 | 10 | 22 | 11 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -159,14 +159,12 @@ To act on it:
 ## Notice: a function name's underline goes on its first letter
 
 A function name underlines its first letter (N2, decided with the
-user): `s_tep`, `o_utcome`, `u:n_ear`. A name underlined on a later
-letter still runs, but `xetal lint` warns `underline-not-first`, and
-its fix renames the name everywhere it is written. Underlining the
-last letter (`step_`, the snake-style function parameter) is the
-common case; at the time of writing that is X_eTaL-libraries (18
-names, among them `u:near_`, `u:hits_`, `legal_`, `view_`) and
-sw-fun/evolving-game (13, among them `step_`, `outcome_`, `status_`).
-After the move the old spelling becomes an error (step 233).
+user): `s_tep`, `o_utcome`, `u:n_ear`. From step 232 a later letter
+was a lint with a fix; it is now refused by the lexer, in a program,
+a library and a code string. X_eTaL-libraries has moved. Still to
+move before their next pin: sw-fun/evolving-game (10 files, among them
+`step_`, `legal_`, `outcome_`, `new_`) and X_eTaL-gpu's generated
+samples in site-assets/ray/pipes-rtx (`batch_`, `step_`).
 
 ## Notice: write a library's helpers with h:
 
@@ -375,7 +373,7 @@ late, 2026-11-29.
 
 | # | Ask | State | Here | Repro |
 | - | --- | ----- | ---- | ----- |
-| V1 | the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent | partly landed | step 232 (N2, D217): lint warns underline-not-first and --fix moves the underline; the lexer refusal is step 233 | - |
+| V1 | the underline belongs on a name's first letter only, but a later letter was accepted (`u:ab_c` ran) and lint was silent | landed | step 233 (N2, D253): a later letter is error[bad-name], which gives the right spelling | passes |
 | V2 | a code string standing alone was not parsed (`t_ally c"1 + (2"` ran) | landed | step 227 (ST5, D214): every code string is lexed and parsed before any macro runs | passes |
 | V3 | a reduce along the last axis whatever the rank: `'+ r_/_2 x` is error[axis] when x is a vector, so a function written for a matrix of comparisons fails for one frame | new | not yet triaged; the video library uses e_ach over the frames | - |
 

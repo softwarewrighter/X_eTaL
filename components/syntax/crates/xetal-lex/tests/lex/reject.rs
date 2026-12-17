@@ -21,6 +21,16 @@ fn underline_rules_for_function_names() {
 }
 
 #[test]
+fn the_underline_is_on_the_first_letter() {
+    assert_reject("ab_c", "bad-name", 2, 3); // a middle letter
+    assert_reject("step_", "bad-name", 4, 5); // the last letter
+    assert_reject("u:ab_c", "bad-name", 4, 5); // after a namespace
+    assert_reject("fn_2", "bad-name", 2, 3); // not an axis subscript
+    assert_reject("[]NG_ET", "bad-name", 4, 5); // a system name
+    assert_reject("emp_ty?", "bad-name", 3, 4); // with a mark
+}
+
+#[test]
 fn trailing_marks() {
     assert_reject("f_-1", "bad-mark", 3, 4); // the name ends after one mark
     assert_reject("o_->", "bad-mark", 3, 4);
@@ -79,7 +89,6 @@ fn namespaces() {
 #[test]
 fn no_niladic_call_sugar() {
     assert_reject("n_ow@", "no-niladic-sugar", 4, 5);
-    assert_reject("now_@", "no-niladic-sugar", 4, 5);
 }
 
 #[test]

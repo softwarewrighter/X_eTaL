@@ -95,13 +95,6 @@ pub(crate) const LINTS: &[Lint] = &[
         explain: include_str!("../explain/shadowed-global.txt"),
     },
     Lint {
-        name: "underline-not-first",
-        group: Group::Style,
-        level: Level::Warn,
-        summary: "a function name underlined on a later letter (the first letter is)",
-        explain: include_str!("../explain/underline-not-first.txt"),
-    },
-    Lint {
         name: "function-name-case",
         group: Group::Pedantic,
         level: Level::Allow,

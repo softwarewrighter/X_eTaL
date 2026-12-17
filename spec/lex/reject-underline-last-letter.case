@@ -1,0 +1,10 @@
+# The snake-style spelling, underlined on the last letter, is refused
+# (N2), a function parameter too.
+== SOURCE
+u:a_pply := { step_ x -> step_ x }
+== ERROR
+error[bad-name]: a function name underlines its first letter: write `s_tep`
+ --> -e:1:19
+  |
+1 | u:a_pply := { step_ x -> step_ x }
+  |                   ^

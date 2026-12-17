@@ -154,7 +154,7 @@ No dates, hosts, commit hashes or absolute paths are pinned (grepped).
   the deliberately false `c"5 = 2 * 2" m:t_est< "doubling"`
   (`lib/Macros.xtlm`). They make a search for FAIL noisy; consider
   wording the demo's check output `not ok:`.
-- `macros-run` and `macros-expand` define `u:max_s` as a sum
+- `macros-run` and `macros-expand` define `u:s_max` as a sum
   (`"sum max" e_ach<`): a template whose name does not mislead.
 
 ## Suggested order

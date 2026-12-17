@@ -10,7 +10,7 @@ const PIECES: &[&str] = &[
     "m:pi",
     "q:x",
     "r_ev",
-    "self_",
+    "s_elf",
     "u:s_quare",
     "c:K_",
     "r_/",
