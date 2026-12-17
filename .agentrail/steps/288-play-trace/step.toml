@@ -1,0 +1,8 @@
+number = 288
+slug = "play-trace"
+status = "pending"
+description = "Ask D8 from X_eTaL-demos (planned as a step of Saga 17): a per-operation eval..."
+role = "production"
+context_files = []
+created_at = "2026-12-17T23:31:14"
+commits = []
