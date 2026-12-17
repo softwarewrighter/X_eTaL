@@ -8,3 +8,7 @@ Instead:
     r_ev 1 2 3
 
 A group around a variable (`f := 'r_ev`, then `(f)_ 1 2 3`) is not reported: that is how a held function is applied. Nor is a symbol (`('-)_ 10` is 10 minus something; `- 10` is an error) or a group that does more (`('+ r_/)_ v`).
+
+Where the long form is the point (a lesson showing what `)_` does), keep it with a comment:
+    # lint: allow needless-apply
+    (r_ev)_ 1 2 3
