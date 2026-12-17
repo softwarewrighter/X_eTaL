@@ -1,0 +1,1 @@
+Standard input from a pipe fails since step 280: []N_GET of /dev/stdin is Illegal seek (X_eTaL-video's ask V4). Read a whole file to its end; seek only for a range of a regular file.
