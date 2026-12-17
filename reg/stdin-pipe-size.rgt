@@ -1,0 +1,3 @@
+command = """printf 'abcdef' | ./target/debug/xetal eval -e '[]B_SIZE "/dev/stdin"'"""
+exit_code = 1
+desc = "a pipe has no size: error[io] (D254)"

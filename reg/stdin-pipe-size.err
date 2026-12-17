@@ -1,0 +1,5 @@
+error[io]: []B_SIZE: /dev/stdin: not a regular file, so it has no size
+ --> -e:1:1
+  |
+1 | []B_SIZE "/dev/stdin"
+  | ^^^^^^^^^^^^^^^^^^^^^

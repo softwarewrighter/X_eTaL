@@ -1,0 +1,3 @@
+command = '''printf 'a\nb\n' | ./target/debug/xetal eval -e '[]N_GET "/dev/stdin"''''
+exit_code = 0
+desc = "standard input from a pipe is read to its end (D254)"

@@ -1244,6 +1244,13 @@ state = "new"
 here = "not yet triaged; the video library uses e_ach over the frames"
 
 [[ask]]
+id = "V4"
+repo = "X_eTaL-video"
+ask = "reading standard input from a pipe fails after the pin: `printf \"a\\n\" | xetal run f.xtl`, where f.xtl is `[]N_GET \"/dev/stdin\"`, gives error[io] Illegal seek"
+state = "landed"
+here = "2026-12-17 (D254): a whole read is read to its end again, whatever it is; broken since step 280 (83991b81), so dec771ee never had it"
+
+[[ask]]
 id = "FBP1"
 repo = "X_eTaL-FBP"
 ask = "records and sum types: a packet as a typed record, its kind a closed set of variants (its X1)"

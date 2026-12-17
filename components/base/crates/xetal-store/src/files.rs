@@ -18,17 +18,32 @@ impl Store for Disk {
         self.put_bytes(path, text.as_bytes())
     }
 
-    /// A range is read by seeking, never reading the rest (RX1).
+    /// All of it is read to its end, whatever its length says (a pipe's
+    /// is 0). A range of a file is read by seeking, never reading the
+    /// rest (RX1); a pipe or a device cannot seek and has no length, so
+    /// a range of one is read in order, as far as the range goes.
     fn get_bytes(&self, path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
         use std::io::{Read, Seek, SeekFrom};
         let fail = |e: std::io::Error| format!("{path}: {e}");
+        let Some((at, len)) = part else {
+            let bytes = std::fs::read(path).map_err(fail)?;
+            return Ok(Part::cut(bytes, None));
+        };
         let mut file = std::fs::File::open(path).map_err(fail)?;
-        let size = file.metadata().map_err(fail)?.len();
-        let (at, len) = part.unwrap_or((0, size));
-        file.seek(SeekFrom::Start(at.min(size))).map_err(fail)?;
+        let about = file.metadata().map_err(fail)?;
         let mut bytes = Vec::new();
-        file.take(len).read_to_end(&mut bytes).map_err(fail)?;
-        Ok(Part { bytes, size })
+        if about.is_file() {
+            let size = about.len();
+            file.seek(SeekFrom::Start(at.min(size))).map_err(fail)?;
+            file.take(len).read_to_end(&mut bytes).map_err(fail)?;
+            return Ok(Part { bytes, size });
+        }
+        if len == 0 {
+            return Err(format!("{path}: not a regular file, so it has no size"));
+        }
+        let end = at.saturating_add(len);
+        file.take(end).read_to_end(&mut bytes).map_err(fail)?;
+        Ok(Part::cut(bytes, part))
     }
 
     fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {

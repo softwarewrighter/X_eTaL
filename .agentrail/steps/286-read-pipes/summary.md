@@ -1,0 +1,1 @@
+A whole read is read to its end, so pipes work again; ranges of pipes read in order; no size for a pipe (D254, ask V4).
