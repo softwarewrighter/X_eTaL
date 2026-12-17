@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-16
+
+- 17:53 `fix` A function inside a result no longer shows what it takes as `Never` (D252, T11; found with a lens prototype): `{ k -> ('{ v -> v }, k) }` is `(Any a, Any b) => a -> (b -> b, a)`. A value bound to such a result has one type, as every value does (T5). Spec never-nested, reject-value-two-types.
+
 ## 2026-12-14
 
 - 20:43 `fix` The live demo upgrades a library it seeded among your files when you never edited it (the user's report: user-macros.xtl failed with error[unused-argument], their browser keeping Repeat.xtlm from before step 110). Every shipped version's hash is listed (seeded.txt, from git history); a test fails until a changed library's new hash is added. `refactor` xetal-web regrouped into three crates: xetal-demos (no browser: demos, Open, seeding, the shell's files; the demo tests moved here), xetal-webkeys (keys, panes, pages) and xetal-web (the page, run.rs).

@@ -1,0 +1,20 @@
+# A function inside a result takes arguments of its own: what it takes
+# is its caller's to give, so it is not Never (T11). What nothing gives
+# is still Never, inside a tuple too.
+== SOURCE
+u:p_air := { k -> ('{ v -> v }, k) }
+u:a_t := { k -> ('{ v -> d_isclose k s_elect v }, '{ x v -> v a_mend (k, e_nclose x) }) }
+u:f_ails := { m -> ('{ x -> []P_ANIC m }, m) }
+u:g_et := { (g_, p_) s -> g_ s }
+(u:a_t 1) u:g_et "ab" "cd"
+(u:a_t 2) u:g_et (e_nclose 1 2) c_at e_nclose 3 4
+== TYPE
+u:p_air : (Any a, Any b) => a -> (b -> b, a)
+u:a_t : (Any a, Any b) => Int -> (Box a -> a, b -> Box b -> Box b)
+u:f_ails : Any a => Char -> (a -> Never, Char)
+u:g_et : (Any a, Any b, Any c) => (a -> b, c) -> a -> b
+Char
+Int
+== RESULT
+ab
+3 4

@@ -1,0 +1,19 @@
+# A value bound to a name has one type (T5), also when it is a pair of
+# functions made by a generic one: its first use settles it. It is not
+# generalized as Never (T11).
+== SOURCE
+u:a_t := { k -> ('{ v -> d_isclose k s_elect v }, k) }
+u:g_et := { (g_, p_) s -> g_ s }
+first := u:a_t 1
+first u:g_et "ab" "cd"
+first u:g_et (e_nclose 1 2) c_at e_nclose 3 4
+== ERROR
+error[type-mismatch]: expected Char, found a number
+ --> -e:5:1
+  |
+5 | first u:g_et (e_nclose 1 2) c_at e_nclose 3 4
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  | ----- `first` is a (Box Char -> Char, Int)
+  |
+3 | first := u:a_t 1
+  |          ------- `first` gets its type here
