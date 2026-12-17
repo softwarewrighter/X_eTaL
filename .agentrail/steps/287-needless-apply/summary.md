@@ -1,0 +1,1 @@
+Lint needless-apply with a fix (D255, V5); V3 answered by the rank form, shown in the reference.

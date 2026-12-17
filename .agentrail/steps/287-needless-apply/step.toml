@@ -1,0 +1,9 @@
+number = 287
+slug = "needless-apply"
+status = "completed"
+description = "X_eTaL-video's asks V5 (a lint for an applied group around a function's name,..."
+role = "production"
+context_files = []
+created_at = "2026-12-17T12:40:06"
+completed_at = "2026-12-17T12:40:06"
+commits = ["2c48b28b7f38ce6c7bcdfab884c9ec809c6f016f"]
