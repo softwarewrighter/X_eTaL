@@ -7,3 +7,4 @@ context_files = []
 created_at = "2026-10-22T17:46:23"
 task_type = "lint"
 commits = []
+reserved_for = "backlog"
