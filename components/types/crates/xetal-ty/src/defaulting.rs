@@ -50,14 +50,17 @@ impl Unifier {
             t = *b;
         }
         t.vars(&mut result);
+        let mut taken = Vec::new();
+        taken_by(&t, &mut taken);
         for v in result.into_iter().filter(|v| !args.contains(v)) {
             let c = self.classes.get(&v).copied().unwrap_or_default();
             if c.names().eq(["Num", "Truthy"]) || c.names().eq(["Truthy", "Num"]) {
                 self.unify(&Type::Int, &Type::Var(v), span)?;
-            } else if c.names().eq(["Any"]) {
+            } else if c.names().eq(["Any"]) && !taken.contains(&v) {
                 // A result of any type the caller likes, from no
                 // argument, is never given (T11): the function stops or
-                // runs forever.
+                // runs forever. What a function inside the result takes
+                // is its caller's to give, so it is not Never.
                 self.classes
                     .insert(v, Classes::named("Never").unwrap_or_default());
             }
@@ -116,5 +119,18 @@ impl Unifier {
             })
             .collect();
         ty.rename(&map)
+    }
+}
+
+/// The variables in the arguments of every function inside `ty`.
+fn taken_by(ty: &Type, out: &mut Vec<TypeVar>) {
+    match ty {
+        Type::Fn(a, b) => {
+            a.vars(out);
+            taken_by(b, out);
+        }
+        Type::Box(a) | Type::Outcome(a) => taken_by(a, out),
+        Type::Tuple(parts) => parts.iter().for_each(|p| taken_by(p, out)),
+        _ => {}
     }
 }

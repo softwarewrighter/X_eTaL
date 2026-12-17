@@ -1,0 +1,1 @@
+A function inside a result shows what it takes as Never (T11); found with a lens prototype. Leave those variables generic; spec cases; D252.
