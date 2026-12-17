@@ -1,0 +1,5 @@
+warning[needless-apply]: `r_ev` is a function already: write `r_ev`, not a group applied with `)_` (that is for a value holding a function) at reg/fixtures/lint/needless-apply.xtl:2:1
+  note: `needless-apply` is in group `complexity`; xetal lint --explain needless-apply
+warning[needless-apply]: `r_ev` is a function already: write `r_ev`, not a group applied with `)_` (that is for a value holding a function) at reg/fixtures/lint/needless-apply.xtl:3:1
+warning[needless-apply]: `c_at` is a function already: write `c_at`, not a group applied with `)_` (that is for a value holding a function) at reg/fixtures/lint/needless-apply.xtl:4:3
+3 warning(s), 0 error(s)

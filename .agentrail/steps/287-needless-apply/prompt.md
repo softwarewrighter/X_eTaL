@@ -1,0 +1,1 @@
+X_eTaL-video's asks V5 (a lint for an applied group around a function's name, (r_ev)_ x) and V3 (a reduce along the last axis at any rank).

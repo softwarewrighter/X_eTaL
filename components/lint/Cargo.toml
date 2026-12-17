@@ -4,7 +4,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-linter", "crates/xetal-origin", "crates/xetal-typed", "crates/xetal-shape", "crates/xetal-strings", "crates/xetal-macrolint", "crates/xetal-report"]
+members = ["crates/xetal-linter", "crates/xetal-origin", "crates/xetal-typed", "crates/xetal-shape", "crates/xetal-strings", "crates/xetal-applied", "crates/xetal-macrolint", "crates/xetal-report"]
 
 [workspace.package]
 version = "0.1.0"
@@ -24,6 +24,7 @@ xetal-linter = { path = "crates/xetal-linter" }
 xetal-macro = { path = "../macro/crates/xetal-macro" }
 xetal-origin = { path = "crates/xetal-origin" }
 xetal-strings = { path = "crates/xetal-strings" }
+xetal-applied = { path = "crates/xetal-applied" }
 xetal-macrolint = { path = "crates/xetal-macrolint" }
 xetal-doccom = { path = "../doc/crates/xetal-doccom" }
 xetal-contract = { path = "../expand/crates/xetal-contract" }

@@ -257,7 +257,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `s_wap` | `(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c` | works | 5 | 1 |
 | `p_ower` | `Any a => (a -> a) -> Int -> a -> a` | works | 5 | 3 |
 | `n_wise` | `Any a => (a -> a -> a) -> Int -> a -> a` | works | 3 | 4 |
-| `r_ank` | `(Any a, Any b) => (a -> b) -> Int -> a -> b` | works | 2 | 3 |
+| `r_ank` | `(Any a, Any b) => (a -> b) -> Int -> a -> b` | works | 2 | 5 |
 
 ### B7: search and order (over major cells)
 

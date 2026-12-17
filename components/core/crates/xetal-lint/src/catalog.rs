@@ -39,6 +39,13 @@ pub(crate) const LINTS: &[Lint] = &[
         explain: include_str!("../explain/redundant-lambda.txt"),
     },
     Lint {
+        name: "needless-apply",
+        group: Group::Complexity,
+        level: Level::Warn,
+        summary: "a function's name in a group applied with `)_` (the name alone is the same)",
+        explain: include_str!("../explain/needless-apply.txt"),
+    },
+    Lint {
         name: "missing-bang",
         group: Group::Style,
         level: Level::Warn,

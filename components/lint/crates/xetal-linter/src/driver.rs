@@ -84,6 +84,7 @@ pub fn lint_with(
         .collect();
     raw.extend(placed(&loaded));
     raw.extend(as_written(text, xetal_strings::strings(text)));
+    raw.extend(as_written(text, xetal_applied::needless(text)));
     let code = xetal_codecheck::checks(name, text, &loaded.sources, library);
     raw.extend(as_written(text, code));
     let mut out: Vec<Finding> = raw
