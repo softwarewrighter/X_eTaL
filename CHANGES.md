@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-17
 
+- 20:30 `test` Step 285: the view's property test compares the decorated render with the view as drawn, an applied group's parentheses underlined by their class (c-applied, ANSI 4) where the render writes U+0332; it compared text alone, so it failed whenever a random `)_` lexed. No display changed: the live demo and the terminal underline them by style.
 - 13:43 `docs` `needless-apply` says how to keep a long form shown on purpose: `# lint: allow needless-apply` (its --explain and docs/lint.md).
 - 11:23 `feat` The lint `needless-apply` (D255; X_eTaL-video's ask V5): `(r_ev)_ 1 2 3` and `('r_ev)_ 1 2 3` warn, and `--fix` writes `r_ev 1 2 3`. `docs` The reference shows the reduce along the last axis at any rank, `1 '{ '+ r_/ _r } r_ank x` (ask V3, which needed no change). lint-list rebased on purpose.
 - 09:48 `fix` Standard input from a pipe is read again: `printf "a\n" | xetal run f.xtl` with `[]N_GET "/dev/stdin"` was error[io] (Illegal seek) since step 280 (D254; X_eTaL-video's report). `[]B_GETR` of a pipe reads it in order; `[]B_SIZE` of one is an error, as it has no size.
