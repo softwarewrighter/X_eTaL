@@ -1,0 +1,16 @@
+[package]
+name = "xetal-trace"
+description = "A per-operation trace of a run: each operation of the program's own text, in the order it finishes, with its place, text and value"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+xetal-arith.workspace = true
+xetal-base.workspace = true
+xetal-core.workspace = true
+xetal-program.workspace = true
+xetal-step.workspace = true
+xetal-value.workspace = true

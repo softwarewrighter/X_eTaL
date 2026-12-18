@@ -271,6 +271,9 @@ components/
                            (decorate, check, run; libraries and files
                            from the installed store, then the standard
                            libraries); builds for wasm32;
+                           xetal-trace (a run's operations, each with
+                           its place, text and value, in the order
+                           they finish: xetal_play::trace);
                            xetal-webclock (the browser's clock, which
                            the worker installs); xetal-webstore (local
                            storage as the program's files, the store
