@@ -105,3 +105,16 @@ fn a_library_s_inner_operations_are_not_listed() {
     let t = trace("\"w:\" u_se< \"Twice\"\nw:t_wice 1 2\n", 1, 100);
     assert_eq!(listed(&t), vec![(2, 1, "w:t_wice 1 2", "2 4")]);
 }
+
+#[test]
+fn a_parenthesized_argument_keeps_its_parentheses() {
+    store();
+    let t = trace("b := 1 2 3\n(1 o_- b) + 2 * (b - 1)\n", 1, 100);
+    let texts: Vec<&str> = t.steps.iter().map(|s| s.text.as_str()).collect();
+    assert_eq!(
+        texts,
+        vec!["b - 1", "2 * (b - 1)", "1 o_- b", "(1 o_- b) + 2 * (b - 1)"]
+    );
+    let last = t.steps.last().unwrap();
+    assert_eq!((last.line, last.col), (2, 1));
+}

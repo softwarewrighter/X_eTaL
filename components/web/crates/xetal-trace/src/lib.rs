@@ -6,6 +6,8 @@
 //! finishes when a value comes back to the stack depth it began at.
 //! `xetal_play::trace` gives it to a page with the run's output.
 
+mod text;
+
 use std::io::Write;
 
 use xetal_arith::Rng;
@@ -123,11 +125,11 @@ impl<'l> Tracer<'l> {
         }
         let at = self.loaded.sources.locate(span.start);
         let end = self.loaded.sources.locate(span.end.max(span.start + 1) - 1);
-        let text = self.src.get(at.offset..end.to.max(at.offset));
+        let (text, line, col) = text::written(self.src, at.offset, end.to.max(at.offset));
         self.steps.push(TraceStep {
-            line: at.line,
-            col: at.col,
-            text: text.unwrap_or_default().trim().to_string(),
+            line,
+            col,
+            text,
             value: xetal_value::printed(v).trim_end().to_string(),
             shape: match xetal_value::settled(v) {
                 Value::Array(a) => a.shape().to_vec(),

@@ -1,0 +1,9 @@
+number = 289
+slug = "trace-parens"
+status = "completed"
+description = "Follow-up to step 288, found by X_eTaL-demos' test of ask D8: a trace step's ..."
+role = "production"
+context_files = []
+created_at = "2026-12-18T00:07:46"
+completed_at = "2026-12-18T00:07:46"
+commits = ["7706c8bf130f8ef120e8e1641a3a7b4fffc3585e"]
