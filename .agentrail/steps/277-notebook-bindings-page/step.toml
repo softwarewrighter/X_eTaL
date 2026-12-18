@@ -1,6 +1,6 @@
 number = 277
 slug = "notebook-bindings-page"
-status = "pending"
+status = "in-progress"
 description = "Follow-up to step 276 (D247): the live demo's own notebook view shows what ea..."
 role = "production"
 context_files = []
