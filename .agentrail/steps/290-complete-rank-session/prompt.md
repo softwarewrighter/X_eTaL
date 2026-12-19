@@ -1,0 +1,1 @@
+Completion step 1 (docs/completion-design.md section 6): the ranker (section 2.4: situation fit, use, nearness, kind, length, label) so the first candidate is the likeliest; the REPL passes the session's inputs, its history and the loader's search path to xetal-complete; situations for u: and alias prefixes (2.1). Test-first: a golden per situation.

@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-19
 
+- 13:24 `plan` Steps 290 to 295 planned from docs/completion-design.md (docs/plan.md): ranking and the REPL session, the library index with imports, new names and words, modes and stop keys, `xetal complete`, Emacs and VS Code.
 - 13:22 `docs` docs/completion-design.md: a proposed completion that ranks the likeliest candidate first, picks its sources from the shape of the name typed (a bare name, `u:`, an alias, `[]`), offers exports of libraries on the search path with the `u_se<` line to add, names used but not yet bound, and hippie-style words last; three modes (auto, tab, off) with Escape and Ctrl-G to stop it; `xetal complete --serve` for Emacs (completion-at-point, hippie-expand) and VS Code. A proposal, not yet a saga step.
 
 ## 2026-12-17

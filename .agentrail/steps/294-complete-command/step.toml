@@ -1,0 +1,8 @@
+number = 294
+slug = "complete-command"
+status = "pending"
+description = "Completion step 5 (docs/completion-design.md section 4): xetal complete --at ..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T21:24:25"
+commits = []
