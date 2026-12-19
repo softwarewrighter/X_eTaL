@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 169 | 0 | 0 |
-| Language decisions | 220 | 0 | 3 |
+| Built-in functions | 171 | 0 | 0 |
+| Language decisions | 221 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 631 | 0 | 0 |
+| Spec cases | 635 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -97,7 +97,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 46 | 2 |
+| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 47 | 2 |
 | `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 7 | 1 |
 | `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
 | `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 23 | 1 |
@@ -174,6 +174,8 @@ conventions (naming, layout) work without a spec case citing them.
 | `[]X_GET` | `Any a => (Char, Char) -> a -> a` | works | 3 | 3 |
 | `[]X_PUT` | `Any a => Char -> (Char, a) -> Int` | works | 2 | 1 |
 | `[]X_TEXT` | `(Char, Char) -> Char` | works | 1 | 2 |
+| `[]X_READ` | `Any a => Char -> a -> a` | works | 3 | 3 |
+| `[]X_SHOW` | `Any a => a -> Char` | works | 2 | 2 |
 | `[]E_VENT` | `Unit -> Event` | works | 0 | 1 |
 | `[]E_KIND` | `Event -> Char` | works | 0 | 1 |
 | `[]E_AT` | `Event -> Float` | works | 0 | 1 |
@@ -220,7 +222,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 10 | 4 |
 | `r_avel` | `a -> a` | works | 3 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 88 | 2 |
+| `r_eshape` | `Int -> a -> a` | works | 89 | 2 |
 | `t_ake` | `Int -> a -> a` | works | 26 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 6 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 18 | 5 |
@@ -295,7 +297,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 24 | 4 |
+| `r_ev` | `a -> a` | works | 25 | 4 |
 | `o_-` | `Int -> a -> a` | works | 7 | 6 |
 
 ### B17: transpose
@@ -427,6 +429,7 @@ conventions (naming, layout) work without a spec case citing them.
 | XN13 | A `.xtln` file is data, not a program: `xetal data FILE` shows its values through the reader and runs nothing | works | 0 |
 | XN14 | The reader has limits, each refused with the line: file size, nesting depth, item count and string length, (...) | works | 0 |
 | XN15 | `[]X_GET`'s and `[]X_PUT`'s value type is fixed where the program is compiled and passed to them, so an (...) | works | 2 |
+| XN16 | `.xtln` in memory (ask X26 of X_eTaL-libraries, 2026-12-18): `text []X_READ example` reads a text holding (...) | works | 0 |
 | I1 | Source is ASCII, except inside string literals and comments, which may hold any Unicode (revised with the (...) | works | 2 |
 | I2 | The display is Unicode where it can be, plus a LaTeX subset for anything Unicode lacks (for example (...) | works | 2 |
 | I3 | The display may render a multi-character token as one glyph: `:=` as the left arrow, `->` as an arrow, `;` (...) | works | 3 |

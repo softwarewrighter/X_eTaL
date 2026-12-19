@@ -10,6 +10,9 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-19
+
+- 10:58 `feat` `.xtln` in memory (X_eTaL-libraries' ask X26, XN16, D256): `text []X_READ example` reads a text holding one value by []X_GET's rules, and `[]X_SHOW value` gives the canonical text []X_PUT writes, so a format library reaches the one typed reader without a scratch file. A function given to []X_PUT or []X_SHOW is named as one.
 ## 2026-12-17
 
 - 20:30 `test` Step 285: the view's property test compares the decorated render with the view as drawn, an applied group's parentheses underlined by their class (c-applied, ANSI 4) where the render writes U+0332; it compared text alone, so it failed whenever a random `)_` lexed. No display changed: the live demo and the terminal underline them by style.

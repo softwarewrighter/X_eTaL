@@ -155,6 +155,8 @@ entries = [
   ["[]X_GET", 2, "Any a => (Char, Char) -> a -> a"],
   ["[]X_PUT", 2, "Any a => Char -> (Char, a) -> Int"],
   ["[]X_TEXT", 1, "(Char, Char) -> Char"],
+  ["[]X_READ", 2, "Any a => Char -> a -> a"],
+  ["[]X_SHOW", 1, "Any a => a -> Char"],
   ["[]E_VENT", 1, "Unit -> Event"],
   ["[]E_KIND", 1, "Event -> Char"],
   ["[]E_AT", 1, "Event -> Float"],

@@ -13,10 +13,10 @@ build already does what the ask wants.
 
 | Repository | Landed | Partly landed | Planned | Declined | New |
 | ---------- | ------ | ------------- | ------- | -------- | --- |
-| X_eTaL-demos | 14 | 2 | 3 | 1 | 2 |
+| X_eTaL-demos | 15 | 2 | 2 | 1 | 2 |
 | X_eTaL-ML | 14 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
-| X_eTaL-libraries | 19 | 2 | 0 | 3 | 0 |
+| X_eTaL-libraries | 20 | 2 | 0 | 3 | 0 |
 | X_eTaL-extensions | 8 | 1 | 2 | 0 | 3 |
 | X_eTaL-video | 5 | 0 | 0 | 0 | 0 |
 | X_eTaL-FBP | 1 | 0 | 0 | 1 | 1 |
@@ -26,7 +26,7 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| All | 89 | 10 | 22 | 11 | 25 |
+| All | 91 | 10 | 21 | 11 | 25 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -251,7 +251,7 @@ late, 2026-11-29.
 | D5 | complex numbers (Mandelbrot, Julia) | planned | Saga 31, complex numbers, on Saga 29's types | - |
 | D6 | nested arrays: a vector per item, and turning boxes back into a matrix (APL's mix) | landed | cf834e1 (`m_ap` boxes each result); mix landed (A9, step 147, 2026-11-17): `m_ix '{ r_ange _r } m_ap 1 2 3` is a 3 by 3 matrix padded with 0 | passes |
 | D7 | a state of several arrays for `p_ower` (a tuple or record) | landed | Saga 39, tuples with patterns (docs/tuples.md, lanes/tuples; with X_eTaL-ML ask M13): a game state `(board, score, rng)` through `p_ower`, taken apart by a pattern in the step; records in Saga 29 on its types | - |
-| D8 | a per-operation evaluation trace through `xetal-play` | planned | a step of Saga 17, trace and explain | - |
+| D8 | a per-operation evaluation trace through `xetal-play` | landed | step 288 (Saga 17's xetal-play part): `xetal_play::trace(src, seed, limit)` lists each operation of the program's own text (a built-in or a function applied) in the order it finishes, with its line, column, text, printed value and shape; a library's inner operations are left out; past the limit it stops listing and the run finishes | - |
 | D9 | transpose | landed | 3ad1f8e (`o_\`, `t_ranspose`, decision B17) | passes |
 | D10 | a vendored build reports the outer repo's commit as its own | landed | 4a31ba9 (`XETAL_BUILD_SHA` overrides the build's commit) | - |
 | D11 | `t_able` about 2.7x and `i_nner` about 1.5x slower since abb8274 (a regression) | landed | 16b710d (a built-in operand is called at once) and 8456e45 (lean kernels); X_eTaL-demos measured `t_able` 82% and `i_nner` 86% faster than before the regression (docs/speed.md) | - |
@@ -349,6 +349,7 @@ late, 2026-11-29.
 | X22 | a `t_anh` built-in (GELU's tanh approximation, LSTM and GRU gates) | landed | 4aedfb12 (step 169, B20, D187); also answered under M19 | passes |
 | X23 | an empty text the system made is the numeric empty: `0 t_ake []D`, `f_ormat` of an empty number vector and `"" c_at e` draw the numbers mark though typed Char (T9) | landed | step 250 (empty-text-kind, D225): texts made from strings have the Char kind, an array takes its kind from its items, `c_at` of two empties keeps the one that is not numbers; `e_nlist` and `m_ix` of no boxes stay the numeric empty (a box array does not remember its items' kind: a T9 question for the user) | passes |
 | X24 | bitwise and, or, xor, not and shifts on whole Int arrays (Bits' emulated `b:x_or` is about 14 times slower than plain arithmetic; Random's Philox, X_eTaL-WSP's L1) | landed | step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itAnd b_itOr b_itXor b_itNot, s_hiftLeft (checked), s_hiftLeftWrap, s_hiftRight; decided with the user 2026-12-12. Ten xors of 32,000 words: 0.02 s, as plain arithmetic, against 1.48 s | passes |
+| X26 | `.xtln` read and written in memory: `text []X_READ example` and `[]X_SHOW value`, so a format library reaches the one typed reader without a scratch file | landed | XN16, D256: `text []X_READ example` reads a text holding one value (no entry name) with []X_GET's rules, the type fixed where the program is compiled, the example's shape and field names checked; `[]X_SHOW value` is the canonical text []X_PUT writes, so they round-trip. spec/xtln/read-show.case and the reject-read-*, reject-show-* cases; xetal-xtln's tests/bare.rs | - |
 
 ## X_eTaL-extensions
 

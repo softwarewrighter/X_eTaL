@@ -5,18 +5,23 @@
 use xetal_ty::Type;
 
 /// The built-ins given their value's type when the program runs.
-pub const XTLN_IO: [&str; 2] = ["[]X_GET", "[]X_PUT"];
+pub const XTLN_IO: [&str; 4] = ["[]X_GET", "[]X_PUT", "[]X_READ", "[]X_SHOW"];
 
 /// Within `t`, the type of a use of `name` (one of [`XTLN_IO`]), the
-/// type of the value it reads or writes: `[]X_GET`'s result, the value
-/// in `[]X_PUT`'s pair.
+/// type of the value it reads or writes: `[]X_GET`'s and `[]X_READ`'s
+/// result, the value in `[]X_PUT`'s pair, `[]X_SHOW`'s argument.
 pub fn xtln_value(name: &str, t: &Type) -> Option<Type> {
-    let Type::Fn(_, rest) = t else { return None };
+    let Type::Fn(first, rest) = t else {
+        return None;
+    };
+    if name == "[]X_SHOW" {
+        return Some((**first).clone());
+    }
     let Type::Fn(right, result) = &**rest else {
         return None;
     };
     match (name, &**right) {
-        ("[]X_GET", _) => Some((**result).clone()),
+        ("[]X_GET" | "[]X_READ", _) => Some((**result).clone()),
         ("[]X_PUT", Type::Tuple(parts)) if parts.len() == 2 => Some(parts[1].clone()),
         _ => None,
     }
@@ -40,6 +45,7 @@ fn data(t: &Type) -> Result<(), String> {
         Type::Box(inner) => data(inner),
         Type::Tuple(parts) => parts.iter().try_for_each(data),
         Type::Var(_) => Err("not known where the program is compiled".into()),
+        Type::Fn(..) => Err("a function, which is not data".into()),
         other => Err(format!("{other}, which is not data")),
     }
 }

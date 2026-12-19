@@ -1465,6 +1465,13 @@ here = "step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itA
 repro = "5 b_itXor 3"
 works = "6"
 
+
+[[ask]]
+id = "X26"
+repo = "X_eTaL-libraries"
+ask = "`.xtln` read and written in memory: `text []X_READ example` and `[]X_SHOW value`, so a format library reaches the one typed reader without a scratch file"
+state = "landed"
+here = "XN16, D256: `text []X_READ example` reads a text holding one value (no entry name) with []X_GET's rules, the type fixed where the program is compiled, the example's shape and field names checked; `[]X_SHOW value` is the canonical text []X_PUT writes, so they round-trip. spec/xtln/read-show.case and the reject-read-*, reject-show-* cases; xetal-xtln's tests/bare.rs"
 [[ask]]
 id = "RX1"
 repo = "reasoning-from-scratch"

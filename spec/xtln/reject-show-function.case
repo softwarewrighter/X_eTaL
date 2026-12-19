@@ -1,0 +1,10 @@
+# X26: []X_SHOW writes data only; a function is refused where the
+# program is compiled.
+== SOURCE
+[]X_SHOW 'r_ev
+== ERROR
+error[xtln-type]: []X_SHOW writes a value of type a -> a, a function, which is not data
+ --> -e:1:1
+  |
+1 | []X_SHOW 'r_ev
+  | ^^^^^^^^
