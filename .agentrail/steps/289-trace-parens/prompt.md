@@ -1,0 +1,1 @@
+Follow-up to step 288, found by X_eTaL-demos' test of ask D8: a trace step's text loses the parentheses of a parenthesized argument. Widen it to balanced parentheses, test-first.

@@ -1,0 +1,1 @@
+A trace step's text keeps its arguments' parentheses (xetal-trace text module); test first
