@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-19
+
+- 13:22 `docs` docs/completion-design.md: a proposed completion that ranks the likeliest candidate first, picks its sources from the shape of the name typed (a bare name, `u:`, an alias, `[]`), offers exports of libraries on the search path with the `u_se<` line to add, names used but not yet bound, and hippie-style words last; three modes (auto, tab, off) with Escape and Ctrl-G to stop it; `xetal complete --serve` for Emacs (completion-at-point, hippie-expand) and VS Code. A proposal, not yet a saga step.
+
 ## 2026-12-17
 
 - 20:30 `test` Step 285: the view's property test compares the decorated render with the view as drawn, an applied group's parentheses underlined by their class (c-applied, ANSI 4) where the render writes U+0332; it compared text alone, so it failed whenever a random `)_` lexed. No display changed: the live demo and the terminal underline them by style.
