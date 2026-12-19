@@ -75,7 +75,10 @@ pub fn infer_program(program: &Program) -> Result<(Vec<String>, Dicts), Diagnost
                 true => ": use it where the type is fixed (at the top level, or in a function whose type gives it)",
                 false => "",
             };
-            let verb = if name == "[]X_GET" { "reads" } else { "writes" };
+            let verb = match name.as_str() {
+                "[]X_GET" | "[]X_READ" => "reads",
+                _ => "writes",
+            };
             Diagnostic::new(
                 "xtln-type",
                 format!("{name} {verb} a value of type {value}, {why}{hint}"),

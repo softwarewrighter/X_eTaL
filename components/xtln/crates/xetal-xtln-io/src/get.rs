@@ -2,6 +2,7 @@
 
 use xetal_base::Diagnostic;
 use xetal_value::Value;
+use xetal_xtln::{Data, Ty};
 use xetal_xtln_value::{example_ty, same_names, same_shape, to_value};
 
 use crate::place::{document, entry, fail, file_entry, typed};
@@ -20,18 +21,28 @@ pub(crate) fn get<'a>(
     let doc = document(&file, at)?;
     let data = entry(&doc, &file, &name)?;
     let here = |why: String| fail("xtln-type", format!("{file}: entry `{name}`: {why}"));
+    checked(data, example, ty, "the file").map_err(here)
+}
+
+/// `data` as a value, when it has the type `ty` the program gives (or,
+/// run untyped, the example's) and the example's shape and field names;
+/// what differs otherwise, `whose` naming where the data came from.
+pub(crate) fn checked<'a>(
+    data: &Data,
+    example: &Value<'a>,
+    ty: Option<Ty>,
+    whose: &str,
+) -> Result<Value<'a>, String> {
     let want = match ty {
         Some(t) => t,
-        None => example_ty(example).map_err(here)?,
+        None => example_ty(example)?,
     };
     let got = data.ty();
     if got != want {
-        return Err(here(format!(
-            "the file has type {got}, the program reads {want}"
-        )));
+        return Err(format!("{whose} has type {got}, the program reads {want}"));
     }
-    same_shape(example, data).map_err(here)?;
-    same_names(example, data).map_err(here)?;
+    same_shape(example, data)?;
+    same_names(example, data)?;
     Ok(to_value(data))
 }
 

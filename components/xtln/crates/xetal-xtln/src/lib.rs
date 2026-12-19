@@ -21,6 +21,12 @@ pub fn read(src: &str) -> Result<Document, ReadError> {
     read_with(src, &Limits::default())
 }
 
+/// A text holding one value, no entry name (`[]X_READ`, X26), read
+/// within the default limits.
+pub fn read_value(src: &str) -> Result<Data, ReadError> {
+    entries::bare(src, &Limits::default())
+}
+
 /// The file `src` read within `limits`.
 pub fn read_with(src: &str, limits: &Limits) -> Result<Document, ReadError> {
     entries::document(src, limits)
