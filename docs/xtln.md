@@ -173,6 +173,16 @@ whether a program uses the convention or not.
     type to give, which reads the text further itself (`n_umbers`).
   - A relative file is found beside the program, as `[]T_ABLE` finds
     its file (QD9).
+- **In memory, `[]X_READ` and `[]X_SHOW` (XN16):**
+  - `text []X_READ example` reads a text that holds one value, with no
+    entry name, by the rules of `[]X_GET`: `"(\"port\", 5432)" []X_READ
+    ("port", 0)` gives `("port", 5432)`. A text holding an entry
+    (`db := 5`), two values or none is refused.
+  - `[]X_SHOW value` gives the text `[]X_PUT` would write for the
+    value, so `([]X_SHOW v) []X_READ v` is `v`.
+  - A library that reads another format (JSON, TOML, YAML) into its own
+    nodes writes them as `.xtln` text and reads that with an example:
+    the type checks are this reader's, made once.
   - `"f.xtln" []L_IST "rows"` and `("f.xtln" "cells") []T_ABLE ("rows"
     "cols")` read a `.xtln` file as they read a TOML one: a list is an
     entry that is a vector of texts, and a table an entry that is an

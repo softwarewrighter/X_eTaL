@@ -35,6 +35,7 @@ Each notice's text is in `docs/asks.md`.
 - D4 (landed): Float literals with an exponent (`1.5e-7`). Here: 54fea87 (decision S8)
 - D6 (landed): nested arrays: a vector per item, and turning boxes back into a matrix (APL's mix). Here: cf834e1 (`m_ap` boxes each result); mix landed (A9, step 147, 2026-11-17): `m_ix '{ r_ange _r } m_ap 1 2 3` is a 3 by 3 matrix padded with 0
 - D7 (landed): a state of several arrays for `p_ower` (a tuple or record). Here: Saga 39, tuples with patterns (docs/tuples.md, lanes/tuples; with X_eTaL-ML ask M13): a game state `(board, score, rng)` through `p_ower`, taken apart by a pattern in the step; records in Saga 29 on its types
+- D8 (landed): a per-operation evaluation trace through `xetal-play`. Here: step 288 (Saga 17's xetal-play part): `xetal_play::trace(src, seed, limit)` lists each operation of the program's own text (a built-in or a function applied) in the order it finishes, with its line, column, text, printed value and shape; a library's inner operations are left out; past the limit it stops listing and the run finishes
 - D9 (landed): transpose. Here: 3ad1f8e (`o_\`, `t_ranspose`, decision B17)
 - D10 (landed): a vendored build reports the outer repo's commit as its own. Here: 4a31ba9 (`XETAL_BUILD_SHA` overrides the build's commit)
 - D11 (landed): `t_able` about 2.7x and `i_nner` about 1.5x slower since abb8274 (a regression). Here: 16b710d (a built-in operand is called at once) and 8456e45 (lean kernels); X_eTaL-demos measured `t_able` 82% and `i_nner` 86% faster than before the regression (docs/speed.md)
@@ -51,7 +52,6 @@ Each notice's text is in `docs/asks.md`.
 
 - D3 (planned): `xetal-play`: arrays in and out without text, or a session between runs. Here: Saga 23, host bindings and native packages
 - D5 (planned): complex numbers (Mandelbrot, Julia). Here: Saga 31, complex numbers, on Saga 29's types
-- D8 (planned): a per-operation evaluation trace through `xetal-play`. Here: a step of Saga 17, trace and explain
 - D21 (new): the `deprecated-private` lint (PN2) warns on a bare function in an `.xtl` library, not in a macro library (`.xtlm`). Here: filed after the asks audit; confirmed 2026-10-07 (a bare helper in an imported `.xtlm` warns nothing)
 - D22 (new): possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine). Here: not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353)
 

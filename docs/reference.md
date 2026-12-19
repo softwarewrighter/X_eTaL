@@ -2457,6 +2457,41 @@ has no type to give.
 (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
 ```
 
+### `[]X_READ`
+
+`Any a => Char -> a -> a`, two arguments.
+
+A value written as `.xtln` writes it, read from a text, not a file:
+`text []X_READ example`, by the rules of `[]X_GET` (the type fixed where
+the program is compiled, the example's shape and field names). The
+text holds one value and no entry name; anything else is refused,
+naming the line.
+
+```
+      "((\"host\", \"x.local\"), (\"port\", 5432))" []X_READ (("host", ""), ("port", 0))
+(("host", "x.local"), ("port", 5432))
+      "2 2 r_eshape 1 2 3 4" []X_READ 2 2 r_eshape 0
+1 2
+3 4
+      "db := 5" []X_READ 0
+error[xtln]: []X_READ: line 1: an entry, `name := value`: write the value alone, `5`
+```
+
+### `[]X_SHOW`
+
+`Any a => a -> Char`, one argument.
+
+A value as the text `[]X_PUT` writes for it, so that `[]X_READ` reads
+it back: `([]X_SHOW v) []X_READ v` is `v`. The value's type, fixed where
+the program is compiled, says how an empty array is written.
+
+```
+      []X_SHOW (("host", "x.local"), ("port", 5432))
+(("host", "x.local"), ("port", 5432))
+      []X_SHOW 0 r_eshape 0.0
+0 r_eshape 0.0
+```
+
 ## Errors caught
 
 A trap runs a protected body and, when it stops with an error, a

@@ -1,0 +1,10 @@
+# X26: []X_READ reads a value alone; an entry, `name := value`, is
+# refused with the value to write instead.
+== SOURCE
+"db := 5" []X_READ 0
+== ERROR
+error[xtln]: []X_READ: line 1: an entry, `name := value`: write the value alone, `5`
+ --> -e:1:11
+  |
+1 | "db := 5" []X_READ 0
+  |           ^^^^^^^^
