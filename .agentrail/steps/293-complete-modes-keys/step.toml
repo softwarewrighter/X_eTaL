@@ -1,0 +1,8 @@
+number = 293
+slug = "complete-modes-keys"
+status = "pending"
+description = "Completion step 4 (docs/completion-design.md section 3): modes auto, tab and ..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T21:24:25"
+commits = []

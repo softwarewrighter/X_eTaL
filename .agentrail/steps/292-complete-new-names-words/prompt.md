@@ -1,0 +1,1 @@
+Completion step 3 (docs/completion-design.md 2.5, 2.3 T3): names the buffer uses but does not bind, offered after u: at a line start (accept writes u:name := ); hippie-style words from the buffer, other buffers and REPL history as the last tier. No generated names.

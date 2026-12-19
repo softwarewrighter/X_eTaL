@@ -1,0 +1,8 @@
+number = 291
+slug = "complete-library-index"
+status = "pending"
+description = "Completion step 2 (docs/completion-design.md 2.2, 2.3): a crate xetal-complet..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T21:24:25"
+commits = []
