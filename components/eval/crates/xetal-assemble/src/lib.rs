@@ -15,4 +15,4 @@ pub use append::join_in_place;
 pub use calls::{call, in_place};
 pub use enlist::enlist;
 pub use glyphs::glyphs;
-pub use mix::mix;
+pub use mix::{fill, mix};

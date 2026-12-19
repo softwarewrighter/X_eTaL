@@ -1456,6 +1456,15 @@ ask = "the live demo's notebook (xetal-play) reports each statement's top-level 
 state = "landed"
 here = "step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` and `Interactive::notebook`, a `Binding` per name (statement, name, type, shape, value when at most 64 items); the live demo's page shows them in step 277"
 
+
+[[ask]]
+id = "T6"
+repo = "X_eTaL-tensors"
+ask = "`r_ank` over no cells gives a result without the cells' axes: `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0`, not `0 2`"
+state = "landed"
+here = "A10, D257: with no cells, f runs once on a cell of fill items to learn its result's shape (as APL and BQN); decided with the user 2026-12-18. spec/eval/rank-empty.case"
+repro = "s_hape 1 'r_ev r_ank 0 2 r_eshape 1"
+works = "0 2"
 [[ask]]
 id = "X24"
 repo = "X_eTaL-libraries"

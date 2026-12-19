@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-19
 
+- 15:40 `feat` `r_ank` over no cells keeps the cells' axes (X_eTaL-tensors' ask T6, A10, D257): f runs once on a cell of fill items to learn the shape of its results, so `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0 2`, not `0`.
 - 10:58 `feat` `.xtln` in memory (X_eTaL-libraries' ask X26, XN16, D256): `text []X_READ example` reads a text holding one value by []X_GET's rules, and `[]X_SHOW value` gives the canonical text []X_PUT writes, so a format library reaches the one typed reader without a scratch file. A function given to []X_PUT or []X_SHOW is named as one.
 ## 2026-12-17
 
