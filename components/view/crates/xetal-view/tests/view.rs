@@ -171,6 +171,38 @@ fn backquoted_code_in_comments_is_decorated() {
     assert_eq!(shown("# a `lone backquote"), "\u{235d} a `lone backquote");
 }
 
+/// The view's text with each applied group's parenthesis underlined as
+/// its class draws it (`c-applied`, ANSI 4), which is how the decorated
+/// render writes it, with a combining underline.
+fn drawn(src: &str) -> String {
+    let underline = |s: xetal_view::Segment| match s.class {
+        Class::Applied => format!("{}\u{332}", s.text),
+        _ => s.text,
+    };
+    view(src).into_iter().map(underline).collect()
+}
+
+/// Step 285: an applied parenthesis is a class in the view, the
+/// underline a style; the decorated render writes U+0332. The property
+/// below compared the text alone and so failed whenever `)_` lexed.
+#[test]
+fn an_applied_paren_is_its_class_where_decorate_writes_an_underline() {
+    for src in [
+        ")_=\"\"\"\"\"\"",
+        ")_ x",
+        "(f)_=\"\"\"\"",
+        "((a f_ b)_ c)_ d",
+    ] {
+        let want = xetal_render::decorate(src).expect("decorates");
+        assert_eq!(drawn(src), want, "{src}");
+        let marked = view(src).into_iter().filter(|s| s.class == Class::Applied);
+        assert!(
+            marked.into_iter().all(|s| !s.text.contains('\u{332}')),
+            "{src}"
+        );
+    }
+}
+
 proptest! {
     #[test]
     fn segments_cover_any_text_in_order(src in "\\PC{0,40}") {
@@ -187,8 +219,7 @@ proptest! {
     #[test]
     fn valid_source_renders_as_decorate(src in "[a-z_ :=0-9^+*{}();'\"-]{0,30}") {
         if let Ok(want) = xetal_render::decorate(&src) {
-            let got: String = view(&src).into_iter().map(|s| s.text).collect();
-            prop_assert_eq!(got, want);
+            prop_assert_eq!(drawn(&src), want);
         }
     }
 }

@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-17
 
+- 20:30 `test` Step 285: the view's property test compares the decorated render with the view as drawn, an applied group's parentheses underlined by their class (c-applied, ANSI 4) where the render writes U+0332; it compared text alone, so it failed whenever a random `)_` lexed. No display changed: the live demo and the terminal underline them by style.
 - 16:07 `fix` A trace step keeps the parentheses of its arguments (found by X_eTaL-demos' test of ask D8): `(1 o_- b) + 2 * (b - 1)` was listed as `1 o_- b) + 2 * (b - 1`, since a parenthesized argument's span starts inside the parentheses; its line and column are where the text starts.
 - 15:44 `feat` A per-operation trace through xetal-play (step 288; X_eTaL-demos' ask D8): `xetal_play::trace(src, seed, limit)` lists each operation of the program's own text as it finishes, with its line, column, text, printed value and shape, so a page can show the steps of an evaluation instead of printing chosen arrays. A library's inner operations are left out; past the limit the list stops and the run still finishes.
 - 13:43 `docs` `needless-apply` says how to keep a long form shown on purpose: `# lint: allow needless-apply` (its --explain and docs/lint.md).

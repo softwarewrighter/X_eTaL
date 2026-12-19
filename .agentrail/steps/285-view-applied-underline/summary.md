@@ -1,0 +1,1 @@
+Not a display bug: the view draws applied parens by class (CSS, ANSI); the property test compared text alone. Test fixed, plain test added; 20,000 cases pass.
