@@ -1,0 +1,9 @@
+number = 290
+slug = "rank-empty-fill"
+status = "completed"
+description = "X_eTaL-tensors' ask T6: r_ank over no cells keeps the cells' axes by applying..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T16:01:47"
+completed_at = "2026-12-19T16:01:47"
+commits = ["fcdf63e3d9c0ca8ef90452d5bc2d4da86653e979"]

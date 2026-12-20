@@ -21,7 +21,7 @@ conventions (naming, layout) work without a spec case citing them.
 | Built-in functions | 171 | 0 | 0 |
 | Language decisions | 221 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 635 | 0 | 0 |
+| Spec cases | 636 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -215,14 +215,14 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `s_hape` | `a -> Int` | works | 20 | 2 |
+| `s_hape` | `a -> Int` | works | 21 | 2 |
 | `t_ally` | `a -> Int` | works | 35 | 5 |
 | `r_ankOf` | `a -> Int` | works | 3 | 3 |
 | `r_ange` | `Int -> Int` | works | 56 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
 | `f_irst` | `a -> a` | works | 10 | 4 |
 | `r_avel` | `a -> a` | works | 3 | 2 |
-| `r_eshape` | `Int -> a -> a` | works | 89 | 2 |
+| `r_eshape` | `Int -> a -> a` | works | 90 | 2 |
 | `t_ake` | `Int -> a -> a` | works | 26 | 7 |
 | `d_rop` | `Int -> a -> a` | works | 6 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 18 | 5 |
@@ -231,14 +231,14 @@ conventions (naming, layout) work without a spec case citing them.
 | `i_nBounds?` | `Truthy b => Int -> a -> b` | works | 1 | 3 |
 | `a_mend` | `a -> (Int, a) -> a` | works | 4 | 4 |
 | `r_eplicate` | `Truthy a => a -> b -> b` | works | 7 | 6 |
-| `c_at` | `a -> a -> a` | works | 31 | 5 |
+| `c_at` | `a -> a -> a` | works | 32 | 5 |
 | `r_equireShape` | `Int -> a -> a` | works | 3 | 3 |
 
 ### B6: reduce and scan (leading axis; reduce is a right fold)
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_/` | `(a -> a -> a) -> a -> a` | works | 24 | 7 |
+| `r_/` | `(a -> a -> a) -> a -> a` | works | 25 | 7 |
 | `s_\` | `(a -> a -> a) -> a -> a` | works | 5 | 4 |
 
 ### B6: each and table (item by item; dyadic each by currying)
@@ -259,7 +259,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `s_wap` | `(Any a, Any b, Any c) => (a -> b -> c) -> b -> a -> c` | works | 5 | 1 |
 | `p_ower` | `Any a => (a -> a) -> Int -> a -> a` | works | 5 | 3 |
 | `n_wise` | `Any a => (a -> a -> a) -> Int -> a -> a` | works | 3 | 4 |
-| `r_ank` | `(Any a, Any b) => (a -> b) -> Int -> a -> b` | works | 2 | 5 |
+| `r_ank` | `(Any a, Any b) => (a -> b) -> Int -> a -> b` | works | 3 | 6 |
 
 ### B7: search and order (over major cells)
 
@@ -297,7 +297,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `r_ev` | `a -> a` | works | 25 | 4 |
+| `r_ev` | `a -> a` | works | 26 | 4 |
 | `o_-` | `Int -> a -> a` | works | 7 | 6 |
 
 ### B17: transpose
@@ -337,7 +337,7 @@ conventions (naming, layout) work without a spec case citing them.
 | A7 | Nested arrays follow APL2 / BQN: any element may itself be an array (`"ab" "cde"` is a 2-element vector of (...) | works | 5 |
 | A8 | Amend (X_eTaL-games' ask G3): `s a_mend (p, v)` is a new array, s with its major cells at positions p (...) | works | 3 |
 | A9 | Mix (X_eTaL-demos, X_eTaL-games' G15): `m_ix v` turns an array of boxes (what `m_ap` gives) into one array (...) | works | 2 |
-| A10 | Rank (X_eTaL-demos, X_eTaL-ML: grade per row): `k 'f r_ank x` applies the monadic f to each rank-k cell of (...) | works | 2 |
+| A10 | Rank (X_eTaL-demos, X_eTaL-ML: grade per row): `k 'f r_ank x` applies the monadic f to each rank-k cell of (...) | works | 3 |
 | A11 | Fill is constructed, never extracted (the user, 2026-11-29) | works | 3 |
 | A12 | Indexing fails, never guesses (the user, 2026-12-07: "we need at least one (recommended, idiomatic) way to (...) | works | 0 |
 | L1 | Shorthand arguments: `_r` alone makes a monadic lambda; `_l` and `_r` make a dyadic (curried) one | works | 6 |
@@ -373,7 +373,7 @@ conventions (naming, layout) work without a spec case citing them.
 | T2 | `/` is true division and always returns a Float (`7 / 2` is `3.5`, `6 / 2` is `3.0`); integer quotient and (...) | works | 3 |
 | T3 | `=` is exact (IEEE) equality and transitive; `(0.1 + 0.2) = 0.3` is 0 | works | 3 |
 | T5 | Numeric typing is Haskell-style: arithmetic is `Num a => a -> a -> a` (Num = Int, Float); number literals (...) | works | 11 |
-| T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 7 |
+| T6 | Programs are type-checked before they run: `xetal eval` and `xetal run` refuse an ill-typed program with a (...) | works | 8 |
 | T7 | Array types are rank-erased, as in APL: every value is an array and a type names only the element type | works | 10 |
 | T8 | Comparisons: `=` and `!=` work on two values of any one scalar type (numbers compare exactly across Int (...) | works | 4 |
 | T9 | An array remembers the kind of its items (character, number, box) even when it is empty, as APL2's (...) | works | 8 |

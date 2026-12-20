@@ -24,9 +24,9 @@ build already does what the ask wants.
 | X_eTaL-fpga | 2 | 1 | 3 | 1 | 8 |
 | X_eTaL-data-structures | 3 | 0 | 0 | 1 | 0 |
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
-| X_eTaL-tensors | 4 | 0 | 0 | 1 | 0 |
+| X_eTaL-tensors | 5 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| All | 91 | 10 | 21 | 11 | 25 |
+| All | 92 | 10 | 21 | 11 | 25 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -453,6 +453,7 @@ late, 2026-11-29.
 | T3 | a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); "x" []S_IGNAL "y" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)` | landed | step 275 (never-tuple, D246): the guard is `(Any a, Any b) => a -> b -> (a, b)`, a box `Any a => a -> Box a`; pinned by spec/eval/never-structured.case | - |
 | T4 | a rounding built-in, `r_ound`, saying which halves it rounds which way | landed | step 274 (tensor-builtins, D245): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int` | passes |
 | T5 | the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines | landed | step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` and `Interactive::notebook`, a `Binding` per name (statement, name, type, shape, value when at most 64 items); the live demo's page shows them in step 277 | - |
+| T6 | `r_ank` over no cells gives a result without the cells' axes: `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0`, not `0 2` | landed | A10, D257: with no cells, f runs once on a cell of fill items to learn its result's shape (as APL and BQN); decided with the user 2026-12-18. spec/eval/rank-empty.case | passes |
 
 ## reasoning-from-scratch
 

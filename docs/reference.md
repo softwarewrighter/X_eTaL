@@ -1456,7 +1456,9 @@ cells made of its last k axes, so 1 means each row of a matrix and 0
 each item) and puts the results back along x's other axes, padded as
 `m_ix` pads them when they differ in length. A negative k counts the
 leading axes instead: -1 is each major cell. A reduce along the last
-axis, whatever the rank, is the rank form with k 1.
+axis, whatever the rank, is the rank form with k 1. With no cells, f
+runs once on a cell of fill items (zeros, spaces) to learn the shape of
+its results, so an empty result keeps the cells' axes.
 
 ```
       1 'g_rade r_ank N
@@ -1471,6 +1473,8 @@ axis, whatever the rank, is the rank form with k 1.
 6
       -1 '{ '+ r_/ _r } r_ank M
 6 15
+      s_hape 1 'r_ev r_ank 0 2 r_eshape 1
+0 2
 ```
 
 ## Search and order

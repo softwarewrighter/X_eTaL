@@ -48,7 +48,7 @@ fn raised(shape: &[usize], rank: usize) -> Vec<usize> {
 }
 
 /// The fill of a kind (T9): 0, a space, an empty box.
-fn fill<'a>(kind: Kind) -> Value<'a> {
+pub fn fill<'a>(kind: Kind) -> Value<'a> {
     match kind {
         Kind::Number => Value::Int(0),
         Kind::Char => Value::Char(' '),

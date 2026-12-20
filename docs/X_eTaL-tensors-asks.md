@@ -34,6 +34,7 @@ Each notice's text is in `docs/asks.md`.
 - T3 (landed): a guard whose value is a tuple, beside a diverging branch, types every part Never: `{ a b -> 1 = 1 ? (a, b); "x" []S_IGNAL "y" }` is `Never -> Never -> (Never, Never)`, expected `a -> b -> (a, b)`. Here: step 275 (never-tuple, D246): the guard is `(Any a, Any b) => a -> b -> (a, b)`, a box `Any a => a -> Box a`; pinned by spec/eval/never-structured.case
 - T4 (landed): a rounding built-in, `r_ound`, saying which halves it rounds which way. Here: step 274 (tensor-builtins, D245): B33, a half to the even Int (decided with the user, 2026-12-11), `Num a => a -> Int`
 - T5 (landed): the live demo's notebook (xetal-play) reports each statement's top-level bindings (name, type, shape or value), so a site need not append hidden print lines. Here: step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` and `Interactive::notebook`, a `Binding` per name (statement, name, type, shape, value when at most 64 items); the live demo's page shows them in step 277
+- T6 (landed): `r_ank` over no cells gives a result without the cells' axes: `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0`, not `0 2`. Here: A10, D257: with no cells, f runs once on a cell of fill items to learn its result's shape (as APL and BQN); decided with the user 2026-12-18. spec/eval/rank-empty.case
 
 ## Waiting here
 

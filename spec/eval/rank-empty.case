@@ -1,0 +1,20 @@
+# A10, ask T6 of X_eTaL-tensors (decided with the user 2026-12-18): with
+# no cells, r_ank applies the function once to a cell of fill items (0,
+# a space, a byte 00, an empty box) of the cells' shape, to learn the
+# shape of its result, and gives no items of that shape: the empty
+# result keeps the cells' axes, as APL and BQN do.
+== SOURCE
+s_hape 1 'r_ev r_ank 0 2 r_eshape 1
+s_hape 1 '{ x -> x c_at x } r_ank 0 3 r_eshape 1
+s_hape 0 '{ x -> 2 2 r_eshape x } r_ank 0 r_eshape 0
+s_hape 1 '{ '+ r_/ _r } r_ank 0 4 r_eshape 0
+s_hape 1 'r_ev r_ank 0 3 r_eshape "abc"
+1 'r_ev r_ank 2 2 r_eshape 1 2 3 4
+== RESULT
+0 2
+0 6
+0 2 2
+0
+0 3
+2 1
+4 3

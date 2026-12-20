@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-19
 
+- 15:40 `feat` `r_ank` over no cells keeps the cells' axes (X_eTaL-tensors' ask T6, A10, D257): f runs once on a cell of fill items to learn the shape of its results, so `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0 2`, not `0`.
 - 13:24 `plan` Steps 290 to 295 planned from docs/completion-design.md (docs/plan.md): ranking and the REPL session, the library index with imports, new names and words, modes and stop keys, `xetal complete`, Emacs and VS Code.
 - 13:22 `docs` docs/completion-design.md: a proposed completion that ranks the likeliest candidate first, picks its sources from the shape of the name typed (a bare name, `u:`, an alias, `[]`), offers exports of libraries on the search path with the `u_se<` line to add, names used but not yet bound, and hippie-style words last; three modes (auto, tab, off) with Escape and Ctrl-G to stop it; `xetal complete --serve` for Emacs (completion-at-point, hippie-expand) and VS Code. A proposal, not yet a saga step.
 - 10:58 `feat` `.xtln` in memory (X_eTaL-libraries' ask X26, XN16, D256): `text []X_READ example` reads a text holding one value by []X_GET's rules, and `[]X_SHOW value` gives the canonical text []X_PUT writes, so a format library reaches the one typed reader without a scratch file. A function given to []X_PUT or []X_SHOW is named as one.
