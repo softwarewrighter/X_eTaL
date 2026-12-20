@@ -10,6 +10,9 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-20
+
+- 08:58 `demo` demos/tacit.xtl: tacit programming, each function written pointed (a lambda naming `_r`) and point-free (forks, atops, `c_ompose` and `t_hen`, derived functions, the rank form with a quoted train, `p_ower`, `s_wap`, the Warbler), the two giving the same result; in the live demo's list, the README and a golden.
 ## 2026-12-19
 
 - 15:40 `feat` `r_ank` over no cells keeps the cells' axes (X_eTaL-tensors' ask T6, A10, D257): f runs once on a cell of fill items to learn the shape of its results, so `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0 2`, not `0`.

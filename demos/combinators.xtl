@@ -5,7 +5,8 @@
 ## with "xetal run demos/combinators.xtl" (or "./demos/combinators.xtl"),
 ## or as a notebook with "just show demos/combinators.xtl"; it prints
 ## what each bird makes of small numbers, ending with 10 factorial from
-## Y and 1024 from a function power. docs/birds.md lists every bird.
+## Y and 1024 from a function power. docs/birds.md lists every bird;
+## demos/tacit.xtl writes everyday functions with them, point-free.
 
 ### The library and two helpers
 
