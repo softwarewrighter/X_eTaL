@@ -1,0 +1,1 @@
+A demo of tacit programming for the live demo (the user, 2026-12-19): each function pointed and point-free.

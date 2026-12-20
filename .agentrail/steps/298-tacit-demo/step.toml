@@ -1,0 +1,9 @@
+number = 298
+slug = "tacit-demo"
+status = "completed"
+description = "A demo of tacit programming for the live demo (the user, 2026-12-19): each fu..."
+role = "production"
+context_files = []
+created_at = "2026-12-20T10:18:25"
+completed_at = "2026-12-20T10:18:25"
+commits = ["466834dcf085b538626ba4c885384591584d540e"]
