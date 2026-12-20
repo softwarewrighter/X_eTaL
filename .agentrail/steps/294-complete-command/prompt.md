@@ -1,0 +1,1 @@
+Completion step 5 (docs/completion-design.md section 4): xetal complete --at OFFSET [--file PATH] [--json] < buffer, --serve (JSON lines, the index kept warm) and --index, with golden transcripts; written so xetal lsp (step lsp-server) reuses it as its completion handler.

@@ -1,0 +1,1 @@
+Completion step 6 (docs/completion-design.md section 4): xetal-mode's xetal-completion-at-point over a per-project xetal complete --serve (annotations, company-kind, exit-function applying the u_se< edit in one undo group), xetal-try-expand for hippie-expand before dabbrev; ERT tests in docs/emacs/test/; then a CompletionItemProvider in editors/vscode.

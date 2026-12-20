@@ -1,0 +1,8 @@
+number = 292
+slug = "complete-new-names-words"
+status = "pending"
+description = "Completion step 3 (docs/completion-design.md 2.5, 2.3 T3): names the buffer u..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T21:24:25"
+commits = []
