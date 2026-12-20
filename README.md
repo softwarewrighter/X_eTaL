@@ -300,6 +300,7 @@ just life                                       # Life: a blinker and a glider
 just repl                                       # drawn decorated as you type; Up/Down history; Ctrl-D ends
 just show demos/stats.xtl                       # a program using the built-in Stats library, as a notebook
 just show demos/combinators.xtl                 # Smullyan's birds from the built-in Combinators library
+just show demos/tacit.xtl                       # tacit programming: each function pointed and point-free
 just show demos/monads.xtl                      # the Maybe monad: safe division chained by bind
 just tttml                                      # TTTML: learns tic-tac-toe by playing itself (optimized build)
 just tttml-train                                # TTTML: train, then save the model in work/tttml.model

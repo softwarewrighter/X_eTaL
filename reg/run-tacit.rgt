@@ -1,0 +1,3 @@
+command = "./target/debug/xetal run demos/tacit.xtl"
+exit_code = 0
+desc = "the tacit programming demo: each function pointed and point-free"
