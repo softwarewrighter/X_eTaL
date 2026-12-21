@@ -51,7 +51,8 @@ fn editing() -> Html {
                        exports after its alias, _l _r _u in a block, and lint names after # lint:. \
                        Tab or Enter takes the chosen one, the arrows choose, Escape closes." }</li>
                 <li><b>{ "Notebook" }</b>{ " runs the whole program showing each statement, drawn, above \
-                       its output, as just show does; " }<b>{ "Step" }</b>{ " runs the next statement only (k of n), \
+                       its output, as just show does, with what it bound dimmed under it \
+                       (m : Int, shape 2 3; n : Int = 5); " }<b>{ "Step" }</b>{ " runs the next statement only (k of n), \
                        the one just run marked; " }<b>{ "Reset" }</b>{ " starts the steps again." }</li>
                 <li><b>{ "Boxed" }</b>{ " prints every array framed, as APL2's DISPLAY draws it \
                        (d_isplay gives that picture as a value)." }</li>

@@ -1,0 +1,1 @@
+The live demo's notebook shows each statement's bindings (D258): Event::Bound posted at the run's end, xetal_runner::binding_line, the page draws them dimmed under the statement; tests in xetal-runner (bindings, protocol) and xetal-play (statement numbers match the sources); Help text; ui-scenario with ui-check's new button field. Gate passed.

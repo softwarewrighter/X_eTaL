@@ -8,7 +8,8 @@
 # scenario types `source` into the ASCII pane and checks the Rendered
 # pane (`rendered`: substrings of its text), the Types pane
 # (`types`), and, when `run` is true, the output pane after Run
-# (`output`). Named checks (`check`) exercise the chrome: help, open,
+# (`output`); `button = "Notebook"` runs it as a notebook instead.
+# Named checks (`check`) exercise the chrome: help, open,
 # save, zoom, focus, lint, complete, terminal, debug, explore, collection. Add a
 # scenario by adding a table.
 
@@ -25,6 +26,13 @@ url = "https://softwarewrighter.github.io/X_eTaL-libraries/"
 repo = "softwarewrighter/X_eTaL-libraries"
 stamp = "none"
 editor = false
+
+[[scenario]]
+name = "a notebook shows what each statement bound"
+source = "m := 2 3 r_eshape r_ange 6\nn := 5\nv := 1 2 3\nn + 1"
+run = true
+button = "Notebook"
+output = ["  m : Int, shape 2 3", "  n : Int = 5", "  v : Int, shape 3 = 1 2 3", "6"]
 
 [[scenario]]
 name = "tour lines"

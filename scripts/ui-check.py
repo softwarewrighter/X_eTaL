@@ -98,19 +98,20 @@ class Run:
         if s.get("types"):
             self.expect(f"{s['name']}: types", self.page.inner_text(OUTPUT), s["types"])
         if s.get("run"):
-            self.page.click("button:text-is('Run')")
-            self.wait_run()
+            button = s.get("button", "Run")
+            self.page.click(f"button:text-is('{button}')")
+            self.wait_run("Notebook" if button == "Notebook" else "Output")
             self.expect(f"{s['name']}: output", self.page.inner_text(OUTPUT), s.get("output", []))
 
-    def wait_run(self):
+    def wait_run(self, title="Output"):
         """Until the run has ended: the spinner (`running`) is gone and
-        the output pane is titled Output."""
+        the output pane has its title (Output, or Notebook)."""
         try:
             self.page.wait_for_selector("main.panes.running", timeout=3000)
         except Exception:  # noqa: BLE001 - a short run has ended already
             pass
         self.page.wait_for_selector("main.panes:not(.running)", timeout=60000)
-        self.wait_title("Output")
+        self.wait_title(title)
 
     def wait_title(self, text, seconds=20):
         for _ in range(int(seconds / 0.2)):

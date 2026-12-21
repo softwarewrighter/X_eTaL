@@ -10,7 +10,7 @@ mod session;
 mod stepping;
 mod worker;
 
-pub use output::{Action, Cell, Output};
+pub use output::{Action, Cell, Output, binding_line};
 pub(crate) use protocol::worker_url;
 pub use protocol::{Event, Mode, Request};
 pub use session::{Runs, use_runs};

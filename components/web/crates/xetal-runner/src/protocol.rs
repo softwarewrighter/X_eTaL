@@ -42,6 +42,9 @@ pub enum Event {
     WaitingEvent,
     /// A frame of an animation (a run with `frames`): it replaces the last.
     Frame(String),
+    /// In a notebook, at its end, a name statement n (from 1) bound, as
+    /// the line shown under the statement (D247).
+    Bound(usize, String),
 }
 
 /// Fields as `LEN:TEXT`, one after another (LEN in bytes), so any text
@@ -123,6 +126,7 @@ impl Event {
             Event::WaitingKey => frame(&["k"]),
             Event::WaitingEvent => frame(&["v"]),
             Event::Frame(svg) => frame(&["F", svg]),
+            Event::Bound(n, line) => frame(&["b", &n.to_string(), line]),
         }
     }
 
@@ -139,6 +143,7 @@ impl Event {
             ["k"] => Some(Event::WaitingKey),
             ["v"] => Some(Event::WaitingEvent),
             ["F", svg] => Some(Event::Frame((*svg).into())),
+            ["b", n, line] => Some(Event::Bound(n.parse().ok()?, line.to_string())),
             _ => None,
         }
     }

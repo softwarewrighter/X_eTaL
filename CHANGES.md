@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-21
 
+- 10:45 `feat` Step 277 (D258): the live demo's notebook shows what each statement bound, a dimmed line under the statement before its output, `m : Int, shape 2 3` or `n : Int = 5`; the worker posts the run's bindings as a new event, the Help dialog says so, and the nightly UI check has a notebook scenario (ui-check's `button`).
 - 09:07 `fix` scripts/check-busy.sh counts only a `trunk serve` working in this repository: one in another repository builds in its own target/, yet blocked the gate and the pages, and `just stop-serve` would have stopped it.
 ## 2026-12-20
 
