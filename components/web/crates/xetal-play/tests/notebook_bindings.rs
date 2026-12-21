@@ -95,3 +95,33 @@ fn a_plain_run_reports_none() {
     store();
     assert!(xetal_play::run(PROGRAM, 1).bindings.is_empty());
 }
+
+/// A page shows a binding under the statement-th source the notebook
+/// gave it (step 277), so the two count statements alike: comments,
+/// doc lines and a library's use included.
+#[test]
+fn a_binding_names_the_source_the_page_was_shown() {
+    store();
+    let src = "## a doc line\n\"c:\" u_se< \"Combinators\"\n# a comment\nx := 1\np_rint! x\nu:g_ := 'n_eg c:B_ 'a_bs\nz := u:g_ -3";
+    let sources = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let seen = sources.clone();
+    let cell = Box::new(move |s: &str| seen.lock().unwrap().push(s.to_string()));
+    let mut run = match Interactive::notebook(src, 1, None, cell, Box::new(Vec::new())) {
+        Ok(run) => run,
+        Err(done) => panic!("the program should start: {}", done.err),
+    };
+    let done = loop {
+        if let Step::Done(done) = run.step(10_000) {
+            break done;
+        }
+    };
+    let sources = sources.lock().unwrap();
+    assert_eq!(done.bindings.len(), 3, "{:?}", done.bindings);
+    for b in &done.bindings {
+        let shown = &sources[b.statement - 1];
+        assert!(
+            shown.contains(&format!("{} :=", b.name)),
+            "{b:?} under {shown:?}"
+        );
+    }
+}

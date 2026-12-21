@@ -83,10 +83,13 @@ fn later(f: fn()) {
 }
 
 /// A run's end: what it printed that was not yet posted (a library's
-/// types), its warnings and error, then Done.
+/// types), its warnings and error, a notebook's bindings, then Done.
 pub(crate) fn finish(run: xetal_play::Run) {
     run.out.lines().for_each(|l| post(Event::Out(l.into())));
     run.err.lines().for_each(|l| post(Event::Err(l.into())));
+    for b in &run.bindings {
+        post(Event::Bound(b.statement, crate::binding_line(b)));
+    }
     post(Event::Done);
 }
 

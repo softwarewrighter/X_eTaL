@@ -44,6 +44,8 @@ fn every_event_round_trips() {
         Event::Source("# a comment\nx := 1".into()),
         Event::Waiting,
         Event::WaitingKey,
+        Event::Bound(2, "n : Int = 5".into()),
+        Event::Bound(12, "m : Int, shape 2 3".into()),
     ] {
         assert_eq!(Event::decode(&e.encode()), Some(e.clone()), "{e:?}");
     }

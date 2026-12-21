@@ -4,7 +4,7 @@
 
 use std::rc::Rc;
 
-use xetal_play::Run;
+use xetal_play::{Binding, Run};
 use yew::Reducible;
 
 use crate::Event;
@@ -29,6 +29,8 @@ pub struct Output {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cell {
     pub source: String,
+    /// The lines of what the statement bound, shown under it (D247).
+    pub bound: Vec<String>,
     out_at: usize,
     pictures_at: usize,
 }
@@ -56,10 +58,37 @@ impl Output {
         self.wants_event = false;
     }
 
+    /// A line for what statement `n` (from 1) bound, under its cell;
+    /// dropped when there is no such cell.
+    fn bind(&mut self, n: usize, line: String) {
+        if let Some(cell) = n.checked_sub(1).and_then(|i| self.cells.get_mut(i)) {
+            cell.bound.push(line);
+        }
+    }
+
     fn after(&self, cell: &Cell) -> Option<&Cell> {
         let i = self.cells.iter().position(|c| std::ptr::eq(c, cell))?;
         self.cells.get(i + 1)
     }
+}
+
+/// The line shown under a statement for a name it bound (D247): its
+/// type, its shape unless a scalar, and its value after ` = ` when that
+/// prints on one line: `m : Int, shape 2 3`, `n : Int = 5`.
+pub fn binding_line(b: &Binding) -> String {
+    let mut line = format!("{} : {}", b.name, b.ty);
+    if let Some(shape) = b.shape.as_ref().filter(|s| !s.is_empty()) {
+        let axes: Vec<String> = shape.iter().map(usize::to_string).collect();
+        line += &format!(", shape {}", axes.join(" "));
+    }
+    if let Some(v) = b
+        .value
+        .as_ref()
+        .filter(|v| !v.is_empty() && !v.contains('\n'))
+    {
+        line += &format!(" = {v}");
+    }
+    line
 }
 
 /// What happens to it.
@@ -101,6 +130,7 @@ impl Reducible for Output {
                 let (out_at, pictures_at) = (run.out.len(), run.pictures.len());
                 next.cells.push(Cell {
                     source,
+                    bound: Vec::new(),
                     out_at,
                     pictures_at,
                 });
@@ -109,6 +139,7 @@ impl Reducible for Output {
             Action::Event(Event::Err(line)) => run.err += &format!("{line}\n"),
             Action::Event(Event::Picture(svg)) => run.pictures.push(svg),
             Action::Event(Event::Frame(svg)) => run.frame = Some(svg),
+            Action::Event(Event::Bound(n, line)) => next.bind(n, line),
             Action::Event(Event::Wrote(..) | Event::Ready) => {}
             Action::Event(Event::Done) => (next.running, next.waiting) = (false, false),
             Action::Event(Event::Waiting) => next.waits(Some(false)),

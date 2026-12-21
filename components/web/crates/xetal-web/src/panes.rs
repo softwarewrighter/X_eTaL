@@ -135,7 +135,8 @@ pub(crate) fn output(
 }
 
 /// A notebook: each statement drawn decorated, indented six spaces as
-/// in an APL session, its output and pictures under it; while stepping,
+/// in an APL session, what it bound dimmed under it (D247), then its
+/// output and pictures; while stepping,
 /// the last statement run is marked.
 fn notebook(runs: &Runs) -> Html {
     let o = &runs.output;
@@ -153,6 +154,7 @@ fn notebook(runs: &Runs) -> Html {
         html! {
             <>
                 <span class={classes!("statement", here.then_some("current"))}>{ for spans }</span>
+                { for cell.bound.iter().map(|b| html! { <span class="bound">{ format!("  {b}\n") }</span> }) }
                 { o.out_of(cell) }
                 { for o.pictures_of(cell).iter().map(|svg| xetal_terminal::picture(svg, None)) }
             </>
