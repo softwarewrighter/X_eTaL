@@ -1,0 +1,8 @@
+number = 290
+slug = "complete-rank-session"
+status = "pending"
+description = "Completion step 1 (docs/completion-design.md section 6): the ranker (section ..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T21:24:25"
+commits = []

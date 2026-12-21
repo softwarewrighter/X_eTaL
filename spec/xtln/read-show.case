@@ -1,0 +1,30 @@
+# X26: `.xtln` in memory. `text []X_READ example` reads a text holding
+# one value with []X_GET's rules (the type fixed where the program is
+# compiled, the example's shape and field names); `[]X_SHOW value` is
+# the canonical text []X_PUT writes for it, so the two round-trip.
+== SOURCE
+db := "((\"host\", \"x.local\"), (\"port\", 5432))" []X_READ (("host", ""), ("port", 0))
+db
+[]X_SHOW db
+s := []X_SHOW 0 r_eshape 0.0
+s
+s []X_READ 0 r_eshape 0.0
+"2 2 r_eshape 1 2 3 4" []X_READ 2 2 r_eshape 0
+"1 = 1" []X_READ 1 = 1
+== TYPE
+db : ((Char, Char), (Char, Int))
+((Char, Char), (Char, Int))
+Char
+s : Char
+Char
+Float
+Int
+Bool
+== RESULT
+(("host", "x.local"), ("port", 5432))
+(("host", "x.local"), ("port", 5432))
+0 r_eshape 0.0
+
+1 2
+3 4
+1

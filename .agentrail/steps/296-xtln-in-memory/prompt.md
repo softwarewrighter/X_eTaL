@@ -1,0 +1,1 @@
+X_eTaL-libraries' ask X26: .xtln read and written in memory, text []X_READ example and []X_SHOW value (decided with the user 2026-12-18: these names, a bare value only).

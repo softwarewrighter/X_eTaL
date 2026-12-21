@@ -1,0 +1,79 @@
+#!/usr/bin/env xetal
+## Tacit programming: functions written without naming their
+## arguments, built from other functions by trains, composition and
+## operators. Each idea is shown twice, pointed (a lambda that names
+## its argument, `_r`) and tacit, and the two give the same result.
+## Run it with "xetal run demos/tacit.xtl", or as a notebook with
+## "just show demos/tacit.xtl". demos/combinators.xtl shows the birds,
+## the combinators these forms are made of.
+
+"c:" u_se< "Combinators"
+
+v := 3 1 4 1 5 9 2 6
+M := 3 4 r_eshape r_ange 12
+
+### Forks: [F G H] x is (F x) G (H x)
+
+# The mean: the sum divided by the count.
+u:m_eanPointed := { ('+ r_/ _r) / t_ally _r }
+u:m_ean := ['+ r_/ / t_ally]
+u:m_eanPointed v
+u:m_ean v
+
+# The spread: the largest item less the smallest.
+u:s_preadPointed := { ('m_ax r_/ _r) - 'm_in r_/ _r }
+u:s_pread := ['m_ax r_/ - 'm_in r_/]
+u:s_preadPointed v
+u:s_pread v
+
+# Between two arguments a fork is dyadic: x [F G H] y is
+# (x F y) G (x H y), here (5 + 3) * (5 - 3).
+5 { a b -> (a + b) * (a - b) } 3
+5 [+ * -] 3
+
+### Atops: [F G] x is F (G x)
+
+# The negated absolute value.
+{ n_eg a_bs _r } -5
+[n_eg a_bs] -5
+
+### Composition
+
+u:i_nc := { _r + 1 }
+u:d_ouble := { _r * 2 }
+
+# c_ompose applies the function nearest its name first, as the atop
+# does; t_hen applies the one written first first, as a pipeline reads.
+'u:i_nc 'u:d_ouble c_ompose 5
+'u:i_nc 'u:d_ouble t_hen 5
+
+# A pipeline bound to a name is a function like any other.
+u:s_teps := 'u:i_nc 'u:d_ouble t_hen
+{ u:d_ouble u:i_nc _r } 5
+u:s_teps 5
+
+### Operators derive functions
+
+# A quoted function before an operator makes a new function: '+ r_/
+# is the sum, with no argument in sight.
+{ '+ r_/ _r } 1 2 3
+'+ r_/ 1 2 3
+
+# The rank form applies a function to each row; the function can be a
+# train, quoted: the mean of each row of M.
+1 '{ ('+ r_/ _r) / t_ally _r } r_ank M
+1 '['+ r_/ / t_ally] r_ank M
+
+# Function power repeats a function: double three times.
+{ u:d_ouble u:d_ouble u:d_ouble _r } 1
+3 'u:d_ouble p_ower 1
+
+### Rearranging arguments
+
+# s_wap swaps the arguments: 3 - 10, not 10 - 3.
+10 { a b -> b - a } 3
+10 '- s_wap 3
+
+# The Warbler duplicates its argument: 4 * 4.
+{ _r * _r } 4
+'* c:W_ 4

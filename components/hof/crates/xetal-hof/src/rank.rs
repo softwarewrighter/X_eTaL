@@ -1,6 +1,8 @@
 //! The rank form (A10): `k 'f r_ank x` applies f to each rank-k cell of
 //! x, one call at a time (a kernel, D50), and mixes the results along
-//! x's other axes as `m_ix` does.
+//! x's other axes as `m_ix` does. With no cells, f is applied once to a
+//! cell of fill items, so the empty result keeps the shape of f's result
+//! (ask T6).
 
 use std::rc::Rc;
 
@@ -27,6 +29,9 @@ pub fn rank<'a>(
     let cells: Vec<Value<'a>> = (0..frame.iter().product::<usize>())
         .map(|i| piece(&a, &shape, i * len, len))
         .collect::<Result<_, _>>()?;
+    if cells.is_empty() {
+        return Ok(empty(f.clone(), frame, &shape, a.kind()));
+    }
     let f = f.clone();
     let results = fold(Vec::new(), cells, move |mut got: Vec<Value<'a>>, c| {
         then(apply(f.clone(), vec![c]), move |y| {
@@ -38,6 +43,30 @@ pub fn rank<'a>(
         let boxes = to_value(Array::new(frame, got)?.with_kind(xetal_array::Kind::Box));
         Ok(done(xetal_assemble::mix(&boxes)?))
     }))
+}
+
+/// No cells: f on one cell of fill items of `shape` tells the shape and
+/// kind of a result, and the frame holds none of them.
+fn empty<'a>(
+    f: Value<'a>,
+    frame: Vec<usize>,
+    shape: &[usize],
+    kind: xetal_array::Kind,
+) -> Kernel<'a, Value<'a>> {
+    let items = vec![xetal_assemble::fill(kind); shape.iter().product()];
+    let cell = Array::new(shape.to_vec(), items).map(|c| to_value(c.with_kind(kind)));
+    let cell = match cell {
+        Ok(c) => c,
+        Err(e) => return xetal_kernel::fail(e.into()),
+    };
+    then(apply(f, vec![cell]), move |y| {
+        let y = as_array(&y);
+        let mut all = frame;
+        all.extend_from_slice(y.shape());
+        Ok(done(to_value(
+            Array::new(all, Vec::new())?.with_kind(y.kind()),
+        )))
+    })
 }
 
 /// The cell of `shape` starting at item `at`.

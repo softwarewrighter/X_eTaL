@@ -1456,7 +1456,9 @@ cells made of its last k axes, so 1 means each row of a matrix and 0
 each item) and puts the results back along x's other axes, padded as
 `m_ix` pads them when they differ in length. A negative k counts the
 leading axes instead: -1 is each major cell. A reduce along the last
-axis, whatever the rank, is the rank form with k 1.
+axis, whatever the rank, is the rank form with k 1. With no cells, f
+runs once on a cell of fill items (zeros, spaces) to learn the shape of
+its results, so an empty result keeps the cells' axes.
 
 ```
       1 'g_rade r_ank N
@@ -1471,6 +1473,8 @@ axis, whatever the rank, is the rank form with k 1.
 6
       -1 '{ '+ r_/ _r } r_ank M
 6 15
+      s_hape 1 'r_ev r_ank 0 2 r_eshape 1
+0 2
 ```
 
 ## Search and order
@@ -2455,6 +2459,41 @@ has no type to give.
 0 r_eshape 0.0
       []X_TEXT ("demos/xtln/cases/settings.xtln", "ragged")
 (e_nclose 1 2 3) c_at (e_nclose 4 5) c_at e_nclose 0 r_eshape 0
+```
+
+### `[]X_READ`
+
+`Any a => Char -> a -> a`, two arguments.
+
+A value written as `.xtln` writes it, read from a text, not a file:
+`text []X_READ example`, by the rules of `[]X_GET` (the type fixed where
+the program is compiled, the example's shape and field names). The
+text holds one value and no entry name; anything else is refused,
+naming the line.
+
+```
+      "((\"host\", \"x.local\"), (\"port\", 5432))" []X_READ (("host", ""), ("port", 0))
+(("host", "x.local"), ("port", 5432))
+      "2 2 r_eshape 1 2 3 4" []X_READ 2 2 r_eshape 0
+1 2
+3 4
+      "db := 5" []X_READ 0
+error[xtln]: []X_READ: line 1: an entry, `name := value`: write the value alone, `5`
+```
+
+### `[]X_SHOW`
+
+`Any a => a -> Char`, one argument.
+
+A value as the text `[]X_PUT` writes for it, so that `[]X_READ` reads
+it back: `([]X_SHOW v) []X_READ v` is `v`. The value's type, fixed where
+the program is compiled, says how an empty array is written.
+
+```
+      []X_SHOW (("host", "x.local"), ("port", 5432))
+(("host", "x.local"), ("port", 5432))
+      []X_SHOW 0 r_eshape 0.0
+0 r_eshape 0.0
 ```
 
 ## Errors caught

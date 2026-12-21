@@ -1,0 +1,1 @@
+[]X_READ and []X_SHOW (XN16, D256): the reader's read_value, []X_GET's checks shared, the type passed in (a box marker for the monadic []X_SHOW). Gate passed.

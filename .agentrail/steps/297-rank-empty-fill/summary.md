@@ -1,0 +1,1 @@
+r_ank with no cells applies f once to a fill cell (A10, D257); s_hape 1 'r_ev r_ank 0 2 r_eshape 1 is 0 2. Gate passed.

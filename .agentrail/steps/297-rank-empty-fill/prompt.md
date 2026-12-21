@@ -1,0 +1,1 @@
+X_eTaL-tensors' ask T6: r_ank over no cells keeps the cells' axes by applying f to a fill cell (decided with the user 2026-12-18).

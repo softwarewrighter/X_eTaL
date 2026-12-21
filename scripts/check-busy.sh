@@ -8,7 +8,14 @@
 #   scripts/check-busy.sh --stop   # stop a trunk serve of this repository
 set -uo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-serving="$(pgrep -f "trunk serve" || true)"
+# Only a serve working in this repository: one in another repository
+# builds in its own target/ and is not ours to stop.
+serving=""
+for pid in $(pgrep -f "trunk serve" || true); do
+    cwd="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')"
+    case "$cwd" in "$root" | "$root"/*) serving="$serving $pid" ;; esac
+done
+serving="${serving# }"
 if [ "${1:-}" = "--stop" ]; then
     [ -n "$serving" ] && kill $serving && echo "check-busy: stopped trunk serve ($serving)" || echo "check-busy: no trunk serve running"
     exit 0

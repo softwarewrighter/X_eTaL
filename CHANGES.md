@@ -10,9 +10,23 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-21
+
+- 09:07 `fix` scripts/check-busy.sh counts only a `trunk serve` working in this repository: one in another repository builds in its own target/, yet blocked the gate and the pages, and `just stop-serve` would have stopped it.
+## 2026-12-20
+
+- 08:58 `demo` demos/tacit.xtl: tacit programming, each function written pointed (a lambda naming `_r`) and point-free (forks, atops, `c_ompose` and `t_hen`, derived functions, the rank form with a quoted train, `p_ower`, `s_wap`, the Warbler), the two giving the same result; in the live demo's list, the README and a golden.
+## 2026-12-19
+
+- 15:40 `feat` `r_ank` over no cells keeps the cells' axes (X_eTaL-tensors' ask T6, A10, D257): f runs once on a cell of fill items to learn the shape of its results, so `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0 2`, not `0`.
+- 13:24 `plan` Steps 290 to 295 planned from docs/completion-design.md (docs/plan.md): ranking and the REPL session, the library index with imports, new names and words, modes and stop keys, `xetal complete`, Emacs and VS Code.
+- 13:22 `docs` docs/completion-design.md: a proposed completion that ranks the likeliest candidate first, picks its sources from the shape of the name typed (a bare name, `u:`, an alias, `[]`), offers exports of libraries on the search path with the `u_se<` line to add, names used but not yet bound, and hippie-style words last; three modes (auto, tab, off) with Escape and Ctrl-G to stop it; `xetal complete --serve` for Emacs (completion-at-point, hippie-expand) and VS Code. A proposal, not yet a saga step.
+- 10:58 `feat` `.xtln` in memory (X_eTaL-libraries' ask X26, XN16, D256): `text []X_READ example` reads a text holding one value by []X_GET's rules, and `[]X_SHOW value` gives the canonical text []X_PUT writes, so a format library reaches the one typed reader without a scratch file. A function given to []X_PUT or []X_SHOW is named as one.
+
 ## 2026-12-17
 
 - 20:30 `test` Step 285: the view's property test compares the decorated render with the view as drawn, an applied group's parentheses underlined by their class (c-applied, ANSI 4) where the render writes U+0332; it compared text alone, so it failed whenever a random `)_` lexed. No display changed: the live demo and the terminal underline them by style.
+- 16:07 `fix` A trace step keeps the parentheses of its arguments (found by X_eTaL-demos' test of ask D8): `(1 o_- b) + 2 * (b - 1)` was listed as `1 o_- b) + 2 * (b - 1`, since a parenthesized argument's span starts inside the parentheses; its line and column are where the text starts.
 - 15:44 `feat` A per-operation trace through xetal-play (step 288; X_eTaL-demos' ask D8): `xetal_play::trace(src, seed, limit)` lists each operation of the program's own text as it finishes, with its line, column, text, printed value and shape, so a page can show the steps of an evaluation instead of printing chosen arrays. A library's inner operations are left out; past the limit the list stops and the run still finishes.
 - 13:43 `docs` `needless-apply` says how to keep a long form shown on purpose: `# lint: allow needless-apply` (its --explain and docs/lint.md).
 - 11:23 `feat` The lint `needless-apply` (D255; X_eTaL-video's ask V5): `(r_ev)_ 1 2 3` and `('r_ev)_ 1 2 3` warn, and `--fix` writes `r_ev 1 2 3`. `docs` The reference shows the reduce along the last axis at any rank, `1 '{ '+ r_/ _r } r_ank x` (ask V3, which needed no change). lint-list rebased on purpose.

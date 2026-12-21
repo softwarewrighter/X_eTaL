@@ -2134,6 +2134,24 @@ X_eTaL-libraries, and an ask to X_eTaL-extensions: `xetal-x` takes its
 reach `[]ARGS` untouched, but it turns each word into text lossily, so
 a word that is not UTF-8 is replaced there instead of stopping the run.
 
+## Steps 290-295 -- completion, most-likely first (the user, 2026-12-19)
+
+The user asked for a smarter completion in the REPL and the editors,
+driven by the shape of the name typed, aware of the search path and
+the buffer, and easy to stop. The design is docs/completion-design.md;
+it extends xetal-complete and changes nothing in the language. Its
+open questions (the REPL's default mode, learned counts, the stop
+keys) are settled with the user before step 293.
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 290 | complete-rank-session | the ranker; the REPL passes its session, history and search path; `u:` and alias situations |
+| 291 | complete-library-index | the search-path index; unimported exports with the `u_se<` line to add |
+| 292 | complete-new-names-words | names used but not bound; hippie-style words last |
+| 293 | complete-modes-keys | auto, tab and off; Escape and Ctrl-G; the same in every host |
+| 294 | complete-command | `xetal complete`, `--serve`, `--index`, reused by `xetal lsp` |
+| 295 | complete-emacs-vscode | Emacs completion-at-point and hippie-expand; VS Code |
+
 ## Later -- system I/O
 
 After the quads: file functions in the quad namespace (read and write

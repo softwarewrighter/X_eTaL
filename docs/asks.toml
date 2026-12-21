@@ -1456,6 +1456,15 @@ ask = "the live demo's notebook (xetal-play) reports each statement's top-level 
 state = "landed"
 here = "step 276 (notebook-bindings, D247): `Run.bindings` from `notebook_to` and `Interactive::notebook`, a `Binding` per name (statement, name, type, shape, value when at most 64 items); the live demo's page shows them in step 277"
 
+
+[[ask]]
+id = "T6"
+repo = "X_eTaL-tensors"
+ask = "`r_ank` over no cells gives a result without the cells' axes: `s_hape 1 'r_ev r_ank 0 2 r_eshape 1` is `0`, not `0 2`"
+state = "landed"
+here = "A10, D257: with no cells, f runs once on a cell of fill items to learn its result's shape (as APL and BQN); decided with the user 2026-12-18. spec/eval/rank-empty.case"
+repro = "s_hape 1 'r_ev r_ank 0 2 r_eshape 1"
+works = "0 2"
 [[ask]]
 id = "X24"
 repo = "X_eTaL-libraries"
@@ -1465,6 +1474,13 @@ here = "step 278 (bits, D248): B34, a class Bits (Int, and Byte with T12), b_itA
 repro = "5 b_itXor 3"
 works = "6"
 
+
+[[ask]]
+id = "X26"
+repo = "X_eTaL-libraries"
+ask = "`.xtln` read and written in memory: `text []X_READ example` and `[]X_SHOW value`, so a format library reaches the one typed reader without a scratch file"
+state = "landed"
+here = "XN16, D256: `text []X_READ example` reads a text holding one value (no entry name) with []X_GET's rules, the type fixed where the program is compiled, the example's shape and field names checked; `[]X_SHOW value` is the canonical text []X_PUT writes, so they round-trip. spec/xtln/read-show.case and the reject-read-*, reject-show-* cases; xetal-xtln's tests/bare.rs"
 [[ask]]
 id = "RX1"
 repo = "reasoning-from-scratch"

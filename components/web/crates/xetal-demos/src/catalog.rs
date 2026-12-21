@@ -68,6 +68,7 @@ pub const DEMOS: &[Demo] = demos![
     "monads.xtl",
     "rosetta/cube.xtl",
     "stats.xtl",
+    "tacit.xtl",
     "tttml-play.xtl",
     "tttml-train.xtl",
     "tttml.xtl",

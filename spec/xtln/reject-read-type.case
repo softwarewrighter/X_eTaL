@@ -1,0 +1,9 @@
+# X26: the text must have the type the program reads, as for []X_GET.
+== SOURCE
+"\"abc\"" []X_READ 0
+== ERROR
+error[xtln-type]: []X_READ: the text has type Char, the program reads Int
+ --> -e:1:11
+  |
+1 | "\"abc\"" []X_READ 0
+  |           ^^^^^^^^

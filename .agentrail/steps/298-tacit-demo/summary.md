@@ -1,0 +1,1 @@
+demos/tacit.xtl: forks, atop, c_ompose/t_hen, derived functions, rank with a quoted train, p_ower, s_wap, Warbler, each pointed and tacit; in the live demo list, README, golden run-tacit. The gate was blocked by another session's trunk serve; the affected goldens passed.
