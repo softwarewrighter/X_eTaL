@@ -10,6 +10,9 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-21
+
+- 09:07 `fix` scripts/check-busy.sh counts only a `trunk serve` working in this repository: one in another repository builds in its own target/, yet blocked the gate and the pages, and `just stop-serve` would have stopped it.
 ## 2026-12-20
 
 - 08:58 `demo` demos/tacit.xtl: tacit programming, each function written pointed (a lambda naming `_r`) and point-free (forks, atops, `c_ompose` and `t_hen`, derived functions, the rank form with a quoted train, `p_ower`, `s_wap`, the Warbler), the two giving the same result; in the live demo's list, the README and a golden.
