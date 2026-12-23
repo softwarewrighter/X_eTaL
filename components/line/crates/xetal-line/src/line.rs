@@ -19,13 +19,15 @@ pub enum Outcome {
 #[derive(Debug, Default)]
 pub struct Line {
     pub(crate) buffer: Buffer,
-    history: Vec<String>,
+    pub(crate) history: Vec<String>,
     /// Position in `history` while recalling; `draft` holds the line
     /// being typed before recall started.
     recall: Option<usize>,
     draft: String,
     /// The completion Tab is cycling through, and which candidate shows.
     pub(crate) cycle: Option<(Completion, usize)>,
+    /// What the session accepted before this line, for completion.
+    pub(crate) session: String,
 }
 
 impl Line {

@@ -1,6 +1,6 @@
 number = 290
 slug = "complete-rank-session"
-status = "pending"
+status = "in-progress"
 description = "Completion step 1 (docs/completion-design.md section 6): the ranker (section ..."
 role = "production"
 context_files = []

@@ -1753,6 +1753,10 @@ name = "xetal-base"
 version = "0.1.0"
 
 [[package]]
+name = "xetal-binary"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-buffer"
 version = "0.1.0"
 
@@ -1840,7 +1844,7 @@ dependencies = [
  "xetal-buffer",
  "xetal-complete",
  "xetal-keys",
- "xetal-libs",
+ "xetal-lookup",
  "xetal-tty",
  "xetal-view",
 ]
@@ -1858,6 +1862,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-lookup"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-libs",
+ "xetal-sources",
+ "xetal-store",
+]
+
+[[package]]
+name = "xetal-mapped"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+]
+
+[[package]]
+name = "xetal-program-origin"
+version = "0.1.0"
+
+[[package]]
 name = "xetal-render"
 version = "0.1.0"
 dependencies = [
@@ -1867,6 +1892,27 @@ dependencies = [
  "xetal-lex",
  "xetal-strtext",
  "xetal-syntax",
+]
+
+[[package]]
+name = "xetal-replay"
+version = "0.1.0"
+
+[[package]]
+name = "xetal-sources"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-mapped",
+]
+
+[[package]]
+name = "xetal-store"
+version = "0.1.0"
+dependencies = [
+ "xetal-binary",
+ "xetal-program-origin",
+ "xetal-replay",
 ]
 
 [[package]]

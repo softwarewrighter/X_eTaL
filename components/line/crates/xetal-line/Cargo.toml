@@ -19,4 +19,4 @@ xetal-view.workspace = true
 xetal-buffer.workspace = true
 xetal-keys.workspace = true
 xetal-complete.workspace = true
-xetal-libs.workspace = true
+xetal-lookup.workspace = true

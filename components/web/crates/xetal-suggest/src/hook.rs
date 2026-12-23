@@ -71,6 +71,8 @@ fn found(area: &NodeRef, files: &[String]) -> Option<(Completion, usize)> {
     let ctx = Context {
         files,
         library: &library,
+        session: "",
+        history: &[],
     };
     complete(&text, byte_offset(&text, at), &ctx).map(|c| (c, 0))
 }

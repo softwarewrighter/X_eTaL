@@ -4,7 +4,7 @@
 use xetal_catalog::BUILTINS;
 
 use crate::library::doc_above;
-use crate::word::Candidate;
+use crate::word::{Candidate, Kind};
 
 /// A name without its underlines, so `ran` finds `r_ange` and `r_a`
 /// does too.
@@ -18,24 +18,24 @@ pub(crate) fn offered(name: &str, prefix: &str) -> bool {
     name != prefix && (name.starts_with(prefix) || plain(name).starts_with(&plain(prefix)))
 }
 
-/// The built-ins, the system macros and the text's own definitions
-/// matching `prefix`.
-pub(crate) fn names(text: &str, prefix: &str) -> Vec<Candidate> {
+/// The built-ins, the system macros, the text's own definitions and the
+/// session's (what came before the text) matching `prefix`.
+pub(crate) fn names(text: &str, session: &str, prefix: &str) -> Vec<Candidate> {
     let mut out: Vec<Candidate> = BUILTINS
         .iter()
         .filter(|b| b.implemented && offered(b.name, prefix))
-        .map(|b| Candidate {
-            label: b.name.to_string(),
-            insert: b.name.to_string(),
-            detail: b.sig.to_string(),
-        })
+        .map(|b| Candidate::of(b.name, b.sig, Kind::Builtin))
         .collect();
     out.extend(defined(text).into_iter().filter_map(|(name, line)| {
-        offered(&name, prefix).then(|| Candidate {
-            insert: name.clone(),
-            label: name,
-            detail: format!("defined on line {line}"),
+        let c = Candidate::of(&name, format!("defined on line {line}"), Kind::Local);
+        offered(&name, prefix).then_some(Candidate {
+            at: Some(line),
+            ..c
         })
+    }));
+    out.extend(defined(session).into_iter().filter_map(|(name, _)| {
+        let c = Candidate::of(&name, "defined earlier in the session", Kind::Session);
+        offered(&name, prefix).then_some(c)
     }));
     out.extend(system(prefix));
     out
@@ -53,11 +53,8 @@ fn system(prefix: &str) -> Vec<Candidate> {
         .into_iter()
         .filter_map(|(name, line)| {
             let name = name.strip_prefix("s:")?.to_string();
-            offered(&name, prefix).then(|| Candidate {
-                insert: name.clone(),
-                label: name,
-                detail: doc_above(&lines, line).unwrap_or_else(|| "a system macro".into()),
-            })
+            let doc = doc_above(&lines, line).unwrap_or_else(|| "a system macro".into());
+            offered(&name, prefix).then(|| Candidate::of(&name, doc, Kind::System))
         })
         .collect()
 }
@@ -95,10 +92,6 @@ pub(crate) fn arguments(before: &str) -> Vec<Candidate> {
         ("_u", "a parameter nothing reads (a parameter list only)"),
     ]
     .iter()
-    .map(|(name, what)| Candidate {
-        label: name.to_string(),
-        insert: name.to_string(),
-        detail: what.to_string(),
-    })
+    .map(|(name, what)| Candidate::of(name, *what, Kind::Argument))
     .collect()
 }

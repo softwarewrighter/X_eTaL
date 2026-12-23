@@ -323,7 +323,7 @@ fn ctrl_l_lints_and_again_makes_the_fixes() {
 }
 
 /// Typing a name opens the completion list under the cursor; Tab writes
-/// the chosen candidate over the word; Escape closes the list and Tab
+/// the chosen candidate (the likeliest, the shortest here) over the word; Escape closes the list and Tab
 /// moves the focus again.
 #[test]
 fn typing_offers_completions_and_tab_accepts_the_first() {
@@ -333,7 +333,7 @@ fn typing_offers_completions_and_tab_accepts_the_first() {
     assert!(s.contains("r_ange") && s.contains("Int -> Int"), "{s}");
     press(&mut e, KeyCode::Tab);
     let s = screen(&e);
-    assert!(s.contains("1 + r_ange"), "{s}");
+    assert!(s.contains("1 + r_ank"), "{s}");
     assert!(!s.contains("r_avel"), "the list is closed: {s}");
     keys(&mut e, " r_a");
     press(&mut e, KeyCode::Esc);

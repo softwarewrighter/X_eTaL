@@ -1,12 +1,22 @@
-//! Tab completes the word at the cursor: the first candidate is written
-//! over it, and Tab again cycles through the others; any other key ends
-//! the cycle. Libraries are the standard ones.
+//! Tab completes the word at the cursor: the first candidate, the
+//! likeliest, is written over it, and Tab again cycles through the
+//! others; any other key ends the cycle. The session's accepted inputs
+//! and the history are passed to the ranking, and libraries are found
+//! as `u_se<` finds them: beside the working directory, in userlibs/,
+//! on XETAL_PATH, then the standard ones.
 
 use xetal_complete::{Context, complete};
+use xetal_lookup::{FsLibraries, Libraries};
 
 use crate::Line;
 
 impl Line {
+    /// What the session has accepted so far: Tab offers its names and
+    /// the exports of its imports, and ranks by their uses.
+    pub fn set_session(&mut self, accepted: &str) {
+        self.session = accepted.to_string();
+    }
+
     /// Tab: complete, or cycle to the next candidate.
     pub(crate) fn complete(&mut self) {
         let (completion, next) = match self.cycle.take() {
@@ -19,10 +29,16 @@ impl Line {
                 (c, next)
             }
             None => {
-                let library = |name: &str| xetal_libs::standard(name).map(String::from);
+                let path = FsLibraries::from_env();
+                let library = |name: &str| {
+                    let (lib, macros) = path.find_both(name, "repl");
+                    lib.or(macros).map(|found| found.text)
+                };
                 let ctx = Context {
                     files: &[],
                     library: &library,
+                    session: &self.session,
+                    history: &self.history,
                 };
                 let Some(c) = complete(&self.buffer.text(), self.buffer.offset(), &ctx) else {
                     return;

@@ -94,20 +94,18 @@ fn ctrl_d_ends_on_an_empty_line_and_ctrl_c_clears() {
     assert_eq!(line.handle(ctrl('d')), Outcome::End);
 }
 
-/// Tab completes the word at the cursor with the first candidate, Tab
-/// again cycles to the next; typing on ends the cycle.
+/// Tab completes the word at the cursor with the first candidate, the
+/// likeliest (the shortest here), Tab again cycles to the next; typing
+/// on ends the cycle.
 #[test]
 fn tab_completes_the_word_and_cycles() {
     let mut line = Line::default();
     typed(&mut line, "1 + r_a");
     assert_eq!(line.handle(key(KeyCode::Tab)), Outcome::Editing);
-    assert_eq!(line.text(), "1 + r_ange");
+    assert_eq!(line.text(), "1 + r_ank");
     line.handle(key(KeyCode::Tab));
     let second = line.text();
-    assert!(
-        second.starts_with("1 + r_a") && second != "1 + r_ange",
-        "{second}"
-    );
+    assert_eq!(second, "1 + r_ange");
     typed(&mut line, " 3");
     assert_eq!(line.text(), format!("{second} 3"));
     let mut plain_tab = Line::default();
@@ -117,5 +115,26 @@ fn tab_completes_the_word_and_cycles() {
         plain_tab.text(),
         "1 + ",
         "nothing to complete: Tab does nothing"
+    );
+}
+
+/// Tab knows the session: a function defined in an earlier input, and
+/// a name used before (in the session or the history) ranks first.
+#[test]
+fn tab_offers_the_sessions_names_and_what_it_used() {
+    let mut line = Line::default();
+    line.set_session("u:s_quare := { _r * _r }\n");
+    typed(&mut line, "u:s");
+    line.handle(key(KeyCode::Tab));
+    assert_eq!(line.text(), "u:s_quare");
+    let mut used = Line::default();
+    typed(&mut used, "r_ange 4");
+    used.handle(key(KeyCode::Enter));
+    typed(&mut used, "r_a");
+    used.handle(key(KeyCode::Tab));
+    assert_eq!(
+        used.text(),
+        "r_ange",
+        "used before, so before the shorter r_ank"
     );
 }
