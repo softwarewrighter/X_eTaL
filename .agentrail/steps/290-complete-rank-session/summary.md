@@ -1,0 +1,1 @@
+Completion ranks the likeliest first (D259): xetal-complete's rank (fit, uses, nearness, kind, length, label), Kind and at on Candidate, session and history on Context; situations: session names, alias prefixes, l:/h: in a library; the REPL's Tab passes session, history and the loader's search path. Tests: tests/rank.rs (9), line editor and xetal-edit Tab tests; gate passed.

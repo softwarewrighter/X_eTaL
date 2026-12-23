@@ -118,15 +118,30 @@ opens under the ASCII pane after a short pause; in `xetal edit` it
 opens under the cursor as you type a name; at the REPL, Tab completes
 the word and Tab again cycles through the other candidates. Tab (or
 Enter in the browser) writes the chosen candidate over the word, Up
-and Down choose, Escape closes. What is offered:
+and Down choose, Escape closes.
+
+Names come likeliest first, so the first Tab is usually right: a
+candidate whose spelling starts with what you typed before one matched
+by its letters alone, then the names used most (in the text, earlier
+inputs at the REPL, and its history), then a definition just above the
+cursor before one further away or below, then your own names before
+imported exports, built-ins and system macros, then the shorter.
+Fixed lists (lint levels and names, `_l` `_r` `_u`, library names)
+keep their alphabetical order. What is offered:
 
 - A built-in, by its typed prefix or its plain letters: `r_` or `ran`
   offers `r_ange` with its type, `[]S` offers `[]S_HOW`.
-- A name the text defines (`u:k` offers `u:k_eep`, with its line).
+- A name the text defines (`u:k` offers `u:k_eep`, with its line);
+  at the REPL, also a name an earlier input defined.
+- An alias, from its first letters: with `"st:" u_se< "Stats"` above,
+  `st` offers `st:`; in a library file, `l` and `h` offer `l:` and
+  `h:`.
 - A library, inside the string after `u_se<`: `"x:" u_se< "S` offers
   `Stats`, the standard macro libraries, and your saved files.
 - An imported library's exports after its alias: with `"s:" u_se<
-  "Stats"` above, `s:m` offers `s:m_ean` with its doc line.
+  "Stats"` above (or in an earlier input at the REPL), `s:m` offers
+  `s:m_ean` with its doc line. At the REPL a library is found as
+  `u_se<` finds it: in userlibs/, on `XETAL_PATH`, or a standard one.
 - `_l`, `_r` and `_u` after a lone `_` inside `{ }`.
 - After `# lint:` or `# lint-file:`, the level, then the lints, the
   groups and `all`.

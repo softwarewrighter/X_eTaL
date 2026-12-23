@@ -1,7 +1,7 @@
 //! `# lint:` and `# lint-file:` comments: the level, then lints and
 //! groups.
 
-use crate::word::Candidate;
+use crate::word::{Candidate, Kind};
 
 /// If `line` (up to the cursor) is a lint directive being written, the
 /// start of the word at its end and the candidates: a level when none
@@ -33,21 +33,13 @@ fn levels() -> Vec<Candidate> {
         ("deny", "reported as an error; xetal lint fails"),
     ]
     .iter()
-    .map(|(name, what)| Candidate {
-        label: name.to_string(),
-        insert: name.to_string(),
-        detail: what.to_string(),
-    })
+    .map(|(name, what)| Candidate::of(name, *what, Kind::Lint))
     .collect()
 }
 
 /// Every lint with its summary, every group, and `all`.
 fn lints() -> Vec<Candidate> {
-    let one = |name: &str, what: &str| Candidate {
-        label: name.to_string(),
-        insert: name.to_string(),
-        detail: what.to_string(),
-    };
+    let one = |name: &str, what: &str| Candidate::of(name, what, Kind::Lint);
     let lints = xetal_lint::all().iter().map(|l| one(l.name, l.summary));
     let groups = xetal_lint::Group::ALL
         .iter()

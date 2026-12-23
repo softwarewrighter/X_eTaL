@@ -24,6 +24,7 @@ fn live() -> std::io::Result<()> {
                 false
             }
         };
+        line.set_session(&session.accepted);
     }
 }
 

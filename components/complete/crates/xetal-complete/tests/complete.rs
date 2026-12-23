@@ -6,6 +6,8 @@ fn ctx<'a>(files: &'a [String]) -> Context<'a> {
     Context {
         files,
         library: &|name| xetal_libs::standard(name).map(String::from),
+        session: "",
+        history: &[],
     }
 }
 
@@ -40,17 +42,13 @@ fn a_built_in_is_offered_by_its_typed_prefix_or_its_letters() {
     assert_eq!(at_end("1 + "), None, "nothing being typed");
 }
 
+/// Names are ranked the likeliest first (tests/rank.rs), so Tab takes
+/// the shortest exact match here; the order is the same every time.
 #[test]
-fn the_candidates_are_sorted_so_tab_takes_the_first() {
+fn the_candidates_are_ranked_so_tab_takes_the_first() {
     let found = labels(&at_end("r_a"));
-    let mut sorted = found.clone();
-    sorted.sort();
-    assert_eq!(found, sorted);
-    assert_eq!(
-        found.first().map(String::as_str),
-        Some("r_ange"),
-        "{found:?}"
-    );
+    assert_eq!(found[..4], ["r_ank", "r_ange", "r_avel", "r_ankOf"]);
+    assert_eq!(found, labels(&at_end("r_a")));
 }
 
 #[test]

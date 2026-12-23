@@ -10,6 +10,9 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-22
+
+- 19:54 `feat` Step 290 (D259): completion ranks the likeliest first (exact prefix, uses, nearness, kind, length, label), so Tab is usually right the first time; the REPL's Tab knows the session's earlier inputs and history and finds libraries on the search path; an alias completes from its first letters, and a library file offers `l:` and `h:`.
 ## 2026-12-21
 
 - 10:45 `feat` Step 277 (D258): the live demo's notebook shows what each statement bound, a dimmed line under the statement before its output, `m : Int, shape 2 3` or `n : Int = 5`; the worker posts the run's bindings as a new event, the Help dialog says so, and the nightly UI check has a notebook scenario (ui-check's `button`).

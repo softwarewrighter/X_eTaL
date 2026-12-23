@@ -15,7 +15,9 @@ use crate::live::Live;
 /// accepted lines keep their values from line to line.
 #[derive(Debug)]
 pub struct Session {
-    accepted: String,
+    /// The inputs accepted so far (the workspace); the line editor's
+    /// completion reads it (stdio.rs).
+    pub(crate) accepted: String,
     pending: String,
     shown: usize,
     warned: usize,

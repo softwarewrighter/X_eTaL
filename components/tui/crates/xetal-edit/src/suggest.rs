@@ -46,6 +46,8 @@ impl Editor {
         let ctx = Context {
             files: &files,
             library: &library,
+            session: "",
+            history: &[],
         };
         let found = complete(&self.buffer.text(), self.buffer.offset(), &ctx);
         self.suggest = found.map(|completion| Suggest {

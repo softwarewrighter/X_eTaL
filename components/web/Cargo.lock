@@ -3418,7 +3418,7 @@ dependencies = [
  "xetal-buffer",
  "xetal-complete",
  "xetal-keys",
- "xetal-libs",
+ "xetal-lookup",
  "xetal-tty",
  "xetal-view",
 ]

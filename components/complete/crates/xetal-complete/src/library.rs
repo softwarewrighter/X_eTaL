@@ -2,17 +2,13 @@
 //! of one the text imports, after its alias.
 
 use crate::names::{defined, offered};
-use crate::word::{Candidate, Context};
+use crate::word::{Candidate, Context, Kind};
 
 /// The standard libraries, the standard macro libraries and the saved
 /// files whose names start with `prefix` (case aside).
 pub(crate) fn libraries(prefix: &str, ctx: &Context) -> Vec<Candidate> {
     let lower = prefix.to_lowercase();
-    let one = |name: &str, what: &str| Candidate {
-        label: name.to_string(),
-        insert: name.to_string(),
-        detail: what.to_string(),
-    };
+    let one = |name: &str, what: &str| Candidate::of(name, what, Kind::Library);
     let standard = xetal_libs::LIBRARIES
         .iter()
         .map(|(n, _)| one(n, "standard library"));
@@ -32,13 +28,41 @@ pub(crate) fn libraries(prefix: &str, ctx: &Context) -> Vec<Candidate> {
 
 /// The library `text` imports as `alias` (`"x:" u_se< "Stats"`), if any.
 fn imported(text: &str, alias: &str) -> Option<String> {
-    let want = format!("\"{alias}:\"");
-    text.lines().find_map(|line| {
-        let rest = line.trim_start().strip_prefix(&want)?.trim_start();
-        let rest = rest.strip_prefix("u_se<")?.trim_start();
-        let name = rest.strip_prefix('"')?;
-        Some(name.split('"').next()?.to_string())
+    imports(text)
+        .find(|(a, _)| a == alias)
+        .map(|(_, name)| name)
+}
+
+/// Each `"alias:" u_se< "Name"` of `text`: the alias and the name.
+fn imports(text: &str) -> impl Iterator<Item = (String, String)> + '_ {
+    text.lines().filter_map(|line| {
+        let rest = line.trim_start().strip_prefix('"')?;
+        let (alias, rest) = rest.split_once(":\"")?;
+        let rest = rest.trim_start().strip_prefix("u_se<")?.trim_start();
+        let name = rest.strip_prefix('"')?.split('"').next()?;
+        Some((alias.to_string(), name.to_string()))
     })
+}
+
+/// A word that starts an alias (2.1): the aliases the text and the
+/// session import, as `st:`, and in a library file its own `l:` and
+/// `h:`.
+pub(crate) fn aliases(text: &str, session: &str, word: &str) -> Vec<Candidate> {
+    let library = defined(text).iter().any(|(n, _)| n.starts_with("l:"));
+    let own = [
+        ("l", "this library's exports"),
+        ("h", "this file's private names"),
+    ];
+    let own = own
+        .iter()
+        .filter(|_| library)
+        .map(|(a, w)| (a.to_string(), w.to_string()));
+    imports(session)
+        .chain(imports(text))
+        .chain(own)
+        .filter(|(alias, _)| alias.starts_with(word))
+        .map(|(alias, what)| Candidate::of(&format!("{alias}:"), what, Kind::Alias))
+        .collect()
 }
 
 /// The first line of the `##` doc comment block just above line number
@@ -57,7 +81,8 @@ pub(crate) fn doc_above(lines: &[&str], line: usize) -> Option<String> {
 /// `rest` (what is typed after the colon); each with its doc line when
 /// the definition has one, else the library's name.
 pub(crate) fn exports(text: &str, alias: &str, rest: &str, ctx: &Context) -> Vec<Candidate> {
-    let Some(library) = imported(text, alias) else {
+    let found = imported(text, alias).or_else(|| imported(ctx.session, alias));
+    let Some(library) = found else {
         return Vec::new();
     };
     let Some(source) = (ctx.library)(&library) else {
@@ -72,11 +97,9 @@ pub(crate) fn exports(text: &str, alias: &str, rest: &str, ctx: &Context) -> Vec
                 .or_else(|| name.strip_prefix("m:"))?;
             let doc = doc_above(&lines, line);
             let aliased = format!("{alias}:{export}");
-            offered(&aliased, &format!("{alias}:{rest}")).then(|| Candidate {
-                label: aliased.clone(),
-                insert: aliased,
-                detail: doc.unwrap_or_else(|| library.clone()),
-            })
+            let doc = doc.unwrap_or_else(|| library.clone());
+            offered(&aliased, &format!("{alias}:{rest}"))
+                .then(|| Candidate::of(&aliased, doc, Kind::Export))
         })
         .collect()
 }

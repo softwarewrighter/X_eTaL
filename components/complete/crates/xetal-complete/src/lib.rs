@@ -6,11 +6,13 @@
 //! lambda arguments after `_` in a block, the levels and lint names
 //! after `# lint:`. Pure: the host supplies the saved files and how a
 //! library's text is found, and draws the list itself. The results are
-//! sorted by label, so the first is what Tab accepts.
+//! ranked the likeliest first (docs/completion-design.md 2.4), so the
+//! first is what Tab accepts.
 
 mod directive;
 mod library;
 mod names;
+mod rank;
 mod word;
 
-pub use word::{Candidate, Completion, Context, complete};
+pub use word::{Candidate, Completion, Context, Kind, complete};
