@@ -1,0 +1,1 @@
+Library index crate xetal-complete-index (search path in u_se< order, exports, doc lines, recommended alias, mtime refresh); unimported exports offered with their u_se< line as Candidate.edits, never first; u_se< string from the path; REPL, xetal edit and live demo apply the import; bench meets section 5 targets (D260)
