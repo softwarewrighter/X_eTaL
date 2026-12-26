@@ -1290,6 +1290,15 @@ state = "new"
 here = "not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353)"
 
 [[ask]]
+id = "D23"
+repo = "X_eTaL-demos"
+ask = "a point-free definition from Num-generic functions is typed Int: `u:q_uad := 'u:d_ouble 'u:d_ouble t_hen`, then `u:q_uad 2.5` is `expected Int, found Float`"
+state = "declined"
+here = "by design (T6): a name bound once to a lambda is generalized; any other value, an application such as `'f 'g t_hen` included, has one type, and at the top level its numbers default to Int (T5). Workaround: name the argument, `u:q_uad := { x -> 'u:d_ouble 'u:d_ouble t_hen x }`, which is `Num a => a -> a` and takes Ints and Floats"
+repro = "u:d_ouble := { _r * 2 }\nu:q_uad := 'u:d_ouble 'u:d_ouble t_hen\nu:q_uad 2.5"
+works = "10.0"
+
+[[ask]]
 id = "E9"
 repo = "X_eTaL-extensions"
 ask = "`xetal type` (and `xetal doc`) inferred different types for the same file from run to run (integer literals settled in a varying order)"

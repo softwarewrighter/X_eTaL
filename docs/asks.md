@@ -13,7 +13,7 @@ build already does what the ask wants.
 
 | Repository | Landed | Partly landed | Planned | Declined | New |
 | ---------- | ------ | ------------- | ------- | -------- | --- |
-| X_eTaL-demos | 15 | 2 | 2 | 1 | 2 |
+| X_eTaL-demos | 15 | 2 | 2 | 2 | 2 |
 | X_eTaL-ML | 14 | 1 | 5 | 1 | 0 |
 | X_eTaL-games | 16 | 3 | 2 | 1 | 1 |
 | X_eTaL-libraries | 20 | 2 | 0 | 3 | 0 |
@@ -26,7 +26,7 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 5 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| All | 92 | 10 | 21 | 11 | 25 |
+| All | 92 | 10 | 21 | 12 | 25 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -266,6 +266,7 @@ late, 2026-11-29.
 | D20 | `s_ort` (and `g_rade`) of a list of boxed strings | declined | for now (B16): boxes compare by what they hold but are not ordered (not `Ord`), so `s_ort` of boxes is a type error; pad into a Char matrix and grade its rows | fails |
 | D21 | the `deprecated-private` lint (PN2) warns on a bare function in an `.xtl` library, not in a macro library (`.xtlm`) | new | filed after the asks audit; confirmed 2026-10-07 (a bare helper in an imported `.xtlm` warns nothing) | - |
 | D22 | possible speed regression since 1998414: rotate along axis 2 of a 512 by 512 Float matrix about 1.6x slower, reduce along axis 2 about 1.3x (measured on a loaded machine) | new | not yet triaged; to confirm on a quiet machine first (filed 2026-11-29 while moving X_eTaL-demos' pin to bcdd353) | - |
+| D23 | a point-free definition from Num-generic functions is typed Int: `u:q_uad := 'u:d_ouble 'u:d_ouble t_hen`, then `u:q_uad 2.5` is `expected Int, found Float` | declined | by design (T6): a name bound once to a lambda is generalized; any other value, an application such as `'f 'g t_hen` included, has one type, and at the top level its numbers default to Int (T5). Workaround: name the argument, `u:q_uad := { x -> 'u:d_ouble 'u:d_ouble t_hen x }`, which is `Num a => a -> a` and takes Ints and Floats | fails |
 
 ## X_eTaL-ML
 

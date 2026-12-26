@@ -58,3 +58,4 @@ Each notice's text is in `docs/asks.md`.
 ## Declined
 
 - D20: `s_ort` (and `g_rade`) of a list of boxed strings. Why: for now (B16): boxes compare by what they hold but are not ordered (not `Ord`), so `s_ort` of boxes is a type error; pad into a Char matrix and grade its rows
+- D23: a point-free definition from Num-generic functions is typed Int: `u:q_uad := 'u:d_ouble 'u:d_ouble t_hen`, then `u:q_uad 2.5` is `expected Int, found Float`. Why: by design (T6): a name bound once to a lambda is generalized; any other value, an application such as `'f 'g t_hen` included, has one type, and at the top level its numbers default to Int (T5). Workaround: name the argument, `u:q_uad := { x -> 'u:d_ouble 'u:d_ouble t_hen x }`, which is `Num a => a -> a` and takes Ints and Floats
