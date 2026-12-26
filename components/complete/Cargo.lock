@@ -179,8 +179,16 @@ name = "xetal-complete"
 version = "0.1.0"
 dependencies = [
  "xetal-catalog",
+ "xetal-complete-index",
  "xetal-libs",
  "xetal-lint",
+]
+
+[[package]]
+name = "xetal-complete-index"
+version = "0.1.0"
+dependencies = [
+ "xetal-libs",
 ]
 
 [[package]]

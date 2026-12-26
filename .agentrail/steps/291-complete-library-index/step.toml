@@ -1,6 +1,6 @@
 number = 291
 slug = "complete-library-index"
-status = "pending"
+status = "in-progress"
 description = "Completion step 2 (docs/completion-design.md 2.2, 2.3): a crate xetal-complet..."
 role = "production"
 context_files = []

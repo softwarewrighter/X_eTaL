@@ -138,3 +138,25 @@ fn tab_offers_the_sessions_names_and_what_it_used() {
         "used before, so before the shorter r_ank"
     );
 }
+
+/// Tab offers a library nothing imports (tier T2): it writes
+/// `alias:name` and keeps the `u_se<` line, which the session runs
+/// first; the history has it before the line.
+#[test]
+fn tab_brings_the_import_of_a_library_not_yet_imported() {
+    let mut line = Line::default();
+    typed(&mut line, "v_ari");
+    line.handle(key(KeyCode::Tab));
+    assert_eq!(line.text(), "s:v_ariance");
+    typed(&mut line, " 1 2 3");
+    assert_eq!(
+        line.handle(key(KeyCode::Enter)),
+        Outcome::Submit("s:v_ariance 1 2 3".into())
+    );
+    assert_eq!(line.take_imports(), ["\"s:\" u_se< \"Stats\""]);
+    assert!(line.take_imports().is_empty(), "taken once");
+    line.handle(key(KeyCode::Up));
+    assert_eq!(line.text(), "s:v_ariance 1 2 3");
+    line.handle(key(KeyCode::Up));
+    assert_eq!(line.text(), "\"s:\" u_se< \"Stats\"");
+}

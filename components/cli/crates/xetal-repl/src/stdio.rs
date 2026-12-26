@@ -16,6 +16,13 @@ fn live() -> std::io::Result<()> {
         let Some(text) = xetal_line::read_line(&mut line, prompt)? else {
             return Ok(());
         };
+        for import in line.take_imports() {
+            println!("+ {import}");
+            if let Reply::Done { out, err } = session.feed(&import) {
+                print!("{out}");
+                eprint!("{err}");
+            }
+        }
         more = match session.feed(&text) {
             Reply::More => true,
             Reply::Done { out, err } => {

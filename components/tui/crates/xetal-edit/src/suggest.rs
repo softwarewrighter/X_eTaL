@@ -1,10 +1,15 @@
 //! Completion in the ASCII pane: after a character of a name is typed,
 //! the candidates for the word at the cursor in a list under it (Tab
 //! accepts the chosen one, Up and Down choose, Escape closes; any other
-//! key closes it and goes on). Libraries are the standard ones and the
-//! `.xtl` files beside the file being edited.
+//! key closes it and goes on). Libraries are found as `u_se<` finds
+//! them, and the exports of one on the path that the file does not
+//! import come with their `u_se<` line.
+
+use std::cell::RefCell;
+use std::path::{Path, PathBuf};
 
 use xetal_complete::{Completion, Context, complete};
+use xetal_complete_index::Index;
 use xetal_keys::{Code, Key};
 
 use crate::Editor;
@@ -15,6 +20,21 @@ use crate::check::{Bottom, check};
 pub(crate) struct Suggest {
     pub completion: Completion,
     pub selected: usize,
+}
+
+thread_local! {
+    /// The libraries on the search path of the file's directory (tier
+    /// T2), built once and refreshed by modification time.
+    static INDEX: RefCell<Option<(PathBuf, Index)>> = const { RefCell::new(None) };
+}
+
+/// Where `u_se<` looks from a file in `dir`: `dir`, then userlibs/ and
+/// XETAL_PATH (the standard libraries come last in the index).
+fn search(dir: &Path) -> Vec<PathBuf> {
+    let path = xetal_lookup::FsLibraries::from_env();
+    std::iter::once(dir.to_path_buf())
+        .chain(path.search().iter().cloned())
+        .collect()
 }
 
 /// The library files beside `dir`, as the store names them.
@@ -43,13 +63,21 @@ impl Editor {
                 xetal_store::read(&dir.join(format!("{name}.xtl")).display().to_string()).ok();
             own.or_else(|| xetal_libs::standard(name).map(String::from))
         };
-        let ctx = Context {
-            files: &files,
-            library: &library,
-            session: "",
-            history: &[],
-        };
-        let found = complete(&self.buffer.text(), self.buffer.offset(), &ctx);
+        let found = INDEX.with(|cell| {
+            let mut cell = cell.borrow_mut();
+            match cell.as_mut() {
+                Some((d, index)) if *d == dir => index.refresh(),
+                _ => *cell = Some((dir.clone(), Index::build(&search(&dir)))),
+            }
+            let ctx = Context {
+                files: &files,
+                library: &library,
+                session: "",
+                history: &[],
+                index: cell.as_ref().map(|(_, index)| index),
+            };
+            complete(&self.buffer.text(), self.buffer.offset(), &ctx)
+        });
         self.suggest = found.map(|completion| Suggest {
             completion,
             selected: 0,
@@ -76,19 +104,15 @@ impl Editor {
         true
     }
 
-    /// Write the chosen candidate over the word, and check the text.
+    /// Write the chosen candidate over the word (and its import, for a
+    /// library on the path nothing imports), and check the text.
     fn accept(&mut self) {
         let Some(s) = self.suggest.take() else {
             return;
         };
-        let text = self.buffer.text();
-        let typed = text[s.completion.start..s.completion.end].chars().count();
-        for _ in 0..typed {
-            self.buffer.backspace();
-        }
-        for c in s.completion.candidates[s.selected].insert.chars() {
-            self.buffer.insert(c);
-        }
+        let (text, cursor) = s.completion.apply(&self.buffer.text(), s.selected);
+        self.buffer.replace(&text);
+        self.buffer.place(cursor);
         let origin = self.path.display().to_string();
         let checked = check(&self.buffer.text(), &origin, self.libs.as_ref());
         (self.report, self.bottom) = (checked, Bottom::Types);

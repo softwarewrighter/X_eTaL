@@ -1,11 +1,15 @@
 //! Libraries: their names in the string after `u_se<`, and the exports
 //! of one the text imports, after its alias.
 
-use crate::names::{defined, offered};
+use xetal_complete_index::{defined, doc_above};
+
+use crate::names::offered;
+use crate::path::missing;
 use crate::word::{Candidate, Context, Kind};
 
-/// The standard libraries, the standard macro libraries and the saved
-/// files whose names start with `prefix` (case aside).
+/// The standard libraries, the standard macro libraries, the saved
+/// files and the libraries on the search path (the index) whose names
+/// start with `prefix` (case aside).
 pub(crate) fn libraries(prefix: &str, ctx: &Context) -> Vec<Candidate> {
     let lower = prefix.to_lowercase();
     let one = |name: &str, what: &str| Candidate::of(name, what, Kind::Library);
@@ -19,9 +23,14 @@ pub(crate) fn libraries(prefix: &str, ctx: &Context) -> Vec<Candidate> {
         let name = f.strip_suffix(".xtl").or_else(|| f.strip_suffix(".xtlm"))?;
         Some(one(name, "your file"))
     });
+    let on_path = ctx.index.into_iter().flat_map(|i| i.entries());
+    let on_path = on_path
+        .filter(|e| e.place != "standard")
+        .map(|e| one(&e.name, &format!("on the path: {}", e.place)));
     standard
         .chain(macros)
         .chain(files)
+        .chain(on_path)
         .filter(|c| c.label.to_lowercase().starts_with(&lower))
         .collect()
 }
@@ -34,7 +43,7 @@ fn imported(text: &str, alias: &str) -> Option<String> {
 }
 
 /// Each `"alias:" u_se< "Name"` of `text`: the alias and the name.
-fn imports(text: &str) -> impl Iterator<Item = (String, String)> + '_ {
+pub(crate) fn imports(text: &str) -> impl Iterator<Item = (String, String)> + '_ {
     text.lines().filter_map(|line| {
         let rest = line.trim_start().strip_prefix('"')?;
         let (alias, rest) = rest.split_once(":\"")?;
@@ -65,25 +74,15 @@ pub(crate) fn aliases(text: &str, session: &str, word: &str) -> Vec<Candidate> {
         .collect()
 }
 
-/// The first line of the `##` doc comment block just above line number
-/// `line` (from 1), if there is one.
-pub(crate) fn doc_above(lines: &[&str], line: usize) -> Option<String> {
-    let block: Vec<&&str> = lines[..line.saturating_sub(1)]
-        .iter()
-        .rev()
-        .take_while(|l| l.trim_start().starts_with("##"))
-        .collect();
-    let first = block.last()?;
-    Some(first.trim().trim_start_matches('#').trim().to_string())
-}
-
 /// The exports of the library `alias` names, as `alias:name`, matching
 /// `rest` (what is typed after the colon); each with its doc line when
 /// the definition has one, else the library's name.
 pub(crate) fn exports(text: &str, alias: &str, rest: &str, ctx: &Context) -> Vec<Candidate> {
     let found = imported(text, alias).or_else(|| imported(ctx.session, alias));
     let Some(library) = found else {
-        return Vec::new();
+        return ctx
+            .index
+            .map_or_else(Vec::new, |i| missing(text, alias, rest, i));
     };
     let Some(source) = (ctx.library)(&library) else {
         return Vec::new();

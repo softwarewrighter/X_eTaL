@@ -8,6 +8,7 @@ fn ctx<'a>(files: &'a [String]) -> Context<'a> {
         library: &|name| xetal_libs::standard(name).map(String::from),
         session: "",
         history: &[],
+        index: None,
     }
 }
 

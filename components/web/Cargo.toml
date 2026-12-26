@@ -42,6 +42,7 @@ xetal-edit = { path = "../tui/crates/xetal-edit", default-features = false }
 xetal-keys = { path = "../tui/crates/xetal-keys", default-features = false }
 ratatui = { version = "0.30", default-features = false, features = ["all-widgets", "macros", "std", "layout-cache", "underline-color"] }
 xetal-complete = { path = "../complete/crates/xetal-complete" }
+xetal-complete-index = { path = "../complete/crates/xetal-complete-index" }
 xetal-layout = { path = "crates/xetal-layout" }
 xetal-runner = { path = "crates/xetal-runner" }
 xetal-webdebug = { path = "../webdebug/crates/xetal-webdebug" }

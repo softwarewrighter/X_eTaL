@@ -357,3 +357,16 @@ fn a_given_seed_makes_a_run_repeatable() {
     assert_eq!(roll(7), roll(7));
     assert_ne!(roll(7), roll(8));
 }
+
+/// A candidate from a library nothing imports (tier T2) writes its
+/// `u_se<` line too, and the cursor stays after the word.
+#[test]
+fn accepting_an_unimported_export_adds_its_import() {
+    let mut e = Editor::open(&scratch("complete-import")).unwrap();
+    keys(&mut e, "v_ari");
+    press(&mut e, KeyCode::Tab);
+    keys(&mut e, " 1 2 3");
+    let s = screen(&e);
+    assert!(s.contains("\"s:\" u_se< \"Stats\""), "{s}");
+    assert!(s.contains("s:v_ariance 1 2 3"), "{s}");
+}

@@ -20,9 +20,11 @@ pub(crate) struct Usage<'a> {
 /// and the label, in that order.
 type Key = (bool, Reverse<usize>, (bool, usize), Kind, usize, String);
 
-/// `candidates` in order, the likeliest first.
+/// `candidates` in order, the likeliest first; one needing an import
+/// never first while anything else is offered (2.4).
 pub(crate) fn rank(candidates: &mut [Candidate], usage: &Usage) {
-    candidates.sort_by_cached_key(|c| key(c, usage));
+    let others = candidates.iter().any(|c| c.kind != Kind::Path);
+    candidates.sort_by_cached_key(|c| (others && c.kind == Kind::Path, key(c, usage)));
 }
 
 fn key(c: &Candidate, u: &Usage) -> Key {
