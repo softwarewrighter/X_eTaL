@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-26
+
+- 11:03 `feat` Step 291 (D260): completion knows every library on the search path: an export of one not yet imported is offered with the alias its header recommends (`v_ari` offers `s:v_ariance`), and accepting it adds the `u_se<` line too (at the REPL the import runs first); the `u_se<` string completes from the whole path; the targets of the completion design are measured by a bench.
+
 ## 2026-12-22
 
 - 19:54 `feat` Step 290 (D259): completion ranks the likeliest first (exact prefix, uses, nearness, kind, length, label), so Tab is usually right the first time; the REPL's Tab knows the session's earlier inputs and history and finds libraries on the search path; an alias completes from its first letters, and a library file offers `l:` and `h:`.

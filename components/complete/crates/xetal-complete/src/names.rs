@@ -3,8 +3,8 @@
 
 use xetal_catalog::BUILTINS;
 
-use crate::library::doc_above;
 use crate::word::{Candidate, Kind};
+use xetal_complete_index::{defined, doc_above};
 
 /// A name without its underlines, so `ran` finds `r_ange` and `r_a`
 /// does too.
@@ -55,27 +55,6 @@ fn system(prefix: &str) -> Vec<Candidate> {
             let name = name.strip_prefix("s:")?.to_string();
             let doc = doc_above(&lines, line).unwrap_or_else(|| "a system macro".into());
             offered(&name, prefix).then(|| Candidate::of(&name, doc, Kind::System))
-        })
-        .collect()
-}
-
-/// The names `text` binds with `:=`, each with its line number (from
-/// 1): `u:k_eep := ...`, `x := 2`, `l:m_ean := ...`.
-pub(crate) fn defined(text: &str) -> Vec<(String, usize)> {
-    let is_name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '_' | ':' | '!' | '<');
-    text.lines()
-        .enumerate()
-        .filter_map(|(i, line)| {
-            let line = line.trim_start();
-            let end = line.find(|c: char| !is_name(c)).unwrap_or(line.len());
-            let (name, rest) = line.split_at(end);
-            let bound = rest.trim_start().starts_with(":=");
-            (bound
-                && name
-                    .chars()
-                    .next()
-                    .is_some_and(|c| c.is_ascii_alphabetic() || c == '_'))
-            .then(|| (name.to_string(), i + 1))
         })
         .collect()
 }

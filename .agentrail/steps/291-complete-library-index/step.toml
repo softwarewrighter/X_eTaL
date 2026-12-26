@@ -1,8 +1,9 @@
 number = 291
 slug = "complete-library-index"
-status = "pending"
+status = "completed"
 description = "Completion step 2 (docs/completion-design.md 2.2, 2.3): a crate xetal-complet..."
 role = "production"
 context_files = []
 created_at = "2026-12-19T21:24:25"
-commits = []
+completed_at = "2026-12-26T11:03:18"
+commits = ["bf25db34a5d14a6cced960ec10c5268fe3e2810f"]

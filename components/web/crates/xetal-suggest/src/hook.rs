@@ -59,7 +59,8 @@ fn schedule(open: &Open, timer: &Rc<RefCell<Option<i32>>>, area: &NodeRef, files
 }
 
 /// The completion at the text area's cursor; libraries are the
-/// standard ones and the saved files.
+/// standard ones and the saved files, and a standard one the program
+/// does not import is offered with its import.
 fn found(area: &NodeRef, files: &[String]) -> Option<(Completion, usize)> {
     let area = area.cast::<HtmlTextAreaElement>()?;
     let text = area.value();
@@ -68,13 +69,23 @@ fn found(area: &NodeRef, files: &[String]) -> Option<(Completion, usize)> {
         let standard = xetal_libs::standard(name).map(String::from);
         standard.or_else(|| xetal_store::read(&format!("{name}.xtl")).ok())
     };
-    let ctx = Context {
-        files,
-        library: &library,
-        session: "",
-        history: &[],
-    };
-    complete(&text, byte_offset(&text, at), &ctx).map(|c| (c, 0))
+    STANDARD.with(|index| {
+        let ctx = Context {
+            files,
+            library: &library,
+            session: "",
+            history: &[],
+            index: Some(index),
+        };
+        complete(&text, byte_offset(&text, at), &ctx).map(|c| (c, 0))
+    })
+}
+
+thread_local! {
+    /// The standard libraries as an index (tier T2): the page has no
+    /// search path, so an export of one the program does not import is
+    /// offered with its `u_se<` line.
+    static STANDARD: xetal_complete_index::Index = xetal_complete_index::Index::build(&[]);
 }
 
 /// While the list is open: Tab or Enter accepts the chosen candidate,

@@ -41,4 +41,20 @@ impl Buffer {
             self.dirty = true;
         }
     }
+
+    /// The cursor at byte `offset` of [`Buffer::text`] (the end when
+    /// past it): where a completion leaves it.
+    pub fn place(&mut self, offset: usize) {
+        let mut left = offset;
+        for (row, line) in self.lines.iter().enumerate() {
+            if left <= line.len() {
+                self.row = row;
+                self.col = line[..left.min(line.len())].chars().count();
+                return;
+            }
+            left -= line.len() + 1;
+        }
+        self.row = self.lines.len() - 1;
+        self.col = self.width(self.row);
+    }
 }

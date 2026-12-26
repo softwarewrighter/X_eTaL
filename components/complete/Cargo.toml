@@ -4,7 +4,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-complete"]
+members = ["crates/xetal-complete", "crates/xetal-complete-index"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,5 +15,6 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 
 [workspace.dependencies]
 xetal-catalog = { path = "../base/crates/xetal-catalog" }
+xetal-complete-index = { path = "crates/xetal-complete-index" }
 xetal-libs = { path = "../macro/crates/xetal-libs" }
 xetal-lint = { path = "../core/crates/xetal-lint" }

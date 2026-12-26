@@ -5,6 +5,7 @@ use crate::directive::directive;
 use crate::library::aliases;
 use crate::library::{exports, libraries};
 use crate::names::{arguments, names};
+use crate::path::unimported;
 use crate::rank::{Usage, rank};
 
 /// What a candidate is, in the order the ranking prefers them (2.4).
@@ -21,12 +22,24 @@ pub enum Kind {
     Builtin,
     /// A system macro (`i_f<`).
     System,
+    /// An export of a library on the path that nothing imports; it
+    /// brings its `u_se<` line as a further edit.
+    Path,
     /// A library's name, in the string after `u_se<`.
     Library,
     /// A lambda argument (`_r`).
     Argument,
     /// A lint level or name, after `# lint:`.
     Lint,
+}
+
+/// A further change made when a candidate is accepted (LSP's
+/// `additionalTextEdits`): `delete` bytes at `at` replaced by `insert`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Edit {
+    pub at: usize,
+    pub delete: usize,
+    pub insert: String,
 }
 
 /// One candidate: what the list shows, what is written in place of the
@@ -39,6 +52,8 @@ pub struct Candidate {
     pub detail: String,
     pub kind: Kind,
     pub at: Option<usize>,
+    /// Other places changed on accept (an import).
+    pub edits: Vec<Edit>,
 }
 
 impl Candidate {
@@ -50,7 +65,32 @@ impl Candidate {
             detail: detail.into(),
             kind,
             at: None,
+            edits: Vec::new(),
         }
+    }
+}
+
+impl Completion {
+    /// `text` with candidate `i` written over the word and its further
+    /// edits made, and the cursor after the word.
+    pub fn apply(&self, text: &str, i: usize) -> (String, usize) {
+        let c = &self.candidates[i];
+        let mut changes = vec![(self.start, self.end - self.start, c.insert.as_str())];
+        changes.extend(c.edits.iter().map(|e| (e.at, e.delete, e.insert.as_str())));
+        changes.sort_by_key(|(at, ..)| std::cmp::Reverse(*at));
+        let mut out = text.to_string();
+        for (at, delete, insert) in changes {
+            out.replace_range(at..at + delete, insert);
+        }
+        let before = c.edits.iter().filter(|e| e.at <= self.start);
+        let shift: usize = before.map(|e| e.insert.len()).sum();
+        let gone: usize = c
+            .edits
+            .iter()
+            .filter(|e| e.at <= self.start)
+            .map(|e| e.delete)
+            .sum();
+        (out, self.start + shift - gone + c.insert.len())
     }
 }
 
@@ -68,12 +108,15 @@ pub struct Completion {
 /// What the host knows: the saved files (`Name.xtl`, `Name.xtlm`), a
 /// library's text by name (as the loader finds it), what came before
 /// the text (the REPL's accepted inputs; empty in an editor) and the
-/// lines entered before (the REPL's history, the latest last).
+/// lines entered before (the REPL's history, the latest last), and the
+/// library index of the search path.
 pub struct Context<'a> {
     pub files: &'a [String],
     pub library: &'a dyn Fn(&str) -> Option<String>,
     pub session: &'a str,
     pub history: &'a [String],
+    /// The libraries on the search path (tier T2), when the host has it.
+    pub index: Option<&'a xetal_complete_index::Index>,
 }
 
 /// Characters a word is made of: a name with its namespace and marks,
@@ -116,6 +159,8 @@ pub fn complete(text: &str, cursor: usize, ctx: &Context) -> Option<Completion> 
         _ => [
             names(text, ctx.session, word),
             aliases(text, ctx.session, word),
+            ctx.index
+                .map_or_else(Vec::new, |i| unimported(text, ctx.session, word, i)),
         ]
         .concat(),
     };

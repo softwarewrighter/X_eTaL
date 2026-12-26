@@ -20,6 +20,7 @@ fn at(text: &str, session: &str, history: &[String]) -> Completion {
         library: &library,
         session,
         history,
+        index: None,
     };
     complete(&text, cursor, &ctx).expect("candidates")
 }

@@ -28,6 +28,10 @@ pub struct Line {
     pub(crate) cycle: Option<(Completion, usize)>,
     /// What the session accepted before this line, for completion.
     pub(crate) session: String,
+    /// The libraries on the search path, built at the first Tab.
+    pub(crate) index: Option<xetal_complete_index::Index>,
+    /// The imports the candidate Tab wrote needs, run before the line.
+    pub(crate) imports: Vec<String>,
 }
 
 impl Line {
@@ -47,7 +51,10 @@ impl Line {
         self.cycle = None;
         match (key.code, ctrl) {
             (Code::Char('d'), true) if self.text().is_empty() => return Outcome::End,
-            (Code::Char('c'), true) => self.replace(""),
+            (Code::Char('c'), true) => {
+                self.imports.clear();
+                self.replace("");
+            }
             (Code::Enter, _) => return self.submit(),
             (Code::Up, _) => self.step(-1),
             (Code::Down, _) => self.step(1),
@@ -85,6 +92,7 @@ impl Line {
 
     fn submit(&mut self) -> Outcome {
         let text = self.text();
+        self.history.extend(self.imports.iter().cloned());
         if !text.trim().is_empty() && self.history.last() != Some(&text) {
             self.history.push(text.clone());
         }

@@ -12,7 +12,8 @@
 mod directive;
 mod library;
 mod names;
+mod path;
 mod rank;
 mod word;
 
-pub use word::{Candidate, Completion, Context, Kind, complete};
+pub use word::{Candidate, Completion, Context, Edit, Kind, complete};

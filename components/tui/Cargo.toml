@@ -25,6 +25,8 @@ xetal-eval = { path = "../eval/crates/xetal-eval" }
 xetal-program = { path = "../macro/crates/xetal-program" }
 xetal-report = { path = "../lint/crates/xetal-report" }
 xetal-complete = { path = "../complete/crates/xetal-complete" }
+xetal-complete-index = { path = "../complete/crates/xetal-complete-index" }
+xetal-lookup = { path = "../lookup/crates/xetal-lookup" }
 xetal-libs = { path = "../macro/crates/xetal-libs" }
 ratatui = { version = "0.30", default-features = false, features = ["all-widgets", "macros", "std", "layout-cache", "underline-color"] }
 xetal-macro = { path = "../macro/crates/xetal-macro" }

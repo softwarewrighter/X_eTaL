@@ -125,7 +125,8 @@ candidate whose spelling starts with what you typed before one matched
 by its letters alone, then the names used most (in the text, earlier
 inputs at the REPL, and its history), then a definition just above the
 cursor before one further away or below, then your own names before
-imported exports, built-ins and system macros, then the shorter.
+imported exports, built-ins and system macros, then the shorter; an
+export that needs an import comes last.
 Fixed lists (lint levels and names, `_l` `_r` `_u`, library names)
 keep their alphabetical order. What is offered:
 
@@ -137,11 +138,21 @@ keep their alphabetical order. What is offered:
   `st` offers `st:`; in a library file, `l` and `h` offer `l:` and
   `h:`.
 - A library, inside the string after `u_se<`: `"x:" u_se< "S` offers
-  `Stats`, the standard macro libraries, and your saved files.
+  `Stats`, the standard macro libraries, your saved files, and the
+  libraries on the search path (in the file's directory, userlibs/
+  and `XETAL_PATH`).
 - An imported library's exports after its alias: with `"s:" u_se<
   "Stats"` above (or in an earlier input at the REPL), `s:m` offers
   `s:m_ean` with its doc line. At the REPL a library is found as
   `u_se<` finds it: in userlibs/, on `XETAL_PATH`, or a standard one.
+- An export of a library nothing imports yet, named with the alias
+  its header recommends: `v_ari` offers `s:v_ariance` (Stats, "adds an
+  import"). Accepting it also writes `"s:" u_se< "Stats"` after the
+  other imports (or after the file's `##` header); at the REPL the
+  import runs first, as an input of its own. An alias already taken
+  gets a digit (`s2:`), and an alias nothing imports (`s:v`) offers
+  the exports of the library that recommends it. Such a candidate never
+  comes first while anything else is offered.
 - `_l`, `_r` and `_u` after a lone `_` inside `{ }`.
 - After `# lint:` or `# lint-file:`, the level, then the lints, the
   groups and `all`.

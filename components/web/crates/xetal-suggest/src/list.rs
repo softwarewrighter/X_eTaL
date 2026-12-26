@@ -28,20 +28,20 @@ pub(crate) fn draw(open: &Open, area: &NodeRef, edit: &Callback<String>) -> Html
     html! { <ul class="suggest" role="listbox" aria-label="completions">{ for rows }</ul> }
 }
 
-/// Write candidate `i` over the word in the text area, put the cursor
-/// after it, and give the editor the text.
+/// Write candidate `i` over the word in the text area (with its import,
+/// when it brings one), put the cursor after it, and give the editor
+/// the text.
 pub(crate) fn accept(area: &NodeRef, c: &Completion, i: usize, edit: &Callback<String>) {
     let Some(area) = area.cast::<HtmlTextAreaElement>() else {
         return;
     };
     let text = area.value();
-    let (Some(head), Some(tail)) = (text.get(..c.start), text.get(c.end..)) else {
+    if text.get(..c.start).is_none() || text.get(c.end..).is_none() {
         return;
-    };
-    let insert = &c.candidates[i].insert;
-    let after = format!("{head}{insert}{tail}");
+    }
+    let (after, cursor) = c.apply(&text, i);
     area.set_value(&after);
-    let at = after[..c.start + insert.len()].encode_utf16().count() as u32;
+    let at = after[..cursor].encode_utf16().count() as u32;
     let _ = area.set_selection_range(at, at);
     edit.emit(after);
 }

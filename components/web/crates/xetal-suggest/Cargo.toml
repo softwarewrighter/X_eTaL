@@ -9,6 +9,7 @@ repository.workspace = true
 
 [dependencies]
 xetal-complete.workspace = true
+xetal-complete-index.workspace = true
 xetal-libs.workspace = true
 xetal-store.workspace = true
 yew.workspace = true
