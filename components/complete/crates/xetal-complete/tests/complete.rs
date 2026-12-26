@@ -9,6 +9,7 @@ fn ctx<'a>(files: &'a [String]) -> Context<'a> {
         session: "",
         history: &[],
         index: None,
+        buffers: &[],
     }
 }
 

@@ -370,3 +370,16 @@ fn accepting_an_unimported_export_adds_its_import() {
     assert!(s.contains("\"s:\" u_se< \"Stats\""), "{s}");
     assert!(s.contains("s:v_ariance 1 2 3"), "{s}");
 }
+
+/// At a line start `u:` offers a name the file uses but binds nowhere
+/// (2.5); accepting it writes the definition's start.
+#[test]
+fn accepting_a_used_name_starts_its_definition() {
+    let mut e = Editor::open(&scratch("complete-unbound")).unwrap();
+    keys(&mut e, "x := u:s_core 3\n");
+    keys(&mut e, "u:");
+    press(&mut e, KeyCode::Tab);
+    keys(&mut e, "{ _r }");
+    let s = screen(&e);
+    assert!(s.contains("u:s_core := { _r }"), "{s}");
+}

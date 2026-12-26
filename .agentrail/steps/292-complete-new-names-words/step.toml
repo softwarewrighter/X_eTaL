@@ -1,8 +1,9 @@
 number = 292
 slug = "complete-new-names-words"
-status = "pending"
+status = "completed"
 description = "Completion step 3 (docs/completion-design.md 2.5, 2.3 T3): names the buffer u..."
 role = "production"
 context_files = []
 created_at = "2026-12-19T21:24:25"
-commits = []
+completed_at = "2026-12-26T11:16:58"
+commits = ["75f8fa2fa745e4f90d3756961b478aaa5e3e7c2e"]

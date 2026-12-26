@@ -76,6 +76,7 @@ fn found(area: &NodeRef, files: &[String]) -> Option<(Completion, usize)> {
             session: "",
             history: &[],
             index: Some(index),
+            buffers: &[],
         };
         complete(&text, byte_offset(&text, at), &ctx).map(|c| (c, 0))
     })

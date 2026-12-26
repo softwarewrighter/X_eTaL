@@ -153,9 +153,18 @@ keep their alphabetical order. What is offered:
   gets a digit (`s2:`), and an alias nothing imports (`s:v`) offers
   the exports of the library that recommends it. Such a candidate never
   comes first while anything else is offered.
+- A name the text uses but defines nowhere, after `u:` at the start
+  of a line, before anything else: with `x := u:s_core 3` above, `u:`
+  offers `u:s_core` (used on line 1), and accepting it writes
+  `u:s_core := `, ready for the definition. Only names already used
+  are offered; none is made up.
 - `_l`, `_r` and `_u` after a lone `_` inside `{ }`.
 - After `# lint:` or `# lint-file:`, the level, then the lints, the
   groups and `all`.
+- When nothing above matches, the words of the text (in comments and
+  strings too), the nearest first, then those of earlier inputs at
+  the REPL, the latest first: in a comment, `qu` offers `quickest`
+  from a line above.
 
 ## Seeing what you typed
 

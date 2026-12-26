@@ -1,0 +1,10 @@
+[package]
+name = "xetal-complete-words"
+description = "The words of texts for completion: the u: names a text uses but binds nowhere, and its words by nearness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]

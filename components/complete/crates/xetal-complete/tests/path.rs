@@ -32,6 +32,7 @@ fn at(text: &str, index: &Index) -> Option<Completion> {
         session: "",
         history: &[],
         index: Some(index),
+        buffers: &[],
     };
     complete(&text, cursor, &ctx)
 }

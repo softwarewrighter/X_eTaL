@@ -7,7 +7,7 @@
 
 use std::path::PathBuf;
 
-use xetal_complete::{Context, complete};
+use xetal_complete::{Completion, Context, complete};
 use xetal_complete_index::Index;
 use xetal_lookup::{FsLibraries, Libraries};
 
@@ -39,25 +39,7 @@ impl Line {
                 (c, next)
             }
             None => {
-                let path = FsLibraries::from_env();
-                let mut dirs = vec![PathBuf::from(".")];
-                dirs.extend(path.search().iter().cloned());
-                match self.index.as_mut() {
-                    Some(index) => index.refresh(),
-                    None => self.index = Some(Index::build(&dirs)),
-                }
-                let library = |name: &str| {
-                    let (lib, macros) = path.find_both(name, "repl");
-                    lib.or(macros).map(|found| found.text)
-                };
-                let ctx = Context {
-                    files: &[],
-                    library: &library,
-                    session: &self.session,
-                    history: &self.history,
-                    index: self.index.as_ref(),
-                };
-                let Some(c) = complete(&self.buffer.text(), self.buffer.offset(), &ctx) else {
+                let Some(c) = self.found() else {
                     return;
                 };
                 let typed = self.buffer.text()[c.start..c.end].chars().count();
@@ -77,5 +59,30 @@ impl Line {
             .map(|e| e.insert.trim().to_string())
             .collect();
         self.cycle = Some((completion, next));
+    }
+
+    /// The completion at the cursor, the library index built at the
+    /// first Tab and refreshed at the next.
+    fn found(&mut self) -> Option<Completion> {
+        let path = FsLibraries::from_env();
+        let mut dirs = vec![PathBuf::from(".")];
+        dirs.extend(path.search().iter().cloned());
+        match self.index.as_mut() {
+            Some(index) => index.refresh(),
+            None => self.index = Some(Index::build(&dirs)),
+        }
+        let library = |name: &str| {
+            let (lib, macros) = path.find_both(name, "repl");
+            lib.or(macros).map(|found| found.text)
+        };
+        let ctx = Context {
+            files: &[],
+            library: &library,
+            session: &self.session,
+            history: &self.history,
+            index: self.index.as_ref(),
+            buffers: &[],
+        };
+        complete(&self.buffer.text(), self.buffer.offset(), &ctx)
     }
 }

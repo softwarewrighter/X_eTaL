@@ -75,6 +75,7 @@ impl Editor {
                 session: "",
                 history: &[],
                 index: cell.as_ref().map(|(_, index)| index),
+                buffers: &[],
             };
             complete(&self.buffer.text(), self.buffer.offset(), &ctx)
         });

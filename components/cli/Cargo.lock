@@ -2248,6 +2248,7 @@ version = "0.1.0"
 dependencies = [
  "xetal-catalog",
  "xetal-complete-index",
+ "xetal-complete-words",
  "xetal-libs",
  "xetal-lint",
 ]
@@ -2258,6 +2259,10 @@ version = "0.1.0"
 dependencies = [
  "xetal-libs",
 ]
+
+[[package]]
+name = "xetal-complete-words"
+version = "0.1.0"
 
 [[package]]
 name = "xetal-complexity"

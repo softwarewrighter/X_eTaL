@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-26
 
+- 11:16 `feat` Step 292 (D261): completion offers, after `u:` at a line start, the names the text uses but defines nowhere (accepting one writes `u:name := `), and when nothing else matches, the words of the text and the REPL history, the nearest first; no name is made up.
 - 11:03 `feat` Step 291 (D260): completion knows every library on the search path: an export of one not yet imported is offered with the alias its header recommends (`v_ari` offers `s:v_ariance`), and accepting it adds the `u_se<` line too (at the REPL the import runs first); the `u_se<` string completes from the whole path; the targets of the completion design are measured by a bench.
 
 ## 2026-12-22

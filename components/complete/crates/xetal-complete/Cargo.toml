@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 xetal-catalog.workspace = true
 xetal-complete-index.workspace = true
+xetal-complete-words.workspace = true
 xetal-libs.workspace = true
 xetal-lint.workspace = true
 
