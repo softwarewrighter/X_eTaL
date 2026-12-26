@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/tacit.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>demos/</h3>
+<ul>
+<li><a href="demos-apply.xtl.html">apply.xtl</a></li>
+<li><a href="demos-arrays.xtl.html">arrays.xtl</a></li>
+<li><a href="demos-combinators.xtl.html">combinators.xtl</a></li>
+<li><a href="demos-dyadic.xtl.html">dyadic.xtl</a></li>
+<li><a href="demos-factorial.xtl.html">factorial.xtl</a></li>
+<li><a href="demos-function-design.xtl.html">function-design.xtl</a></li>
+<li><a href="demos-functions.xtl.html">functions.xtl</a></li>
+<li><a href="demos-hello-library.xtl.html">hello-library.xtl</a></li>
+<li><a href="demos-higher-order.xtl.html">higher-order.xtl</a></li>
+<li><a href="demos-keys.xtl.html">keys.xtl</a></li>
+<li><a href="demos-life.xtl.html">life.xtl</a></li>
+<li><a href="demos-macros.xtl.html">macros.xtl</a></li>
+<li><a href="demos-magmas.xtl.html">magmas.xtl</a></li>
+<li><a href="demos-monads.xtl.html">monads.xtl</a></li>
+<li><a href="demos-rotate.xtl.html">rotate.xtl</a></li>
+<li><a href="demos-square.xtl.html">square.xtl</a></li>
+<li><a href="demos-stats.xtl.html">stats.xtl</a></li>
+<li><a href="demos-tacit.xtl.html">tacit.xtl</a></li>
+<li><a href="demos-tour.xtl.html">tour.xtl</a></li>
+<li><a href="demos-tttml-play.xtl.html">tttml-play.xtl</a></li>
+<li><a href="demos-tttml-train.xtl.html">tttml-train.xtl</a></li>
+<li><a href="demos-tttml.xtl.html">tttml.xtl</a></li>
+<li><a href="demos-unit.xtl.html">unit.xtl</a></li>
+<li><a href="demos-user-macros.xtl.html">user-macros.xtl</a></li>
+</ul>
+<h3>demos/rosetta/</h3>
+<ul>
+<li><a href="demos-rosetta-Comparison.xtl.html">Comparison.xtl</a></li>
+<li><a href="demos-rosetta-cube.xtl.html">cube.xtl</a></li>
+<li><a href="demos-rosetta-rosetta.xtl.html">rosetta.xtl</a></li>
+<li><a href="demos-rosetta-Stone.xtl.html">Stone.xtl</a></li>
+</ul>
+<h3>lib/</h3>
+<ul>
+<li><a href="lib-Combinators.xtl.html">Combinators.xtl</a></li>
+<li><a href="lib-Combinators.xtlm.html">Combinators.xtlm</a></li>
+<li><a href="lib-Geometry3D.xtl.html">Geometry3D.xtl</a></li>
+<li><a href="lib-Macros.xtlm.html">Macros.xtlm</a></li>
+<li><a href="lib-Maybe.xtl.html">Maybe.xtl</a></li>
+<li><a href="lib-Stats.xtl.html">Stats.xtl</a></li>
+<li><a href="lib-Svg.xtl.html">Svg.xtl</a></li>
+<li><a href="lib-Terminal.xtl.html">Terminal.xtl</a></li>
+<li><a href="lib-TTTML.xtl.html">TTTML.xtl</a></li>
+<li><a href="lib-Turtle.xtl.html">Turtle.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>userlibs/</h3>
+<ul>
+<li><a href="userlibs-Apply.xtlm.html">Apply.xtlm</a></li>
+<li><a href="userlibs-Greetings.xtl.html">Greetings.xtl</a></li>
+<li><a href="userlibs-Hello.xtl.html">Hello.xtl</a></li>
+<li><a href="userlibs-Repeat.xtlm.html">Repeat.xtlm</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#L12">v</a></li>
+<li class="item"><a href="#L13">M</a></li>
+<li class="item"><a href="#L18"><span class="c-userfunc">ᵘm̲eanPointed</span></a></li>
+<li class="item"><a href="#L19"><span class="c-userfunc">ᵘm̲ean</span></a></li>
+<li class="item"><a href="#L24"><span class="c-userfunc">ᵘs̲preadPointed</span></a></li>
+<li class="item"><a href="#L25"><span class="c-userfunc">ᵘs̲pread</span></a></li>
+<li class="item"><a href="#L42"><span class="c-userfunc">ᵘi̲nc</span></a></li>
+<li class="item"><a href="#L43"><span class="c-userfunc">ᵘd̲ouble</span></a></li>
+<li class="item"><a href="#L51"><span class="c-userfunc">ᵘs̲teps</span></a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">source</span><a href="demos-tacit.xtl.html">demos/tacit.xtl</a></h1>
+<div class="source"><span class="line" id="L1"><a class="ln" href="#L1">1</a><span class="c-comment">⍝</span><span class="c-comment">!/usr/bin/env xetal</span></span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a><span class="c-doc">⍝│</span><span class="c-doc"> Tacit programming: functions written without naming their</span></span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a><span class="c-doc">⍝│</span><span class="c-doc"> arguments, built from other functions by trains, composition and</span></span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a><span class="c-doc">⍝│</span><span class="c-doc"> operators. Each idea is shown twice, pointed (a lambda that names</span></span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a><span class="c-doc">⍝│</span><span class="c-doc"> its argument, </span><span class="c-doc"></span><span class="c-lambdaarg">⍵</span><span class="c-doc"></span><span class="c-doc">) and tacit, and the two give the same result.</span></span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a><span class="c-doc">⍝│</span><span class="c-doc"> Run it with &quot;xetal run demos/tacit.xtl&quot;, or as a notebook with</span></span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a><span class="c-doc">⍝│</span><span class="c-doc"> &quot;just show demos/tacit.xtl&quot;. demos/combinators.xtl shows the birds,</span></span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a><span class="c-doc">⍝│</span><span class="c-doc"> the combinators these forms are made of.</span></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a></span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a><span class="c-string">&quot;c:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="lib-Combinators.xtl.html" class="c-string">&quot;Combinators&quot;</a></span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a></span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>v ← <span class="c-number">3</span> <span class="c-number">1</span> <span class="c-number">4</span> <span class="c-number">1</span> <span class="c-number">5</span> <span class="c-number">9</span> <span class="c-number">2</span> <span class="c-number">6</span></span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>M ← <span class="c-number">3</span> <span class="c-number">4</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-number">12</span></span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a><span class="c-heading">⍝━━</span><span class="c-heading"> Forks: [F G H] x is (F x) G (H x)</span></span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a></span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a><span class="c-comment">⍝</span><span class="c-comment"> The mean: the sum divided by the count.</span></span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a><span class="c-userfunc">ᵘm̲eanPointed</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-lambdaarg">⍵</span><span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a><span class="c-userfunc">ᵘm̲ean</span> ← <span class="c-depth0">[</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a><span class="c-depth0">]</span></span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a><a href="demos-tacit.xtl.html#u.m_eanPointed" class="c-userfunc">ᵘm̲eanPointed</a> <a href="demos-tacit.xtl.html#v">v</a></span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a><a href="demos-tacit.xtl.html#u.m_ean" class="c-userfunc">ᵘm̲ean</a> <a href="demos-tacit.xtl.html#v">v</a></span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a></span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a><span class="c-comment">⍝</span><span class="c-comment"> The spread: the largest item less the smallest.</span></span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a><span class="c-userfunc">ᵘs̲preadPointed</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-lambdaarg">⍵</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a><span class="c-userfunc">ᵘs̲pread</span> ← <span class="c-depth0">[</span><span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-builtin">'</span><a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a><span class="c-depth0">]</span></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a><a href="demos-tacit.xtl.html#u.s_preadPointed" class="c-userfunc">ᵘs̲preadPointed</a> <a href="demos-tacit.xtl.html#v">v</a></span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a><a href="demos-tacit.xtl.html#u.s_pread" class="c-userfunc">ᵘs̲pread</a> <a href="demos-tacit.xtl.html#v">v</a></span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a></span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a><span class="c-comment">⍝</span><span class="c-comment"> Between two arguments a fork is dyadic: x [F G H] y is</span></span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a><span class="c-comment">⍝</span><span class="c-comment"> (x F y) G (x H y), here (5 + 3) * (5 - 3).</span></span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a><span class="c-number">5</span> <span class="c-depth0">{</span> a b → <span class="c-depth1">(</span>a <a href="builtins.html#-2b" class="c-symbol">+</a> b<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span>a <a href="builtins.html#-2d" class="c-symbol">−</a> b<span class="c-depth1">)</span> <span class="c-depth0">}</span> <span class="c-number">3</span></span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a><span class="c-number">5</span> <span class="c-depth0">[</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#-2d" class="c-symbol">−</a><span class="c-depth0">]</span> <span class="c-number">3</span></span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a><span class="c-heading">⍝━━</span><span class="c-heading"> Atops: [F G] x is F (G x)</span></span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a></span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a><span class="c-comment">⍝</span><span class="c-comment"> The negated absolute value.</span></span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a><span class="c-depth0">{</span> <a href="builtins.html#n_eg" class="c-builtin">n̲eg</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span> <span class="c-number">-5</span></span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a><span class="c-depth0">[</span><a href="builtins.html#n_eg" class="c-builtin">n̲eg</a> <a href="builtins.html#a_bs" class="c-builtin">a̲bs</a><span class="c-depth0">]</span> <span class="c-number">-5</span></span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a><span class="c-heading">⍝━━</span><span class="c-heading"> Composition</span></span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a></span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a><span class="c-userfunc">ᵘi̲nc</span> ← <span class="c-depth0">{</span> <span class="c-lambdaarg">⍵</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a><span class="c-userfunc">ᵘd̲ouble</span> ← <span class="c-depth0">{</span> <span class="c-lambdaarg">⍵</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">2</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a></span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a><span class="c-comment">⍝</span><span class="c-comment"> c_ompose applies the function nearest its name first, as the atop</span></span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a><span class="c-comment">⍝</span><span class="c-comment"> does; t_hen applies the one written first first, as a pipeline reads.</span></span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a><span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.i_nc" class="c-userfunc">ᵘi̲nc</a> <span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="builtins.html#c_ompose" class="c-builtin">c̲ompose</a> <span class="c-number">5</span></span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a><span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.i_nc" class="c-userfunc">ᵘi̲nc</a> <span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="builtins.html#t_hen" class="c-builtin">t̲hen</a> <span class="c-number">5</span></span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a></span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a><span class="c-comment">⍝</span><span class="c-comment"> A pipeline bound to a name is a function like any other.</span></span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a><span class="c-userfunc">ᵘs̲teps</span> ← <span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.i_nc" class="c-userfunc">ᵘi̲nc</a> <span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="builtins.html#t_hen" class="c-builtin">t̲hen</a></span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a><span class="c-depth0">{</span> <a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="demos-tacit.xtl.html#u.i_nc" class="c-userfunc">ᵘi̲nc</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span> <span class="c-number">5</span></span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a><a href="demos-tacit.xtl.html#u.s_teps" class="c-userfunc">ᵘs̲teps</a> <span class="c-number">5</span></span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a></span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a><span class="c-heading">⍝━━</span><span class="c-heading"> Operators derive functions</span></span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a></span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a><span class="c-comment">⍝</span><span class="c-comment"> A quoted function before an operator makes a new function: '+ r_/</span></span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a><span class="c-comment">⍝</span><span class="c-comment"> is the sum, with no argument in sight.</span></span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a><span class="c-depth0">{</span> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span></span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span></span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a></span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a><span class="c-comment">⍝</span><span class="c-comment"> The rank form applies a function to each row; the function can be a</span></span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a><span class="c-comment">⍝</span><span class="c-comment"> train, quoted: the mean of each row of M.</span></span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a><span class="c-number">1</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-lambdaarg">⍵</span><span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span> <a href="builtins.html#r_ank" class="c-builtin">r̲ank</a> <a href="demos-tacit.xtl.html#M">M</a></span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a><span class="c-number">1</span> <span class="c-quote">'</span><span class="c-depth0">[</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a><span class="c-depth0">]</span> <a href="builtins.html#r_ank" class="c-builtin">r̲ank</a> <a href="demos-tacit.xtl.html#M">M</a></span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a></span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a><span class="c-comment">⍝</span><span class="c-comment"> Function power repeats a function: double three times.</span></span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a><span class="c-depth0">{</span> <a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span> <span class="c-number">1</span></span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a><span class="c-number">3</span> <span class="c-userfunc">'</span><a href="demos-tacit.xtl.html#u.d_ouble" class="c-userfunc">ᵘd̲ouble</a> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-number">1</span></span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a></span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a><span class="c-heading">⍝━━</span><span class="c-heading"> Rearranging arguments</span></span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a></span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a><span class="c-comment">⍝</span><span class="c-comment"> s_wap swaps the arguments: 3 - 10, not 10 - 3.</span></span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a><span class="c-number">10</span> <span class="c-depth0">{</span> a b → b <a href="builtins.html#-2d" class="c-symbol">−</a> a <span class="c-depth0">}</span> <span class="c-number">3</span></span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a><span class="c-number">10</span> <span class="c-symbol">'</span><a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#s_wap" class="c-builtin">s̲wap</a> <span class="c-number">3</span></span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a></span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a><span class="c-comment">⍝</span><span class="c-comment"> The Warbler duplicates its argument: 4 * 4.</span></span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a><span class="c-depth0">{</span> <span class="c-lambdaarg">⍵</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-lambdaarg">⍵</span> <span class="c-depth0">}</span> <span class="c-number">4</span></span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a><span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="lib-Combinators.xtl.html#l.W_" class="c-libfunc">ᶜW̲</a> <span class="c-number">4</span></span>
+</div>
+</main>
+</body>
+</html>
