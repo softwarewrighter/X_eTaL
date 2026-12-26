@@ -56,6 +56,7 @@ fn main() {
         session: "",
         history: &[],
         index,
+        buffers: &[],
     };
     let t0 = best(20, || drop(complete(&text, text.len(), &ctx(None))));
     let t2 = best(20, || drop(complete(&text, text.len(), &ctx(Some(&index)))));

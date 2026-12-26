@@ -1,6 +1,6 @@
 number = 292
 slug = "complete-new-names-words"
-status = "pending"
+status = "in-progress"
 description = "Completion step 3 (docs/completion-design.md 2.5, 2.3 T3): names the buffer u..."
 role = "production"
 context_files = []

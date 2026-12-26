@@ -21,6 +21,7 @@ fn at(text: &str, session: &str, history: &[String]) -> Completion {
         session,
         history,
         index: None,
+        buffers: &[],
     };
     complete(&text, cursor, &ctx).expect("candidates")
 }

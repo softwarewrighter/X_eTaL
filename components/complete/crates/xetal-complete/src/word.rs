@@ -4,13 +4,16 @@
 use crate::directive::directive;
 use crate::library::aliases;
 use crate::library::{exports, libraries};
-use crate::names::{arguments, names};
+use crate::names::{arguments, names, unbound, words};
 use crate::path::unimported;
 use crate::rank::{Usage, rank};
 
 /// What a candidate is, in the order the ranking prefers them (2.4).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Kind {
+    /// A `u:` name the text uses but binds nowhere, offered after `u:`
+    /// at a line start; accepting it writes `u:name := `.
+    Unbound,
     /// A name the text binds.
     Local,
     /// A name bound earlier in the session (the REPL's inputs).
@@ -31,6 +34,9 @@ pub enum Kind {
     Argument,
     /// A lint level or name, after `# lint:`.
     Lint,
+    /// A word of the text, another buffer or the history (tier T3),
+    /// offered only when nothing else matches.
+    Word,
 }
 
 /// A further change made when a candidate is accepted (LSP's
@@ -108,8 +114,8 @@ pub struct Completion {
 /// What the host knows: the saved files (`Name.xtl`, `Name.xtlm`), a
 /// library's text by name (as the loader finds it), what came before
 /// the text (the REPL's accepted inputs; empty in an editor) and the
-/// lines entered before (the REPL's history, the latest last), and the
-/// library index of the search path.
+/// lines entered before (the REPL's history, the latest last), the
+/// library index of the search path and the other open buffers.
 pub struct Context<'a> {
     pub files: &'a [String],
     pub library: &'a dyn Fn(&str) -> Option<String>,
@@ -117,6 +123,8 @@ pub struct Context<'a> {
     pub history: &'a [String],
     /// The libraries on the search path (tier T2), when the host has it.
     pub index: Option<&'a xetal_complete_index::Index>,
+    /// The texts of the host's other open buffers (words, tier T3).
+    pub buffers: &'a [String],
 }
 
 /// Characters a word is made of: a name with its namespace and marks,
@@ -147,7 +155,9 @@ pub fn complete(text: &str, cursor: usize, ctx: &Context) -> Option<Completion> 
         .rfind(|c: char| !is_word(c))
         .map_or(0, |i| i + c_len(line, i));
     let word = &line[start..];
+    let first = line[..start].trim().is_empty();
     let start = line_start + start;
+    let rest = format!("{}{}", &text[..start], &text[cursor..]);
     if word.is_empty() {
         return None;
     }
@@ -157,6 +167,7 @@ pub fn complete(text: &str, cursor: usize, ctx: &Context) -> Option<Completion> 
     let candidates = match word.split_once(':') {
         Some((alias, rest)) if !alias.is_empty() && alias != "u" => exports(text, alias, rest, ctx),
         _ => [
+            unbound(first, &rest, ctx.session, word),
             names(text, ctx.session, word),
             aliases(text, ctx.session, word),
             ctx.index
@@ -164,6 +175,9 @@ pub fn complete(text: &str, cursor: usize, ctx: &Context) -> Option<Completion> 
         ]
         .concat(),
     };
+    if candidates.is_empty() {
+        return words(&rest, (start, cursor), word, ctx);
+    }
     finish(start, cursor, candidates, Some(&usage(word)))
 }
 
