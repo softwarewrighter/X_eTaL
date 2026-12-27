@@ -1,0 +1,1 @@
+Completion modes auto/tab/off with settings file and )complete; shared Menu state machine (xetal-complete-mode) gives the same Escape/Ctrl-G/Tab keys in the REPL, xetal edit, the live demo pane and its Terminal; debounced pauses so typing never waits; section 7 settled with the user (D262)
