@@ -4,19 +4,21 @@ use web_sys::HtmlTextAreaElement;
 use xetal_complete::Completion;
 use yew::prelude::*;
 
-use crate::hook::Open;
+use crate::hook::{Open, Shared};
 
 /// The list: each candidate's label and detail, the chosen one marked;
 /// a press on a row writes it (before the text area loses the focus).
-pub(crate) fn draw(open: &Open, area: &NodeRef, edit: &Callback<String>) -> Html {
+pub(crate) fn draw(open: &Open, menu: &Shared, area: &NodeRef, edit: &Callback<String>) -> Html {
     let Some((c, chosen)) = (**open).as_ref() else {
         return html! {};
     };
     let rows = c.candidates.iter().enumerate().map(|(i, k)| {
         let (open, area, edit, c) = (open.clone(), area.clone(), edit.clone(), c.clone());
+        let menu = menu.clone();
         let pick = Callback::from(move |e: MouseEvent| {
             e.prevent_default();
             accept(&area, &c, i, &edit);
+            menu.borrow_mut().close();
             open.set(None);
         });
         html! {

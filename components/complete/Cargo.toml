@@ -4,7 +4,7 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/xetal-complete", "crates/xetal-complete-index", "crates/xetal-complete-words"]
+members = ["crates/xetal-complete", "crates/xetal-complete-index", "crates/xetal-complete-words", "crates/xetal-complete-mode"]
 
 [workspace.package]
 version = "0.1.0"
@@ -17,5 +17,6 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 xetal-catalog = { path = "../base/crates/xetal-catalog" }
 xetal-complete-index = { path = "crates/xetal-complete-index" }
 xetal-complete-words = { path = "crates/xetal-complete-words" }
+toml = { version = "0.8", default-features = false, features = ["parse"] }
 xetal-libs = { path = "../macro/crates/xetal-libs" }
 xetal-lint = { path = "../core/crates/xetal-lint" }

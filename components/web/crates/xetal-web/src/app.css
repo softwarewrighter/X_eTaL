@@ -93,6 +93,7 @@ body:has(#plain-brackets:checked) :is(.c-depth0, .c-depth1, .c-depth2, .c-depth3
 .suggest li { display: flex; gap: 12px; padding: 3px 8px; border-radius: 4px; cursor: pointer; }
 .suggest li.chosen { background: var(--bg); color: var(--bright); }
 .suggest .detail { margin-left: auto; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggest-notice { padding: 3px 8px; color: var(--dim); }
 /* The terminal page (xetal-webtui): the editor's cells as rows, the
    theme's colors by class, the cursor a bright block. */
 .tui-main { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px; }

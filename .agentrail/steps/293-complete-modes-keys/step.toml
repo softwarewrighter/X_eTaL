@@ -1,8 +1,9 @@
 number = 293
 slug = "complete-modes-keys"
-status = "pending"
+status = "completed"
 description = "Completion step 4 (docs/completion-design.md section 3): modes auto, tab and ..."
 role = "production"
 context_files = []
 created_at = "2026-12-19T21:24:25"
-commits = []
+completed_at = "2026-12-27T09:04:22"
+commits = ["462b182aed9828717545a4cc6a9b44fe12e5f5db"]

@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use xetal_complete_mode::{Host, Mode, Settings};
 use xetal_edit::{Editor, Flow};
 
 fn scratch(name: &str) -> PathBuf {
@@ -322,13 +323,17 @@ fn ctrl_l_lints_and_again_makes_the_fixes() {
     assert!(s.contains("Types") && !s.contains("Lint"), "{s}");
 }
 
-/// Typing a name opens the completion list under the cursor; Tab writes
-/// the chosen candidate (the likeliest, the shortest here) over the word; Escape closes the list and Tab
-/// moves the focus again.
+/// Typing a name opens the completion list under the cursor once typing
+/// pauses (`auto`, the editor's default); Tab writes the chosen candidate
+/// (the likeliest) over the word; Escape closes the list for the word
+/// and Tab moves the focus again.
 #[test]
 fn typing_offers_completions_and_tab_accepts_the_first() {
     let mut e = Editor::open(&scratch("complete")).unwrap();
     keys(&mut e, "1 + r_a");
+    assert!(!screen(&e).contains("r_ange"), "not before the pause");
+    assert!(!e.idle(100));
+    assert!(e.idle(300));
     let s = screen(&e);
     assert!(s.contains("r_ange") && s.contains("Int -> Int"), "{s}");
     press(&mut e, KeyCode::Tab);
@@ -336,7 +341,12 @@ fn typing_offers_completions_and_tab_accepts_the_first() {
     assert!(s.contains("1 + r_ank"), "{s}");
     assert!(!s.contains("r_avel"), "the list is closed: {s}");
     keys(&mut e, " r_a");
+    e.idle(300);
+    assert!(screen(&e).contains("r_avel"));
     press(&mut e, KeyCode::Esc);
+    keys(&mut e, "n");
+    e.idle(2000);
+    assert!(!screen(&e).contains("r_ange"), "closed for this word");
     assert!(!screen(&e).contains("r_avel"), "{}", screen(&e));
     press(&mut e, KeyCode::Tab);
     use ratatui::style::Color::Yellow;
@@ -382,4 +392,66 @@ fn accepting_a_used_name_starts_its_definition() {
     keys(&mut e, "{ _r }");
     let s = screen(&e);
     assert!(s.contains("u:s_core := { _r }"), "{s}");
+}
+
+/// Enter accepts the chosen candidate; Down chooses the next one.
+#[test]
+fn enter_accepts_the_chosen_candidate() {
+    let mut e = Editor::open(&scratch("complete-enter")).unwrap();
+    keys(&mut e, "1 + r_a");
+    e.idle(300);
+    press(&mut e, KeyCode::Down);
+    press(&mut e, KeyCode::Enter);
+    let s = screen(&e);
+    assert!(s.contains("1 + r_ange") && !s.contains("r_avel"), "{s}");
+}
+
+/// Ctrl-G closes the list; with no list it steps the mode down to
+/// `tab` for the session, where nothing opens by itself and Tab
+/// completes.
+#[test]
+fn ctrl_g_closes_the_list_then_steps_down_to_tab() {
+    let mut e = Editor::open(&scratch("complete-ctrl-g")).unwrap();
+    keys(&mut e, "1 + r_a");
+    e.idle(300);
+    let _ = ctrl(&mut e, 'g');
+    assert!(!screen(&e).contains("r_avel"));
+    let _ = ctrl(&mut e, 'g');
+    assert!(
+        screen(&e).contains("completion: tab for this session"),
+        "{}",
+        screen(&e)
+    );
+    keys(&mut e, " + r_a");
+    assert!(!e.idle(5000), "tab opens nothing by itself");
+    press(&mut e, KeyCode::Tab);
+    assert!(screen(&e).contains("1 + r_a + r_ank"), "{}", screen(&e));
+}
+
+/// In `off` there is no completion: nothing opens and Tab moves the
+/// focus, as it did before completion.
+#[test]
+fn off_leaves_tab_to_the_panes() {
+    let mut e = Editor::open(&scratch("complete-off")).unwrap();
+    let mut s = Settings::default_for(Host::Edit);
+    s.mode = Mode::Off;
+    e.complete_as(s, &[]);
+    keys(&mut e, "1 + r_a");
+    assert!(!e.idle(5000));
+    press(&mut e, KeyCode::Tab);
+    use ratatui::style::Color::Yellow;
+    assert_eq!(border_color(&e, 35, 0), Yellow, "Tab moved the focus");
+}
+
+/// A mistake in the settings file is shown on the status line.
+#[test]
+fn a_wrong_setting_is_shown() {
+    let mut e = Editor::open(&scratch("complete-wrong")).unwrap();
+    let (s, wrong) = Settings::parse("[complete]\nmode = \"loud\"\n", Host::Edit);
+    e.complete_as(s, &wrong);
+    assert!(
+        screen(&e).contains("settings: [complete] mode is auto, tab or off"),
+        "{}",
+        screen(&e)
+    );
 }

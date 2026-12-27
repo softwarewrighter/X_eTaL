@@ -148,3 +148,15 @@ fn colors_become_styles() {
     assert_eq!(line.spans[1].content, " plain");
     let _ = Key::ctrl('q');
 }
+
+/// The terminal page asks the shell while no key comes: once typing
+/// pauses, the editor opens its completion list (`auto`).
+#[test]
+fn a_pause_in_typing_opens_the_editors_list() {
+    let mut s = shell("demo.xtl", "");
+    press(&mut s, "1 + r_a");
+    assert!(!shown(&s).contains("r_ange"), "not before the pause");
+    assert!(!s.idle(100));
+    assert!(s.idle(300));
+    assert!(shown(&s).contains("r_ange"), "{}", shown(&s));
+}

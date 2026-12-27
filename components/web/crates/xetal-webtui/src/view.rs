@@ -2,6 +2,7 @@
 //! editor full screen) and an in-memory terminal, redrawn after every
 //! key, shown as a focusable block of rows.
 
+use crate::idle::use_idle;
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use web_sys::HtmlElement;
@@ -61,7 +62,7 @@ pub struct Props {
 
 /// The shell and the terminal it draws into.
 pub(crate) struct Session {
-    shell: Shell,
+    pub(crate) shell: Shell,
     terminal: Terminal<TestBackend>,
 }
 
@@ -120,6 +121,7 @@ pub fn tui(props: &Props) -> Html {
             }
         }
     });
+    let last = use_idle(session.clone(), redraw.clone());
     let (s, exit) = (session.clone(), props.on_exit.clone());
     let on_key = Callback::from(move |e: KeyboardEvent| {
         let ctrl = e.ctrl_key() || e.meta_key();
@@ -127,6 +129,7 @@ pub fn tui(props: &Props) -> Html {
             return;
         };
         e.prevent_default();
+        *last.borrow_mut() = js_sys::Date::now();
         let flow = s.borrow_mut().press(key);
         match flow {
             Flow::Exit => exit.emit(s.borrow_mut().shell.leave()),

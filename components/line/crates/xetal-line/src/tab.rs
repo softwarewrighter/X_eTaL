@@ -39,7 +39,7 @@ impl Line {
                 (c, next)
             }
             None => {
-                let Some(c) = self.found() else {
+                let Some(c) = self.found(true) else {
                     return;
                 };
                 let typed = self.buffer.text()[c.start..c.end].chars().count();
@@ -62,8 +62,9 @@ impl Line {
     }
 
     /// The completion at the cursor, the library index built at the
-    /// first Tab and refreshed at the next.
-    fn found(&mut self) -> Option<Completion> {
+    /// first Tab and refreshed at the next; libraries on the path not
+    /// imported only with `index`.
+    pub(crate) fn found(&mut self, index: bool) -> Option<Completion> {
         let path = FsLibraries::from_env();
         let mut dirs = vec![PathBuf::from(".")];
         dirs.extend(path.search().iter().cloned());
@@ -80,9 +81,26 @@ impl Line {
             library: &library,
             session: &self.session,
             history: &self.history,
-            index: self.index.as_ref(),
+            index: self.index.as_ref().filter(|_| index),
             buffers: &[],
         };
         complete(&self.buffer.text(), self.buffer.offset(), &ctx)
+    }
+
+    /// Write candidate `i` of the list over the word; its imports run
+    /// before the line.
+    pub(crate) fn write(&mut self, i: usize) {
+        let Some((c, _)) = self.list.take() else {
+            return;
+        };
+        let typed = self.text()[c.start..c.end].chars().count();
+        (0..typed).for_each(|_| self.buffer.backspace());
+        let chosen = &c.candidates[i];
+        chosen.insert.chars().for_each(|ch| self.buffer.insert(ch));
+        self.imports = chosen
+            .edits
+            .iter()
+            .map(|e| e.insert.trim().to_string())
+            .collect();
     }
 }

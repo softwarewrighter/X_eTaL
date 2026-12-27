@@ -267,12 +267,10 @@ complete --serve`. Zed and the JetBrains IDEs wait for `xetal lsp`.
 6. **emacs-capf**: `xetal-completion-at-point`, `xetal-try-expand`,
    ERT tests in `docs/emacs/test/`; then the VS Code provider.
 
-## 7. Open questions for the user
+## 7. Questions settled with the user
 
-- Should the REPL default to `auto` (a list after a pause) or keep
-  `tab`? Proposed: `tab` in the REPL, `auto` in `xetal edit` and the
-  live demo.
-- Should learned counts across sessions (2.4, use) be offered at all?
-  Proposed: yes, off by default.
-- Is Ctrl-G, stepping the mode down, enough? Or should a second key
-  turn completion off at once? Proposed: Ctrl-G, then `)complete off`.
+- The REPL defaults to `tab`; `xetal edit` and the live demo to `auto`.
+- Learned counts across sessions (2.4, use) will be offered, off by
+  default.
+- Ctrl-G steps the mode down; `)complete off` (or the setting) turns
+  completion off. No second key.

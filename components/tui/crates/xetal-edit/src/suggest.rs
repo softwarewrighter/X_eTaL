@@ -1,7 +1,8 @@
-//! Completion in the ASCII pane: after a character of a name is typed,
-//! the candidates for the word at the cursor in a list under it (Tab
-//! accepts the chosen one, Up and Down choose, Escape closes; any other
-//! key closes it and goes on). Libraries are found as `u_se<` finds
+//! Completion in the ASCII pane: in `auto`, after typing a name pauses,
+//! the candidates for the word at the cursor in a list under it (Tab or
+//! Enter accepts the chosen one, Up and Down choose, Escape closes it for
+//! the word, Ctrl-G closes it or steps the mode down; any other key
+//! closes it and goes on); Tab completes at once. Libraries are found as `u_se<` finds
 //! them, and the exports of one on the path that the file does not
 //! import come with their `u_se<` line.
 
@@ -10,16 +11,19 @@ use std::path::{Path, PathBuf};
 
 use xetal_complete::{Completion, Context, complete};
 use xetal_complete_index::Index;
+use xetal_complete_mode::{Act, Press};
 use xetal_keys::{Code, Key};
 
 use crate::Editor;
 use crate::check::{Bottom, check};
+use crate::focus::Pane;
 
-/// The list open under the cursor, and which candidate is chosen.
+/// The list open under the cursor (the chosen candidate is the
+/// menu's), and whether it has the libraries on the path.
 #[derive(Debug, Clone)]
 pub(crate) struct Suggest {
     pub completion: Completion,
-    pub selected: usize,
+    pub index: bool,
 }
 
 thread_local! {
@@ -50,9 +54,9 @@ fn beside(dir: &std::path::Path) -> Vec<String> {
 }
 
 impl Editor {
-    /// Open the list for the word at the cursor, or close it when
-    /// nothing is offered.
-    pub(crate) fn suggest(&mut self) {
+    /// The completion at the cursor; the libraries on the path that the
+    /// file does not import only with `index` (tier T2).
+    fn found(&self, index: bool) -> Option<Completion> {
         let dir = self
             .path
             .parent()
@@ -63,7 +67,7 @@ impl Editor {
                 xetal_store::read(&dir.join(format!("{name}.xtl")).display().to_string()).ok();
             own.or_else(|| xetal_libs::standard(name).map(String::from))
         };
-        let found = INDEX.with(|cell| {
+        INDEX.with(|cell| {
             let mut cell = cell.borrow_mut();
             match cell.as_mut() {
                 Some((d, index)) if *d == dir => index.refresh(),
@@ -74,30 +78,75 @@ impl Editor {
                 library: &library,
                 session: "",
                 history: &[],
-                index: cell.as_ref().map(|(_, index)| index),
+                index: cell.as_ref().filter(|_| index).map(|(_, index)| index),
                 buffers: &[],
             };
             complete(&self.buffer.text(), self.buffer.offset(), &ctx)
-        });
-        self.suggest = found.map(|completion| Suggest {
-            completion,
-            selected: 0,
-        });
+        })
     }
 
-    /// A key while the list is open: Tab accepts, Up and Down choose,
-    /// Escape closes (all taken); any other key closes it and is not.
+    /// Open the list for the word at the cursor (unless Escape closed it
+    /// for this word), or close it when nothing is offered.
+    pub(crate) fn suggest(&mut self, index: bool) {
+        let found = self.found(index);
+        let shown = found
+            .as_ref()
+            .is_some_and(|c| self.menu.show(c.start, c.candidates.len()));
+        self.suggest = found
+            .filter(|_| shown)
+            .map(|completion| Suggest { completion, index });
+    }
+
+    /// Typing has paused for `quiet` milliseconds (the host's loop asks
+    /// while no key comes): in `auto`, open the list when it is due.
+    /// True when the screen changed.
+    pub fn idle(&mut self, quiet: u64) -> bool {
+        match self.menu.due(quiet) {
+            Some(index) if self.focus == Pane::Source => {
+                self.suggest(index);
+                self.suggest.is_some()
+            }
+            _ => false,
+        }
+    }
+
+    /// A key for the list (the same in every host): Tab or Enter accepts,
+    /// Up and Down choose, Escape closes it for the word, Ctrl-G closes
+    /// it, or with no list steps the mode down; Tab with no list
+    /// completes the word now. False when the key is not the list's.
     pub(crate) fn choose(&mut self, key: Key) -> bool {
-        let Some(s) = self.suggest.as_mut() else {
-            return false;
+        let press = match (key.code, key.ctrl) {
+            (Code::Char('g'), true) => Press::CtrlG,
+            (Code::Tab, false) if self.focus == Pane::Source => Press::Tab,
+            (Code::Enter, _) if self.suggest.is_some() => Press::Enter,
+            (Code::Up, _) => Press::Up,
+            (Code::Down, _) => Press::Down,
+            (Code::Esc, _) => Press::Escape,
+            _ => Press::Other,
         };
-        let n = s.completion.candidates.len();
-        match key.code {
-            Code::Tab => self.accept(),
-            Code::Down => s.selected = (s.selected + 1) % n,
-            Code::Up => s.selected = (s.selected + n - 1) % n,
-            Code::Esc => self.suggest = None,
-            _ => {
+        let act = match self.suggest {
+            Some(_) => self.menu.key(press),
+            None if matches!(press, Press::Up | Press::Down | Press::Escape) => Act::Pass,
+            None => self.menu.key(press),
+        };
+        match act {
+            Act::Accept(i) => self.accept(i),
+            Act::Chose(_) => {}
+            Act::Closed => self.suggest = None,
+            Act::Complete => {
+                let Some(completion) = self.found(true) else {
+                    return false;
+                };
+                self.suggest = Some(Suggest {
+                    completion,
+                    index: true,
+                });
+                self.accept(0);
+            }
+            Act::Stepped(mode) => {
+                self.status = format!("completion: {} for this session (Ctrl-G)", mode.name());
+            }
+            Act::Pass => {
                 self.suggest = None;
                 return false;
             }
@@ -105,13 +154,14 @@ impl Editor {
         true
     }
 
-    /// Write the chosen candidate over the word (and its import, for a
-    /// library on the path nothing imports), and check the text.
-    fn accept(&mut self) {
+    /// Write candidate `i` over the word (and its import, for a library
+    /// on the path nothing imports), and check the text.
+    fn accept(&mut self, i: usize) {
         let Some(s) = self.suggest.take() else {
             return;
         };
-        let (text, cursor) = s.completion.apply(&self.buffer.text(), s.selected);
+        self.menu.close();
+        let (text, cursor) = s.completion.apply(&self.buffer.text(), i);
         self.buffer.replace(&text);
         self.buffer.place(cursor);
         let origin = self.path.display().to_string();

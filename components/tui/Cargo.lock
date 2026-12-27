@@ -2199,6 +2199,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-complete-mode"
+version = "0.1.0"
+dependencies = [
+ "toml",
+]
+
+[[package]]
 name = "xetal-complete-words"
 version = "0.1.0"
 
@@ -2253,6 +2260,8 @@ dependencies = [
  "xetal-buffer",
  "xetal-complete",
  "xetal-complete-index",
+ "xetal-complete-mode",
+ "xetal-complete-words",
  "xetal-core",
  "xetal-eval",
  "xetal-keys",

@@ -5,6 +5,7 @@
 //! `terminal` feature, `read_line` drives it on a terminal.
 
 mod line;
+mod menu;
 mod tab;
 #[cfg(feature = "terminal")]
 mod term;
@@ -16,3 +17,4 @@ pub use line::{Line, Outcome};
 pub use term::read_line;
 #[cfg(feature = "terminal")]
 pub use tty::Terminal;
+pub use xetal_complete_mode::{Host, Mode, Settings};

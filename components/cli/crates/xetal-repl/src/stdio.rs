@@ -11,11 +11,18 @@ use crate::{Reply, Session};
 fn live() -> std::io::Result<()> {
     let (mut session, mut line, mut more) =
         (Session::default(), xetal_line::Line::default(), false);
+    let (settings, wrong) = xetal_line::Settings::load(xetal_line::Host::Repl);
+    line.complete_as(settings);
+    wrong.iter().for_each(|w| eprintln!("settings: {w}"));
     loop {
         let prompt = if more { "    ...  " } else { "xetal> " };
         let Some(text) = xetal_line::read_line(&mut line, prompt)? else {
             return Ok(());
         };
+        if let Some(reply) = line.command(&text).filter(|_| !more) {
+            print!("{reply}");
+            continue;
+        }
         for import in line.take_imports() {
             println!("+ {import}");
             if let Reply::Done { out, err } = session.feed(&import) {

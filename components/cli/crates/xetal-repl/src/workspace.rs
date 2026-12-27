@@ -10,7 +10,7 @@ use xetal_lex::{TokenKind, lex};
 
 use crate::Reply;
 
-const COMMANDS: &str = ")fns, )vars, )def NAME";
+const COMMANDS: &str = ")fns, )vars, )def NAME, )complete";
 
 /// Whether `line` is a workspace command.
 pub(crate) fn is_command(line: &str) -> bool {
@@ -42,6 +42,7 @@ fn command(line: &str, accepted: &str, origin: &str) -> Result<String, Diagnosti
     match words.as_slice() {
         [")fns"] => listed(true),
         [")vars"] => listed(false),
+        [")complete", ..] => Ok("completion: off (the input is not a terminal)\n".into()),
         [")def", name] => {
             let names = typed(accepted, origin)?;
             let ty = names.iter().find(|(n, _)| n == name).map(|(_, t)| t);
