@@ -104,7 +104,7 @@ fn ctrl_g_closes_and_cancels_and_with_no_list_steps_the_mode_down() {
     m.edited(Some(4));
     m.show(4, 2);
     assert_eq!(m.key(Press::CtrlG), Act::Closed);
-    assert_eq!(m.due(2000), None, "the pending work is cancelled");
+    assert_eq!(m.due(2000), None, "the pending work is canceled");
     assert_eq!(m.key(Press::CtrlG), Act::Stepped(Mode::Tab));
     m.edited(Some(9));
     assert_eq!(m.due(2000), None, "tab opens nothing by itself");
