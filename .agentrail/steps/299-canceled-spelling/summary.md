@@ -1,0 +1,1 @@
+Fixed 'cancelled' to 'canceled' in xetal-complete-mode's test, found by the gate after step 293's merge

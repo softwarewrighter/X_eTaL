@@ -1,0 +1,1 @@
+Fix forward: British spelling in xetal-complete-mode's test found by the gate after step 293

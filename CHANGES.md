@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-27
 
+- 09:07 `fix` American spelling in a completion test (canceled), which the gate caught after step 293's merge.
 - 09:04 `feat` Step 293 (D262): completion has three modes, `auto` (the list after a pause, the default in `xetal edit` and the live demo), `tab` (the REPL's default) and `off`, set in `~/.config/xetal/config.toml` or for the session with `)complete` at the REPL; the keys are the same in every host: Escape closes the list for the word, Ctrl-G closes it or steps the mode down; typing never waits for the list.
 
 ## 2026-12-26
