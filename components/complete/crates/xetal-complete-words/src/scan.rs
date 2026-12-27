@@ -86,3 +86,18 @@ pub fn words(
     }
     out
 }
+
+/// The start of the name being typed at byte `cursor` of `text` (its
+/// namespace, marks and a system function's brackets included), if the
+/// cursor ends one.
+pub fn word_start(text: &str, cursor: usize) -> Option<usize> {
+    let before = text.get(..cursor)?;
+    let name = |c: char| part(c) || matches!(c, '[' | ']');
+    let start = before
+        .char_indices()
+        .rev()
+        .take_while(|(_, c)| name(*c))
+        .last()
+        .map(|(i, _)| i)?;
+    Some(start)
+}

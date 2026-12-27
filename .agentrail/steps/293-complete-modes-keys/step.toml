@@ -1,6 +1,6 @@
 number = 293
 slug = "complete-modes-keys"
-status = "pending"
+status = "in-progress"
 description = "Completion step 4 (docs/completion-design.md section 3): modes auto, tab and ..."
 role = "production"
 context_files = []

@@ -1,7 +1,7 @@
 //! The line editor as a state machine: keys in, a drawn line out.
 
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use xetal_line::{Line, Outcome};
+use xetal_line::{Host, Line, Mode, Outcome, Settings};
 
 fn key(code: KeyCode) -> KeyEvent {
     KeyEvent::new(code, KeyModifiers::NONE)
@@ -159,4 +159,82 @@ fn tab_brings_the_import_of_a_library_not_yet_imported() {
     assert_eq!(line.text(), "s:v_ariance 1 2 3");
     line.handle(key(KeyCode::Up));
     assert_eq!(line.text(), "\"s:\" u_se< \"Stats\"");
+}
+
+fn auto() -> Line {
+    let mut line = Line::default();
+    let mut s = Settings::default_for(Host::Repl);
+    s.mode = Mode::Auto;
+    line.complete_as(s);
+    line
+}
+
+/// In `auto` the candidates show under the line once typing pauses;
+/// Down chooses, Enter accepts (it does not submit), Up walks the
+/// history again once the list is closed.
+#[test]
+fn auto_shows_the_candidates_under_the_line_after_the_pause() {
+    let mut line = auto();
+    typed(&mut line, "1 + r_a");
+    assert_eq!(line.below(), None);
+    assert!(!line.idle(100), "typing never waits");
+    assert!(line.idle(300));
+    let row = line.below().unwrap();
+    assert!(row.starts_with("[r_ank]  r_ange"), "{row}");
+    line.handle(key(KeyCode::Down));
+    assert!(line.below().unwrap().starts_with("r_ank  [r_ange]"));
+    assert_eq!(line.handle(key(KeyCode::Enter)), Outcome::Editing);
+    assert_eq!(line.text(), "1 + r_ange");
+    assert_eq!(line.below(), None);
+}
+
+/// Escape closes the row for the word; Ctrl-G with no list steps the
+/// mode down to `tab` and says so under the line.
+#[test]
+fn escape_and_ctrl_g_quiet_the_list() {
+    let mut line = auto();
+    typed(&mut line, "r_a");
+    line.idle(300);
+    line.handle(key(KeyCode::Esc));
+    assert_eq!(line.below(), None);
+    typed(&mut line, "n");
+    assert!(
+        !line.idle(5000) || line.below().is_none(),
+        "not again for this word"
+    );
+    line.handle(ctrl('g'));
+    assert_eq!(
+        line.below().unwrap(),
+        "completion: tab for this session (Ctrl-G)"
+    );
+    typed(&mut line, " + r_a");
+    line.idle(5000);
+    assert_eq!(line.below(), None, "tab shows nothing by itself");
+    line.handle(key(KeyCode::Tab));
+    assert_eq!(line.text(), "r_an + r_ank");
+}
+
+/// `)complete` shows the mode and sets it for the session; in `off`
+/// Tab indents.
+#[test]
+fn the_complete_command_shows_and_sets_the_mode() {
+    let mut line = Line::default();
+    let shown = line.command(")complete").unwrap();
+    assert!(
+        shown.starts_with("completion: tab (the list after 300 ms"),
+        "{shown}"
+    );
+    assert_eq!(
+        line.command(")complete off").unwrap(),
+        "completion: off for this session\n"
+    );
+    assert!(
+        line.command(")complete loud")
+            .unwrap()
+            .contains("auto, tab or off")
+    );
+    assert_eq!(line.command(")vars"), None, "the session's");
+    typed(&mut line, "r_a");
+    line.handle(key(KeyCode::Tab));
+    assert_eq!(line.text(), "r_a  ");
 }

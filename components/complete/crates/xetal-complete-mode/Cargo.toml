@@ -1,0 +1,11 @@
+[package]
+name = "xetal-complete-mode"
+description = "How completion behaves in each host: the modes auto, tab and off, the pauses, the settings file, and the list's keys (Escape, Ctrl-G, Tab)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+toml.workspace = true

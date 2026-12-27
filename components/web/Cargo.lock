@@ -3012,6 +3012,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-complete-mode"
+version = "0.1.0"
+dependencies = [
+ "toml",
+]
+
+[[package]]
 name = "xetal-complete-words"
 version = "0.1.0"
 
@@ -3197,6 +3204,8 @@ dependencies = [
  "xetal-buffer",
  "xetal-complete",
  "xetal-complete-index",
+ "xetal-complete-mode",
+ "xetal-complete-words",
  "xetal-core",
  "xetal-eval",
  "xetal-keys",
@@ -3433,6 +3442,8 @@ dependencies = [
  "xetal-buffer",
  "xetal-complete",
  "xetal-complete-index",
+ "xetal-complete-mode",
+ "xetal-complete-words",
  "xetal-keys",
  "xetal-lookup",
  "xetal-tty",
@@ -3922,6 +3933,8 @@ dependencies = [
  "web-sys",
  "xetal-complete",
  "xetal-complete-index",
+ "xetal-complete-mode",
+ "xetal-complete-words",
  "xetal-libs",
  "xetal-store",
  "yew",
@@ -4184,6 +4197,7 @@ version = "0.1.0"
 dependencies = [
  "js-sys",
  "ratatui",
+ "wasm-bindgen",
  "web-sys",
  "xetal-edit",
  "xetal-keys",

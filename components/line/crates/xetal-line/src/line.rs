@@ -32,6 +32,13 @@ pub struct Line {
     pub(crate) index: Option<xetal_complete_index::Index>,
     /// The imports the candidate Tab wrote needs, run before the line.
     pub(crate) imports: Vec<String>,
+    /// The completion mode for this session and the list's keys.
+    pub(crate) menu: crate::menu::ReplMenu,
+    /// The list open under the line (`auto`), and whether it has the
+    /// libraries on the path.
+    pub(crate) list: Option<(Completion, bool)>,
+    /// A word for the row under the line until the next key (Ctrl-G).
+    pub(crate) notice: Option<String>,
 }
 
 impl Line {
@@ -40,9 +47,8 @@ impl Line {
         self.buffer.text()
     }
 
-    /// Handle one key (a terminal's event, or a [`Key`] the host made).
-    pub fn handle(&mut self, key: impl Into<Key>) -> Outcome {
-        let key = key.into();
+    /// The key as the line editor has it, after the list (menu.rs).
+    pub(crate) fn edit_key(&mut self, key: Key) -> Outcome {
         let ctrl = key.ctrl;
         if key.code == Code::Tab {
             self.complete();

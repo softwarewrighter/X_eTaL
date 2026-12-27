@@ -14,6 +14,8 @@ repository = "https://github.com/softwarewrighter/X_eTaL"
 [workspace.dependencies]
 xetal-complete = { path = "../complete/crates/xetal-complete" }
 xetal-complete-index = { path = "../complete/crates/xetal-complete-index" }
+xetal-complete-mode = { path = "../complete/crates/xetal-complete-mode" }
+xetal-complete-words = { path = "../complete/crates/xetal-complete-words" }
 xetal-lookup = { path = "../lookup/crates/xetal-lookup" }
 xetal-tty = { path = "../console/crates/xetal-tty" }
 xetal-view = { path = "../view/crates/xetal-view" }

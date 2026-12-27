@@ -5,4 +5,4 @@
 
 mod scan;
 
-pub use scan::{tokens, unbound, words};
+pub use scan::{tokens, unbound, word_start, words};

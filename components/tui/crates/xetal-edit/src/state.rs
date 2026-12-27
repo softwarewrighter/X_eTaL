@@ -11,6 +11,8 @@ use xetal_panes::Scroll;
 use crate::check::{Bottom, Report, check, run};
 use crate::focus::{Pane, motion};
 use crate::suggest::Suggest;
+use xetal_complete_mode::{Host, Menu, Settings};
+use xetal_complete_words::word_start;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Flow {
@@ -38,6 +40,8 @@ pub struct Editor {
     pub(crate) fix: Option<String>,
     /// The completion list open under the cursor.
     pub(crate) suggest: Option<Suggest>,
+    /// The completion mode for this session and the list's keys.
+    pub(crate) menu: Menu,
     /// The seed a run rolls from (the host's; fresh when none).
     pub(crate) seed: Option<u64>,
     pub(crate) status: String,
@@ -78,6 +82,7 @@ impl Editor {
             bottom: Bottom::Types,
             fix: None,
             suggest: None,
+            menu: Menu::new(Settings::default_for(Host::Edit)),
             seed: None,
             status: "^S save  ^R/F5 run  ^L lint  ^Q quit  Tab pane  ^T zoom".into(),
             zoom: false,
@@ -122,8 +127,15 @@ impl Editor {
                 None,
             );
             self.confirm_quit = false;
-            if matches!(cmd, Command::Insert(c) if c.is_ascii_alphanumeric() || "_:[".contains(c)) {
-                self.suggest();
+            let typed = matches!(cmd, Command::Insert(c) if c.is_ascii_alphanumeric() || "_:[]!<".contains(c));
+            let text = self.buffer.text();
+            let word = typed
+                .then(|| word_start(&text, self.buffer.offset()))
+                .flatten();
+            self.menu.edited(word);
+            match (&self.suggest, word) {
+                (Some(s), Some(_)) => self.suggest(s.index),
+                _ => self.suggest = None,
             }
         }
         flow

@@ -103,7 +103,7 @@ impl Editor {
         let x = at.x.min(within.right().saturating_sub(width));
         let area = Rect::new(x, y, width, height);
         let items = rows.into_iter().enumerate().map(|(i, r)| {
-            let style = match i == s.selected.min(7) {
+            let style = match i == self.menu.chosen().unwrap_or(0).min(7) {
                 true => Style::default().add_modifier(Modifier::REVERSED),
                 false => Style::default(),
             };

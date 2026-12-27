@@ -9,6 +9,7 @@
 //! clock to seed from.
 
 mod cells;
+mod idle;
 mod keys;
 mod view;
 

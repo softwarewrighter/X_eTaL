@@ -224,6 +224,16 @@ class Run:
         self.page.keyboard.press("Tab")
         time.sleep(0.3)
         self.expect("complete: Tab writes it", self.page.input_value(SOURCE), ["1 + r_ange"])
+        self.page.type(SOURCE, " + r_a")
+        time.sleep(1.0)
+        self.page.keyboard.press("Escape")
+        self.page.type(SOURCE, "n")
+        time.sleep(1.0)
+        if self.page.locator("ul.suggest li").count() != 0:
+            return self.fail("complete: Escape closes the list for the word")
+        self.page.keyboard.press("Control+g")
+        time.sleep(0.3)
+        self.expect("complete: Ctrl-G steps down to tab", self.page.inner_text(".suggest-notice"), ["completion: tab"])
 
     def check_terminal(self):
         """The Terminal button opens a shell on the file in xetal edit;

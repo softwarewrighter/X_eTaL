@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-27
+
+- 09:04 `feat` Step 293 (D262): completion has three modes, `auto` (the list after a pause, the default in `xetal edit` and the live demo), `tab` (the REPL's default) and `off`, set in `~/.config/xetal/config.toml` or for the session with `)complete` at the REPL; the keys are the same in every host: Escape closes the list for the word, Ctrl-G closes it or steps the mode down; typing never waits for the list.
+
 ## 2026-12-26
 
 - 11:16 `feat` Step 292 (D261): completion offers, after `u:` at a line start, the names the text uses but defines nowhere (accepting one writes `u:name := `), and when nothing else matches, the words of the text and the REPL history, the nearest first; no name is made up.

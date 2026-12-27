@@ -113,12 +113,40 @@ u:s_quare := { _r * _r }; u:s_quare 7
 
 ## Completion
 
-The editors complete what you are typing. In the live demo the list
-opens under the ASCII pane after a short pause; in `xetal edit` it
-opens under the cursor as you type a name; at the REPL, Tab completes
-the word and Tab again cycles through the other candidates. Tab (or
-Enter in the browser) writes the chosen candidate over the word, Up
-and Down choose, Escape closes.
+The editors complete what you are typing. In the live demo and in
+`xetal edit` the list opens under the cursor once typing pauses; at
+the REPL, Tab completes the word and Tab again cycles through the
+other candidates. The keys are the same everywhere: Tab or Enter
+writes the chosen candidate over the word, Up and Down choose, Escape
+closes the list and keeps it closed for that word, and Ctrl-G closes
+it. Tab before the list has opened completes at once.
+
+Completion has three modes:
+
+- `auto`: the list opens by itself after a pause of 300 ms; the
+  exports of libraries you have not imported join it after 1000 ms.
+  The default in `xetal edit` and the live demo; the REPL shows the
+  candidates in a row under the line.
+- `tab`: nothing opens by itself; Tab completes (and cycles at the
+  REPL). The REPL's default.
+- `off`: no completion; Tab moves between the editor's panes, and at
+  the REPL it indents.
+
+Ctrl-G with no list open steps the mode down to `tab` for the session
+and says so. At the REPL `)complete` shows the mode and the pauses,
+and `)complete auto`, `)complete tab` or `)complete off` sets it for
+the session. The settings file `~/.config/xetal/config.toml` (or
+under `$XDG_CONFIG_HOME`) sets them for good, for every host or for
+one:
+
+```toml
+[complete]
+mode = "auto"
+pause_ms = 300
+index_pause_ms = 1000   # 0: the libraries not imported only on Tab
+[complete.repl]
+mode = "tab"
+```
 
 Names come likeliest first, so the first Tab is usually right: a
 candidate whose spelling starts with what you typed before one matched

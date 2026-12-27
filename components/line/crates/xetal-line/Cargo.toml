@@ -20,4 +20,6 @@ xetal-buffer.workspace = true
 xetal-keys.workspace = true
 xetal-complete.workspace = true
 xetal-complete-index.workspace = true
+xetal-complete-mode.workspace = true
+xetal-complete-words.workspace = true
 xetal-lookup.workspace = true
