@@ -1,6 +1,8 @@
 //! The structural built-ins on runtime values (B4, B5, B10): each arm
 //! converts its arguments and hands them to a generic kernel.
 
+use std::rc::Rc;
+
 use xetal_array::{Array, size};
 use xetal_base::{Diagnostic, Span};
 use xetal_value::Value;
@@ -49,7 +51,7 @@ pub fn call<'a>(name: &str, args: &[Value<'a>], span: Span) -> Option<Out<'a>> {
             counts(k, a.shape()[0], ("p_artition", "key"))
                 .and_then(|k| Ok(boxes(partition(&k, &a)?)))
         }
-        ("e_nclose", [x]) => Ok(Value::Boxed(std::rc::Rc::new(x.clone()))),
+        ("e_nclose", [x]) => Ok(Value::Boxed(Rc::new(x.clone()))),
         ("d_isclose", [x]) => disclose(x),
         ("d_isplay", [x]) => Ok(lines_matrix(&xetal_value::picture(x))),
         _ => match crate::checked::call(name, args) {
@@ -103,14 +105,17 @@ fn range<'a>(n: &Value<'a>, from: i64) -> Out<'a> {
     )))
 }
 
-/// `c_at`: a scalar extends to one major cell of the other (B10).
+/// `c_at`: a scalar extends to one major cell of the other (B10). An
+/// argument used as it is is shared, so its items are copied once, into
+/// the result.
 fn join<'a>(a: &Value<'a>, b: &Value<'a>) -> Out<'a> {
     let (a, b) = (as_array(a), as_array(b));
-    let cell = |x: &Array<Value<'a>>, other: &Array<Value<'a>>| match (x.rank(), other.rank()) {
-        (0, r) if r > 1 => reshape(other.shape()[1..].to_vec(), x),
-        _ => Ok(x.clone()),
+    let cell = |x: &Rc<Array<Value<'a>>>, other: &Array<Value<'a>>| match (x.rank(), other.rank()) {
+        (0, r) if r > 1 => reshape(other.shape()[1..].to_vec(), x).map(Rc::new),
+        _ => Ok(Rc::clone(x)),
     };
-    Ok(to_value(cat(&cell(&a, &b)?, &cell(&b, &a)?)?))
+    let (left, right) = (cell(&a, &b)?, cell(&b, &a)?);
+    Ok(to_value(cat(&left, &right)?))
 }
 
 /// Lines as a character matrix, padded with blanks to the widest.

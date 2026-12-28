@@ -26,7 +26,8 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 5 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| All | 92 | 10 | 21 | 12 | 25 |
+| evolving-game | 0 | 1 | 0 | 0 | 1 |
+| All | 92 | 11 | 21 | 12 | 26 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -464,3 +465,10 @@ late, 2026-11-29.
 | M16 | the matrix product's speed (X_eTaL-ML's M16): 166 ns a multiply-add on a 1x1024 by 1024x3072 product | planned | Saga 22 (speed, vector kernels), as X_eTaL-ML's M16; a kernel for `'+ '* i_nner` on Floats is its cheapest part. Interactive speed for a 0.6 G multiply-add token is not expected from the evaluator: the accelerated tier stays | - |
 | E1 | a native hook with arrays passed in binary (X_eTaL-extensions' E1) | planned | Saga 23 (host bindings and native packages), as X_eTaL-extensions' E1; not started | - |
 | S11 | `@test` registration and `xetal test` (decision S11) | planned | Saga 33 (unit tests); decision S11 in lang-choices; not started (`xetal test` does not exist yet) | - |
+
+## evolving-game
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| EG1 | a built-in join of boxed texts (raze) that copies each character once, and cheaper copying of long texts (`lib/View` writes a picture of 200 to 300 KB each tick) | partly landed | the join is `e_nlist` (B23, D218), and both `e_nlist` and `c_at` copy each item once (D263; `c_at` copied twice). Workaround to remove: write `e_nlist texts` for `t:j_oin texts`, and build a long picture as one `e_nlist` of its boxed parts, not a chain of `c_at`. Texts at memory speed (one packed array of characters, not one value each) wait for Saga 22 (speed, vector kernels) | passes |
+| EG2 | host events for the mouse wheel (`wheel DY`) and the keys PAGEUP and PAGEDOWN | new | not yet triaged; to decide with the user | - |

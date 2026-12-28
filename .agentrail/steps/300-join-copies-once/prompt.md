@@ -1,0 +1,1 @@
+evolving-game's ask EG1 (its docs/xetal-asks.md; the user, 2026-12-28): c_at copied its arguments twice; copy each item once in c_at and e_nlist, guarded by a bytes test (xetal-step tests/reads.rs), D263; the ledger gains the repository evolving-game (EG1 partly landed: e_nlist is the join they ask for; EG2 new).

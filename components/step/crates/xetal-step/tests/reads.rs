@@ -3,7 +3,8 @@
 //! bytes allocated per read stay flat as the array grows, whatever made
 //! it (`a_mend`, `g_rade`, arithmetic) and whichever read (`s_elect`,
 //! `f_irst`, a few items at once), through a `d_rop` or `t_ake` view
-//! too (step 265).
+//! too (step 265). Joining arrays (`c_at`, `e_nlist`) copies each item
+//! once.
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -91,5 +92,26 @@ fn a_read_costs_the_same_however_long_the_array() {
                 "{make} / {read}: {small} then {large} bytes a read"
             );
         }
+    }
+}
+
+/// Bytes allocated per item joined, beyond what the reads around the
+/// join cost, from arrays of 1000 and 17000 items; each join gives
+/// twice the array's items.
+fn per_joined(read: &str) -> usize {
+    let make = "(1 + 7 * r_ange N) m_od N";
+    (per_read(make, read, 17000) - per_read(make, read, 1000)) / 32000
+}
+
+#[test]
+fn joining_copies_each_item_once() {
+    let item = size_of::<xetal_value::Value>();
+    let joins = ["p c_at p", "e_nlist (e_nclose p) c_at e_nclose p"];
+    for join in joins {
+        let bytes = per_joined(&format!("({join})"));
+        assert!(
+            bytes <= item + item / 4,
+            "{join}: {bytes} bytes an item joined, an item is {item}"
+        );
     }
 }

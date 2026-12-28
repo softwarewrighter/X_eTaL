@@ -1517,3 +1517,19 @@ repo = "reasoning-from-scratch"
 ask = "`@test` registration and `xetal test` (decision S11)"
 state = "planned"
 here = "Saga 33 (unit tests); decision S11 in lang-choices; not started (`xetal test` does not exist yet)"
+
+[[ask]]
+id = "EG1"
+repo = "evolving-game"
+ask = "a built-in join of boxed texts (raze) that copies each character once, and cheaper copying of long texts (`lib/View` writes a picture of 200 to 300 KB each tick)"
+state = "partly landed"
+here = "the join is `e_nlist` (B23, D218), and both `e_nlist` and `c_at` copy each item once (D263; `c_at` copied twice). Workaround to remove: write `e_nlist texts` for `t:j_oin texts`, and build a long picture as one `e_nlist` of its boxed parts, not a chain of `c_at`. Texts at memory speed (one packed array of characters, not one value each) wait for Saga 22 (speed, vector kernels)"
+repro = "e_nlist (e_nclose \"ab\") c_at e_nclose \"cde\""
+works = "abcde"
+
+[[ask]]
+id = "EG2"
+repo = "evolving-game"
+ask = "host events for the mouse wheel (`wheel DY`) and the keys PAGEUP and PAGEDOWN"
+state = "new"
+here = "not yet triaged; to decide with the user"
