@@ -1,0 +1,1 @@
+c_at and e_nlist copy each item once (D263, evolving-game's EG1): c_at 1.3 to 0.5 ms on 200,000 characters, e_nlist 0.5 to 0.25 ms on 600 texts; a bytes test guards it; the ledger gains evolving-game (EG2 new).
