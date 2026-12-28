@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-28
+
+- 13:34 `feat` Step 300 (D263, evolving-game's ask EG1): `c_at` and `e_nlist` copy each item once: joining into 200,000 characters by `c_at` takes 0.5 ms, from 1.3, and 600 texts of 170 characters by `e_nlist` 0.25 ms, from 0.5; the asks ledger gains evolving-game.
+
 ## 2026-12-27
 
 - 09:07 `fix` American spelling in a completion test (canceled), which the gate caught after step 293's merge.
@@ -19,6 +23,10 @@ saga planning and reordering, `release` milestone release,
 
 - 11:16 `feat` Step 292 (D261): completion offers, after `u:` at a line start, the names the text uses but defines nowhere (accepting one writes `u:name := `), and when nothing else matches, the words of the text and the REPL history, the nearest first; no name is made up.
 - 11:03 `feat` Step 291 (D260): completion knows every library on the search path: an export of one not yet imported is offered with the alias its header recommends (`v_ari` offers `s:v_ariance`), and accepting it adds the `u_se<` line too (at the REPL the import runs first); the `u_se<` string completes from the whole path; the targets of the completion design are measured by a bench.
+
+## 2026-12-24
+
+- 15:29 `docs` X_eTaL-demos' ask D23 declined: a point-free definition has one type (T6); the ledger gives the reason and the workaround, naming the argument.
 
 ## 2026-12-22
 
