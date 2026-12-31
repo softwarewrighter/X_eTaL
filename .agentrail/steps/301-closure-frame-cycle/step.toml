@@ -1,8 +1,9 @@
 number = 301
 slug = "closure-frame-cycle"
-status = "pending"
+status = "completed"
 description = "evolving-game's bug report (its docs/xetal-asks.md, 'A named closure in a fun..."
 role = "production"
 context_files = []
 created_at = "2026-12-30T20:30:08"
-commits = []
+completed_at = "2026-12-30T20:46:36"
+commits = ["0d28135cfe4f80c14397b4c0d2d301f3f485b22c"]

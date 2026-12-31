@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-30
 
+- 20:46 `chore` Step 301 closed (agentrail close).
 - 20:46 `fix` Step 301 (D264, evolving-game's ask EG3): a function bound to a name in a body holds the frame of its own name weakly, so a call's arguments and locals go back when it ends; before, a local function that calls itself, one another local function calls, and any under a debugger's journal kept them for the rest of the run (3 GB after 1000 calls given 1 MB each, 23 MB now). A new lint, `mutable-holds-function`, reports the one cycle left (a `!` variable given a function made in its own scope) and says what to write; the `lint-list` golden gains its line on purpose.
 
 ## 2026-12-28
