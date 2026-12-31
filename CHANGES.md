@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 13:33 `chore` Step 302 closed (agentrail close).
 - 13:33 `fix` Step 302 (D265, QD9 amended; evolving-game's ask EG5): a relative data path (`[]T_ABLE`, `[]L_IST`, `[]X_GET`, `[]X_TEXT`, `[]X_PUT`) is found beside the program, whichever file reads it, so a library reads the file its program hands it; before, it was looked for beside the file making the call (the library). `@ i_nclude<` still reads beside the file the call is written in. A breaking notice for the siblings; the golden data-path-handed is new.
 
 ## 2026-12-30
