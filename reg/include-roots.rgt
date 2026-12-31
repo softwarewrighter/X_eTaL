@@ -1,0 +1,3 @@
+command = 'F=reg/fixtures/include; R=$F/build:$F/shared; X=./target/debug/xetal; XETAL_INCLUDE=$R $X run $F/prog/main.xtl; echo "exit $?"; XETAL_INCLUDE=$R $X run $F/prog/missing.xtl 2>&1; echo "exit $?"; env -u XETAL_INCLUDE $X run $F/prog/main.xtl 2>&1; echo "exit $?"'
+exit_code = 0
+desc = "MC25: @ i_nclude< looks beside the file the call is written in, then in each directory of XETAL_INCLUDE in order; a missing file names the roots; without roots, as before"

@@ -1,0 +1,17 @@
+own: beside the program
+made: in the build tree
+both: in the build tree, the first root
+far: in the shared tree, the second root
+exit 0
+error[missing-file]: there is no file "reg/fixtures/include/prog/nowhere.txt" to include (nor in XETAL_INCLUDE: reg/fixtures/include/build, reg/fixtures/include/shared)
+ --> reg/fixtures/include/prog/missing.xtl:2:26
+  |
+2 | _ := p_rint! @ i_nclude< "nowhere.txt"
+  |                          ^^^^^^^^^^^^^
+exit 1
+error[missing-file]: there is no file "reg/fixtures/include/prog/made.txt" to include
+ --> reg/fixtures/include/prog/main.xtl:5:26
+  |
+5 | _ := p_rint! @ i_nclude< "made.txt"
+  |                          ^^^^^^^^^^
+exit 1

@@ -1,0 +1,7 @@
+#!/usr/bin/env xetal
+# Includes by relative paths (MC25): beside this file first, then in
+# each directory of XETAL_INCLUDE, in order.
+_ := p_rint! @ i_nclude< "own.txt"
+_ := p_rint! @ i_nclude< "made.txt"
+_ := p_rint! @ i_nclude< "both.txt"
+_ := p_rint! @ i_nclude< "far.txt"

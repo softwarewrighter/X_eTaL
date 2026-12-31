@@ -2724,8 +2724,11 @@ error[hook-outside-macro]: []L_INE is a macro hook: it works only in a macro bod
 
 `Char -> Char`, one argument.
 
-The text of a file, by a path relative to the file the call being
-expanded is written in (`@ i_nclude< "data.txt"`).
+The text of a file, by a relative path (`@ i_nclude< "data.txt"`):
+beside the file the call being expanded is written in, then in each
+directory of the environment variable `XETAL_INCLUDE`, in order
+(separated by `:`), so a file a build makes, or one in a shared tree,
+is included by the same relative path. An absolute path is refused.
 
 ```
       []I_NCLUDE "data.txt"

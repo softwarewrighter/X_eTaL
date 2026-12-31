@@ -99,9 +99,11 @@ s:l_ine< := { @ @ -> f_ormat []L_INE @ }
 ## -e
 s:f_ile< := { @ @ -> h:q_uote []F_ILE @ }
 
-## The text of a file, as a string, by a path relative to the file the
-## call is written in; from the disk at the command line, from the
-## store in the browser (Rust's include_str!). For example,
+## The text of a file, as a string, by a relative path: beside the file
+## the call is written in, then in each directory of the environment
+## variable XETAL_INCLUDE (separated by :), in order; from the disk at
+## the command line, from the store in the browser (Rust's
+## include_str!). For example,
 ## t := @ i_nclude< "data.txt" binds the text of data.txt.
 ## takes: @ text
 ## uses: parsed

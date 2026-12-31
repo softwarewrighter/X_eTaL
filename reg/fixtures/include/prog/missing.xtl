@@ -1,0 +1,2 @@
+#!/usr/bin/env xetal
+_ := p_rint! @ i_nclude< "nowhere.txt"
