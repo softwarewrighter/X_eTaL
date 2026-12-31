@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 13:55 `chore` Step 304 closed (agentrail close).
 - 13:55 `feat` Step 304 (MC25 amended, D267): `@ i_nclude<` looks for its path beside the file the call is written in, then in each directory of the environment variable `XETAL_INCLUDE`, in order, so a file a build makes or one in a shared tree is included by a relative path; a missing file names the roots it also looked in.
 - 13:52 `chore` Step 303 closed (agentrail close).
 - 13:52 `feat` Step 303 (QD11, D266): `[]ENV`, the environment as a read-only system value: a matrix of boxed texts with a row for each variable, its name and its value, in name order; no rows in the live demo. A macro body can read it while a call is expanded.

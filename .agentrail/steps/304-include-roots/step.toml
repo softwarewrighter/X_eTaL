@@ -1,8 +1,9 @@
 number = 304
 slug = "include-roots"
-status = "pending"
+status = "completed"
 description = 'Search roots for includes (the user, 2026-12-31), test-first: @ i_nclude< "pa...'
 role = "production"
 context_files = []
 created_at = "2026-12-31T13:52:23"
-commits = []
+completed_at = "2026-12-31T13:55:26"
+commits = ["12951040ff2bb3d3bcb602af1e95efb3cdcad03c"]
