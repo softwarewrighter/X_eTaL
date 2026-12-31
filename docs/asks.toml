@@ -1533,3 +1533,20 @@ repo = "evolving-game"
 ask = "host events for the mouse wheel (`wheel DY`) and the keys PAGEUP and PAGEDOWN"
 state = "new"
 here = "not yet triaged; to decide with the user"
+
+
+[[ask]]
+id = "EG3"
+repo = "evolving-game"
+ask = "a named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run"
+state = "landed"
+here = "a function holds the frame of its own name weakly (D264, step 301), so a local function keeps nothing: one that calls itself, one another local function calls, and any under a debugger's journal. The plain case of the report was already given back since D236 (a last use moves the function out). Workaround to remove: the closures made in place (`{ cut -> { x -> ... } } 0`) and the helpers lifted to the top level can be local functions again, and `scripts/check-leaks.sh` need not refuse them. One cycle is left, and `xetal lint` reports it (`mutable-holds-function`): a `!` variable given a function made in its own scope; keep data in the variable and pass it to a named function"
+repro = "u:c_ount := { v ->\n  d_own := { x -> 0 = x ? t_ally v ; d_own x - 1 }\n  d_own 3\n}\nu:c_ount 1 2 3"
+works = "3"
+
+[[ask]]
+id = "EG4"
+repo = "evolving-game"
+ask = "memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the leak is fixed"
+state = "new"
+here = "the leak is fixed (EG3), so that lint is not needed; the instruments are not yet triaged, to decide with the user"

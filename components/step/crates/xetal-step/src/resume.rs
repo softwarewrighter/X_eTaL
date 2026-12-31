@@ -61,6 +61,7 @@ impl<'a> Machine<'a, '_> {
                 name,
                 env,
                 inner,
+                knot,
                 body,
             } => {
                 let bound = match inner {
@@ -71,6 +72,7 @@ impl<'a> Machine<'a, '_> {
                         }
                         inner
                     }
+                    None if knot => xetal_value::knot(&env, name, v),
                     None => extend(&env, name, Slot::Value(v)),
                 };
                 self.then(body, bound)

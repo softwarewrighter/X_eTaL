@@ -107,6 +107,7 @@ fn placed(loaded: &Loaded) -> Vec<Raw> {
     let mut out = Vec::new();
     let mut found = xetal_lint::lints(&loaded.program);
     found.extend(xetal_typed::typed(&loaded.program));
+    found.extend(xetal_held::held(&loaded.program));
     found.extend(xetal_origin::captures(&loaded.program, &loaded.sources));
     found.extend(xetal_shape::shapes(&loaded.program));
     for d in xetal_macrolint::merged(found, &loaded.program, &loaded.sources) {

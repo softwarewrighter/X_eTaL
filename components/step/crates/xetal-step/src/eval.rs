@@ -133,6 +133,7 @@ impl<'a> Machine<'a, '_> {
                     lazy: *lazy,
                     body,
                     env: env.clone(),
+                    me: None,
                 };
                 Value::Closure(Rc::new(closure))
             }
@@ -198,12 +199,16 @@ impl<'a> Machine<'a, '_> {
         env: &Env<'a>,
         body: Option<&'a Expr>,
     ) -> Control<'a> {
-        let inner = rec.then(|| extend(env, name, Slot::Empty));
+        // A lambda is made outside its own name and tied to it after
+        // (D264); any other recursive value is made under the name.
+        let knot = rec && matches!(value.kind, Kind::Lam { .. });
+        let inner = (rec && !knot).then(|| extend(env, name, Slot::Empty));
         let at = inner.clone().unwrap_or_else(|| env.clone());
         self.state.stack.push(Kont::Bind {
             name,
             env: env.clone(),
             inner,
+            knot,
             body,
         });
         Control::Eval(value, at)

@@ -1,7 +1,7 @@
 //! Runtime values and the persistent environment.
 
 use std::cell::RefCell;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use xetal_array::Array;
 use xetal_core::{Expr, Param};
@@ -64,6 +64,36 @@ pub struct Closure<'a> {
     pub lazy: bool,
     pub body: &'a Expr,
     pub env: Env<'a>,
+    /// Its own name, when it is bound to one (D264).
+    pub me: Option<Me<'a>>,
+}
+
+/// A function's own name and the frame that binds it, held weakly: the
+/// frame holds the function, so a strong hold would keep both, and
+/// every frame under them, for the rest of the run (D264).
+#[derive(Debug)]
+pub struct Me<'a> {
+    pub name: &'a str,
+    pub frame: Weak<Frame<'a>>,
+}
+
+impl<'a> Closure<'a> {
+    /// Where its body runs: where it was made, under its own name. When
+    /// the frame of that name is gone (the function outlived the body
+    /// that bound it), a new one binds it.
+    pub fn scope(self: &Rc<Self>) -> Env<'a> {
+        let Some(me) = &self.me else {
+            return self.env.clone();
+        };
+        let again = || {
+            extend(
+                &self.env,
+                me.name,
+                Slot::Value(Value::Closure(self.clone())),
+            )
+        };
+        me.frame.upgrade().or_else(again)
+    }
 }
 
 /// A built-in, possibly partially applied.
@@ -101,6 +131,33 @@ pub fn extend<'a>(env: &Env<'a>, name: &'a str, slot: Slot<'a>) -> Env<'a> {
         name,
         slot: Rc::new(RefCell::new(slot)),
         next: env.clone(),
+    }))
+}
+
+/// `env` with `name` bound to `v`, a function that may call itself by
+/// that name (D264): it holds the new frame weakly.
+pub fn knot<'a>(env: &Env<'a>, name: &'a str, v: Value<'a>) -> Env<'a> {
+    let Value::Closure(c) = v else {
+        return extend(env, name, Slot::Value(v));
+    };
+    Some(Rc::new_cyclic(|frame| {
+        let me = Some(Me {
+            name,
+            frame: frame.clone(),
+        });
+        let (param, lazy, body, env) = (c.param, c.lazy, c.body, c.env.clone());
+        let own = Closure {
+            param,
+            lazy,
+            body,
+            env,
+            me,
+        };
+        Frame {
+            name,
+            slot: Rc::new(RefCell::new(Slot::Value(Value::Closure(Rc::new(own))))),
+            next: c.env.clone(),
+        }
     }))
 }
 

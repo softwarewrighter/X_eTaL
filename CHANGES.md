@@ -10,6 +10,10 @@ documentation, `design` a language decision recorded, `plan`
 saga planning and reordering, `release` milestone release,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-30
+
+- 20:46 `fix` Step 301 (D264, evolving-game's ask EG3): a function bound to a name in a body holds the frame of its own name weakly, so a call's arguments and locals go back when it ends; before, a local function that calls itself, one another local function calls, and any under a debugger's journal kept them for the rest of the run (3 GB after 1000 calls given 1 MB each, 23 MB now). A new lint, `mutable-holds-function`, reports the one cycle left (a `!` variable given a function made in its own scope) and says what to write; the `lint-list` golden gains its line on purpose.
+
 ## 2026-12-28
 
 - 13:34 `feat` Step 300 (D263, evolving-game's ask EG1): `c_at` and `e_nlist` copy each item once: joining into 200,000 characters by `c_at` takes 0.5 ms, from 1.3, and 600 texts of 170 characters by `e_nlist` 0.25 ms, from 0.5; the asks ledger gains evolving-game.

@@ -47,6 +47,9 @@ pub enum Kont<'a> {
         name: &'a str,
         env: Env<'a>,
         inner: Option<Env<'a>>,
+        /// The value is a lambda, bound so that it holds its own name's
+        /// frame weakly (D264); `inner` is for the other recursive ones.
+        knot: bool,
         body: Option<&'a Expr>,
     },
     /// A `!` variable's new value; then `body`, or the next item. With

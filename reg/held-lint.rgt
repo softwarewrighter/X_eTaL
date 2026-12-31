@@ -1,0 +1,2 @@
+command = 'for f in holds instead; do echo "== $f"; ./target/debug/xetal lint reg/fixtures/held/$f.xtl 2>&1; echo "exit $?"; ./target/debug/xetal run reg/fixtures/held/$f.xtl; done; ./target/debug/xetal lint --explain mutable-holds-function'
+exit_code = 0

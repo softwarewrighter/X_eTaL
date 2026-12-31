@@ -1,0 +1,8 @@
+number = 301
+slug = "closure-frame-cycle"
+status = "pending"
+description = "evolving-game's bug report (its docs/xetal-asks.md, 'A named closure in a fun..."
+role = "production"
+context_files = []
+created_at = "2026-12-30T20:30:08"
+commits = []

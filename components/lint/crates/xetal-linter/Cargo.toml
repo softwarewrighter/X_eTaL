@@ -18,6 +18,7 @@ xetal-sources.workspace = true
 xetal-origin.workspace = true
 xetal-strings.workspace = true
 xetal-applied.workspace = true
+xetal-held.workspace = true
 xetal-codecheck.workspace = true
 xetal-macrolint.workspace = true
 xetal-typed.workspace = true

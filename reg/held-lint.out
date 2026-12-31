@@ -1,0 +1,31 @@
+== holds
+warning[mutable-holds-function]: `next!` is given a function made in the scope that holds `next!`: each keeps the other, and this call's arguments and locals with them, for the rest of the run; keep what changes in `next!` as data and pass it to a named function at reg/fixtures/held/holds.xtl:5:3
+  note: `mutable-holds-function` is in group `suspicious`; xetal lint --explain mutable-holds-function
+1 warning(s), 0 error(s)
+exit 0
+4
+== instead
+exit 0
+4
+mutable-holds-function (suspicious, warn by default)
+
+What it does: warns where a function's body gives a `!` variable it already has a new value that is, or holds (in a box, an array or a tuple), a function made in that body: a lambda, a train, or a function the body binds.
+
+Why: a function keeps the scope it was made in, and that scope holds the variable. Once the variable holds the function, each keeps the other, and nothing gives them back: every call leaves its arguments and locals behind for the rest of the run. Memory grows with each call, and a program that runs for long (a game, a page) stops when it is used up. No other way of writing a function does this: a function bound to a name, one that calls itself, and one passed or returned are all given back when nothing uses them.
+
+Example:
+    u:t_otal := { v ->
+      next! := '{ x -> x }
+      next! := '{ x -> x + t_ally v }
+      (next!)_ 1
+    }
+Instead:
+    u:t_otal := { v ->
+      a_dd := { n x -> x + n }
+      (t_ally v) a_dd 1
+    }
+
+Keep what changes as data and pass it to a named function. A `!` variable is seldom needed at all: a new name for each value reads better, and a choice between functions is a guard (`big ? f_ x ; g_ x`).
+
+Not reported: a variable's first binding (`f! := '{ x -> x }`: the function is made before the variable), a function made elsewhere (a parameter, a top-level function, a built-in), and the top level, whose scope lasts the whole run.
+

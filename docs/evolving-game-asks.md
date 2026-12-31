@@ -31,10 +31,12 @@ Each notice's text is in `docs/asks.md`.
 ## Landed: drop the workaround
 
 - EG1 (partly landed): a built-in join of boxed texts (raze) that copies each character once, and cheaper copying of long texts (`lib/View` writes a picture of 200 to 300 KB each tick). Here: the join is `e_nlist` (B23, D218), and both `e_nlist` and `c_at` copy each item once (D263; `c_at` copied twice). Workaround to remove: write `e_nlist texts` for `t:j_oin texts`, and build a long picture as one `e_nlist` of its boxed parts, not a chain of `c_at`. Texts at memory speed (one packed array of characters, not one value each) wait for Saga 22 (speed, vector kernels)
+- EG3 (landed): a named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run. Here: a function holds the frame of its own name weakly (D264, step 301), so a local function keeps nothing: one that calls itself, one another local function calls, and any under a debugger's journal. The plain case of the report was already given back since D236 (a last use moves the function out). Workaround to remove: the closures made in place (`{ cut -> { x -> ... } } 0`) and the helpers lifted to the top level can be local functions again, and `scripts/check-leaks.sh` need not refuse them. One cycle is left, and `xetal lint` reports it (`mutable-holds-function`): a `!` variable given a function made in its own scope; keep data in the variable and pass it to a named function
 
 ## Waiting here
 
 - EG2 (new): host events for the mouse wheel (`wheel DY`) and the keys PAGEUP and PAGEDOWN. Here: not yet triaged; to decide with the user
+- EG4 (new): memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the leak is fixed. Here: the leak is fixed (EG3), so that lint is not needed; the instruments are not yet triaged, to decide with the user
 
 ## Declined
 

@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# A function stored in a `!` variable of the scope that made it.
+u:t_otal := { v ->
+  next! := '{ x -> x }
+  next! := '{ x -> x + t_ally v }
+  (next!)_ 1
+}
+_ := p_rint! f_ormat u:t_otal 1 2 3

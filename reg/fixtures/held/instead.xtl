@@ -1,0 +1,7 @@
+#!/usr/bin/env xetal
+# The same, with what changes kept as data.
+u:t_otal := { v ->
+  a_dd := { n x -> x + n }
+  (t_ally v) a_dd 1
+}
+_ := p_rint! f_ormat u:t_otal 1 2 3

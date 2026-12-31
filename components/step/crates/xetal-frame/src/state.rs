@@ -68,11 +68,13 @@ fn copy<'a>(k: &Kont<'a>) -> Option<Kont<'a>> {
             name,
             env,
             inner,
+            knot,
             body,
         } => K::Bind {
             name,
             env: env.clone(),
             inner: inner.clone(),
+            knot: *knot,
             body: *body,
         },
         K::Assign {

@@ -89,13 +89,13 @@ impl<'a> Machine<'a, '_> {
             Value::Closure(c) => match (c.param, arg) {
                 (Param::Name(name), arg) => {
                     self.state.stack.push(Kont::Called { span });
-                    Ok(Control::Eval(c.body, extend(&c.env, name, arg)))
+                    Ok(Control::Eval(c.body, extend(&c.scope(), name, arg)))
                 }
-                (Param::Unit, Slot::Value(v)) => self.unit_body(v, c.body, c.env.clone(), span),
+                (Param::Unit, Slot::Value(v)) => self.unit_body(v, c.body, c.scope(), span),
                 (Param::Unit, Slot::Thunk(e, env)) => {
                     let k = Kont::UnitBody {
                         body: c.body,
-                        env: c.env.clone(),
+                        env: c.scope(),
                         span,
                     };
                     Ok(self.push(k, e, env))

@@ -116,6 +116,7 @@ unsaved until Save.
 | `needless-apply` | complexity | warn | a group holding only a function's name, applied with `)_`: `(r_ev)_ v` and `('r_ev)_ v` are `r_ev v`; a variable (`(f)_ v`), a symbol (`('-)_ 10`) and a derived function (`('+ r_/)_ v`) are left; fix: write the name; `# lint: allow needless-apply` keeps a long form shown on purpose |
 | `global-assigned-in-function` | correctness | warn | a function (any lambda) binding a `!` name that a plain top-level variable has, from a value that reads it (`n! := n! + x`): under M6 that makes a local and leaves the global unchanged, so a write meant for the global is lost; each such binding is reported, in a `u:` or an `h:` function alike; fix (with the first finding for a global): rename the global `h:NAME!` everywhere it is written (docs/functions-mutating-globals.md). A fresh local beside a global (`n! := 0`) is `shadowed-global`'s |
 | `global-mutable` | style | warn | a `!` variable bound at a file's top level (plain, `h:` or `l:`), once at its first binding (M6: functions use locals, globals are the exception); `# lint: allow global-mutable` where a global is the point |
+| `mutable-holds-function` | suspicious | warn | in a function's body, a `!` variable that already has a value given one that is, or holds (a box, an array, a tuple), a function made in that body: a lambda, a train, or a function bound there. The function keeps its scope and the scope holds the variable, so each keeps the other and every call leaves its arguments and locals behind for the rest of the run (D264). Write it with data: keep what changes in the variable, or in a new name, and pass it to a named function. The first binding, a function made elsewhere (a parameter, a top-level function, a built-in) and the top level are left |
 | `shadowed-global` | style | warn | a parameter or local `:=` named like a top-level `!` variable, which it hides (M6); a value that never changes may be shadowed as any lexical name is |
 | `mutable-constant` | style | warn | a mutable variable named like a constant (`Count!`) |
 | `missing-bang` | style | warn | a function calling an effect (`p_rint!`, a `!` function) directly, without `!` in its name |
@@ -285,6 +286,8 @@ these rules testable one by one.
      scan.rs      strings() runs them all; line_col() places them
   components/lint: xetal-applied  (needless-apply, over the file's
                    own tokens: Core is the same either way)
+  components/lint: xetal-held  (mutable-holds-function, over Core:
+                   a function given to a `!` variable of its scope)
   components/codecheck: xetal-codecheck  (string-kind, code-check:
                    code strings against their macros' contracts, over
                    the file's tokens and the calls the loader records)

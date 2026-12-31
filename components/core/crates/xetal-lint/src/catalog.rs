@@ -95,6 +95,13 @@ pub(crate) const LINTS: &[Lint] = &[
         explain: include_str!("../explain/global-mutable.txt"),
     },
     Lint {
+        name: "mutable-holds-function",
+        group: Group::Suspicious,
+        level: Level::Warn,
+        summary: "a `!` variable given a function made in its own scope (each keeps the other for the rest of the run)",
+        explain: include_str!("../explain/mutable-holds-function.txt"),
+    },
+    Lint {
         name: "shadowed-global",
         group: Group::Style,
         level: Level::Warn,
