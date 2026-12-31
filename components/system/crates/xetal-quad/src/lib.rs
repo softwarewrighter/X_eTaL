@@ -29,6 +29,7 @@ pub fn call<'a>(
         ("[]AV", []) => Ok(values::atomic()),
         ("[]IO", []) => Ok(Value::Int(1)),
         ("[]ARGS", []) => Ok(values::args()),
+        ("[]ENV", []) => values::env(),
         ("[]TS", []) => clock::stamp(),
         ("[]D_L", [s]) => clock::delay(s),
         ("[]U_CS", [t]) => codes::codes(t),

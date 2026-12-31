@@ -18,10 +18,10 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 171 | 0 | 0 |
-| Language decisions | 221 | 0 | 3 |
+| Built-in functions | 172 | 0 | 0 |
+| Language decisions | 222 | 0 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 636 | 0 | 0 |
+| Spec cases | 638 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
@@ -97,7 +97,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 47 | 2 |
+| `=` | `(Eq a, Truthy b) => a -> a -> b` | works | 48 | 2 |
 | `!=` | `(Eq a, Truthy b) => a -> a -> b` | works | 7 | 1 |
 | `<` | `(Ord a, Truthy b) => a -> a -> b` | works | 22 | 1 |
 | `>` | `(Ord a, Truthy b) => a -> a -> b` | works | 23 | 1 |
@@ -136,6 +136,12 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `[]ARGS` | `Box Char` | works | 2 | 2 |
+
+### QD11: the environment, a row for each variable: its name and its value
+
+| Name | Type | State | Spec cases | Reference examples |
+| ---- | ---- | ----- | ---------- | ------------------ |
+| `[]ENV` | `Box Char` | works | 2 | 1 |
 
 ### QD4: system functions (files, the keyboard) and numbers as text
 
@@ -215,8 +221,8 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `s_hape` | `a -> Int` | works | 21 | 2 |
-| `t_ally` | `a -> Int` | works | 35 | 5 |
+| `s_hape` | `a -> Int` | works | 22 | 2 |
+| `t_ally` | `a -> Int` | works | 36 | 5 |
 | `r_ankOf` | `a -> Int` | works | 3 | 3 |
 | `r_ange` | `Int -> Int` | works | 56 | 1 |
 | `o_ffsets` | `Int -> Int` | works | 3 | 1 |
@@ -224,7 +230,7 @@ conventions (naming, layout) work without a spec case citing them.
 | `r_avel` | `a -> a` | works | 3 | 2 |
 | `r_eshape` | `Int -> a -> a` | works | 90 | 2 |
 | `t_ake` | `Int -> a -> a` | works | 26 | 7 |
-| `d_rop` | `Int -> a -> a` | works | 6 | 4 |
+| `d_rop` | `Int -> a -> a` | works | 7 | 4 |
 | `s_elect` | `Int -> a -> a` | works | 18 | 5 |
 | `t_akeExact` | `Int -> a -> a` | works | 3 | 4 |
 | `d_ropExact` | `Int -> a -> a` | works | 2 | 3 |
@@ -487,6 +493,7 @@ conventions (naming, layout) work without a spec case citing them.
 | QD8 | Numbers drawn on a grid (X_eTaL-games' ask G2): `s []N_GRID m` draws a number vector or matrix as (...) | works | 3 |
 | QD9 | Relative paths read or written by `[]T_ABLE`, `[]L_IST` and the `.xtln` readers and writer (`[]X_GET`, (...) | works | 0 |
 | QD10 | The program's arguments (X_eTaL-demos' ask D19; the user, 2026-12-03): `[]ARGS` is a read-only system (...) | works | 2 |
+| QD11 | The environment (the user, 2026-12-31; a base language feature, as `[]ARGS` is, since any program may need (...) | works | 2 |
 | MC1 | A macro phase runs between the lexer and the parser | works | 0 |
 | MC2 | A macro is a function-shaped name ending in `<` ("slurp in"): `u_se<` | works | 2 |
 | MC3 | `u_se<` is applied like a dyadic function: `"c:" u_se< "Combinators"` inlines the library with its (...) | works | 2 |

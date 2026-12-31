@@ -1835,6 +1835,25 @@ and a `#!/usr/bin/env xetal` script run as `./prog.xtl -n 5` both give
 2
 ```
 
+### `[]ENV`
+
+`Box Char`, a system value, no arguments.
+
+The environment: a matrix of boxed texts with a row for each
+environment variable, in name order, and two columns, its name and its
+value. It is read each time it is used. A variable whose name or value
+is not UTF-8 is left out, and where there is no environment (the live
+demo) it has no rows, never an error. One variable's value, by its
+name: with `env := []ENV` and `names := 1 s_elect_2 env`, the row is
+`names i_ndexOf e_nclose "HOME"` and the value
+`d_isclose 2 s_elect row s_elect env`; a name that is not set gives a
+row one past the last.
+
+```
+      1 d_rop s_hape []ENV
+2
+```
+
 ## Effects, identity, text and files
 
 ### `p_rint!`

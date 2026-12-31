@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# The environment (QD11): one variable's value, looked up by its name.
+env := []ENV
+names := 1 s_elect_2 env
+row := names i_ndexOf e_nclose "GREETING"
+_ := p_rint! d_isclose 2 s_elect row s_elect env
+# A name that is not set is one past the last row.
+_ := p_rint! f_ormat (t_ally names) < names i_ndexOf e_nclose "NOT_SET_ANYWHERE"

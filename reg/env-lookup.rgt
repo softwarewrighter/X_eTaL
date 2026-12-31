@@ -1,0 +1,3 @@
+command = 'GREETING="hello there" ./target/debug/xetal run reg/fixtures/env/lookup.xtl'
+exit_code = 0
+desc = "QD11: []ENV, a row for each environment variable (name, value): one value looked up by its name, and a name that is not set"

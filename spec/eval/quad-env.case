@@ -1,0 +1,13 @@
+# The environment (QD11): []ENV is a read-only system value, a matrix
+# of boxed texts with a row for each environment variable and two
+# columns, its name and its value. There are always two columns,
+# whatever the environment holds (none in the live demo).
+== SOURCE
+1 d_rop s_hape []ENV
+2 = t_ally s_hape []ENV
+== TYPE
+Int
+Bool
+== RESULT
+2
+1

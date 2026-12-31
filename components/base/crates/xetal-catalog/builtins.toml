@@ -120,6 +120,12 @@ entries = [
 ]
 
 [[group]]
+rule = "QD11: the environment, a row for each variable: its name and its value"
+entries = [
+  ["[]ENV", 0, "Box Char"],
+]
+
+[[group]]
 rule = "QD4: system functions (files, the keyboard) and numbers as text"
 entries = [
   ["[]N_PUT", 2, "Char -> Char -> Int"],
