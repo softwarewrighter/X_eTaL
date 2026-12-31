@@ -26,8 +26,8 @@ build already does what the ask wants.
 | X_eTaL-algorithms | 1 | 0 | 1 | 0 | 1 |
 | X_eTaL-tensors | 5 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
-| evolving-game | 1 | 1 | 0 | 0 | 2 |
-| All | 93 | 11 | 21 | 12 | 27 |
+| evolving-game | 2 | 1 | 0 | 0 | 2 |
+| All | 94 | 11 | 21 | 12 | 27 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -76,6 +76,17 @@ before, and `[]N_GET` and `[]N_PUT` stay relative to the working
 directory. A page that puts a data file in xetal-store's memory store
 names it as the program does (the live demo's Rosetta stone now gives
 `data.xtln`).
+
+## Notice: a data file is found beside the program, whichever file reads it (QD9 amended)
+
+`[]T_ABLE`, `[]L_IST`, `[]X_GET`, `[]X_TEXT` and `[]X_PUT` find a
+relative path beside the program (the file `xetal run` was given),
+not beside the file whose text makes the call. A path is a value, so
+a program may hand it to a library that does the reading: `lib/Mode`
+reading the `castle.toml` that `games/castle/play.xtl` names now
+finds it in `games/castle/`, where step 196 looked in `lib/`. `-e`
+text, absolute paths, `[]N_GET` and `[]N_PUT` are as before, and so
+is `@ i_nclude<`, which reads beside the file the call is written in.
 
 ## Notice: a function returning a comparison's number is Int (T10)
 
@@ -474,3 +485,4 @@ late, 2026-11-29.
 | EG2 | host events for the mouse wheel (`wheel DY`) and the keys PAGEUP and PAGEDOWN | new | not yet triaged; to decide with the user | - |
 | EG3 | a named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run | landed | a function holds the frame of its own name weakly (D264, step 301), so a local function keeps nothing: one that calls itself, one another local function calls, and any under a debugger's journal. The plain case of the report was already given back since D236 (a last use moves the function out). Workaround to remove: the closures made in place (`{ cut -> { x -> ... } } 0`) and the helpers lifted to the top level can be local functions again, and `scripts/check-leaks.sh` need not refuse them. One cycle is left, and `xetal lint` reports it (`mutable-holds-function`): a `!` variable given a function made in its own scope; keep data in the variable and pass it to a named function | passes |
 | EG4 | memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the leak is fixed | new | the leak is fixed (EG3), so that lint is not needed; the instruments are not yet triaged, to decide with the user | - |
+| EG5 | a data path a library reads for the program is found beside the library, not the program (`lib/Mode` reads the `castle.toml` that `games/castle/play.xtl` hands it) | landed | QD9 amended (D265, step 302): a relative data path is found beside the program, whichever file reads it, so a library reads the file its program names; `@ i_nclude<` still reads beside the file the call is written in (golden data-path-handed). The pins can move | golden `data-path-handed` |

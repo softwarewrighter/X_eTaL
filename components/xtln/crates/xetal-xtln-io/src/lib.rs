@@ -22,11 +22,11 @@ pub fn call<'a>(
 ) -> Option<Result<Value<'a>, Diagnostic>> {
     let at = |d: Diagnostic| d.with_span(span);
     Some(match (name, args) {
-        ("[]X_GET", [left, example]) => get::get(left, example, span.start).map_err(at),
-        ("[]X_TEXT", [left]) => get::text(left, span.start).map_err(at),
+        ("[]X_GET", [left, example]) => get::get(left, example).map_err(at),
+        ("[]X_TEXT", [left]) => get::text(left).map_err(at),
         ("[]X_READ", [left, example]) => memory::read(left, example).map_err(at),
         ("[]X_SHOW", [value]) => memory::show(value).map_err(at),
-        ("[]X_PUT", [left, pair]) => put::put(left, pair, span.start).map_err(at),
+        ("[]X_PUT", [left, pair]) => put::put(left, pair).map_err(at),
         _ => return None,
     })
 }

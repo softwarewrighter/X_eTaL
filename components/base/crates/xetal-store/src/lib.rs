@@ -18,5 +18,5 @@ pub use files::{read_bytes, read_part, write_bytes};
 pub use memory::Memory;
 pub use stores::Store;
 pub use xetal_binary::Part;
-pub use xetal_program_origin::{args, beside, set_args, set_origins};
+pub use xetal_program_origin::{args, beside, set_args, set_program};
 pub use xetal_replay::{Mark, forget_lines, mark, muted, replay, rewind, shown, written};

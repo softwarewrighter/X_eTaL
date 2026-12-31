@@ -60,13 +60,9 @@ impl Sources {
 }
 
 impl Sources {
-    /// Where each part of the combined text starts and the name of the
-    /// file it was written in, in order (QD9: data paths are found
-    /// beside the file that names them).
-    pub fn origins(&self) -> Vec<(usize, String)> {
-        self.pieces
-            .iter()
-            .map(|p| (p.at, self.name(p.file).to_string()))
-            .collect()
+    /// The name of the program's own file, the first one added (QD9:
+    /// data paths are found beside the program).
+    pub fn program(&self) -> &str {
+        self.name(0)
     }
 }

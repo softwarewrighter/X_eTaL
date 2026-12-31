@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# The program names data.toml, beside itself; the library reads it.
+"r:" u_se< "Read"
+_ := p_rint! e_nlist r:r_ead "data.toml"
+_ := p_rint! r:n_ote 0

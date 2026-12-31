@@ -11,11 +11,7 @@ use crate::place::{fail, text, typed};
 /// canonical form, replacing one of that name or added after the
 /// others; the rest of the file is kept (rewritten canonically, its
 /// doc lines with it). The file's length in characters.
-pub(crate) fn put<'a>(
-    left: &Value<'a>,
-    pair: &Value<'a>,
-    at: usize,
-) -> Result<Value<'a>, Diagnostic> {
+pub(crate) fn put<'a>(left: &Value<'a>, pair: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
     let (place, ty) = typed(left, matches!(left, Value::Tuple(_)));
     let file =
         text(place).ok_or_else(|| fail("domain", "[]X_PUT writes to a file named by a text"))?;
@@ -30,7 +26,7 @@ pub(crate) fn put<'a>(
         None => example_ty(value).map_err(|w| here(format!("run untyped: {w}")))?,
     };
     let value = from_value(value, &ty).map_err(here)?;
-    let path = xetal_store::beside(&file, at);
+    let path = xetal_store::beside(&file);
     let mut doc = match xetal_store::read(&path) {
         Ok(src) => xetal_xtln::read(&src)
             .map_err(|e| fail("xtln", format!("{file}:{}: {}", e.line(&src), e.message)))?,

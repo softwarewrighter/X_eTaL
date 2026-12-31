@@ -10,9 +10,9 @@ use xetal_xtln_lib::{fields, text};
 use crate::read::Cells;
 
 /// The file read, or an error naming it and the line; a relative path
-/// is found beside the file that names it, at offset `at` (QD9).
-fn document(file: &str, at: usize) -> Result<Document, Diagnostic> {
-    let source = xetal_store::read(&xetal_store::beside(file, at))
+/// is found beside the program (QD9).
+fn document(file: &str) -> Result<Document, Diagnostic> {
+    let source = xetal_store::read(&xetal_store::beside(file))
         .map_err(|e| Diagnostic::new("io", format!("[]T_ABLE: {e}")))?;
     xetal_xtln::read(&source).map_err(|e| {
         Diagnostic::new(
@@ -41,14 +41,14 @@ fn texts(doc: &Document, file: &str, key: &str) -> Result<Vec<String>, Diagnosti
 }
 
 /// The list `key` of the file.
-pub(crate) fn list(file: &str, key: &str, at: usize) -> Result<Vec<String>, Diagnostic> {
-    texts(&document(file, at)?, file, key)
+pub(crate) fn list(file: &str, key: &str) -> Result<Vec<String>, Diagnostic> {
+    texts(&document(file)?, file, key)
 }
 
 /// The object of objects `name`, its rows and columns following the
 /// entries `rows` and `cols`, a missing cell the empty text.
-pub(crate) fn table(file: &str, name: &str, (rows, cols): (&str, &str), at: usize) -> Cells {
-    let doc = document(file, at)?;
+pub(crate) fn table(file: &str, name: &str, (rows, cols): (&str, &str)) -> Cells {
+    let doc = document(file)?;
     let (rows, cols) = (texts(&doc, file, rows)?, texts(&doc, file, cols)?);
     let bad = |why: String| Diagnostic::new("bad-table", format!("{file}: {name}: {why}"));
     let table = doc.get(name).ok_or_else(|| bad("no such entry".into()))?;

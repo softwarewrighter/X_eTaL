@@ -49,15 +49,11 @@ fn boxed<'a>(texts: impl Iterator<Item = String>) -> Vec<Value<'a>> {
 }
 
 /// `"file" []L_IST "name"`.
-pub(crate) fn list<'a>(
-    file: &Value<'a>,
-    key: &Value<'a>,
-    at: usize,
-) -> Result<Value<'a>, Diagnostic> {
+pub(crate) fn list<'a>(file: &Value<'a>, key: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
     let (file, key) = (text(file)?, text(key)?);
     let items = match file.ends_with(".xtln") {
-        true => crate::xtln::list(&file, &key, at)?,
-        false => crate::toml::list(&file, &key, at)?,
+        true => crate::xtln::list(&file, &key)?,
+        false => crate::toml::list(&file, &key)?,
     };
     Ok(xetal_value::to_value(xetal_array::Array::vector(boxed(
         items.into_iter(),
@@ -65,17 +61,13 @@ pub(crate) fn list<'a>(
 }
 
 /// `("file" "name") []T_ABLE ("rows" "cols")`: the cells row by row.
-pub(crate) fn table<'a>(
-    what: &Value<'a>,
-    axes: &Value<'a>,
-    at: usize,
-) -> Result<Value<'a>, Diagnostic> {
+pub(crate) fn table<'a>(what: &Value<'a>, axes: &Value<'a>) -> Result<Value<'a>, Diagnostic> {
     let (file, name) = pair(what, "[]T_ABLE's left")?;
     let (rows, cols) = pair(axes, "[]T_ABLE's right")?;
     let axes = (rows.as_str(), cols.as_str());
     let (cells, rows, cols) = match file.ends_with(".xtln") {
-        true => crate::xtln::table(&file, &name, axes, at)?,
-        false => crate::toml::table(&file, &name, axes, at)?,
+        true => crate::xtln::table(&file, &name, axes)?,
+        false => crate::toml::table(&file, &name, axes)?,
     };
     let matrix = xetal_array::Array::new(vec![rows, cols], boxed(cells.into_iter()))
         .map_err(|e| Diagnostic::new("internal", format!("{e:?}")))?;

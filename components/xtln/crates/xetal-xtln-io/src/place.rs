@@ -57,8 +57,8 @@ pub(crate) fn file_entry(v: &Value<'_>, who: &str) -> Result<(String, String), D
 
 /// The file at `file` (beside the program when relative) read as `.xtln`,
 /// or an error naming it, and the line for one it refuses.
-pub(crate) fn document(file: &str, at: usize) -> Result<Document, Diagnostic> {
-    let src = xetal_store::read(&xetal_store::beside(file, at))
+pub(crate) fn document(file: &str) -> Result<Document, Diagnostic> {
+    let src = xetal_store::read(&xetal_store::beside(file))
         .map_err(|e| fail("io", format!("{file}: {e}")))?;
     xetal_xtln::read(&src)
         .map_err(|e| fail("xtln", format!("{file}:{}: {}", e.line(&src), e.message)))

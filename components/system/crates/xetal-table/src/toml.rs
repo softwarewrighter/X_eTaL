@@ -5,9 +5,9 @@ use xetal_base::Diagnostic;
 use crate::read::Cells;
 
 /// The file parsed as TOML, or an error naming it; a relative path is
-/// found beside the file that names it, at offset `at` (QD9).
-fn parsed(file: &str, at: usize) -> Result<toml::Table, Diagnostic> {
-    let source = xetal_store::read(&xetal_store::beside(file, at))
+/// found beside the program (QD9).
+fn parsed(file: &str) -> Result<toml::Table, Diagnostic> {
+    let source = xetal_store::read(&xetal_store::beside(file))
         .map_err(|e| Diagnostic::new("io", format!("[]T_ABLE: {e}")))?;
     source
         .parse::<toml::Table>()
@@ -33,14 +33,14 @@ fn strings(doc: &toml::Table, file: &str, key: &str) -> Result<Vec<String>, Diag
 }
 
 /// The list `key` of the file.
-pub(crate) fn list(file: &str, key: &str, at: usize) -> Result<Vec<String>, Diagnostic> {
-    strings(&parsed(file, at)?, file, key)
+pub(crate) fn list(file: &str, key: &str) -> Result<Vec<String>, Diagnostic> {
+    strings(&parsed(file)?, file, key)
 }
 
 /// The table of tables `name`, its rows and columns following the lists
 /// `rows` and `cols`, a missing cell the empty text.
-pub(crate) fn table(file: &str, name: &str, (rows, cols): (&str, &str), at: usize) -> Cells {
-    let doc = parsed(file, at)?;
+pub(crate) fn table(file: &str, name: &str, (rows, cols): (&str, &str)) -> Cells {
+    let doc = parsed(file)?;
     let (rows, cols) = (strings(&doc, file, rows)?, strings(&doc, file, cols)?);
     let bad = |why: String| Diagnostic::new("bad-table", format!("{file}: {name}: {why}"));
     let table = doc

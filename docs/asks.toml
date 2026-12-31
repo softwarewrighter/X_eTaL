@@ -87,6 +87,22 @@ names it as the program does (the live demo's Rosetta stone now gives
 """
 
 [[notice]]
+title = "a data file is found beside the program, whichever file reads it (QD9 amended)"
+breaking = true
+since = "step 302, 2026-12-31"
+fix = "a library that reads a path its program hands it needs no change, and now finds the file beside the program. A library that named a data file of its own beside itself, in another folder than the program's, names it from the program's folder or by an absolute path (none of the sibling repositories does this)."
+text = """
+`[]T_ABLE`, `[]L_IST`, `[]X_GET`, `[]X_TEXT` and `[]X_PUT` find a
+relative path beside the program (the file `xetal run` was given),
+not beside the file whose text makes the call. A path is a value, so
+a program may hand it to a library that does the reading: `lib/Mode`
+reading the `castle.toml` that `games/castle/play.xtl` names now
+finds it in `games/castle/`, where step 196 looked in `lib/`. `-e`
+text, absolute paths, `[]N_GET` and `[]N_PUT` are as before, and so
+is `@ i_nclude<`, which reads beside the file the call is written in.
+"""
+
+[[notice]]
 title = "a function returning a comparison's number is Int (T10)"
 breaking = true
 since = "step 197, 2026-11-19"
@@ -1550,3 +1566,11 @@ repo = "evolving-game"
 ask = "memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the leak is fixed"
 state = "new"
 here = "the leak is fixed (EG3), so that lint is not needed; the instruments are not yet triaged, to decide with the user"
+
+[[ask]]
+id = "EG5"
+repo = "evolving-game"
+golden = "data-path-handed"
+ask = "a data path a library reads for the program is found beside the library, not the program (`lib/Mode` reads the `castle.toml` that `games/castle/play.xtl` hands it)"
+state = "landed"
+here = "QD9 amended (D265, step 302): a relative data path is found beside the program, whichever file reads it, so a library reads the file its program names; `@ i_nclude<` still reads beside the file the call is written in (golden data-path-handed). The pins can move"

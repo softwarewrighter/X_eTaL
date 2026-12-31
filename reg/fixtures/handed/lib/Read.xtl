@@ -1,0 +1,4 @@
+# A library that reads the file its program hands it (QD9), and
+# includes a file of its own, beside itself (MC25).
+l:r_ead := { f -> f []L_IST "on" }
+l:n_ote := { _u -> @ i_nclude< "note.txt" }

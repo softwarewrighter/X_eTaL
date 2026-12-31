@@ -2358,9 +2358,10 @@ vector of texts in a `.xtln` file (docs/xtln.md), as boxed texts:
 `"file" []L_IST "name"`. Strings only, and nothing in the file is run;
 a missing list, a value that is not a list of strings, or a file that
 does not read is error[bad-table], naming the file and the key. A relative
-path is found beside the file that names it (from the working
-directory for `-e` text, as here), so a program reads its data from
-anywhere.
+path is found beside the program (the file `xetal run` was given),
+whichever file of it or of a library does the reading, so a program
+reads its data from anywhere and may hand the path to a library (from
+the working directory for `-e` text, as here).
 
 ```
       "reg/fixtures/table.toml" []L_IST "cols"

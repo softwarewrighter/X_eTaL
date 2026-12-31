@@ -1,0 +1,3 @@
+command = "bash -c 'mkdir -p work/data-path-handed && cd work/data-path-handed && XETAL_PATH=../../reg/fixtures/handed/lib ../../target/debug/xetal run ../../reg/fixtures/handed/prog/main.xtl'"
+exit_code = 0
+desc = "QD9 (EG5): a relative data path is found beside the program, whichever file reads it: a library reads the file its program hands it, run from another directory; and MC25: the library's own @ i_nclude< reads beside the library"

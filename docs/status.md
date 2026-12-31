@@ -485,7 +485,7 @@ conventions (naming, layout) work without a spec case citing them.
 | QD5 | Graphics, decided with the user for the classics lane: programs compute what to draw as ordinary arrays, (...) | works | 5 |
 | QD7 | One static type per quad name: `[]U_CS` is `Char -> Int` (the code of each character) and `[]U_CHAR` is (...) | works | 8 |
 | QD8 | Numbers drawn on a grid (X_eTaL-games' ask G2): `s []N_GRID m` draws a number vector or matrix as (...) | works | 3 |
-| QD9 | Paths read by `[]T_ABLE` and `[]L_IST` resolve against the folder of the file that names them, as `@ (...) | works | 0 |
+| QD9 | Relative paths read or written by `[]T_ABLE`, `[]L_IST` and the `.xtln` readers and writer (`[]X_GET`, (...) | works | 0 |
 | QD10 | The program's arguments (X_eTaL-demos' ask D19; the user, 2026-12-03): `[]ARGS` is a read-only system (...) | works | 2 |
 | MC1 | A macro phase runs between the lexer and the parser | works | 0 |
 | MC2 | A macro is a function-shaped name ending in `<` ("slurp in"): `u_se<` | works | 2 |

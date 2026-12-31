@@ -1,6 +1,6 @@
 [package]
 name = "xetal-program-origin"
-description = "Where each part of the running program was written, so a relative data path is found beside the file that names it (QD9), and the program's arguments (QD10)"
+description = "Where the running program was written, so a relative data path is found beside the program (QD9), and the program's arguments (QD10)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
