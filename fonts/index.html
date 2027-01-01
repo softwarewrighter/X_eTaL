@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonts for X_eTaL, side by side</title>
+<!-- Built by scripts/fonts.py from scripts/fonts/index.html: the data
+     below (the fonts, what each lacks, the sample as typed and as drawn)
+     is measured from the font files and drawn by xetal itself. -->
+<style>
+:root { --bg: #1d2330; --panel: #262c3a; --fg: #d8dbe2; --dim: #8a90a0; --miss: #ff5d5d; --ok: #3fbf5f; --warn: #e0b400; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, sans-serif; }
+header { padding: 14px 20px 6px; }
+h1 { margin: 0 0 4px; font-size: 22px; }
+p.lede { margin: 0; color: var(--dim); max-width: 70em; }
+form { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 20px; }
+label { color: var(--dim); }
+select, input { font: inherit; background: var(--panel); color: var(--fg); border: 1px solid #3a4152; border-radius: 6px; padding: 3px 6px; }
+main { display: grid; gap: 14px; padding: 6px 20px 20px; }
+section.font { background: var(--panel); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+section.font h2 { margin: 0; font: 600 18px system-ui, sans-serif; }
+.facts { color: var(--dim); font-size: 13px; margin: 2px 0 8px; }
+.facts a { color: inherit; }
+.tier { display: inline-block; padding: 0 7px; border-radius: 9px; color: #111; font-weight: 700; font-size: 12px; margin-left: 6px; vertical-align: 2px; }
+.t1 { background: var(--ok); } .t2 { background: var(--warn); } .t3 { background: var(--miss); }
+h3 { margin: 10px 0 3px; font: 600 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+pre { margin: 0; white-space: pre; overflow-x: auto; font-size: var(--size); line-height: 1.5; }
+.glyphs { display: flex; flex-wrap: wrap; gap: 2px; font-size: var(--size); }
+.glyphs span { display: inline-block; min-width: 1.6em; text-align: center; padding: 1px 0; border-radius: 3px; background: #1f2431; }
+.miss { color: var(--miss); outline: 1px dashed var(--miss); border-radius: 2px; }
+.nolig pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+#every { padding: 0 20px 20px; }
+#every h2 { font-size: 18px; margin: 6px 0 2px; }
+#rows { border-collapse: collapse; margin-top: 8px; }
+#rows td { padding: 4px 14px 4px 0; border-top: 1px solid #333a4a; white-space: pre; }
+#rows td.name { color: var(--dim); font: 14px system-ui, sans-serif; }
+#rows td.big { font-size: 26px; }
+body.all header, body.all form, body.all main, body.all footer, body.panels #every { display: none; }
+footer { color: var(--dim); font-size: 13px; padding: 0 20px 20px; max-width: 80em; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+<h1>Fonts for X_eTaL, side by side</h1>
+<p class="lede">Pick up to four fonts, in the order you want them. Each shows the same program
+as X_eTaL draws it and as you type it, every character the drawn form can use, and the
+characters that are easy to confuse. A character the font does not have is
+<span class="miss">outlined in red</span>: the browser borrows it from another font, and a
+terminal or editor either borrows it too or shows an empty box. To keep a font you like and
+still draw everything, set JuliaMono as its fallback: try "fill the gaps" below.</p>
+</header>
+<form id="controls">
+  <label>1 <select data-slot="0"></select></label>
+  <label>2 <select data-slot="1"></select></label>
+  <label>3 <select data-slot="2"></select></label>
+  <label>4 <select data-slot="3"></select></label>
+  <label>size <input id="size" type="range" min="12" max="28" value="16"></label>
+  <label><input id="ligs" type="checkbox" checked> the font's own ligatures in typed code</label>
+  <label><input id="fill" type="checkbox"> fill the gaps from JuliaMono (a fallback font, as an editor or terminal can set)</label>
+</form>
+<main id="panels"></main>
+<section id="every">
+<h2>Every font: the look-alikes and the marks</h2>
+<p class="lede">The characters easy to confuse, then a few drawn marks (underlines, raised and
+lowered digits, raised letters, the lambda arguments), in each font, large.</p>
+<table id="rows"></table>
+</section>
+<footer>
+Every font here is free and may be redistributed: each is served from this site, beside its
+license. Measured from the font files by <code>scripts/fonts.py</code>; the table, the fonts
+left out and why, and how to install one are in
+<a href="https://github.com/softwarewrighter/X_eTaL/blob/main/docs/fonts.md">docs/fonts.md</a>.
+</footer>
+<script>
+const DATA = {"chars": "\u0332\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207b\u00b7\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u207f\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u2190\u2192\u25c6\u235d\u2212\u00d7\u00f7\u2260\u2264\u2265\u2227\u2228\u25b7\u25b9\u237a\u2375\u2581\u2395\u2502\u2501\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089", "typed": "### Life on a torus\n## count neighbors, keep or birth\nu:l_ife := { B ->\n  n := '+ r_/_12 -1 0 1 o_-_12 B\n  (n = 3) | B & n = 4 }\nv := 2^10 c_at x^-0.5\nw := 3 '{ _l * _r } e_ach 1 2 3\nk := (v != 0) & (v <= 9) | v >= 1\ns := v |> $h m:a_x ; []S_HOW s\n", "drawn": "\u235d\u2501\u2501 Life on a torus\n\u235d\u2502 count neighbors, keep or birth\n\u1d58l\u0332ife \u2190 { B \u2192\n  n \u2190 '+ r\u0332/\u2081\u2082 -1 0 1 o\u0332-\u2081\u2082 B\n  (n = 3) \u2228 B \u2227 n = 4 }\nv \u2190 2\u00b9\u2070 c\u0332at x\u207b\u2070\u00b7\u2075\nw \u2190 3 '{ \u237a \u00d7 \u2375 } e\u0332ach 1 2 3\nk \u2190 (v \u2260 0) \u2227 (v \u2264 9) \u2228 v \u2265 1\ns \u2190 v \u25b7 \u25b9h \u1d50a\u0332x \u25c6 \u2395S\u0332HOW s\n\n", "fonts": [{"name": "JuliaMono", "file": "files/juliamono.ttf", "license": "OFL-1.1", "licenseFile": "files/juliamono-LICENSE.txt", "build": "maker", "cdn": "jsDelivr (from its GitHub repository)", "tier": 1, "underline": "under", "missing": "", "ligatures": true, "spread": 0.0105}, {"name": "DejaVu Sans Mono", "file": "files/dejavu-sans-mono.ttf", "license": "Bitstream-Vera", "licenseFile": "files/dejavu-sans-mono-LICENSE.txt", "build": "maker", "cdn": "jsDelivr (npm)", "tier": 2, "underline": "beside", "missing": "", "ligatures": false, "spread": 0.0078125}, {"name": "Noto Sans Mono", "file": "files/noto-sans-mono.ttf", "license": "OFL-1.1", "licenseFile": "files/noto-sans-mono-LICENSE.txt", "build": "maker", "cdn": "Google Fonts", "tier": 1, "underline": "under", "missing": "", "ligatures": false, "spread": 0.009}, {"name": "Fira Code", "file": "files/fira-code.ttf", "license": "OFL-1.1", "licenseFile": "files/fira-code-LICENSE.txt", "build": "maker", "cdn": "Google Fonts", "tier": 3, "underline": "missing", "missing": "\u0332\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u235d\u25b7\u25b9\u237a\u2375\u2395", "ligatures": true, "spread": 0.007692307692307693}, {"name": "JetBrains Mono", "file": "files/jetbrains-mono.ttf", "license": "OFL-1.1", "licenseFile": "files/jetbrains-mono-LICENSE.txt", "build": "maker", "cdn": "Google Fonts", "tier": 3, "underline": "missing", "missing": "\u0332\u207b\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u207f\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb", "ligatures": true, "spread": 0.005}, {"name": "Hasklig", "file": "files/hasklig.ttf", "license": "OFL-1.1", "licenseFile": "files/hasklig-LICENSE.txt", "build": "maker", "cdn": "jsDelivr (npm)", "tier": 2, "underline": "missing", "missing": "\u0332\u207b\u235d\u2227\u2228\u237a\u2375\u2395", "ligatures": true, "spread": 0.012}, {"name": "Hack", "file": "files/hack.ttf", "license": "MIT AND Bitstream-Vera", "licenseFile": "files/hack-LICENSE.txt", "build": "maker", "cdn": "jsDelivr (npm)", "tier": 3, "underline": "missing", "missing": "\u0332\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u207f\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u235d\u237a\u2375\u2395\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089", "ligatures": false, "spread": 0.017578125}, {"name": "Source Code Pro", "file": "files/source-code-pro.ttf", "license": "OFL-1.1", "licenseFile": "files/source-code-pro-LICENSE.txt", "build": "maker", "cdn": "Google Fonts", "tier": 2, "underline": "missing", "missing": "\u0332\u207b\u235d\u2227\u2228\u237a\u2375\u2395", "ligatures": false, "spread": 0.012}, {"name": "SauceCodePro", "file": "files/saucecodepro.ttf", "license": "OFL-1.1", "licenseFile": "files/saucecodepro-LICENSE.txt", "build": "Nerd Fonts (Source Code Pro, renamed: the license reserves the name)", "cdn": "none known (Source Code Pro is on Google Fonts)", "tier": 2, "underline": "missing", "missing": "\u0332\u207b\u235d\u2227\u2228\u237a\u2375\u2395", "ligatures": false, "spread": 0.012}, {"name": "Inconsolata", "file": "files/inconsolata.ttf", "license": "OFL-1.1", "licenseFile": "files/inconsolata-LICENSE.txt", "build": "maker", "cdn": "Google Fonts", "tier": 3, "underline": "missing", "missing": "\u0332\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u235d\u2227\u2228\u25b7\u25b9\u237a\u2375\u2395", "ligatures": false, "spread": 0.007}, {"name": "Roboto Mono", "file": "files/roboto-mono.ttf", "license": "Apache-2.0", "licenseFile": "files/roboto-mono-LICENSE.txt", "build": "Nerd Fonts", "cdn": "Google Fonts (the maker's build)", "tier": 3, "underline": "missing", "missing": "\u0332\u2070\u2075\u2076\u2077\u2078\u2079\u207b\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u2190\u2192\u25c6\u235d\u2227\u2228\u25b7\u25b9\u237a\u2375\u2395\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089", "ligatures": false, "spread": 0.04833984375}, {"name": "Ubuntu Mono", "file": "files/ubuntu-mono.ttf", "license": "Ubuntu-font-1.0", "licenseFile": "files/ubuntu-mono-LICENSE.txt", "build": "Nerd Fonts", "cdn": "Google Fonts (the maker's build)", "tier": 3, "underline": "missing", "missing": "\u0332\u207b\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u2071\u02b2\u1d4f\u02e1\u1d50\u207f\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u2190\u2192\u25c6\u235d\u2227\u2228\u25b7\u25b9\u237a\u2375\u2395", "ligatures": false, "spread": 0.007}, {"name": "Terminus", "file": "files/terminus.ttf", "license": "OFL-1.1", "licenseFile": "files/terminus-LICENSE.txt", "build": "Nerd Fonts (as Terminess: the license reserves the name)", "cdn": "none known", "tier": 3, "underline": "missing", "missing": "\u0332\u1d43\u1d47\u1d9c\u1d48\u1d49\u1da0\u1d4d\u02b0\u02b2\u1d4f\u02e1\u1d50\u1d52\u1d56\u02b3\u02e2\u1d57\u1d58\u1d5b\u02b7\u02e3\u02b8\u1dbb\u235d\u25b7\u25b9\u237a\u2375\u2395", "ligatures": false, "spread": 0.0}]};
+const LOOKALIKES = "0O 1lI| rn m 5S 2Z 8B ;: ,. '`\" -_~";
+const byName = new Map(DATA.fonts.map(f => [f.name, f]));
+const DEFAULTS = ["JuliaMono", "Noto Sans Mono", "DejaVu Sans Mono", "Fira Code"];
+const MARKS = "c\u0332at r\u0332/\u2081\u2082 \u1d58l\u0332ife 2\u00b9\u2070 x\u207b\u2070\u00b7\u2075 \u237a\u00d7\u2375 \u235d\u2502";
+
+for (const f of DATA.fonts) {
+  const face = new FontFace("cmp-" + f.name, `url("${f.file}")`);
+  document.fonts.add(face);
+  face.load().catch(() => {});
+}
+
+// Text drawn in a font, each character it lacks (with a combining mark
+// that follows) in a span marked missing.
+function drawn(text, missing) {
+  const out = document.createDocumentFragment();
+  const chars = Array.from(text);
+  let run = "";
+  for (let i = 0; i < chars.length; i++) {
+    let c = chars[i];
+    while (i + 1 < chars.length && chars[i + 1] === "̲") { c += chars[++i]; }
+    if (Array.from(c).some(x => missing.has(x))) {
+      if (run) { out.append(run); run = ""; }
+      const s = document.createElement("span");
+      s.className = "miss"; s.textContent = c;
+      s.title = "not in this font: " + Array.from(c).filter(x => missing.has(x))
+        .map(x => "U+" + x.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" ");
+      out.append(s);
+    } else { run += c; }
+  }
+  if (run) out.append(run);
+  return out;
+}
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.assign(e, attrs || {});
+  e.append(...kids);
+  return e;
+}
+
+function panel(f) {
+  const missing = new Set(Array.from(f.missing));
+  const family = `"cmp-${f.name}", ${fill() ? '"cmp-JuliaMono", ' : ""}monospace`;
+  const has = DATA.chars.length - missing.size;
+  const tierNames = { 1: "draws everything", 2: missing.size ? "borrows a few" : "has all, the underline beside its letter", 3: "borrows many" };
+  const spread = f.spread == null ? "" : `, raised digits ${(f.spread * 100).toFixed(1)}% apart`;
+  const pre = text => { const p = el("pre"); p.style.fontFamily = family; p.append(drawn(text, missing)); return p; };
+  const glyphs = el("div", { className: "glyphs" });
+  glyphs.style.fontFamily = family;
+  for (const c of Array.from(DATA.chars)) {
+    const shown = c === "̲" ? "x̲" : c;
+    const s = el("span", { title: "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") }, shown);
+    if (missing.has(c)) s.className = "miss";
+    glyphs.append(s);
+  }
+  return el("section", { className: "font" },
+    el("h2", {}, f.name, el("span", { className: "tier t" + f.tier }, "tier " + f.tier)),
+    el("div", { className: "facts" },
+      `${has} of ${DATA.chars.length} characters (${tierNames[f.tier]})${spread}; `
+      + `underline: ${{ under: "under its letter", beside: "beside its letter", missing: "missing" }[f.underline]}; `
+      + `code ligatures: ${f.ligatures ? "yes" : "no"}; `,
+      el("a", { href: f.licenseFile }, f.license), `; ${f.build} build; CDN: ${f.cdn}`),
+    el("h3", {}, "as X_eTaL draws it"), pre(DATA.drawn),
+    el("h3", {}, "as typed (ASCII)"), pre(DATA.typed),
+    el("h3", {}, "look-alikes"), pre(LOOKALIKES),
+    el("h3", {}, "every character the drawn form uses"), glyphs);
+}
+
+function rows() {
+  const table = document.getElementById("rows");
+  table.replaceChildren(...DATA.fonts.map(f => {
+    const missing = new Set(Array.from(f.missing));
+    const cell = text => { const td = el("td", { className: "big" }); td.style.fontFamily = `"cmp-${f.name}", monospace`; td.append(drawn(text, missing)); return td; };
+    return el("tr", {}, el("td", { className: "name" }, `${f.name} (tier ${f.tier})`), cell(LOOKALIKES), cell(MARKS));
+  }));
+}
+
+function fill() { return document.getElementById("fill").checked; }
+
+function picks() {
+  const fromHash = decodeURIComponent(location.hash.slice(1)).replace(/;panels$/, "").split("|").filter(n => byName.has(n));
+  return fromHash.length ? fromHash.slice(0, 4) : DEFAULTS;
+}
+
+function show() {
+  // #all shows only the every-font rows; a hash ending in ;panels only the
+  // chosen fonts (the README's pictures).
+  document.body.classList.toggle("all", location.hash === "#all");
+  document.body.classList.toggle("panels", location.hash.endsWith(";panels"));
+  const chosen = picks();
+  document.querySelectorAll("select").forEach((s, i) => { s.value = chosen[i] || ""; });
+  const main = document.getElementById("panels");
+  main.style.gridTemplateColumns = `repeat(${Math.max(chosen.length, 1)}, minmax(0, 1fr))`;
+  main.replaceChildren(...chosen.map(n => panel(byName.get(n))));
+}
+
+function choose() {
+  const names = [...document.querySelectorAll("select")].map(s => s.value).filter(Boolean);
+  location.hash = encodeURIComponent([...new Set(names)].join("|"));
+}
+
+for (const s of document.querySelectorAll("select")) {
+  s.append(el("option", { value: "" }, "(none)"));
+  for (const f of DATA.fonts) s.append(el("option", { value: f.name }, `${f.name} (tier ${f.tier})`));
+  s.addEventListener("change", choose);
+}
+const size = document.getElementById("size");
+const setSize = () => document.body.style.setProperty("--size", size.value + "px");
+size.addEventListener("input", setSize);
+document.getElementById("ligs").addEventListener("change", e => document.body.classList.toggle("nolig", !e.target.checked));
+window.addEventListener("hashchange", show);
+document.getElementById("fill").addEventListener("change", show);
+setSize();
+rows();
+show();
+</script>
+</body>
+</html>
