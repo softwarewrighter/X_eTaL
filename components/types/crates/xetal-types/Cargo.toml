@@ -16,3 +16,5 @@ xetal-prim-types.workspace = true
 xetal-elab.workspace = true
 xetal-why.workspace = true
 
+
+[lints]

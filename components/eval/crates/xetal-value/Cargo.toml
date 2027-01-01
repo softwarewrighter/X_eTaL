@@ -13,3 +13,5 @@ xetal-core.workspace = true
 xetal-array.workspace = true
 xetal-progression.workspace = true
 xetal-grid.workspace = true
+
+[lints]

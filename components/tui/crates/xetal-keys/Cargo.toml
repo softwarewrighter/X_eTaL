@@ -15,3 +15,5 @@ crossterm = ["dep:ratatui", "ratatui/crossterm"]
 [dependencies]
 ratatui = { workspace = true, optional = true }
 xetal-buffer.workspace = true
+
+[lints]

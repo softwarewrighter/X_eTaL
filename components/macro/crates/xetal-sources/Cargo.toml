@@ -13,3 +13,5 @@ xetal-mapped.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints]

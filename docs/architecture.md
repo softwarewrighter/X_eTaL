@@ -36,6 +36,9 @@ Side paths:
   `Host` (its files, output and error streams, a seed), so the binary
   and the browser's terminal share one dispatch; the interactive
   commands (`repl`, `edit`) are the host's.
+  A host that brings libraries of its own gives their directories
+  with `set_library_path` before `run`: they are searched after
+  `XETAL_PATH`'s and before the standard libraries (D268).
 - `xetal-collection` (web): X_eTaL-libraries' libraries, their demos
   and data, vendored at a pinned commit in `vendor/libraries`
   (`scripts/sync-libraries.sh`) and embedded in the live demo; the

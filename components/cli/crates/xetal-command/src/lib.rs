@@ -5,7 +5,9 @@
 //! binary is a thin shell over it with the process's files, standard
 //! output and error; the browser's terminal gives it the page's store,
 //! its screen and a seed of its own. The interactive commands (`repl`,
-//! `edit`) are the host's: [`run`] reports them unsupported.
+//! `edit`) are the host's: [`run`] reports them unsupported. A host
+//! with libraries of its own gives their directories with
+//! [`set_library_path`].
 
 mod args;
 mod echo;
@@ -17,6 +19,11 @@ mod stages;
 pub use args::{Cli, Command, DataArgs, DocArgs, EvalArgs, Input, LintArgs, RenderArgs};
 pub use host::{Files, Host, Local};
 pub use stages::run;
+/// The directories of a host's own libraries, searched after
+/// XETAL_PATH's and before the standard libraries: given once, before
+/// [`run`], by a host that brings libraries with it (X_eTaL-VizForge's
+/// ask VX1), in place of setting XETAL_PATH and running itself again.
+pub use xetal_lookup::{library_path, set_library_path};
 
 /// The command line `args` (the program's name first) parsed; a clap
 /// error (help and version among them) is given back to print. Every

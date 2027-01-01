@@ -14,3 +14,5 @@ xetal-store.workspace = true
 
 [dev-dependencies]
 xetal-store.workspace = true
+
+[lints]

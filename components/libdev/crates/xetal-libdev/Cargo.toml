@@ -14,3 +14,5 @@ xetal-saved.workspace = true
 xetal-store.workspace = true
 yew.workspace = true
 web-sys.workspace = true
+
+[lints]

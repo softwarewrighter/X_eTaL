@@ -10,3 +10,5 @@ repository.workspace = true
 [dependencies]
 
 [dev-dependencies]
+
+[lints]

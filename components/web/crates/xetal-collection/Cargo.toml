@@ -13,3 +13,5 @@ xetal-macro.workspace = true
 [dev-dependencies]
 xetal-play.workspace = true
 xetal-store.workspace = true
+
+[lints]

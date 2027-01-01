@@ -12,3 +12,5 @@ xetal-base.workspace = true
 xetal-array.workspace = true
 xetal-value.workspace = true
 xetal-view.workspace = true
+
+[lints]

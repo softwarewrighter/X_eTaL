@@ -13,3 +13,5 @@ xetal-syntax.workspace = true
 xetal-render.workspace = true
 xetal-svg.workspace = true
 xetal-base.workspace = true
+
+[lints]

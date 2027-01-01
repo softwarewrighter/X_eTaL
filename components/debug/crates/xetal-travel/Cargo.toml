@@ -10,3 +10,5 @@ repository.workspace = true
 [dependencies]
 xetal-step.workspace = true
 xetal-value.workspace = true
+
+[lints]

@@ -23,3 +23,5 @@ xetal-line = { workspace = true, optional = true }
 xetal-program.workspace = true
 xetal-lex.workspace = true
 xetal-render.workspace = true
+
+[lints]

@@ -32,7 +32,7 @@ XETAL = Path(os.environ.get("XETAL_BIN", ROOT / "target/release/xetal"))
 WORK = ROOT / "work/asks"
 REPOS = ["X_eTaL-demos", "X_eTaL-ML", "X_eTaL-games", "X_eTaL-libraries", "X_eTaL-extensions", "X_eTaL-video", "X_eTaL-FBP",
          "X_eTaL-gpu", "X_eTaL-fpga", "X_eTaL-data-structures", "X_eTaL-algorithms",
-         "X_eTaL-tensors", "reasoning-from-scratch", "evolving-game"]
+         "X_eTaL-tensors", "reasoning-from-scratch", "evolving-game", "X_eTaL-VizForge"]
 STATES = ["landed", "partly landed", "planned", "declined", "new"]
 
 
@@ -173,13 +173,15 @@ def siblings(top):
 
 
 def asks_file(top, repo):
-    """REPO's docs/xetal-asks.md under TOP, or under a directory beside
+    """REPO's docs/xetal-asks.md (or docs/asks/X_eTaL.md, X_eTaL-VizForge's
+    layout) under TOP, or under a directory beside
     TOP (X_eTaL-fpga lives in hardwarewrighter, not softwarewrighter)."""
     top = Path(top).resolve()
     for base in [top] + sorted(d for d in top.parent.iterdir() if d.is_dir()):
-        path = base / repo / "docs/xetal-asks.md"
-        if path.exists():
-            return path
+        for name in ("docs/xetal-asks.md", "docs/asks/X_eTaL.md"):
+            path = base / repo / name
+            if path.exists():
+                return path
     return None
 
 

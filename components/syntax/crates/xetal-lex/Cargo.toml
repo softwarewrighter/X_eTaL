@@ -13,3 +13,5 @@ xetal-token.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints]

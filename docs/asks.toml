@@ -1574,3 +1574,17 @@ golden = "data-path-handed"
 ask = "a data path a library reads for the program is found beside the library, not the program (`lib/Mode` reads the `castle.toml` that `games/castle/play.xtl` hands it)"
 state = "landed"
 here = "QD9 amended (D265, step 302): a relative data path is found beside the program, whichever file reads it, so a library reads the file its program names; `@ i_nclude<` still reads beside the file the call is written in (golden data-path-handed). The pins can move"
+
+[[ask]]
+id = "VX1"
+repo = "X_eTaL-VizForge"
+ask = "the library path as a value a host gives, not only `XETAL_PATH`: a field of `xetal_command::Host` (or of the parsed command line) that lists directories searched after `XETAL_PATH`, so a host that brings its own libraries need not set the variable and run itself again"
+state = "landed"
+here = "lane vizforge (D268): `xetal_command::set_library_path(dirs)` (a `Vec<PathBuf>`; it is `xetal_lookup::set_library_path`, with `library_path()` to read it back), called once before `xetal_command::run`, as `xetal_store::install` and `xetal_system::set_flags` are: every command, the REPL, the editor and completion then search those directories after userlibs/ and `XETAL_PATH`'s and before the standard libraries. A setting of the process rather than a field of `Host`, since libraries are found in many crates below the command line and a new field would break every host that builds a `Host`. Pinned by the tests `library_path` (xetal-command) and `host_path` (xetal-lookup). Workaround to remove: `again` in `host/crates/vizforge/src/xetal.rs`; call `xetal_command::set_library_path(std::env::split_paths(&path).collect())` in its place"
+
+[[ask]]
+id = "VX2"
+repo = "X_eTaL-VizForge"
+ask = "an empty `[lints]` table in each crate's manifest, so a workspace with a `[workspace.lints]` table that names an X_eTaL crate by path gets no `cargo::missing_lints_inheritance` warning for it"
+state = "landed"
+here = "lane vizforge (D268): every crate's manifest ends with an empty `[lints]` table, and `scripts/check-lints.sh` (in the gate; `--fix` adds it) keeps a new crate from lacking one. Checked with cargo 1.100.1: a workspace with `[workspace.lints]` naming `xetal-base` and `xetal-command` by path warned for each before and for neither now. Workaround to remove: `host/Cargo.toml` may have a `[workspace.lints]` table again"

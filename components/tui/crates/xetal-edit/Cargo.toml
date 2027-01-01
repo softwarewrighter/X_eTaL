@@ -33,3 +33,5 @@ xetal-complete-words.workspace = true
 xetal-lookup.workspace = true
 xetal-libs.workspace = true
 xetal-store.workspace = true
+
+[lints]

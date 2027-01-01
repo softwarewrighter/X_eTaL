@@ -34,6 +34,7 @@ xetal-words = { path = "crates/xetal-words" }
 ratatui = { version = "0.30", default-features = false, features = ["all-widgets", "macros", "std", "layout-cache", "underline-color"] }
 xetal-line = { path = "../line/crates/xetal-line", default-features = false }
 xetal-program = { path = "../macro/crates/xetal-program" }
+xetal-lookup = { path = "../lookup/crates/xetal-lookup" }
 xetal-names = { path = "../macro/crates/xetal-names" }
 xetal-doc = { path = "../doc/crates/xetal-doc" }
 xetal-docsearch = { path = "../docsearch/crates/xetal-docsearch" }

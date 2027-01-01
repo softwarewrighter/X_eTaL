@@ -23,3 +23,5 @@ xetal-store.workspace = true
 [dev-dependencies]
 xetal-program.workspace = true
 xetal-types.workspace = true
+
+[lints]

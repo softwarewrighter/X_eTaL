@@ -15,3 +15,5 @@ xetal-prim.workspace = true
 xetal-range.workspace = true
 xetal-value.workspace = true
 xetal-core.workspace = true
+
+[lints]

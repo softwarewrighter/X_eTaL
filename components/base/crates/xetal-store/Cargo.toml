@@ -11,3 +11,5 @@ repository.workspace = true
 xetal-replay = { path = "../xetal-replay" }
 xetal-program-origin = { path = "../xetal-program-origin" }
 xetal-binary = { path = "../xetal-binary" }
+
+[lints]

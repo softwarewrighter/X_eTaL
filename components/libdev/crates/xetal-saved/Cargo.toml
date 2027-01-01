@@ -9,3 +9,5 @@ repository.workspace = true
 
 [dependencies]
 web-sys = { workspace = true, features = ["Storage", "Window"] }
+
+[lints]

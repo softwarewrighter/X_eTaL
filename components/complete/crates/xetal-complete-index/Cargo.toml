@@ -9,3 +9,5 @@ repository.workspace = true
 
 [dependencies]
 xetal-libs.workspace = true
+
+[lints]
