@@ -213,13 +213,15 @@ class Run:
         self.expect("lint: Fix rewrites the parameter", self.page.input_value(SOURCE), ["{ a _u -> a }"])
 
     def check_complete(self):
-        self.type_source("1 + r_a")
+        # r_ang, not r_an: r_ank fits r_an too and, being shorter, is
+        # offered first (D259).
+        self.type_source("1 + r_an")
         self.page.keyboard.press("End")
-        self.page.type(SOURCE, "n")
+        self.page.type(SOURCE, "g")
         time.sleep(1.0)
         rows = self.page.locator("ul.suggest li")
         if rows.count() == 0:
-            return self.fail("complete: no list after typing r_an")
+            return self.fail("complete: no list after typing r_ang")
         self.expect("complete: r_ange offered", rows.first.inner_text(), ["r_ange"])
         self.page.keyboard.press("Tab")
         time.sleep(0.3)
