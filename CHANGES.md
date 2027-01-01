@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 20:38 `docs` The pictures the full pages build retakes (the live demo, the font comparison, the syntax poster), as built at 7adabb43.
 - 20:26 `chore` Step 305 (run-command) closed.
 - 20:26 `feat` Running a command, stage 1 (step 305, QD12, D269): `input []R_UN words` runs a list of boxed texts without a shell and gives `(status, output, errors)`; the left argument is `@` or a text for standard input (a new class, `Input`); refused in the macro phase unless `XETAL_MACRO_RUN=1`, an error in the page. Jobs and `[]P_IPE` are later stages.
 - 20:18 `docs` Five literate documents run again (macros, tour, tttml, tuples, xtln): a text in a tuple prints quoted and `c_heck<` is drawn as `t_est<`, as the language has them now; found stale by the full gate.
