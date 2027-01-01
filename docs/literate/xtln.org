@@ -80,7 +80,7 @@ shape and field names are used, never its values.
 #+RESULTS:
 : 1 2 3
 : 4 5 6
-: ((host, x.local), (port, 5432), (tls, 0))
+: (("host", "x.local"), ("port", 5432), ("tls", 0))
 
 A file that does not hold what the program expects (another type or
 shape, a missing field) is an error naming the file, the entry and what

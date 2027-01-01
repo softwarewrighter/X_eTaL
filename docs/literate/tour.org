@@ -1364,7 +1364,7 @@ has no shape and no items, and its type is written as the literal is,
 #+end_src
 
 #+RESULTS:
-: (1 2 3, 4.5, abc)
+: (1 2 3, 4.5, "abc")
 
 A pattern takes a tuple apart by name, in a lambda's parameters or in
 a binding; ~_~ ignores a part, and patterns nest.
@@ -1382,7 +1382,7 @@ u:s_wapped (1, "x")
 #+end_src
 
 #+RESULTS:
-: (x, 1)
+: ("x", 1)
 
 # drawn by xetal render (scripts/literate-draw.py); edit the block below
 #+begin_example

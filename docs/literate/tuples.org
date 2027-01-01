@@ -28,7 +28,7 @@ Int vector, a Float and a text here.
 #+end_src
 
 #+RESULTS:
-: (1 2 3, 4.5, abc)
+: (1 2 3, 4.5, "abc")
 
 A pattern, in a binding or in a lambda's parameters, gives each part a
 name; ~_~ ignores a part and patterns nest. A pattern of the wrong size
@@ -50,7 +50,7 @@ u:s_wapped (1, "x")
 
 #+RESULTS:
 : 7.5
-: (x, 1)
+: ("x", 1)
 
 * An optimizer's state, packed
 

@@ -282,7 +282,6 @@ games to go, positions known:
  . . .   . . .   . O .   . O .   . O .   . O .   . O .   . O .   . O O   X O O  
  . . .   . . .   . . .   . . X   . . X   . X X   O X X   O X X   O X X   O X X  
 #+end_example
-
 Two demos split this in two: ~just tttml-train~ (~demos/tttml-train.xtl~)
 trains a model and saves it as text in ~work/tttml.model~ (~f_ormat~ and
 ~[]N_PUT~), and ~just tttml-play~ (~demos/tttml-play.xtl~) reads it back

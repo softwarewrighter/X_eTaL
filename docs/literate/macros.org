@@ -227,8 +227,8 @@ one prefix). Its macros are called with that prefix:
 "m:" u̲se< "Macros"
 "s_quare" ᵐd̲ef< "_r * _r"
 ᵘs̲quare 7
-"4 = 2 + 2" ᵐc̲heck< "addition"
-"5 = 2 * 2" ᵐc̲heck< "doubling"
+"4 = 2 + 2" ᵐt̲est< "addition"
+"5 = 2 * 2" ᵐt̲est< "doubling"
 #+end_example
 #+begin_src xetal
 "m:" u_se< "Macros"

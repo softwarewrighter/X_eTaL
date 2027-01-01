@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 20:18 `docs` Five literate documents run again (macros, tour, tttml, tuples, xtln): a text in a tuple prints quoted and `c_heck<` is drawn as `t_est<`, as the language has them now; found stale by the full gate.
 - 20:06 `docs` QD12 says it is not yet implemented, and docs/status.md is regenerated with it as planned (the full gate found the page stale after the QD12 commit).
 - 20:01 `design` Running a command decided with the user (QD12): `[]R_UN` with a list of boxed texts and a three-part result, jobs (`[]S_TART`, `[]W_AIT`, `[]R_ESULT`, `[]S_TOP`) instead of threads, `[]P_IPE`, opt-in in the macro phase; recorded, not yet built.
 - 19:58 `fix` The just smoke test knows eight more recipes (lints runs; check-xtln, spot, warnings, toolchain-bump, fonts, ui-check and ui-nightly are skipped with reasons); found by the full gate.
