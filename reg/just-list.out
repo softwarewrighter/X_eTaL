@@ -23,6 +23,7 @@ Available recipes:
     install dir="~/.local/bin" # Build optimized and install xetal and x_etal into a PATH directory (for #! scripts)
     install-array-langs        # Build CBQN and Uiua 0.19.1 under tools/bin for just rosetta-run (nothing installed outside the repository)
     life                       # Life: a blinker and a glider, stepped (demos/life.xtl)
+    lints *args                # Check (or with --fix, add) the [lints] table of every crate's manifest
     literate                   # Run the literate documents (docs/literate/*.org), recording each block's result
     literate-html              # Export the literate documents to HTML under pages/literate/ (with an index page)
     locks *args                # Check (or with --fix, regenerate) the component Cargo.lock files
