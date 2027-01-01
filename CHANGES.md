@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 20:01 `design` Running a command decided with the user (QD12): `[]R_UN` with a list of boxed texts and a three-part result, jobs (`[]S_TART`, `[]W_AIT`, `[]R_ESULT`, `[]S_TOP`) instead of threads, `[]P_IPE`, opt-in in the macro phase; recorded, not yet built.
 - 19:58 `fix` The just smoke test knows eight more recipes (lints runs; check-xtln, spot, warnings, toolchain-bump, fonts, ui-check and ui-nightly are skipped with reasons); found by the full gate.
 - 19:50 `fix` The just-list golden rebased on purpose: the lints recipe (VX2) added a line; found by the full gate.
 - 16:21 `chore` Lane vizforge: step host-library-path complete, the lane saga archived.
