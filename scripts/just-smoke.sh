@@ -65,6 +65,12 @@ for recipe in $(just --summary); do
     bench-check | bench-bless) skip "$recipe" "times the benchmarks against this machine's baseline (minutes)" ;;
     nightly) skip "$recipe" "the full gate (minutes); scheduled" ;;
     rosetta-run) check just rosetta-run ;;
+    lints) check just lints ;;
+    check-xtln | spot) skip "$recipe" "run by the gate itself (spot is a sample of it)" ;;
+    warnings) skip "$recipe" "the gate's clippy covers it; run before every commit" ;;
+    toolchain-bump) skip "$recipe" "rewrites rust-toolchain.toml; run by hand after rustup update" ;;
+    fonts) skip "$recipe" "fetches fonts (network) and rewrites docs/fonts.md and pages/fonts" ;;
+    ui-check | ui-nightly) skip "$recipe" "drives the published sites in a headless browser (network); scheduled" ;;
     install-array-langs) skip "$recipe" "builds two interpreters under tools/bin (minutes); rosetta-run skips without them" ;;
     *)
         printf 'FAIL: no smoke test for recipe %s (add one to %s)\n' "$recipe" "$0"

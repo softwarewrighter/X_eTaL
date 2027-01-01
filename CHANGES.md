@@ -12,6 +12,7 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 19:58 `fix` The just smoke test knows eight more recipes (lints runs; check-xtln, spot, warnings, toolchain-bump, fonts, ui-check and ui-nightly are skipped with reasons); found by the full gate.
 - 19:50 `fix` The just-list golden rebased on purpose: the lints recipe (VX2) added a line; found by the full gate.
 - 16:21 `chore` Lane vizforge: step host-library-path complete, the lane saga archived.
 - 16:20 `feat` Lane vizforge (D268; X_eTaL-VizForge's asks VX1 and VX2): a host gives the directories of its own libraries with `xetal_command::set_library_path` (`xetal_lookup`'s), searched after `XETAL_PATH`'s and before the standard libraries, so it need not set the variable and run itself again; every crate's manifest has an empty `[lints]` table, kept by `scripts/check-lints.sh` in the gate (`just lints`), so a workspace with `[workspace.lints]` that names these crates gets no warning; the asks ledger gains X_eTaL-VizForge.
