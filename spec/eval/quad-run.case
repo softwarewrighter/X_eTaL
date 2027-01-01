@@ -1,0 +1,35 @@
+# Running a command (QD12): `@ []R_UN cmd` runs a list of boxed texts
+# (the program, then its arguments; no shell) and gives a tuple of its
+# exit status, what it wrote to standard output and to standard error.
+# A status that is not 0 is a value, not an error. A text on the left
+# is the command's standard input; `@` gives it none.
+== SOURCE
+(status, output, errors) := @ []R_UN "echo" "hello"
+status
+output
+(code, _, _) := @ []R_UN "sh" "-c" "exit 3"
+code
+(_, _, said) := @ []R_UN "sh" "-c" "echo oops >&2"
+said
+(_, back, _) := "to the command" []R_UN e_nclose "cat"
+back
+== TYPE
+status : Int
+output : Char
+errors : Char
+Int
+Char
+code : Int
+Int
+said : Char
+Char
+back : Char
+Char
+== RESULT
+0
+hello
+
+3
+oops
+
+to the command

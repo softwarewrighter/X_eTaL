@@ -1,0 +1,16 @@
+#!/usr/bin/env xetal
+# Running commands (QD12): a list of boxed texts, run without a shell.
+# Two runs make a pipeline: the first one's output is the second one's
+# standard input.
+(_, unsorted, _) := @ []R_UN "printf" "pear\napple\nfig\n"
+(status, sorted, _) := unsorted []R_UN e_nclose "sort"
+_ := p_rint! f_ormat status
+_ := p_rint! sorted
+# An argument is passed as written: nothing is split or expanded.
+(_, said, _) := @ []R_UN "echo" "a  b" "*" "$HOME"
+_ := p_rint! said
+# A status that is not 0 is a value; a command that cannot be started
+# is an error, which a trap catches.
+(code, _, errors) := @ []R_UN "sh" "-c" "echo failing >&2; exit 7"
+_ := p_rint! (f_ormat code) c_at " " c_at errors
+_ := '{ @ -> @ []R_UN "no-such-command-xetal" "x" } []T_RAP '{ e -> p_rint! []E_CODE e; []R_ECOVER (0, "", "") }

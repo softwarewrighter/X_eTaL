@@ -1854,6 +1854,29 @@ row one past the last.
 2
 ```
 
+### `[]R_UN`
+
+`Input a => a -> Box Char -> (Int, Char, Char)`, two arguments.
+
+Run a command: a list of boxed texts, the program and then each
+argument, given to the program as written (no shell, so nothing is
+split or expanded). The left argument is its standard input: `@` for
+none, or a text. The result is a tuple of three parts: the exit
+status, what the command wrote to standard output and what it wrote to
+standard error. A status that is not 0 is a value; a command that
+cannot be started is an error, which a trap catches. Two runs make a
+pipeline, the first one's output given as the second one's input. It
+waits for the command to end. A command does not run in the live demo,
+and in a macro's body only when whoever runs xetal sets
+XETAL_MACRO_RUN=1.
+
+```
+      @ []R_UN "echo" "hello"
+(0, "hello\n", "")
+      "to the command" []R_UN e_nclose "cat"
+(0, "to the command", "")
+```
+
 ## Effects, identity, text and files
 
 ### `p_rint!`

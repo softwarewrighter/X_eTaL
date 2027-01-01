@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# A command in a macro body runs while the call is expanded, which is
+# refused unless whoever runs xetal allows it (XETAL_MACRO_RUN=1).
+"b:" u_se< "Built"
+_ := p_rint! f_ormat 1 + @ b:a_nswer< @

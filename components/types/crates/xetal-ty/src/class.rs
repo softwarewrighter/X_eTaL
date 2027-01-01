@@ -9,7 +9,7 @@ struct Class {
     phrase: &'static str,
 }
 
-const TABLE: [Class; 8] = [
+const TABLE: [Class; 9] = [
     Class {
         name: "Num",
         admits: |t| matches!(t, Type::Int | Type::Float),
@@ -78,6 +78,13 @@ const TABLE: [Class; 8] = [
         admits: |_| true,
         phrase: "anything",
     },
+    // What a command is given as its standard input (QD12): nothing
+    // (`@`) or a text.
+    Class {
+        name: "Input",
+        admits: |t| matches!(t, Type::Unit | Type::Char),
+        phrase: "@ or a text",
+    },
     // What the bit operations take (B34): the 64-bit Int and the Byte
     // (T12). The table's eighth and last slot.
     Class {
@@ -107,7 +114,7 @@ const PROBES: [Type; 6] = [
 /// The classes a type variable must belong to (a set, one bit per row
 /// of the table).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct Classes(u8);
+pub struct Classes(u16);
 
 impl Classes {
     /// The class spelled `name` (`Num`, `Truthy`, `Eq`, `Ord`, `Match`, `Bits`).
@@ -170,11 +177,15 @@ impl Classes {
         self.rows().all(|c| (c.admits)(t))
     }
 
-    /// What a member looks like, for a mismatch message.
-    pub fn describe(self) -> String {
+    /// What a member looks like, for a mismatch message about `t`.
+    /// Classes that no base type satisfies together (a number that is
+    /// also a command's input) are described by those `t` fails.
+    pub fn describe(self, t: &Type) -> String {
         let fits: Vec<Type> = BASE.into_iter().filter(|t| self.admits(t)).collect();
+        let failed = || self.rows().filter(|c| !(c.admits)(t));
         match (self.rows().count(), &fits[..]) {
             (1, _) => self.rows().map(|c| c.phrase).collect(),
+            (_, []) => failed().map(|c| c.phrase).collect::<Vec<_>>().join(" and "),
             (_, [Type::Int, Type::Float]) => "a number".into(),
             _ => fits
                 .iter()

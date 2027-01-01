@@ -119,7 +119,7 @@ impl Unifier {
             t if !classes.admits(t) => {
                 let (want, got) = match t {
                     Type::Tuple(_) => ("an array".to_string(), "a tuple".to_string()),
-                    _ => (classes.describe(), t.to_string()),
+                    _ => (classes.describe(t), t.to_string()),
                 };
                 let (e, f) = if expected { (want, got) } else { (got, want) };
                 return Err(

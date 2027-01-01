@@ -987,6 +987,7 @@ dependencies = [
  "xetal-encoding",
  "xetal-hof",
  "xetal-kernel",
+ "xetal-process",
  "xetal-quad",
  "xetal-radix",
  "xetal-rotate",
@@ -1007,6 +1008,15 @@ dependencies = [
  "xetal-base",
  "xetal-catalog",
  "xetal-ty",
+]
+
+[[package]]
+name = "xetal-process"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-system",
+ "xetal-value",
 ]
 
 [[package]]

@@ -18,16 +18,16 @@ conventions (naming, layout) work without a spec case citing them.
 
 | What | Works | Partial | Planned |
 | ---- | ----- | ------- | ------- |
-| Built-in functions | 172 | 0 | 0 |
-| Language decisions | 222 | 0 | 4 |
+| Built-in functions | 173 | 0 | 0 |
+| Language decisions | 222 | 1 | 3 |
 | Standard libraries | 8 | 0 | 0 |
-| Spec cases | 638 | 0 | 0 |
+| Spec cases | 641 | 0 | 0 |
 
 ## Planned (decided, not yet implemented)
 
 - **S9** (planned): Comments by count of `#` (each drawn as I4 says; the Emacs Lisp convention): `#` lines and end-of-line (...).
 - **S11** (planned): Tags in doc comments: a `##` line starting `@` is a tag on the definition its block documents.
-- **QD12** (planned): Running a command (the user, 2026-12-31; a base language feature, as `[]ENV` is: only the host can do it).
+- **QD12** (partial): Running a command (the user, 2026-12-31; a base language feature, as `[]ENV` is: only the host can do it).
 - **MC29** (planned): `@ p_anic< "bad grid size {n}"` stops the program with `error[panic]`, the message formatted as by (...).
 
 ## Built-in functions
@@ -143,6 +143,12 @@ conventions (naming, layout) work without a spec case citing them.
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
 | `[]ENV` | `Box Char` | works | 2 | 1 |
+
+### QD12: running a command, a list of boxed texts, with no input (@) or a text as its standard input
+
+| Name | Type | State | Spec cases | Reference examples |
+| ---- | ---- | ----- | ---------- | ------------------ |
+| `[]R_UN` | `Input a => a -> Box Char -> (Int, Char, Char)` | works | 3 | 2 |
 
 ### QD4: system functions (files, the keyboard) and numbers as text
 
@@ -285,7 +291,7 @@ conventions (naming, layout) work without a spec case citing them.
 
 | Name | Type | State | Spec cases | Reference examples |
 | ---- | ---- | ----- | ---------- | ------------------ |
-| `e_nclose` | `Any a => a -> Box a` | works | 18 | 5 |
+| `e_nclose` | `Any a => a -> Box a` | works | 19 | 5 |
 | `d_isclose` | `Any a => Box a -> a` | works | 10 | 4 |
 | `m_ix` | `Any a => Box a -> a` | works | 3 | 2 |
 | `e_nlist` | `Any a => Box a -> a` | works | 4 | 2 |
@@ -495,7 +501,7 @@ conventions (naming, layout) work without a spec case citing them.
 | QD9 | Relative paths read or written by `[]T_ABLE`, `[]L_IST` and the `.xtln` readers and writer (`[]X_GET`, (...) | works | 0 |
 | QD10 | The program's arguments (X_eTaL-demos' ask D19; the user, 2026-12-03): `[]ARGS` is a read-only system (...) | works | 2 |
 | QD11 | The environment (the user, 2026-12-31; a base language feature, as `[]ARGS` is, since any program may need (...) | works | 2 |
-| QD12 | Running a command (the user, 2026-12-31; a base language feature, as `[]ENV` is: only the host can do it) | planned | 0 |
+| QD12 | Running a command (the user, 2026-12-31; a base language feature, as `[]ENV` is: only the host can do it) | partial | 3 |
 | MC1 | A macro phase runs between the lexer and the parser | works | 0 |
 | MC2 | A macro is a function-shaped name ending in `<` ("slurp in"): `u_se<` | works | 2 |
 | MC3 | `u_se<` is applied like a dyadic function: `"c:" u_se< "Combinators"` inlines the library with its (...) | works | 2 |

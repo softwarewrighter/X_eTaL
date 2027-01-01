@@ -21,6 +21,7 @@ xetal-radix.workspace = true
 xetal-bits.workspace = true
 xetal-system.workspace = true
 xetal-quad.workspace = true
+xetal-process.workspace = true
 xetal-table.workspace = true
 xetal-encoding.workspace = true
 xetal-xtln-io.workspace = true

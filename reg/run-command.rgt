@@ -1,0 +1,3 @@
+command = 'X=./target/debug/xetal; F=reg/fixtures/run; $X run $F/stages.xtl; echo "exit $?"; env -u XETAL_MACRO_RUN $X run $F/macro.xtl 2>&1; echo "exit $?"; XETAL_MACRO_RUN=1 $X run $F/macro.xtl; echo "exit $?"'
+exit_code = 0
+desc = "QD12: []R_UN runs a list of boxed texts without a shell and gives (status, output, errors); a text on the left is standard input (two runs as a pipeline); a start failure is trapped; in a macro body it is refused unless XETAL_MACRO_RUN=1"

@@ -1,0 +1,19 @@
+0
+apple
+fig
+pear
+
+a  b * $HOME
+
+7 failing
+
+run-failed
+exit 0
+error[run-refused]: the macro b:a_nswer< failed: a command is not run while a macro call is expanded; whoever runs xetal allows it with XETAL_MACRO_RUN=1
+ --> reg/fixtures/run/macro.xtl:5:28
+  |
+5 | _ := p_rint! f_ormat 1 + @ b:a_nswer< @
+  |                            ^^^^^^^^^^
+exit 1
+43
+exit 0

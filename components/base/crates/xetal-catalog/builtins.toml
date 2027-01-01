@@ -126,6 +126,12 @@ entries = [
 ]
 
 [[group]]
+rule = "QD12: running a command, a list of boxed texts, with no input (@) or a text as its standard input"
+entries = [
+  ["[]R_UN", 2, "Input a => a -> Box Char -> (Int, Char, Char)"],
+]
+
+[[group]]
 rule = "QD4: system functions (files, the keyboard) and numbers as text"
 entries = [
   ["[]N_PUT", 2, "Char -> Char -> Int"],

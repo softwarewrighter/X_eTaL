@@ -1,0 +1,11 @@
+## A macro that runs a command while its call is expanded (QD12).
+
+### At expansion
+
+## The number a command prints, written into the program.
+## takes: @ @
+## uses: parsed
+m:a_nswer< := { @ @ ->
+  (status, output, errors) := @ []R_UN "echo" "42"
+  output
+}

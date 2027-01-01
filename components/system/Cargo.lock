@@ -638,6 +638,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-process"
+version = "0.1.0"
+dependencies = [
+ "xetal-array",
+ "xetal-base",
+ "xetal-system",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-program-origin"
 version = "0.1.0"
 

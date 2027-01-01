@@ -1,0 +1,9 @@
+# The left argument of []R_UN is `@` or a text (QD12), nothing else.
+== SOURCE
+3 []R_UN "echo" "hello"
+== ERROR
+error[type-mismatch]: expected Int, found @ or a text
+ --> -e:1:1
+  |
+1 | 3 []R_UN "echo" "hello"
+  | ^^^^^^^^^^^^^^^^^^^^^^^

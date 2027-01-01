@@ -54,6 +54,11 @@ pub fn expanding<R>(call: Expanding, run: impl FnOnce() -> R) -> (R, usize) {
     (out, after)
 }
 
+/// Whether a macro call is being expanded now.
+pub fn in_expansion() -> bool {
+    NOW.lock().unwrap_or_else(|e| e.into_inner()).is_some()
+}
+
 fn set(call: Option<Expanding>) {
     *NOW.lock().unwrap_or_else(|e| e.into_inner()) = call;
 }

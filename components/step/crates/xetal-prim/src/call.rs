@@ -45,6 +45,7 @@ pub fn call<'a>(
         .or_else(|| xetal_transpose::call(name, args, span))
         .or_else(|| xetal_system::call(name, args, span))
         .or_else(|| xetal_quad::call(name, args, span))
+        .or_else(|| xetal_process::call(name, args, span))
         .or_else(|| xetal_table::call(name, args, span))
         .or_else(|| xetal_encoding::call(name, args, span))
         .or_else(|| xetal_xtln_io::call(name, args, span))

@@ -13,4 +13,4 @@ mod text;
 
 pub use calls::call;
 pub use facts::set_flags;
-pub use hooks::{Expanding, expanding};
+pub use hooks::{Expanding, expanding, in_expansion};
