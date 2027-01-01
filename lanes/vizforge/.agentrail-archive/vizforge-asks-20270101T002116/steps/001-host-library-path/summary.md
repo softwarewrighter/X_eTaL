@@ -1,0 +1,1 @@
+VX1: xetal_command::set_library_path (xetal_lookup's), a host's library directories searched after XETAL_PATH's and before the standard libraries; VX2: an empty [lints] table in every crate's manifest, kept by scripts/check-lints.sh in the gate; both landed in docs/asks.toml (D268). Pushed on branch claude/vizforge-asks, not merged to main.
