@@ -20,3 +20,5 @@ xetal-grid.workspace = true
 xetal-system.workspace = true
 xetal-words.workspace = true
 ratatui.workspace = true
+
+[lints]

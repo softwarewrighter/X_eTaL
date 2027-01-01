@@ -14,3 +14,5 @@ xetal-value.workspace = true
 xetal-array.workspace = true
 xetal-kernel.workspace = true
 xetal-arith.workspace = true
+
+[lints]

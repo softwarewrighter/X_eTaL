@@ -11,3 +11,5 @@ repository.workspace = true
 xetal-base.workspace = true
 xetal-ir.workspace = true
 xetal-syntax.workspace = true
+
+[lints]

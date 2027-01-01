@@ -2980,6 +2980,7 @@ dependencies = [
  "xetal-lex",
  "xetal-lint",
  "xetal-linter",
+ "xetal-lookup",
  "xetal-names",
  "xetal-notate",
  "xetal-program",

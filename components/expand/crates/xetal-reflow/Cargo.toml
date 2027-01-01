@@ -15,3 +15,5 @@ xetal-mapped.workspace = true
 [dev-dependencies]
 xetal-syntax.workspace = true
 xetal-fmt.workspace = true
+
+[lints]

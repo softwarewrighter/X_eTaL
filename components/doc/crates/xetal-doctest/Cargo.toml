@@ -13,3 +13,5 @@ xetal-doc.workspace = true
 xetal-doccom.workspace = true
 xetal-repl.workspace = true
 xetal-store.workspace = true
+
+[lints]

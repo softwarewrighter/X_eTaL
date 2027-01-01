@@ -27,7 +27,8 @@ build already does what the ask wants.
 | X_eTaL-tensors | 5 | 0 | 0 | 1 | 0 |
 | reasoning-from-scratch | 1 | 0 | 3 | 0 | 0 |
 | evolving-game | 2 | 1 | 0 | 0 | 2 |
-| All | 94 | 11 | 21 | 12 | 27 |
+| X_eTaL-VizForge | 2 | 0 | 0 | 0 | 0 |
+| All | 96 | 11 | 21 | 12 | 27 |
 
 ## Notice: a name bound in a function is the function's own, a ! one too (M6)
 
@@ -486,3 +487,10 @@ late, 2026-11-29.
 | EG3 | a named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run | landed | a function holds the frame of its own name weakly (D264, step 301), so a local function keeps nothing: one that calls itself, one another local function calls, and any under a debugger's journal. The plain case of the report was already given back since D236 (a last use moves the function out). Workaround to remove: the closures made in place (`{ cut -> { x -> ... } } 0`) and the helpers lifted to the top level can be local functions again, and `scripts/check-leaks.sh` need not refuse them. One cycle is left, and `xetal lint` reports it (`mutable-holds-function`): a `!` variable given a function made in its own scope; keep data in the variable and pass it to a named function | passes |
 | EG4 | memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the leak is fixed | new | the leak is fixed (EG3), so that lint is not needed; the instruments are not yet triaged, to decide with the user | - |
 | EG5 | a data path a library reads for the program is found beside the library, not the program (`lib/Mode` reads the `castle.toml` that `games/castle/play.xtl` hands it) | landed | QD9 amended (D265, step 302): a relative data path is found beside the program, whichever file reads it, so a library reads the file its program names; `@ i_nclude<` still reads beside the file the call is written in (golden data-path-handed). The pins can move | golden `data-path-handed` |
+
+## X_eTaL-VizForge
+
+| # | Ask | State | Here | Repro |
+| - | --- | ----- | ---- | ----- |
+| VX1 | the library path as a value a host gives, not only `XETAL_PATH`: a field of `xetal_command::Host` (or of the parsed command line) that lists directories searched after `XETAL_PATH`, so a host that brings its own libraries need not set the variable and run itself again | landed | lane vizforge (D268): `xetal_command::set_library_path(dirs)` (a `Vec<PathBuf>`; it is `xetal_lookup::set_library_path`, with `library_path()` to read it back), called once before `xetal_command::run`, as `xetal_store::install` and `xetal_system::set_flags` are: every command, the REPL, the editor and completion then search those directories after userlibs/ and `XETAL_PATH`'s and before the standard libraries. A setting of the process rather than a field of `Host`, since libraries are found in many crates below the command line and a new field would break every host that builds a `Host`. Pinned by the tests `library_path` (xetal-command) and `host_path` (xetal-lookup). Workaround to remove: `again` in `host/crates/vizforge/src/xetal.rs`; call `xetal_command::set_library_path(std::env::split_paths(&path).collect())` in its place | - |
+| VX2 | an empty `[lints]` table in each crate's manifest, so a workspace with a `[workspace.lints]` table that names an X_eTaL crate by path gets no `cargo::missing_lints_inheritance` warning for it | landed | lane vizforge (D268): every crate's manifest ends with an empty `[lints]` table, and `scripts/check-lints.sh` (in the gate; `--fix` adds it) keeps a new crate from lacking one. Checked with cargo 1.100.1: a workspace with `[workspace.lints]` naming `xetal-base` and `xetal-command` by path warned for each before and for neither now. Workaround to remove: `host/Cargo.toml` may have a `[workspace.lints]` table again | - |

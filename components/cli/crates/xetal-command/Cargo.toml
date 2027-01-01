@@ -19,6 +19,7 @@ xetal-types.workspace = true
 xetal-eval.workspace = true
 xetal-repl.workspace = true
 xetal-program.workspace = true
+xetal-lookup.workspace = true
 xetal-names.workspace = true
 xetal-doc.workspace = true
 xetal-docsearch.workspace = true
@@ -34,3 +35,5 @@ clap.workspace = true
 [build-dependencies]
 hostname = "0.4"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[lints]

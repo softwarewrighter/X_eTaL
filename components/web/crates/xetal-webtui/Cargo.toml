@@ -16,3 +16,5 @@ yew.workspace = true
 web-sys.workspace = true
 js-sys.workspace = true
 wasm-bindgen.workspace = true
+
+[lints]

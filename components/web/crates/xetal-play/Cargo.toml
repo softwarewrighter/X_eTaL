@@ -29,3 +29,5 @@ xetal-trace.workspace = true
 [dev-dependencies]
 xetal-libs.workspace = true
 xetal-tty.workspace = true
+
+[lints]

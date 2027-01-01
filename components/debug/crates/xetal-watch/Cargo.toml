@@ -13,3 +13,5 @@ xetal-value.workspace = true
 xetal-program.workspace = true
 xetal-types.workspace = true
 xetal-lex.workspace = true
+
+[lints]

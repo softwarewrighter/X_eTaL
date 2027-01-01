@@ -14,3 +14,5 @@ png = "0.17"
 [dev-dependencies]
 png = "0.17"
 proptest.workspace = true
+
+[lints]

@@ -17,3 +17,5 @@ xetal-lint.workspace = true
 [[bench]]
 name = "complete"
 harness = false
+
+[lints]

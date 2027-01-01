@@ -20,3 +20,5 @@ xetal-keys.workspace = true
 xetal-panes.workspace = true
 xetal-term = { workspace = true, optional = true }
 xetal-view.workspace = true
+
+[lints]

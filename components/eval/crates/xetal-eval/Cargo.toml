@@ -29,3 +29,5 @@ xetal-transpose.workspace = true
 [dev-dependencies]
 proptest.workspace = true
 xetal-types.workspace = true
+
+[lints]

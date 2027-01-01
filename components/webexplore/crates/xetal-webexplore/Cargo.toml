@@ -13,3 +13,5 @@ xetal-view.workspace = true
 yew.workspace = true
 wasm-bindgen.workspace = true
 web-sys.workspace = true
+
+[lints]

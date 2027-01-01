@@ -12,3 +12,5 @@ xetal-base.workspace = true
 xetal-ir.workspace = true
 xetal-catalog.workspace = true
 xetal-lex.workspace = true
+
+[lints]

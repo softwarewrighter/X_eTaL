@@ -23,3 +23,5 @@ xetal-complete-index.workspace = true
 xetal-complete-mode.workspace = true
 xetal-complete-words.workspace = true
 xetal-lookup.workspace = true
+
+[lints]

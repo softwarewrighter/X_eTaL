@@ -23,3 +23,5 @@ xetal-codecheck.workspace = true
 xetal-macrolint.workspace = true
 xetal-typed.workspace = true
 xetal-shape.workspace = true
+
+[lints]

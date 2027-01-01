@@ -9,3 +9,5 @@ repository.workspace = true
 
 [dependencies]
 ratatui = { workspace = true, features = ["crossterm"] }
+
+[lints]

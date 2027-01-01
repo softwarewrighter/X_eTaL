@@ -70,6 +70,10 @@ reg:
 locks *args:
     scripts/check-locks.sh "$@"
 
+# Check (or with --fix, add) the [lints] table of every crate's manifest
+lints *args:
+    scripts/check-lints.sh "$@"
+
 # The gate: sample (end to end, about 30 s) by default; --affected adds what the change touches; --full everything
 gate *FLAGS:
     scripts/gate.sh {{FLAGS}}

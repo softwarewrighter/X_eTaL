@@ -1,7 +1,8 @@
 //! Libraries on disk (MC4, MC11): a path relative to the importing
 //! file, or a name looked for as `Name.xtl` and `Name.xtlm` beside the
 //! importing file, then in userlibs/ (libraries of your own), then in
-//! each directory of XETAL_PATH, then among the standard libraries
+//! each directory of XETAL_PATH, then in each directory the host gave
+//! ([`crate::set_library_path`]), then among the standard libraries
 //! built into xetal. The first directory holding either file gives
 //! both it holds; files from different directories are never mixed.
 //! A host without a disk (the browser) finds in the store instead.
@@ -24,9 +25,12 @@ impl FsLibraries {
         FsLibraries { search }
     }
 
-    /// The search directories: userlibs/, then XETAL_PATH's.
+    /// The search directories: userlibs/, then XETAL_PATH's, then the
+    /// ones the host gave (`set_library_path`).
     pub fn from_env() -> Self {
-        FsLibraries::from_path_var(std::env::var("XETAL_PATH").ok().as_deref())
+        let mut libs = FsLibraries::from_path_var(std::env::var("XETAL_PATH").ok().as_deref());
+        libs.search.extend(crate::host::library_path());
+        libs
     }
 
     /// `userlibs` (libraries of your own, in the current directory), then

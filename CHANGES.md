@@ -12,6 +12,8 @@ saga planning and reordering, `release` milestone release,
 
 ## 2026-12-31
 
+- 16:21 `chore` Lane vizforge: step host-library-path complete, the lane saga archived.
+- 16:20 `feat` Lane vizforge (D268; X_eTaL-VizForge's asks VX1 and VX2): a host gives the directories of its own libraries with `xetal_command::set_library_path` (`xetal_lookup`'s), searched after `XETAL_PATH`'s and before the standard libraries, so it need not set the variable and run itself again; every crate's manifest has an empty `[lints]` table, kept by `scripts/check-lints.sh` in the gate (`just lints`), so a workspace with `[workspace.lints]` that names these crates gets no warning; the asks ledger gains X_eTaL-VizForge.
 - 13:55 `chore` Step 304 closed (agentrail close).
 - 13:55 `feat` Step 304 (MC25 amended, D267): `@ i_nclude<` looks for its path beside the file the call is written in, then in each directory of the environment variable `XETAL_INCLUDE`, in order, so a file a build makes or one in a shared tree is included by a relative path; a missing file names the roots it also looked in.
 - 13:52 `chore` Step 303 closed (agentrail close).

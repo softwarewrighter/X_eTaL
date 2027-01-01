@@ -17,3 +17,5 @@ xetal-transpose.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints]

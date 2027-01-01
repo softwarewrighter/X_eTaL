@@ -13,3 +13,5 @@ xetal-webexplore.workspace = true
 xetal-libdev.workspace = true
 yew.workspace = true
 web-sys.workspace = true
+
+[lints]

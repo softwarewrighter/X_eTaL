@@ -59,6 +59,7 @@ scripts/check-markers.sh --self-test
 scripts/check-markers.sh
 step "Cargo.lock consistency"
 scripts/check-locks.sh
+scripts/check-lints.sh
 scripts/check-modes.sh
 # Stale pages are a warning in every gate: the nightly rebuilds and
 # publishes them after its full gate (CLAUDE.md, release train).

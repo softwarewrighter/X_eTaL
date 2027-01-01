@@ -15,3 +15,5 @@ xetal-sources.workspace = true
 
 [dev-dependencies]
 xetal-program.workspace = true
+
+[lints]

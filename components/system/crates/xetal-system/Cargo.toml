@@ -18,3 +18,5 @@ xetal-draw.workspace = true
 [dev-dependencies]
 xetal-store.workspace = true
 xetal-tty.workspace = true
+
+[lints]

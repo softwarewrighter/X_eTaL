@@ -12,3 +12,5 @@ xetal-base.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints]

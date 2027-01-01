@@ -1,0 +1,1 @@
+X_eTaL-VizForge's asks of X_eTaL (its docs/asks/X_eTaL.md): VX1, the library path as a value a host gives; VX2, an empty [lints] table in each crate's manifest. One step; archived when done.

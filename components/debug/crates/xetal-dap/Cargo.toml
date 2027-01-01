@@ -15,3 +15,5 @@ xetal-debug.workspace = true
 xetal-program.workspace = true
 xetal-types.workspace = true
 xetal-store.workspace = true
+
+[lints]

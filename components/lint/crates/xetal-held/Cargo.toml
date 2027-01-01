@@ -13,3 +13,5 @@ xetal-ir.workspace = true
 
 [dev-dependencies]
 xetal-core.workspace = true
+
+[lints]

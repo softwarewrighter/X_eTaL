@@ -12,3 +12,5 @@ xetal-base.workspace = true
 xetal-libs.workspace = true
 xetal-ty.workspace = true
 xetal-prim-types.workspace = true
+
+[lints]

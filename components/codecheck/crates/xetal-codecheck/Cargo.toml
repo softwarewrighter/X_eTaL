@@ -18,3 +18,5 @@ xetal-core.workspace = true
 xetal-lint.workspace = true
 xetal-types.workspace = true
 xetal-strtext.workspace = true
+
+[lints]

@@ -24,3 +24,5 @@ xetal-xtln-lib.workspace = true
 xetal-core.workspace = true
 xetal-types.workspace = true
 xetal-eval.workspace = true
+
+[lints]

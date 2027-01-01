@@ -17,3 +17,5 @@ xetal-arith.workspace = true
 [dev-dependencies]
 xetal-prim.workspace = true
 proptest.workspace = true
+
+[lints]
